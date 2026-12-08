@@ -4,6 +4,8 @@ subtitle: "Module 1, Lesson 5"
 format:
   live-revealjs:
     theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
     slide-number: true
     history: false
     code-line-numbers: true
@@ -59,6 +61,8 @@ TEACHER PROMPT (first use of types): "Every value has a type. The quotation mark
 {{< stepper file="examples/l05_types.py" >}}
 
 ::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
 About 10 minutes. Ask: what do lines 3 and 6 print, and why different? After line 4, how does the Variables panel show the difference? What will line 9 print (Python writes a type as <class 'int'>)? After line 4: "Same name, new value, and a new type: '8' became 8." After line 9: "bool is short for Boolean, after George Boole. Every yes-or-no question a program asks ends up True or False."
 :::
 
@@ -67,6 +71,8 @@ About 10 minutes. Ask: what do lines 3 and 6 print, and why different? After lin
 {{< stepper file="examples/l05_arithmetic.py" >}}
 
 ::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
 Ask: why does line 5 print 8.0? What went wrong on line 7; is Python bad at arithmetic? What does :.2f do? TEACHER PROMPT (decimals and :.2f): "Division with / always gives a float. Computers store decimals in binary, and most decimals can't be stored exactly, so you get tiny errors. That's normal in every language. :.2f means show this as a float rounded to 2 decimal places. Use it for every amount of money."
 :::
 
@@ -75,6 +81,8 @@ Ask: why does line 5 print 8.0? What went wrong on line 7; is Python bad at arit
 {{< stepper file="examples/l05_version_numbers.py" >}}
 
 ::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
 Ask: what type is each version? Why does line 8 need str()? Line 9 prints True or False: which type, and what question is it asking? "sys is another module that comes with Python; it knows about Python itself. You'll see >= properly in Module 2. Today, notice that the answer to a comparison is a Boolean."
 :::
 
@@ -83,6 +91,8 @@ Ask: what type is each version? Why does line 8 need str()? Line 9 prints True o
 {{< stepper file="examples/l05_mistake_concat.py" >}}
 
 ::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
 Run-time error: "Checking memory" printed first. TypeError: can't join a string and an integer with +. Fix with str(ram_gb) or an f-string. "A TypeError means the right operation on the wrong type."
 :::
 
@@ -91,6 +101,8 @@ Run-time error: "Checking memory" printed first. TypeError: can't join a string 
 {{< stepper file="examples/l05_mistake_repeat.py" >}}
 
 ::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
 No crash, wrong answer: * repeats a string. Fix with float(price). "When numbers come from somewhere as text, convert them before you calculate."
 :::
 

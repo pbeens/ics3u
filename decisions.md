@@ -4,6 +4,15 @@ Consequential project decisions, newest first. Current files and newer instructi
 
 ---
 
+## 2026-12-08 — Step-through boxes require a locked-in prediction
+
+- **Decision:** Step and Run all stay disabled until the student locks in a prediction. It can be changed until the program starts, then stays locked for that try; Start over begins a new try, and the copied record keeps every earlier try with its score. At the end the box compares prediction and output line by line, with exact matching (spaces count), and offers a copy of both with module, lesson, slide or page heading, program file, and link. Nothing is saved or sent; teachers choose how to collect (Padlet, Google Doc, LMS, exit ticket).
+- **Context:** The author expected students to skip an optional prediction box and just step through. The site is static (GitHub Pages), so it can't collect submissions; copying is the server-free way to hand in.
+- **Alternatives:** Optional box (old behaviour); a Google Form per example (too much setup); no editing after lock-in (the first version; the author wanted students able to revise); free editing at any time (rejected: students could copy the output into their prediction, so a revision after running starts a new try and the earlier try stays in the record).
+- **Revisit if:** teachers find the lock gets in the way when projecting, or the course gets a back end.
+
+---
+
 ## 2026-12-08 — Operating-system instructions go in tabs
 
 - **Decision:** Wherever instructions differ by operating system, pages use Quarto tabs in a shared group (`::: {.panel-tabset group="os"}`): Windows, macOS, Linux or Raspberry Pi, each with its Bootstrap icon. Shared steps stay outside the tabs. Comparison tables stay tables when comparing is the point. Conventions in `site/README.md`.
@@ -18,7 +27,8 @@ Consequential project decisions, newest first. Current files and newer instructi
 - **Decision:** The site's accent colour is "terminal teal": `#0f766e` in light mode, `#2dd4bf` in dark mode, set as `$primary` and `$link-color` in `site/theme-light.scss` and `site/theme-dark.scss` over Cosmo and Darkly. The navbar stays light (`#222` in dark mode) with a 3 px teal rule. The logo and favicon are a `>_` prompt on a teal rounded square (`site/images/logo.svg`, drawn with paths). Shared links show `site/images/social-preview.png`, a screenshot of the home page hero.
 - **Context:** Visual design pass; the author compared mock-ups of teal, indigo, and orange in light and dark mode and chose teal. It echoes the green prompt in the home page terminal.
 - **Alternatives:** Deep indigo (closest to the old default blue); warm orange (most distinctive, but tiring for long lesson pages); a solid teal navbar (Quarto's default with `$primary`), rejected for the lighter look of the mock-up.
-- **Revisit if:** Slide decks get a shared theme (they still use reveal.js `default`), or the site is renamed.
+- **Slides (added 2026-12-08):** decks keep reveal.js `default` and add `css: ../../slides.css` (teal headings with a full-width rule, links, progress bar, menu icon, code-block accent) plus the logo. Plain CSS because a deck's own SCSS theme list clashes with the site's light/dark theme map. The step-through boxes use teal too.
+- **Revisit if:** the site is renamed.
 
 ---
 

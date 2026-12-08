@@ -4,6 +4,86 @@ Program-related prompts for this project, newest first. Paraphrased, not verbati
 
 ---
 
+## User Prompt 104
+
+- **Timestamp:** 2026-12-08T11:25
+- **Goal:** Error-specific speaker notes; let students revise a locked prediction.
+- **Summary:** Change the speaker notes on the error slides to "predict the error message", and let students edit their prediction after locking it in.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Only five slides end in an error (Lesson 10 Patients 1–3 and 5, Lesson 11 Round 6); Rounds 1–5 print normal output and keep the standard line. Stepper: Change before the run; locked once running; Start over starts a new try; copied record lists earlier tries.
+
+## User Prompt 103
+
+- **Timestamp:** 2026-12-08T11:05
+- **Goal:** Add the Lock-in teacher prompt and predict-first speaker notes.
+- **Summary:** Do both follow-ups: introduce Lock in on the first step-through slide, and add a "write it down before I step" line to the speaker notes of every projected step-through box.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Lesson 1 slide notes and plan callout updated; standard PREDICT FIRST line prepended to 45 slide notes across the Module 1 decks; convention recorded in `site/README.md`.
+
+## User Prompt 102
+
+- **Timestamp:** 2026-12-08T10:40
+- **Goal:** Build lock-in, comparison, and copy for the prediction box, with a teacher write-up.
+- **Summary:** Build the lock-in and line-by-line comparison and preview them; also add a copy button whose text includes the module, lesson, slide number, and title, and explain the feature on the site so teachers can choose how to collect results (a Google Doc, or a card wall such as Padlet).
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** `site/_extensions/stepper/` (JS, CSS, Lua `data-file`); comparison is an overlay on slides (no spare height) and inline on pages; all 46 slide boxes measured (no new overflow vs. the original); write-up in `site/how-a-lesson-works.qmd#prediction-box`.
+
+## User Prompt 101
+
+- **Timestamp:** 2026-12-08T10:15
+- **Goal:** Make step-through predictions count.
+- **Summary:** Asked whether anything is done with what students type into the "Your prediction" box on slides (saved or submitted to the teacher), expecting students to skip it and just step through.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Nothing is saved; Step works with the box empty. Options proposed, awaiting the author's choice.
+
+## User Prompt 100
+
+- **Timestamp:** 2026-12-08T10:05
+- **Goal:** Finish the slide theme and roll it out.
+- **Summary:** Run the heading rule across the full slide width, tighten the space it takes, then apply the theme to all 11 decks.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** `site/slides.css` heading border on the `h2` itself; `css:` and `logo:` added to every Module 1 deck; all decks screenshotted.
+
+## User Prompt 99
+
+- **Timestamp:** 2026-12-08T09:45
+- **Goal:** Preview the teal theme on one slide deck.
+- **Summary:** After pushing the repair, go ahead with the slide-theme preview.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** New `site/slides.css` (plain CSS: an SCSS theme list in a deck clashes with the site's light/dark theme map) and `>_` logo, applied to the Lesson 1 deck only; stepper accent changed to teal in `site/_extensions/stepper/stepper.css` (pages and slides). Before/after screenshots compared.
+
+## User Prompt 98
+
+- **Timestamp:** 2026-12-08T09:30
+- **Goal:** Check the repair commit and write its message.
+- **Summary:** Ran the new commit-message skill on the staged repair.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Safety check passed (renames run `site/` → `docs/`, only temp deletions, no secrets, no build running); message provided.
+
+## User Prompt 97
+
+- **Timestamp:** 2026-12-08T09:20
+- **Goal:** Start the slide-theme preview.
+- **Summary:** Preview the slide theme on one deck first; Quarto preview has been stopped.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Found the broken snapshot had been committed and pushed (live `docs/` down to 6 pages). Removed preview temp files from `site/`, added them to `.gitignore`, rebuilt `docs/` (all pages restored, verified against the last good commit); slide work paused until the repair was pushed.
+
+## User Prompt 96
+
+- **Timestamp:** 2026-12-08T09:16
+- **Goal:** Pick one more cosmetic improvement.
+- **Summary:** Asked for one more cosmetic change to make now; recommended theming the slide decks to match the site.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+
 ## User Prompt 95
 
 - **Timestamp:** 2026-12-08T04:05

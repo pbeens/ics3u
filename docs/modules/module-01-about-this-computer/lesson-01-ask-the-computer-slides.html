@@ -107,6 +107,7 @@
   </style>
   <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-4acba538537102877edb8514a3e71d97.css">
   <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../slides.css">
   <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -300,7 +301,7 @@
 </section>
 <section id="predict-then-run" class="slide level2">
 <h2>Predict, then run</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l01_computer_report.py"><pre class="stepper-source" hidden="">import platform
 
 print("CPU type:", platform.machine())
 print("Operating system:", platform.system())
@@ -309,7 +310,7 @@ print("Computer name:", platform.node())</pre></div>
 <p>* <strong>Why <code>wasm32</code> and <code>Emscripten</code>?</strong> This box runs Python inside your web browser, using Pyodide, so it describes a small virtual computer in this browser tab. Run the program in Thonny, IDLE, or VS Code to see your computer’s real answers.</p>
 </div>
 <aside class="notes">
-<p>TEACHER PROMPT (first use of the step-through box): “Nothing has run yet. The red arrow on a yellow line is the NEXT line Python will run. When I press Step, that line runs and turns GREEN — green means just ran. Anything printed appears in Output the moment its line turns green. Back replays a step; Run all jumps to the end; Start over resets.” Then: “Write your prediction first — no pressing Step until you’ve committed.” Ask first: How many lines will it print? Which words appear exactly as written? Which parts depend on the computer? Have students commit to a prediction (type it in the box or write it down), then press Step one line at a time. Afterwards, click once to show the asterisk note explaining the odd answers (wasm32, Emscripten): the box runs Python inside the browser with Pyodide, so it describes a virtual computer in the tab. Then run the same program on the classroom computer and compare.</p>
+<p>TEACHER PROMPT (first use of the step-through box): “Nothing has run yet. The red arrow on a yellow line is the NEXT line Python will run. When I press Step, that line runs and turns GREEN — green means just ran. Anything printed appears in Output the moment its line turns green. Back replays a step; Run all jumps to the end; Start over resets.” NEW BUTTON: “Step is greyed out on purpose. First you type your prediction and press Lock in prediction. You can press Change to edit it until you press Step. After that it stays locked, but Start over gives you another try, and your first try is kept. When the program finishes, the box lines up your prediction with the real output: a check for every line you got right, a cross for every line you didn’t.” On the projector: “Write your prediction in your tracing notebook. I’ll type the class’s most common answer and lock it in.” Mention that the copy button lets them hand in a prediction when you ask for one. Ask first: How many lines will it print? Which words appear exactly as written? Which parts depend on the computer? Have students commit to a prediction (in their tracing notebooks; on their own computers, typed and locked in), then press Step one line at a time. At the end, open the comparison and talk through each ✗ line. Afterwards, click once to show the asterisk note explaining the odd answers (wasm32, Emscripten): the box runs Python inside the browser with Pyodide, so it describes a virtual computer in the tab. Then run the same program on the classroom computer and compare.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -442,6 +443,7 @@ W10=
 </section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="../../images/logo.svg" class="slide-logo"></p>
 <div class="footer footer-default">
 <p><a href="lesson-01-ask-the-computer.html">← Lesson 1 plan</a> · <a href="index.html">Module 1</a></p>
 </div>

@@ -107,6 +107,7 @@
   </style>
   <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-4acba538537102877edb8514a3e71d97.css">
   <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../slides.css">
   <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -281,7 +282,7 @@
 </section>
 <section id="predict-then-step" class="slide level2">
 <h2>Predict, then step</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l03_print_arguments.py"><pre class="stepper-source" hidden="">import platform
 
 system = platform.system()
 print("System", system)
@@ -291,6 +292,7 @@ print("done")
 print()
 print("End of report")</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>About 10 minutes. Students write the exact output first, showing spaces as dots on the sep and end lines. Ask: Which line prints nothing but still changes the output? Why do lines 6 and 7 end up on one line? After line 6: “end replaced the new line with ‘…’, so the next print carries on from there.” After line 8: “An empty print() prints only its end, a new line. That’s how we make a blank line.”</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -306,11 +308,12 @@ print("End of report")</pre></div>
 </section>
 <section id="special-characters" class="slide level2">
 <h2>Special characters</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">print("Name:\tLAB-PC-14")
+<div class="stepper" data-file="l03_escapes.py"><pre class="stepper-source" hidden="">print("Name:\tLAB-PC-14")
 print("System:\tWindows")
 print("Computer name:\tLAB-PC-14")
 print("Line one\nLine two")</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>TEACHER PROMPT (first use of escape characters): “means new line. eans tab: jump to the next tab stop. The backslash tells Python the next letter is special; it won’t be printed.” Ask: lines 1 and 2 line up, line 3 doesn’t. Why? Tab stops are every 8 characters, and “Computer name:” is 14 characters long. How many lines does line 4 make?</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -326,7 +329,7 @@ print("Line one\nLine two")</pre></div>
 </section>
 <section id="quotes-commas-and-plus" class="slide level2">
 <h2>Quotes, commas, and plus</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l03_quotes_plus.py"><pre class="stepper-source" hidden="">import platform
 
 cpu = platform.machine()
 print("This computer's CPU is", cpu)
@@ -334,6 +337,7 @@ print('The label says "', cpu, '"')
 print("CPU:" + cpu)
 print("CPU: " + cpu)</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>Ask: Why doesn’t the apostrophe in line 4 end the string? How does line 5 print double quotes, and why the spaces inside them? What’s different about lines 6 and 7? Challenge: rewrite line 5 with sep=“” so there are no spaces inside the quotes. TEACHER PROMPT: “A comma gives print() separate things, and print() adds the spaces. A plus sign joins two strings into one thing first, with nothing added. If you want a space, you type it.” Keep + with numbers for Lesson 5.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -349,11 +353,12 @@ print("CPU: " + cpu)</pre></div>
 </section>
 <section id="spot-the-problem-a" class="slide level2">
 <h2>Spot the problem: A</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l03_mistake_quote.py"><pre class="stepper-source" hidden="">import platform
 
 print('It's a', platform.system(), 'computer')
 print("Done")</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>TEACHER PROMPT (first syntax error): “Nothing ran, not even line 1. A syntax error means Python couldn’t understand the program at all, so it refused to start. The message points to the line where it got confused.” Fix it two ways: double quotes around the string, or '.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -369,9 +374,10 @@ print("Done")</pre></div>
 </section>
 <section id="spot-the-problem-b" class="slide level2">
 <h2>Spot the problem: B</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">print("Save your work in C:\temp\new")
+<div class="stepper" data-file="l03_mistake_path.py"><pre class="stepper-source" hidden="">print("Save your work in C:\temp\new")
 print("Done")</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>“This one ran to the end, and it’s still wrong. That’s a logic error: no message, just the wrong output. You only catch it by predicting what should happen.” nd changed the folder name. Fix with \ (or forward slashes). This matters again in Lesson 6, with paths.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -466,6 +472,7 @@ W10=
 </section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="../../images/logo.svg" class="slide-logo"></p>
 <div class="footer footer-default">
 <p><a href="lesson-03-getting-output-right.html">← Lesson 3 plan</a> · <a href="index.html">Module 1</a></p>
 </div>

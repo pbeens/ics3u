@@ -790,7 +790,7 @@ System Type:               x64-based PC</code></pre>
 <li>Lines 6 and 7 are two <code>print()</code> calls. Why does their output end up on one line?</li>
 </ol>
 <p>Type your prediction in the box, then press <strong>Step</strong>.</p>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l03_print_arguments.py"><pre class="stepper-source" hidden="">import platform
 
 system = platform.system()
 print("System", system)
@@ -834,7 +834,7 @@ print("End of report")</pre></div>
 </ul>
 </div>
 </div>
-<div class="stepper"><pre class="stepper-source" hidden="">print("Name:\tLAB-PC-14")
+<div class="stepper" data-file="l03_escapes.py"><pre class="stepper-source" hidden="">print("Name:\tLAB-PC-14")
 print("System:\tWindows")
 print("Computer name:\tLAB-PC-14")
 print("Line one\nLine two")</pre></div>
@@ -845,7 +845,7 @@ print("Line one\nLine two")</pre></div>
 </section>
 <section id="quotes-commas-and-plus-10-min" class="level3">
 <h3 class="anchored" data-anchor-id="quotes-commas-and-plus-10-min">Quotes, commas, and plus (10 min)</h3>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l03_quotes_plus.py"><pre class="stepper-source" hidden="">import platform
 
 cpu = platform.machine()
 print("This computer's CPU is", cpu)
@@ -876,12 +876,12 @@ print("CPU: " + cpu)</pre></div>
 <h3 class="anchored" data-anchor-id="spot-the-problem-5-min">Spot the problem (5 min)</h3>
 <p>Both programs have a mistake. Predict what will happen, then step through each.</p>
 <p><strong>Program A</strong></p>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l03_mistake_quote.py"><pre class="stepper-source" hidden="">import platform
 
 print('It's a', platform.system(), 'computer')
 print("Done")</pre></div>
 <p><strong>Program B</strong></p>
-<div class="stepper"><pre class="stepper-source" hidden="">print("Save your work in C:\temp\new")
+<div class="stepper" data-file="l03_mistake_path.py"><pre class="stepper-source" hidden="">print("Save your work in C:\temp\new")
 print("Done")</pre></div>
 <div class="callout callout-style-default callout-tip callout-titled" title="Teacher prompt: a syntax error (first use)">
 <div class="callout-header d-flex align-content-center">

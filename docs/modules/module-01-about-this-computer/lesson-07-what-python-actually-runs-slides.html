@@ -107,6 +107,7 @@
   </style>
   <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-4acba538537102877edb8514a3e71d97.css">
   <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../slides.css">
   <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -274,11 +275,12 @@
 </section>
 <section id="predict-a" class="slide level2">
 <h2>Predict: A</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">print("Line 1 runs")
+<div class="stepper" data-file="l07_runtime_error.py"><pre class="stepper-source" hidden="">print("Line 1 runs")
 print("Line 2 runs")
 print("Line 3 runs", 10 / 0)
 print("Line 4 runs")</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>Students predict both programs before stepping either. How many lines will each print? Which has a syntax error, which a run-time error?</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -294,10 +296,11 @@ print("Line 4 runs")</pre></div>
 </section>
 <section id="predict-b" class="slide level2">
 <h2>Predict: B</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">print("Line 1 runs")
+<div class="stepper" data-file="l07_syntax_error.py"><pre class="stepper-source" hidden="">print("Line 1 runs")
 print("Line 2 runs")
 print("Line 3 runs"</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>“Program B’s mistake is on the last line, and nothing ran, not even line 1. So Python reads the whole file before running any of it: that’s the compiling step, and the syntax error is found then. Program A compiled fine; dividing by zero only fails when line 3 runs. Two kinds of error, two steps.”</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -337,12 +340,13 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiaW1wb3J0IGRpc1xuXG5zb3Vy
 </section>
 <section id="who-built-your-python" class="slide level2">
 <h2>Who built your Python?</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l07_who_built_python.py"><pre class="stepper-source" hidden="">import platform
 
 print("Operating system:", platform.system())
 print("Language:", platform.python_implementation(), platform.python_version())
 print("Python was compiled by:", platform.python_compiler())</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>Run it here, then on the classroom computer. Windows: usually MSC (Microsoft’s compiler). macOS: Clang. Linux: GCC. The web page: Emscripten’s Clang, compiling to WebAssembly. If a compiler made the interpreter, what was it written in? CPython is written in C.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -442,6 +446,7 @@ W10=
 </section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="../../images/logo.svg" class="slide-logo"></p>
 <div class="footer footer-default">
 <p><a href="lesson-07-what-python-actually-runs.html">← Lesson 7 plan</a> · <a href="index.html">Module 1</a></p>
 </div>

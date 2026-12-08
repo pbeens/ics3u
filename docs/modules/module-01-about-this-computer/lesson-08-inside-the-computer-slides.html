@@ -107,6 +107,7 @@
   </style>
   <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-4acba538537102877edb8514a3e71d97.css">
   <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../slides.css">
   <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -311,11 +312,12 @@
 </section>
 <section id="label-then-step" class="slide level2">
 <h2>Label, then step</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">cores = 8
+<div class="stepper" data-file="l08_ram_cpu.py"><pre class="stepper-source" hidden="">cores = 8
 speed_ghz = 3.2
 total_ghz = cores * speed_ghz
 print("Total:", total_ghz, "GHz")</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>Before stepping: students label each line RAM, CPU, or screen. After line 3: “Two values were copied from RAM into the CPU, multiplied, and the answer went back to RAM as total_ghz.” After line 4: “The CPU fetches total_ghz again; the OS and video card put text on the screen.”</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -331,7 +333,7 @@ print("Total:", total_ghz, "GHz")</pre></div>
 </section>
 <section id="how-big-is-a-value" class="slide level2">
 <h2>How big is a value?</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">import sys
+<div class="stepper" data-file="l08_sizes.py"><pre class="stepper-source" hidden="">import sys
 
 print("8:", sys.getsizeof(8), "bytes")
 print("8 with 21 zeros:", sys.getsizeof(8 * 10**21), "bytes")
@@ -339,6 +341,7 @@ print("3.2:", sys.getsizeof(3.2), "bytes")
 print("'8':", sys.getsizeof("8"), "bytes")
 print("'LAB-PC-14':", sys.getsizeof("LAB-PC-14"), "bytes")</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>Run here, then on the classroom computer; record both. Ask: 8 or ‘8’, which is bigger? How many bytes per extra character? Why different here (Lesson 1: a 32-bit virtual computer)? “Every value carries extra information about itself, like its type, so even small values take dozens of bytes. A gigabyte is a billion bytes: tens of millions of values like these.”</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -354,13 +357,14 @@ print("'LAB-PC-14':", sys.getsizeof("LAB-PC-14"), "bytes")</pre></div>
 </section>
 <section id="where-is-it" class="slide level2">
 <h2>Where is it?</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">cores = 1000
+<div class="stepper" data-file="l08_ids.py"><pre class="stepper-source" hidden="">cores = 1000
 backup = cores
 print(id(cores), id(backup))
 cores = 2000
 print(id(cores), id(backup))
 print(cores, backup)</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>id() identifies a value while the program runs; in CPython it’s the address in RAM. Ask: same id after line 2 means? New id for cores after line 4 means? Why does backup still hold 1000? “A variable is a name pointing at a value in RAM. backup = cores pointed a second name at the same value. Line 4 made a new value somewhere else and moved the name cores to it.”</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -465,6 +469,7 @@ W10=
 </section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="../../images/logo.svg" class="slide-logo"></p>
 <div class="footer footer-default">
 <p><a href="lesson-08-inside-the-computer.html">← Lesson 8 plan</a> · <a href="index.html">Module 1</a></p>
 </div>

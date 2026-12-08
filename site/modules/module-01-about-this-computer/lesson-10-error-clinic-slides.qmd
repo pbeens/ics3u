@@ -4,6 +4,8 @@ subtitle: "Module 1, Lesson 10"
 format:
   live-revealjs:
     theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
     slide-number: true
     history: false
     code-line-numbers: true
@@ -65,6 +67,8 @@ TypeError: join() argument must be str, bytes, or os.PathLike object, not 'int'
 ```
 
 ::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
 Ask: which files did you write? Which belong to Python? Which line was the real cause? "When a traceback goes into Python's own files, the bug is almost never in Python. Work up from the bottom to the first file that's yours."
 :::
 
@@ -85,25 +89,43 @@ TEACHER PROMPT (debugging routine): "Doctors don't guess; they examine, then dia
 
 {{< stepper file="examples/l10_broken_1.py" >}}
 
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+:::
+
 ## Patient 2
 
 {{< stepper file="examples/l10_broken_2.py" >}}
 
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+:::
+
 ## Patient 3
 
 {{< stepper file="examples/l10_broken_3.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+:::
 
 ## Patient 4
 
 {{< stepper file="examples/l10_broken_4.py" >}}
 
 ::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
 No error. How did you know it was broken? Only by predicting first: 512 GB is about 512,000 MB, not 0.512.
 :::
 
 ## Patient 5
 
 {{< stepper file="examples/l10_broken_5.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+:::
 
 ## Modify: bug swap
 

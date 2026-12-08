@@ -800,7 +800,7 @@ ValueError: invalid literal for int() with base 10: 'eight'</code></pre>
 <section id="predict-then-step-10-min" class="level2">
 <h2 class="anchored" data-anchor-id="predict-then-step-10-min">Predict, Then Step (10 min)</h2>
 <p>This error happens deep inside Python’s own code. Read the program and the traceback, then answer in tracing notebooks.</p>
-<div class="stepper"><pre class="stepper-source" hidden="">import os
+<div class="stepper" data-file="l10_library_error.py"><pre class="stepper-source" hidden="">import os
 
 year = 2026
 folder = os.path.join("ics3u", "backups", year)
@@ -857,27 +857,27 @@ TypeError: join() argument must be str, bytes, or os.PathLike object, not 'int'<
 </div>
 </div>
 <p><strong>Patient 1</strong></p>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l10_broken_1.py"><pre class="stepper-source" hidden="">import platform
 
 cpu = platform.machine()
 print("CPU:", Cpu)</pre></div>
 <p><strong>Patient 2</strong></p>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l10_broken_2.py"><pre class="stepper-source" hidden="">import platform
 
 system = platform.system()
 if system == "Windows"
     print("This is a Windows computer.")
 print("Checked")</pre></div>
 <p><strong>Patient 3</strong></p>
-<div class="stepper"><pre class="stepper-source" hidden="">ram_text = "8 GB"
+<div class="stepper" data-file="l10_broken_3.py"><pre class="stepper-source" hidden="">ram_text = "8 GB"
 ram = int(ram_text)
 print("Doubled:", ram * 2, "GB")</pre></div>
 <p><strong>Patient 4</strong></p>
-<div class="stepper"><pre class="stepper-source" hidden="">storage_gb = 512
+<div class="stepper" data-file="l10_broken_4.py"><pre class="stepper-source" hidden="">storage_gb = 512
 storage_mb = storage_gb / 1000
 print("Storage:", storage_mb, "MB")</pre></div>
 <p><strong>Patient 5</strong></p>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l10_broken_5.py"><pre class="stepper-source" hidden="">import platform
 
 print("Checking the system...")
 print("System:", platform.sytem())</pre></div>
@@ -1009,8 +1009,8 @@ print("System:", platform.sytem())</pre></div>
 <h2 class="unlisted anchored" data-anchor-id="feedback">Feedback</h2>
 <div class="feedback-section">
 <p>Found a mistake, a code example that doesn't run, or an idea that would make this lesson better? Feedback from teachers and students is always appreciated.</p>
-<p><a href="https://github.com/pbeens/ics3u/issues/new?template=feedback.yml&amp;title=%5BLesson%2010%3A%20Error%20Clinic%5D%20&amp;page=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-01-about-this-computer%2Flesson-10-error-clinic.html" target="_blank" rel="noopener"><strong>Report an error or suggest a change</strong></a> opens a short form on GitHub with this lesson already filled in. Please don't post answers to worksheets, quizzes, or tests: issues are public.</p>
-<p>No GitHub account? <a href="https://docs.google.com/forms/d/e/1FAIpQLScI9qD_mr02kj8sqVdfarnlmPOxlr66rbpZL0aRaIlB37XQiQ/viewform?usp=pp_url&amp;entry.1446477366=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-01-about-this-computer%2Flesson-10-error-clinic.html" target="_blank" rel="noopener"><strong>Send feedback privately</strong></a> with a Google Form instead. This page's address is filled in for you, and only the author sees your response.</p>
+<p><a href="https://github.com/pbeens/ics3u/issues/new?template=feedback.yml&amp;title=%5BLesson%2010%3A%20Error%20Clinic%5D%20&amp;page=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-01-about-this-computer%2Flesson-10-error-clinic.html" rel="noopener" target="_blank"><strong>Report an error or suggest a change</strong></a> opens a short form on GitHub with this lesson already filled in. Please don't post answers to worksheets, quizzes, or tests: issues are public.</p>
+<p>No GitHub account? <a href="https://docs.google.com/forms/d/e/1FAIpQLScI9qD_mr02kj8sqVdfarnlmPOxlr66rbpZL0aRaIlB37XQiQ/viewform?usp=pp_url&amp;entry.1446477366=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-01-about-this-computer%2Flesson-10-error-clinic.html" rel="noopener" target="_blank"><strong>Send feedback privately</strong></a> with a Google Form instead. This page's address is filled in for you, and only the author sees your response.</p>
 </div>
 
 

@@ -4,6 +4,8 @@ subtitle: "Module 1, Lesson 6"
 format:
   live-revealjs:
     theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
     slide-number: true
     history: false
     code-line-numbers: true
@@ -24,6 +26,8 @@ In your tracing notebook, without running anything:
 {{< stepper file="examples/l06_where_am_i.py" >}}
 
 ::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
 Open with the problem: "Hands up if you've saved something and couldn't find it. When your program runs, where is it, and what can it see from there?" Run it on the classroom computer too. TEACHER PROMPT (paths): "os talks to the operating system. getcwd() means get current working directory; directory means folder. The answer is a path: the address, folder by folder from the top of the drive. Windows uses backslashes and a drive letter; macOS and Linux use forward slashes. On this page it's /home/pyodide: a folder inside the browser's virtual computer. Lesson 1 again."
 :::
 
@@ -50,6 +54,8 @@ Trace both paths with a finger. Windows: C:\Users\sam\ics3u\... A relative path 
 {{< stepper file="examples/l06_paths.py" >}}
 
 ::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
 About 10 minutes. Ask: what will each line print here? What do basename and dirname do? Does report_card.py have to exist for line 7? "os.path.join glues folder names together with the right slash for the computer it runs on. It only builds the address; it doesn't check whether anything lives there."
 :::
 
@@ -84,6 +90,8 @@ TEACHER PROMPT (terminal): "The terminal has a current folder too. cd means chan
 {{< stepper file="examples/l06_mistake_folder.py" >}}
 
 ::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
 Run-time error (line 3 printed). FileNotFoundError: there's no toolkit folder in the current folder (here /home/pyodide; Errno 44 in the browser, Errno 2 on a real computer). Ask: the same file works when run from ics3u but crashes when double-clicked in lesson-06. Why?
 :::
 

@@ -770,7 +770,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>After line 4 runs, what does <code>ram</code> hold? How will the Variables panel show the difference between line 1’s value and line 4’s?</li>
 <li>What will line 9 print? (Python writes a type as <code>&lt;class 'int'&gt;</code>.)</li>
 </ol>
-<div class="stepper"><pre class="stepper-source" hidden="">ram = "8"
+<div class="stepper" data-file="l05_types.py"><pre class="stepper-source" hidden="">ram = "8"
 extra = "8"
 print(ram + extra)
 ram = 8
@@ -797,7 +797,7 @@ print(type(ram), type(price), type(is_laptop), type("8"))</pre></div>
 <h2 class="anchored" data-anchor-id="investigate-20-min">Investigate (20 min)</h2>
 <section id="calculating-with-specs-and-prices-8-min" class="level3">
 <h3 class="anchored" data-anchor-id="calculating-with-specs-and-prices-8-min">Calculating with specs and prices (8 min)</h3>
-<div class="stepper"><pre class="stepper-source" hidden="">ram_per_stick = 8
+<div class="stepper" data-file="l05_arithmetic.py"><pre class="stepper-source" hidden="">ram_per_stick = 8
 sticks = 2
 total_ram = ram_per_stick * sticks
 print("Total RAM:", total_ram, "GB")
@@ -830,7 +830,7 @@ print(f"Three drives: ${drive_price * 3:.2f}")</pre></div>
 </section>
 <section id="same-fact-different-types-7-min" class="level3">
 <h3 class="anchored" data-anchor-id="same-fact-different-types-7-min">Same fact, different types (7 min)</h3>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l05_version_numbers.py"><pre class="stepper-source" hidden="">import platform
 import sys
 
 text_version = platform.python_version()
@@ -862,11 +862,11 @@ print("New enough for this course:", minor &gt;= 8)</pre></div>
 <h3 class="anchored" data-anchor-id="spot-the-problem-5-min">Spot the problem (5 min)</h3>
 <p>Predict what will happen, then step through each.</p>
 <p><strong>Program A</strong></p>
-<div class="stepper"><pre class="stepper-source" hidden="">ram_gb = 8
+<div class="stepper" data-file="l05_mistake_concat.py"><pre class="stepper-source" hidden="">ram_gb = 8
 print("Checking memory")
 print("RAM: " + ram_gb + " GB")</pre></div>
 <p><strong>Program B</strong></p>
-<div class="stepper"><pre class="stepper-source" hidden="">price = "49.99"
+<div class="stepper" data-file="l05_mistake_repeat.py"><pre class="stepper-source" hidden="">price = "49.99"
 quantity = 2
 print("Total:", price * quantity)</pre></div>
 <ol type="1">
@@ -1015,8 +1015,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiVEFYX1JBVEUgPSAwLjEzXG5t
 <h2 class="unlisted anchored" data-anchor-id="feedback">Feedback</h2>
 <div class="feedback-section">
 <p>Found a mistake, a code example that doesn't run, or an idea that would make this lesson better? Feedback from teachers and students is always appreciated.</p>
-<p><a href="https://github.com/pbeens/ics3u/issues/new?template=feedback.yml&amp;title=%5BLesson%205%3A%20Values%20and%20Types%5D%20&amp;page=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-01-about-this-computer%2Flesson-05-values-and-types.html" target="_blank" rel="noopener"><strong>Report an error or suggest a change</strong></a> opens a short form on GitHub with this lesson already filled in. Please don't post answers to worksheets, quizzes, or tests: issues are public.</p>
-<p>No GitHub account? <a href="https://docs.google.com/forms/d/e/1FAIpQLScI9qD_mr02kj8sqVdfarnlmPOxlr66rbpZL0aRaIlB37XQiQ/viewform?usp=pp_url&amp;entry.1446477366=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-01-about-this-computer%2Flesson-05-values-and-types.html" target="_blank" rel="noopener"><strong>Send feedback privately</strong></a> with a Google Form instead. This page's address is filled in for you, and only the author sees your response.</p>
+<p><a href="https://github.com/pbeens/ics3u/issues/new?template=feedback.yml&amp;title=%5BLesson%205%3A%20Values%20and%20Types%5D%20&amp;page=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-01-about-this-computer%2Flesson-05-values-and-types.html" rel="noopener" target="_blank"><strong>Report an error or suggest a change</strong></a> opens a short form on GitHub with this lesson already filled in. Please don't post answers to worksheets, quizzes, or tests: issues are public.</p>
+<p>No GitHub account? <a href="https://docs.google.com/forms/d/e/1FAIpQLScI9qD_mr02kj8sqVdfarnlmPOxlr66rbpZL0aRaIlB37XQiQ/viewform?usp=pp_url&amp;entry.1446477366=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-01-about-this-computer%2Flesson-05-values-and-types.html" rel="noopener" target="_blank"><strong>Send feedback privately</strong></a> with a Google Form instead. This page's address is filled in for you, and only the author sees your response.</p>
 </div>
 
 

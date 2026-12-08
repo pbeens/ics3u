@@ -725,7 +725,7 @@ ul.task-list li input[type="checkbox"] {
 <li>Which parts will change from computer to computer?</li>
 <li>Which line of code prints <code>Done</code>?</li>
 </ol>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l01_practice_read.py"><pre class="stepper-source" hidden="">import platform
 
 print("Python report")
 print("System:", platform.system())
@@ -846,7 +846,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiaW1wb3J0IHBsYXRmb3JtXG5c
 </tr>
 </tbody>
 </table>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l02_practice_trace.py"><pre class="stepper-source" hidden="">import platform
 
 system = platform.system()
 version = platform.python_version()
@@ -866,7 +866,7 @@ print("Python", version, "on", system)</pre></div>
 <li>Which line does it point to?</li>
 <li>Python makes a suggestion. What is it? Fix the program on your classroom computer and run it.</li>
 </ol>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l02_practice_mistake.py"><pre class="stepper-source" hidden="">import platform
 
 version = platform.python_versions()
 print("Python version:", version)</pre></div>
@@ -951,7 +951,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiaW1wb3J0IHBsYXRmb3JtXG5c
 <li>Lines 8 and 9 are two <code>print()</code> calls. Why does their output appear on one line?</li>
 <li>Count the characters in lines 4, 5, and 6. Are they all the same width? Why does that matter?</li>
 </ol>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l03_practice_read.py"><pre class="stepper-source" hidden="">import platform
 
 name = platform.node()
 print("+--------------------+")
@@ -969,7 +969,7 @@ print("today")</pre></div>
 <li>What kind of error is it, and what does the message say?</li>
 <li>Fix the program on your classroom computer and run it.</li>
 </ol>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l03_practice_mistake.py"><pre class="stepper-source" hidden="">import platform
 
 print("Operating system:", platform.system()
 print("Done")</pre></div>
@@ -1064,7 +1064,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiaW1wb3J0IHBsYXRmb3JtXG5c
 <li>Why do <code>Emscripten</code> and the Python version start in the same column?</li>
 <li>Lines 5 to 7 have quotation marks inside the braces. What do they do?</li>
 </ol>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l04_practice_read.py"><pre class="stepper-source" hidden="">import platform
 
 system = platform.system()
 version = platform.python_version()
@@ -1081,7 +1081,7 @@ print(f"Python {version} is running on {system}.")</pre></div>
 <li>Line 5 stops the program. What kind of error is it: syntax or run-time? How do you know?</li>
 <li>Fix both on your classroom computer. (For line 5, use <code>cores = 4</code> for now. In Module 2 you’ll ask the computer.)</li>
 </ol>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l04_practice_mistake.py"><pre class="stepper-source" hidden="">import platform
 
 cpu = platform.machine()
 print("CPU type: {cpu}")
@@ -1190,7 +1190,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibGFwdG9wID0gNTEyXG5kZXNr
 <li>Lines 6 and 7 use <code>*</code> and <code>+</code> with a string. What does each do?</li>
 <li>What does line 8 print, and what type is it?</li>
 </ol>
-<div class="stepper"><pre class="stepper-source" hidden="">cores = 8
+<div class="stepper" data-file="l05_practice_read.py"><pre class="stepper-source" hidden="">cores = 8
 speed_ghz = 3.2
 name = "LAB-PC-14"
 print(type(cores), type(speed_ghz), type(name))
@@ -1207,7 +1207,7 @@ print(cores &gt; 4)</pre></div>
 <li>What is the <code>TypeError</code> message telling you?</li>
 <li>Fix it two ways: by changing line 1, and by changing line 3 with <code>int()</code>.</li>
 </ol>
-<div class="stepper"><pre class="stepper-source" hidden="">storage_gb = "512"
+<div class="stepper" data-file="l05_practice_mistake.py"><pre class="stepper-source" hidden="">storage_gb = "512"
 used_gb = 200
 free_gb = storage_gb - used_gb
 print(f"Free: {free_gb} GB")</pre></div>
@@ -1302,7 +1302,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoic3RvcmFnZV9nYiA9IDUxMlxu
 <li>What will line 7 print here? Would it print the same on your classroom computer?</li>
 <li>What type of value does <code>os.path.isdir()</code> give back?</li>
 </ol>
-<div class="stepper"><pre class="stepper-source" hidden="">import os
+<div class="stepper" data-file="l06_practice_read.py"><pre class="stepper-source" hidden="">import os
 
 home = os.path.expanduser("~")
 course = os.path.join(home, "ics3u")
@@ -1319,7 +1319,7 @@ print("Last part:", os.path.basename(course))</pre></div>
 <li>The message mentions <code>int</code>. Which value is the problem?</li>
 <li>Fix it two ways: with <code>str()</code>, and by changing line 3.</li>
 </ol>
-<div class="stepper"><pre class="stepper-source" hidden="">import os
+<div class="stepper" data-file="l06_practice_mistake.py"><pre class="stepper-source" hidden="">import os
 
 year = 2026
 print("Building the path...")
@@ -1409,7 +1409,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiaW1wb3J0IG9zXG5cbnBhdGgg
 <li>Is the problem a syntax error or a run-time error? How can you tell before running it?</li>
 <li>Which step would catch it: compiling to bytecode, or running the bytecode?</li>
 </ol>
-<div class="stepper"><pre class="stepper-source" hidden="">print("Checking")
+<div class="stepper" data-file="l07_practice_read.py"><pre class="stepper-source" hidden="">print("Checking")
 speed = 3.2
 print("Speed:", speed)
 print("Per core:", speed / cores)
@@ -1422,7 +1422,7 @@ print("Finished")</pre></div>
 <li>The mistake is on line 3. Why don’t lines 1 and 2 print?</li>
 <li>What is the error, and how do you fix it?</li>
 </ol>
-<div class="stepper"><pre class="stepper-source" hidden="">print("Report")
+<div class="stepper" data-file="l07_practice_mistake.py"><pre class="stepper-source" hidden="">print("Report")
 print("CPU:", "arm64")
 print("RAM: 8 GB)</pre></div>
 </section>
@@ -1510,7 +1510,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiaW1wb3J0IGRpc1xuXG5zb3Vy
 <li>Line 3 gives <code>price</code> a new value. Does <code>copy</code> change?</li>
 <li>What does line 5 print? What question is it asking?</li>
 </ol>
-<div class="stepper"><pre class="stepper-source" hidden="">price = 89.99
+<div class="stepper" data-file="l08_practice_read.py"><pre class="stepper-source" hidden="">price = 89.99
 copy = price
 price = price * 2
 print(price, copy)
@@ -1587,7 +1587,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiaW1wb3J0IHN5c1xuXG5iaWcg
 <li>How many times does line 3 run? What does <code>size</code> hold each time?</li>
 <li>Does line 4 run once, or once for every size?</li>
 </ol>
-<div class="stepper"><pre class="stepper-source" hidden="">sizes = [4, 8, 16]
+<div class="stepper" data-file="l09_practice_read.py"><pre class="stepper-source" hidden="">sizes = [4, 8, 16]
 for size in sizes:
     print(size, "GB doubled is", size * 2, "GB")
 print("Checked", len(sizes), "sizes")</pre></div>
@@ -1599,7 +1599,7 @@ print("Checked", len(sizes), "sizes")</pre></div>
 <li>Does any line run? What kind of error is it?</li>
 <li>What is the message telling you to do? Fix it on your classroom computer.</li>
 </ol>
-<div class="stepper"><pre class="stepper-source" hidden="">system = "Windows"
+<div class="stepper" data-file="l09_practice_mistake.py"><pre class="stepper-source" hidden="">system = "Windows"
 if system == "Windows":
 print("Hello, Windows")</pre></div>
 </section>
@@ -1693,7 +1693,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiY29yZXMgPSA0XG5pZiBjb3Jl
 <li>Line 4 works but line 5 doesn’t. What’s the difference?</li>
 <li>What kind of error is it, and what will the message say?</li>
 </ol>
-<div class="stepper"><pre class="stepper-source" hidden="">cpu = "arm64"
+<div class="stepper" data-file="l10_practice_read.py"><pre class="stepper-source" hidden="">cpu = "arm64"
 cores = 8
 print("CPU: " + cpu)
 print("Cores: " + str(cores))
@@ -1707,7 +1707,7 @@ print("Done")</pre></div>
 <li>Does any line run? What kind of error is it?</li>
 <li>What does <code>unexpected indent</code> mean? Fix it two ways: by removing the indent, or by making line 3 belong to an <code>if</code>.</li>
 </ol>
-<div class="stepper"><pre class="stepper-source" hidden="">battery = 80
+<div class="stepper" data-file="l10_practice_mistake.py"><pre class="stepper-source" hidden="">battery = 80
 print("Battery:", battery, "%")
     print("Charging")</pre></div>
 </section>
@@ -1810,8 +1810,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoicHJpY2UgPSAzNC45OVxucXVh
 <h2 class="unlisted anchored" data-anchor-id="feedback">Feedback</h2>
 <div class="feedback-section">
 <p>Found a mistake, a code example that doesn't run, or an idea that would make this lesson better? Feedback from teachers and students is always appreciated.</p>
-<p><a href="https://github.com/pbeens/ics3u/issues/new?template=feedback.yml&amp;title=%5BModule%201%20Practice%5D%20&amp;page=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-01-about-this-computer%2Fpractice.html" target="_blank" rel="noopener"><strong>Report an error or suggest a change</strong></a> opens a short form on GitHub with this lesson already filled in. Please don't post answers to worksheets, quizzes, or tests: issues are public.</p>
-<p>No GitHub account? <a href="https://docs.google.com/forms/d/e/1FAIpQLScI9qD_mr02kj8sqVdfarnlmPOxlr66rbpZL0aRaIlB37XQiQ/viewform?usp=pp_url&amp;entry.1446477366=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-01-about-this-computer%2Fpractice.html" target="_blank" rel="noopener"><strong>Send feedback privately</strong></a> with a Google Form instead. This page's address is filled in for you, and only the author sees your response.</p>
+<p><a href="https://github.com/pbeens/ics3u/issues/new?template=feedback.yml&amp;title=%5BModule%201%20Practice%5D%20&amp;page=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-01-about-this-computer%2Fpractice.html" rel="noopener" target="_blank"><strong>Report an error or suggest a change</strong></a> opens a short form on GitHub with this lesson already filled in. Please don't post answers to worksheets, quizzes, or tests: issues are public.</p>
+<p>No GitHub account? <a href="https://docs.google.com/forms/d/e/1FAIpQLScI9qD_mr02kj8sqVdfarnlmPOxlr66rbpZL0aRaIlB37XQiQ/viewform?usp=pp_url&amp;entry.1446477366=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-01-about-this-computer%2Fpractice.html" rel="noopener" target="_blank"><strong>Send feedback privately</strong></a> with a Google Form instead. This page's address is filled in for you, and only the author sees your response.</p>
 </div>
 
 

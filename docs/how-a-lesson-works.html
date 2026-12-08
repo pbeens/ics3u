@@ -389,6 +389,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#after-class" id="toc-after-class" class="nav-link" data-scroll-target="#after-class">After class</a></li>
   <li><a href="#what-to-give-students" id="toc-what-to-give-students" class="nav-link" data-scroll-target="#what-to-give-students">What to give students</a></li>
   <li><a href="#where-students-write-answers" id="toc-where-students-write-answers" class="nav-link" data-scroll-target="#where-students-write-answers">Where students write answers</a></li>
+  <li><a href="#prediction-box" id="toc-prediction-box" class="nav-link" data-scroll-target="#prediction-box">The Prediction Box: Lock, Compare, Copy</a></li>
   <li><a href="#handing-in-work" id="toc-handing-in-work" class="nav-link" data-scroll-target="#handing-in-work">Handing In Work</a></li>
   <li><a href="#end-of-module" id="toc-end-of-module" class="nav-link" data-scroll-target="#end-of-module">End of module</a></li>
   </ul></li>
@@ -570,8 +571,42 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><strong>Tracing notebook:</strong> every student keeps a paper notebook for predictions, trace tables, and short answers, in class and on Practice pages. Tracing by hand is the point, and there’s nothing to save or lose. (It’s called a <em>tracing</em> notebook so it isn’t confused with Jupyter notebooks.)</li>
 <li><strong>Anything handed in:</strong> written answers go in comments in the <code>.py</code> file, at the top. Assignments come with a starter file that has a space for every answer.</li>
-<li>The prediction box in the step-through boxes isn’t saved. It keeps the prediction next to the real output while students compare.</li>
+<li><strong>Step-through boxes:</strong> students type a prediction, lock it in, and compare it with the real output. Nothing is saved, but students can copy the result to hand it in. See below.</li>
 </ul>
+</section>
+<section id="prediction-box" class="level3">
+<h3 class="anchored" data-anchor-id="prediction-box">The Prediction Box: Lock, Compare, Copy</h3>
+<p>Every step-through box works the same way, on slides, lesson plans, and practice pages:</p>
+<ol type="1">
+<li><p><strong>Lock in.</strong> <strong>Step</strong> and <strong>Run all</strong> stay greyed out until the student types a prediction and presses <strong>Lock in prediction</strong>. Until the program starts, <strong>✎ Change</strong> opens the prediction for editing again. Once the student presses <strong>Step</strong> or <strong>Run all</strong>, it stays locked for that try, so it can’t be rewritten to match output they’ve already seen. <strong>Start over</strong> begins a new try with the prediction open again, and the copied record lists every earlier try with its score. Reloading the page clears everything.</p></li>
+<li><p><strong>Compare.</strong> When the program finishes, the box lines up the prediction with the real output, one line at a time: ✓ for each matching line, ✗ with the predicted line (red) above what the program actually printed (green), plus a score such as “3 of 4 lines match”. Spaces count, because exact output is the point. If the program stops with an error, the error message counts as the last line of output. On slides the comparison opens over the code; <strong>Back to the code</strong> closes it, and <strong>Compare</strong> opens it again.</p></li>
+<li><p><strong>Copy.</strong> The <strong>Copy my prediction and the result</strong> button puts a short record on the clipboard, ready to paste:</p>
+<pre class="text"><code>ICS3U · Module 1, Lesson 4
+Slide 3 of 14: Perfect on my computer…
+Program: l04_too_long.py
+Link: https://peter.beens.ca/ics3u/modules/...
+
+MY PREDICTION
+| CPU: arm64 |
+...
+
+ACTUAL OUTPUT
+| CPU:    arm64              |
+...
+
+RESULT: 3 of 4 lines match</code></pre>
+<p>After a second try, the record is labelled TRY 2 and ends with each earlier try (EARLIER TRY 1, with its score and prediction), so you see how a student’s thinking changed.</p>
+<p>On a lesson plan or practice page, the slide line becomes the page title and section heading.</p></li>
+</ol>
+<p><strong>Using the copied result</strong> (your choice; nothing on the site collects it):</p>
+<ul>
+<li><strong>Padlet</strong> or a similar wall: one post per student per program, so the class can see the common wrong predictions. The 0-of-4 posts are often the best discussion starters.</li>
+<li><strong>A Google Doc:</strong> each student keeps a “prediction log” doc and pastes each result into it, or the class pastes into one shared doc under a heading for each program.</li>
+<li><strong>Your learning management system:</strong> a discussion reply or a short assignment submission.</li>
+<li><strong>An exit ticket:</strong> have students paste the result of one chosen box.</li>
+</ul>
+<p><strong>On the projector:</strong> you’ll need to lock in a prediction before stepping too. Ask the class first (“Write your prediction in your tracing notebook. Hands up when you’re done.”), then type the class’s most common answer and lock it in. The comparison then shows where the class’s thinking went wrong.</p>
+<p><strong>What it can’t do:</strong> a student can type anything to unlock the box. The comparison makes a careless guess obvious to them, and the copied record shows it to you, so how much the box counts is up to you.</p>
 </section>
 <section id="handing-in-work" class="level3">
 <h3 class="anchored" data-anchor-id="handing-in-work">Handing In Work</h3>

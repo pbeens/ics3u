@@ -91,13 +91,15 @@ Type your prediction in the box. Then press **Step** to run the program one line
 ::: {.callout-tip title="Teacher prompt: the step-through box (first use)"}
 Before anyone presses Step, explain the colours:
 
+- "First, type your prediction in the box and press **Lock in prediction**. **Step** stays grey until you do. You can press **Change** to edit it until you press Step. After that it stays locked, but **Start over** gives you another try, and your first try is kept."
 - "This box runs the program **one line at a time**. Nothing has run yet."
 - "The **red arrow on a yellow line** marks the *next* line Python will run. It hasn't run yet."
 - "When I press **Step**, that line runs and turns **green**. Green means *just ran*. The arrow moves to the next line."
-- "Anything the program prints appears in the **Output** box the moment its line turns green. Your prediction stays above it, so you can compare."
+- "Anything the program prints appears in the **Output** box the moment its line turns green."
+- "When the program finishes, the box lines up your prediction with the real output: a ✓ for every line you got right, a ✗ for every line you didn't, with your line in red and the real one in green."
 - "**Back** replays a step. **Run all** jumps to the end. **Start over** resets everything."
 
-Then: "Write your prediction first. No pressing Step until you've committed."
+On the projector, students write their predictions in their tracing notebooks; type the class's most common answer and lock it in before stepping. The **Copy my prediction and the result** button lets students hand in a prediction when you ask for one; see [The Prediction Box](../../how-a-lesson-works.qmd#prediction-box).
 :::
 
 {{< stepper file="examples/l01_computer_report.py" >}}

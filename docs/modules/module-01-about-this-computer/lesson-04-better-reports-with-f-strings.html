@@ -739,7 +739,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="teach-values-inside-text-15-min" class="level2">
 <h2 class="anchored" data-anchor-id="teach-values-inside-text-15-min">Teach: Values Inside Text (15 min)</h2>
 <p>Open with the problem: “Here’s a banner with the name inside the box. It looks perfect on my computer. Watch what happens on a computer with a longer name.” Press <strong>Run all</strong>. “Today we fix this properly.”</p>
-<div class="stepper"><pre class="stepper-source" hidden="">name = "student-laptop-in-room-214"
+<div class="stepper" data-file="l04_too_long.py"><pre class="stepper-source" hidden="">name = "student-laptop-in-room-214"
 cpu = "arm64"
 
 print("+----------------------------+")
@@ -795,7 +795,7 @@ print("+----------------------------+")</pre></div>
 <li>Lines 7 and 8 look almost the same. What will each print? Why?</li>
 </ol>
 <p>Type your prediction in the box, then press <strong>Step</strong>.</p>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l04_fstring_report.py"><pre class="stepper-source" hidden="">import platform
 
 name = platform.node()
 cpu = platform.machine()
@@ -821,7 +821,7 @@ print("{name} has a {cpu} processor.")</pre></div>
 <h2 class="anchored" data-anchor-id="investigate-20-min">Investigate (20 min)</h2>
 <section id="padding-inside-a-box-10-min" class="level3">
 <h3 class="anchored" data-anchor-id="padding-inside-a-box-10-min">Padding inside a box (10 min)</h3>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l04_padding.py"><pre class="stepper-source" hidden="">import platform
 
 title = "SYSTEM BANNER"
 name = platform.node()
@@ -892,12 +892,12 @@ print("+----------------------------+")</pre></div>
 <h3 class="anchored" data-anchor-id="spot-the-problem-5-min">Spot the problem (5 min)</h3>
 <p>Predict what will happen, then step through each.</p>
 <p><strong>Program A</strong></p>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l04_mistake_brace.py"><pre class="stepper-source" hidden="">import platform
 
 cpu = platform.machine()
 print(f"CPU: {cpu")</pre></div>
 <p><strong>Program B</strong></p>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l04_mistake_name.py"><pre class="stepper-source" hidden="">import platform
 
 name = platform.node()
 print("Report starting")
@@ -1058,8 +1058,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiaW1wb3J0IHBsYXRmb3JtXG5c
 <h2 class="unlisted anchored" data-anchor-id="feedback">Feedback</h2>
 <div class="feedback-section">
 <p>Found a mistake, a code example that doesn't run, or an idea that would make this lesson better? Feedback from teachers and students is always appreciated.</p>
-<p><a href="https://github.com/pbeens/ics3u/issues/new?template=feedback.yml&amp;title=%5BLesson%204%3A%20Better%20Reports%20with%20f-strings%5D%20&amp;page=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-01-about-this-computer%2Flesson-04-better-reports-with-f-strings.html" rel="noopener" target="_blank"><strong>Report an error or suggest a change</strong></a> opens a short form on GitHub with this lesson already filled in. Please don't post answers to worksheets, quizzes, or tests: issues are public.</p>
-<p>No GitHub account? <a href="https://docs.google.com/forms/d/e/1FAIpQLScI9qD_mr02kj8sqVdfarnlmPOxlr66rbpZL0aRaIlB37XQiQ/viewform?usp=pp_url&amp;entry.1446477366=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-01-about-this-computer%2Flesson-04-better-reports-with-f-strings.html" rel="noopener" target="_blank"><strong>Send feedback privately</strong></a> with a Google Form instead. This page's address is filled in for you, and only the author sees your response.</p>
+<p><a href="https://github.com/pbeens/ics3u/issues/new?template=feedback.yml&amp;title=%5BLesson%204%3A%20Better%20Reports%20with%20f-strings%5D%20&amp;page=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-01-about-this-computer%2Flesson-04-better-reports-with-f-strings.html" target="_blank" rel="noopener"><strong>Report an error or suggest a change</strong></a> opens a short form on GitHub with this lesson already filled in. Please don't post answers to worksheets, quizzes, or tests: issues are public.</p>
+<p>No GitHub account? <a href="https://docs.google.com/forms/d/e/1FAIpQLScI9qD_mr02kj8sqVdfarnlmPOxlr66rbpZL0aRaIlB37XQiQ/viewform?usp=pp_url&amp;entry.1446477366=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-01-about-this-computer%2Flesson-04-better-reports-with-f-strings.html" target="_blank" rel="noopener"><strong>Send feedback privately</strong></a> with a Google Form instead. This page's address is filled in for you, and only the author sees your response.</p>
 </div>
 
 

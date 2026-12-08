@@ -107,6 +107,7 @@
   </style>
   <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-4acba538537102877edb8514a3e71d97.css">
   <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../slides.css">
   <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -231,10 +232,11 @@
 </section>
 <section id="where-is-this-program" class="slide level2">
 <h2>Where is this program?</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">import os
+<div class="stepper" data-file="l06_where_am_i.py"><pre class="stepper-source" hidden="">import os
 
 print(os.getcwd())</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>Open with the problem: “Hands up if you’ve saved something and couldn’t find it. When your program runs, where is it, and what can it see from there?” Run it on the classroom computer too. TEACHER PROMPT (paths): “os talks to the operating system. getcwd() means get current working directory; directory means folder. The answer is a path: the address, folder by folder from the top of the drive. Windows uses backslashes and a drive letter; macOS and Linux use forward slashes. On this page it’s /home/pyodide: a folder inside the browser’s virtual computer. Lesson 1 again.”</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -276,7 +278,7 @@ print(os.getcwd())</pre></div>
 </section>
 <section id="predict-then-step" class="slide level2">
 <h2>Predict, then step</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">import os
+<div class="stepper" data-file="l06_paths.py"><pre class="stepper-source" hidden="">import os
 
 folder = os.getcwd()
 print("Running in:", folder)
@@ -284,6 +286,7 @@ print("This folder's name:", os.path.basename(folder))
 print("The folder it's inside:", os.path.dirname(folder))
 print(os.path.join(folder, "toolkit", "report_card.py"))</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>About 10 minutes. Ask: what will each line print here? What do basename and dirname do? Does report_card.py have to exist for line 7? “os.path.join glues folder names together with the right slash for the computer it runs on. It only builds the address; it doesn’t check whether anything lives there.”</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -368,11 +371,12 @@ print(os.path.join(folder, "toolkit", "report_card.py"))</pre></div>
 </section>
 <section id="spot-the-problem" class="slide level2">
 <h2>Spot the problem</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">import os
+<div class="stepper" data-file="l06_mistake_folder.py"><pre class="stepper-source" hidden="">import os
 
 print("Looking for the toolkit...")
 print(os.listdir("toolkit"))</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>Run-time error (line 3 printed). FileNotFoundError: there’s no toolkit folder in the current folder (here /home/pyodide; Errno 44 in the browser, Errno 2 on a real computer). Ask: the same file works when run from ics3u but crashes when double-clicked in lesson-06. Why?</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -448,6 +452,7 @@ W10=
 </section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="../../images/logo.svg" class="slide-logo"></p>
 <div class="footer footer-default">
 <p><a href="lesson-06-where-do-my-programs-live.html">← Lesson 6 plan</a> · <a href="index.html">Module 1</a></p>
 </div>

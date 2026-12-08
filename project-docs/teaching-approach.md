@@ -76,7 +76,7 @@ Use a mix of these in lessons, worksheets, and assessments:
 ## Rules for Materials
 
 - **Lessons** follow the sequence above. The first student activity is reading code, never writing it.
-- **Predict and Run** happen together in the step-through box, so the prediction stays next to the real output. The box isn't saved.
+- **Predict and Run** happen together in the step-through box: students must lock in a prediction before Step works (they can change it until the run starts; Start over begins a new try, and earlier tries are kept), then the box compares it with the real output line by line. The box isn't saved, but students can copy the result (with module, lesson, slide, and title) to hand in; see `site/how-a-lesson-works.qmd#prediction-box`.
 - **Where answers go:** students write predictions, trace tables, and short answers in a paper *tracing notebook* (never just "notebook", which means Jupyter here). Anything handed in has its written answers as comments in the `.py` file; assignments supply a starter file with a space for each answer. Longer written parts (test plans, structure charts, protection plans, project documents) are handed in as documents: Word and fillable PDF versions are planned. Every reading task says where to write, and students save everything in their course folder (`site/course-folder.qmd`).
 - **Worksheets** open with reading tasks (predict, trace, explain) before any writing tasks.
 - **Quizzes and tests** include a code-reading and tracing section.
@@ -94,7 +94,7 @@ A teacher prompt is a short, scripted thing for the teacher to say aloud at a ke
 
 ## Step-Through Box
 
-The predict-and-step box (`{{< stepper >}}`) is the main tool for the Predict and Run stages. Students type a prediction beside the code, then press **Step** to run one line at a time. The colours are used consistently across the course:
+The predict-and-step box (`{{< stepper >}}`) is the main tool for the Predict and Run stages. Students type a prediction beside the code and lock it in; only then do **Step** and **Run all** work, one line at a time. At the end the box compares the prediction with the output line by line and offers a copy of both for handing in. The colours are used consistently across the course:
 
 - **Yellow with a red arrow:** the next line to run.
 - **Green:** the line that just ran.

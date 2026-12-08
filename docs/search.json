@@ -2176,7 +2176,7 @@
     "href": "modules/module-01-about-this-computer/lesson-01-ask-the-computer.html#predict-then-run-15-min",
     "title": "Lesson 1: Ask the Computer About Itself",
     "section": "Predict, Then Run (15 min)",
-    "text": "Predict, Then Run (15 min)\nRead this program without running it, then answer (students write in their tracing notebooks):\n\nHow many lines will it print?\nWhich words will appear exactly as they are written in the code?\nWhich parts will depend on the computer?\n\nType your prediction in the box. Then press Step to run the program one line at a time, and compare each line of output with your prediction.\n\n\n\n\n\n\nTipTeacher prompt: the step-through box (first use)\n\n\n\nBefore anyone presses Step, explain the colours:\n\n“This box runs the program one line at a time. Nothing has run yet.”\n“The red arrow on a yellow line marks the next line Python will run. It hasn’t run yet.”\n“When I press Step, that line runs and turns green. Green means just ran. The arrow moves to the next line.”\n“Anything the program prints appears in the Output box the moment its line turns green. Your prediction stays above it, so you can compare.”\n“Back replays a step. Run all jumps to the end. Start over resets everything.”\n\nThen: “Write your prediction first. No pressing Step until you’ve committed.”\n\n\nimport platform\n\nprint(\"CPU type:\", platform.machine())\nprint(\"Operating system:\", platform.system())\nprint(\"Computer name:\", platform.node())\nNow run the same program on the classroom computer (Thonny, IDLE, or VS Code). Which lines of output are the same as on this page? Which are different?",
+    "text": "Predict, Then Run (15 min)\nRead this program without running it, then answer (students write in their tracing notebooks):\n\nHow many lines will it print?\nWhich words will appear exactly as they are written in the code?\nWhich parts will depend on the computer?\n\nType your prediction in the box. Then press Step to run the program one line at a time, and compare each line of output with your prediction.\n\n\n\n\n\n\nTipTeacher prompt: the step-through box (first use)\n\n\n\nBefore anyone presses Step, explain the colours:\n\n“First, type your prediction in the box and press Lock in prediction. Step stays grey until you do. You can press Change to edit it until you press Step. After that it stays locked, but Start over gives you another try, and your first try is kept.”\n“This box runs the program one line at a time. Nothing has run yet.”\n“The red arrow on a yellow line marks the next line Python will run. It hasn’t run yet.”\n“When I press Step, that line runs and turns green. Green means just ran. The arrow moves to the next line.”\n“Anything the program prints appears in the Output box the moment its line turns green.”\n“When the program finishes, the box lines up your prediction with the real output: a ✓ for every line you got right, a ✗ for every line you didn’t, with your line in red and the real one in green.”\n“Back replays a step. Run all jumps to the end. Start over resets everything.”\n\nOn the projector, students write their predictions in their tracing notebooks; type the class’s most common answer and lock it in before stepping. The Copy my prediction and the result button lets students hand in a prediction when you ask for one; see The Prediction Box.\n\n\nimport platform\n\nprint(\"CPU type:\", platform.machine())\nprint(\"Operating system:\", platform.system())\nprint(\"Computer name:\", platform.node())\nNow run the same program on the classroom computer (Thonny, IDLE, or VS Code). Which lines of output are the same as on this page? Which are different?",
     "crumbs": [
       "For teachers",
       "Lesson 1 plan"
@@ -2412,7 +2412,7 @@
     "href": "how-a-lesson-works.html#the-cycle",
     "title": "How a Lesson Works",
     "section": "The Cycle",
-    "text": "The Cycle\n\n\n\n\n\nflowchart TD\n  A[\"Before class:&lt;br/&gt;read the plan, run the examples\"] --&gt; B[\"In class:&lt;br/&gt;slides; read, predict, run\"]\n  B --&gt; C[\"After class:&lt;br/&gt;practice; read exit tickets\"]\n  C --&gt; D[\"Next class:&lt;br/&gt;review from the exit tickets\"]\n  D --&gt; B\n  C -. \"end of module\" .-&gt; E[\"Assignment and test\"]\n\n\n\n\n\n\n\nBefore class\n\nRead the lesson plan, starting with At a Glance. Note the teacher prompts: what to say aloud the first time students meet a tool or idea.\nRun every example on your computer and note what it reports. Answers depend on the computer.\nCheck that students can open the slides and run Python (see Before You Begin).\n\n\n\nIn class (75 minutes)\nUse two screens: the slides on the projector and the lesson plan on your own laptop. Press S in the slides to open speaker view, which shows the teacher prompts on your screen only. Each slide deck has a link back to its lesson plan at the bottom.\nFollow the lesson plan’s timings. Every lesson follows the same rhythm:\n\n\n\n\n\n\n\n\nStage\nWhat happens\nWhere\n\n\n\n\nReview or warm-up\nShort retrieval or guessing questions\nSlides\n\n\nTeach\nYou read a worked example aloud and trace it\nSlides, your computer\n\n\nPredict, then run\nStudents write a prediction, then step through the code\nSlides; students’ computers\n\n\nInvestigate\nTrace tables and line-by-line questions\nSlides; students copy tables into their tracing notebooks\n\n\nModify\nStudents change working code\nStudents’ computers\n\n\nMake\nStudents write a little code of their own\nStudents’ computers\n\n\nCheck\nExit ticket: one short reading question\nSlides, paper\n\n\n\n\n\nAfter class\n\nStudents complete that lesson’s practice (linked from the last slide and from each module page). Practice also starts with reading: predict, then run.\nRead the exit tickets. Use what they show to choose the next class’s review questions.\n\n\n\nWhat to give students\nThe whole site is public, so students can open the lesson plans. They don’t reveal quiz answers, but they do show what’s coming next. In your learning management system, share the slides and practice links (and the assignment at the end of the module), and keep the lesson plans for yourself.\nThe step-through boxes are cramped on a phone. In class, students should use a computer.\n\n\nWhere students write answers\n\nTracing notebook: every student keeps a paper notebook for predictions, trace tables, and short answers, in class and on Practice pages. Tracing by hand is the point, and there’s nothing to save or lose. (It’s called a tracing notebook so it isn’t confused with Jupyter notebooks.)\nAnything handed in: written answers go in comments in the .py file, at the top. Assignments come with a starter file that has a space for every answer.\nThe prediction box in the step-through boxes isn’t saved. It keeps the prediction next to the real output while students compare.\n\n\n\nHanding In Work\nOn day one, students follow Set Up Your Course Folder: an ics3u folder in their home folder with a sub-folder for each module and lesson. Check it in Lesson 2; it saves a lot of “I can’t find my file” later.\nWhat gets handed in, and in what format:\n\n\n\n\n\n\n\n\nWork\nFormat\nNotes\n\n\n\n\nLesson Make programs (optional)\n.py file\nWritten answers in a comment at the top, output pasted at the bottom\n\n\nQuick Builds\n.py file\nSmall graded programs, two per module\n\n\nModule assignments: the code\nStarter .py file\nHas a space for every short answer\n\n\nModule assignments: longer written parts\nDocument (planned)\nTest plans, structure charts, the Module 4 protection plan, write-ups\n\n\nModule 7 project documents\nDocument (planned)\nSpecification, Gantt chart, test plan, status reports\n\n\nResearch report (Computer Science in the World)\nStudent’s choice\nWebsite, slides, or video\n\n\nPractice pages\nNot collected\nTracing notebook; spot-check as you circulate\n\n\n\nNot everything is Python. Code and short answers belong in the .py file, but longer writing and tables are easier in a document. Downloadable Word documents (which also open in Google Docs) and fillable PDFs are planned for these parts. Until they arrive, students can use a Word or Google Docs copy of the instructions.\nJupyter notebooks are fine where your class uses Colab or the Callysto Hub: students answer in text cells and hand in the .ipynb file. Remember that notebooks online report a different computer.\nPractical tips:\n\nPick one file-naming rule, such as lastname_m01_report_card.py, and use it all year. Your learning management system may rename files anyway; a clear name still helps when you download them all.\nDownload a whole class’s submissions into one folder and run each program. Most marking starts with “does it run?”\nFrom Module 6 on, students generate their own sample folder with their own seed, so each student’s output is different.\n\n\n\nEnd of module\n\nStudents complete the module assignment, which brings the module’s ideas together in one program.\nA module test (not on this site) always includes a code-reading and tracing section."
+    "text": "The Cycle\n\n\n\n\n\nflowchart TD\n  A[\"Before class:&lt;br/&gt;read the plan, run the examples\"] --&gt; B[\"In class:&lt;br/&gt;slides; read, predict, run\"]\n  B --&gt; C[\"After class:&lt;br/&gt;practice; read exit tickets\"]\n  C --&gt; D[\"Next class:&lt;br/&gt;review from the exit tickets\"]\n  D --&gt; B\n  C -. \"end of module\" .-&gt; E[\"Assignment and test\"]\n\n\n\n\n\n\n\nBefore class\n\nRead the lesson plan, starting with At a Glance. Note the teacher prompts: what to say aloud the first time students meet a tool or idea.\nRun every example on your computer and note what it reports. Answers depend on the computer.\nCheck that students can open the slides and run Python (see Before You Begin).\n\n\n\nIn class (75 minutes)\nUse two screens: the slides on the projector and the lesson plan on your own laptop. Press S in the slides to open speaker view, which shows the teacher prompts on your screen only. Each slide deck has a link back to its lesson plan at the bottom.\nFollow the lesson plan’s timings. Every lesson follows the same rhythm:\n\n\n\n\n\n\n\n\nStage\nWhat happens\nWhere\n\n\n\n\nReview or warm-up\nShort retrieval or guessing questions\nSlides\n\n\nTeach\nYou read a worked example aloud and trace it\nSlides, your computer\n\n\nPredict, then run\nStudents write a prediction, then step through the code\nSlides; students’ computers\n\n\nInvestigate\nTrace tables and line-by-line questions\nSlides; students copy tables into their tracing notebooks\n\n\nModify\nStudents change working code\nStudents’ computers\n\n\nMake\nStudents write a little code of their own\nStudents’ computers\n\n\nCheck\nExit ticket: one short reading question\nSlides, paper\n\n\n\n\n\nAfter class\n\nStudents complete that lesson’s practice (linked from the last slide and from each module page). Practice also starts with reading: predict, then run.\nRead the exit tickets. Use what they show to choose the next class’s review questions.\n\n\n\nWhat to give students\nThe whole site is public, so students can open the lesson plans. They don’t reveal quiz answers, but they do show what’s coming next. In your learning management system, share the slides and practice links (and the assignment at the end of the module), and keep the lesson plans for yourself.\nThe step-through boxes are cramped on a phone. In class, students should use a computer.\n\n\nWhere students write answers\n\nTracing notebook: every student keeps a paper notebook for predictions, trace tables, and short answers, in class and on Practice pages. Tracing by hand is the point, and there’s nothing to save or lose. (It’s called a tracing notebook so it isn’t confused with Jupyter notebooks.)\nAnything handed in: written answers go in comments in the .py file, at the top. Assignments come with a starter file that has a space for every answer.\nStep-through boxes: students type a prediction, lock it in, and compare it with the real output. Nothing is saved, but students can copy the result to hand it in. See below.\n\n\n\nThe Prediction Box: Lock, Compare, Copy\nEvery step-through box works the same way, on slides, lesson plans, and practice pages:\n\nLock in. Step and Run all stay greyed out until the student types a prediction and presses Lock in prediction. Until the program starts, ✎ Change opens the prediction for editing again. Once the student presses Step or Run all, it stays locked for that try, so it can’t be rewritten to match output they’ve already seen. Start over begins a new try with the prediction open again, and the copied record lists every earlier try with its score. Reloading the page clears everything.\nCompare. When the program finishes, the box lines up the prediction with the real output, one line at a time: ✓ for each matching line, ✗ with the predicted line (red) above what the program actually printed (green), plus a score such as “3 of 4 lines match”. Spaces count, because exact output is the point. If the program stops with an error, the error message counts as the last line of output. On slides the comparison opens over the code; Back to the code closes it, and Compare opens it again.\nCopy. The Copy my prediction and the result button puts a short record on the clipboard, ready to paste:\nICS3U · Module 1, Lesson 4\nSlide 3 of 14: Perfect on my computer…\nProgram: l04_too_long.py\nLink: https://peter.beens.ca/ics3u/modules/...\n\nMY PREDICTION\n| CPU: arm64 |\n...\n\nACTUAL OUTPUT\n| CPU:    arm64              |\n...\n\nRESULT: 3 of 4 lines match\nAfter a second try, the record is labelled TRY 2 and ends with each earlier try (EARLIER TRY 1, with its score and prediction), so you see how a student’s thinking changed.\nOn a lesson plan or practice page, the slide line becomes the page title and section heading.\n\nUsing the copied result (your choice; nothing on the site collects it):\n\nPadlet or a similar wall: one post per student per program, so the class can see the common wrong predictions. The 0-of-4 posts are often the best discussion starters.\nA Google Doc: each student keeps a “prediction log” doc and pastes each result into it, or the class pastes into one shared doc under a heading for each program.\nYour learning management system: a discussion reply or a short assignment submission.\nAn exit ticket: have students paste the result of one chosen box.\n\nOn the projector: you’ll need to lock in a prediction before stepping too. Ask the class first (“Write your prediction in your tracing notebook. Hands up when you’re done.”), then type the class’s most common answer and lock it in. The comparison then shows where the class’s thinking went wrong.\nWhat it can’t do: a student can type anything to unlock the box. The comparison makes a careless guess obvious to them, and the copied record shows it to you, so how much the box counts is up to you.\n\n\nHanding In Work\nOn day one, students follow Set Up Your Course Folder: an ics3u folder in their home folder with a sub-folder for each module and lesson. Check it in Lesson 2; it saves a lot of “I can’t find my file” later.\nWhat gets handed in, and in what format:\n\n\n\n\n\n\n\n\nWork\nFormat\nNotes\n\n\n\n\nLesson Make programs (optional)\n.py file\nWritten answers in a comment at the top, output pasted at the bottom\n\n\nQuick Builds\n.py file\nSmall graded programs, two per module\n\n\nModule assignments: the code\nStarter .py file\nHas a space for every short answer\n\n\nModule assignments: longer written parts\nDocument (planned)\nTest plans, structure charts, the Module 4 protection plan, write-ups\n\n\nModule 7 project documents\nDocument (planned)\nSpecification, Gantt chart, test plan, status reports\n\n\nResearch report (Computer Science in the World)\nStudent’s choice\nWebsite, slides, or video\n\n\nPractice pages\nNot collected\nTracing notebook; spot-check as you circulate\n\n\n\nNot everything is Python. Code and short answers belong in the .py file, but longer writing and tables are easier in a document. Downloadable Word documents (which also open in Google Docs) and fillable PDFs are planned for these parts. Until they arrive, students can use a Word or Google Docs copy of the instructions.\nJupyter notebooks are fine where your class uses Colab or the Callysto Hub: students answer in text cells and hand in the .ipynb file. Remember that notebooks online report a different computer.\nPractical tips:\n\nPick one file-naming rule, such as lastname_m01_report_card.py, and use it all year. Your learning management system may rename files anyway; a clear name still helps when you download them all.\nDownload a whole class’s submissions into one folder and run each program. Most marking starts with “does it run?”\nFrom Module 6 on, students generate their own sample folder with their own seed, so each student’s output is different.\n\n\n\nEnd of module\n\nStudents complete the module assignment, which brings the module’s ideas together in one program.\nA module test (not on this site) always includes a code-reading and tracing section."
   },
   {
     "objectID": "how-a-lesson-works.html#formats",
@@ -2842,7 +2842,7 @@
     "href": "modules/module-01-about-this-computer/lesson-01-ask-the-computer-slides.html#predict-then-run",
     "title": "Ask the Computer About Itself",
     "section": "Predict, then run",
-    "text": "Predict, then run\nimport platform\n\nprint(\"CPU type:\", platform.machine())\nprint(\"Operating system:\", platform.system())\nprint(\"Computer name:\", platform.node())\n\n* Why wasm32 and Emscripten? This box runs Python inside your web browser, using Pyodide, so it describes a small virtual computer in this browser tab. Run the program in Thonny, IDLE, or VS Code to see your computer’s real answers.\n\n\nTEACHER PROMPT (first use of the step-through box): “Nothing has run yet. The red arrow on a yellow line is the NEXT line Python will run. When I press Step, that line runs and turns GREEN — green means just ran. Anything printed appears in Output the moment its line turns green. Back replays a step; Run all jumps to the end; Start over resets.” Then: “Write your prediction first — no pressing Step until you’ve committed.” Ask first: How many lines will it print? Which words appear exactly as written? Which parts depend on the computer? Have students commit to a prediction (type it in the box or write it down), then press Step one line at a time. Afterwards, click once to show the asterisk note explaining the odd answers (wasm32, Emscripten): the box runs Python inside the browser with Pyodide, so it describes a virtual computer in the tab. Then run the same program on the classroom computer and compare.",
+    "text": "Predict, then run\nimport platform\n\nprint(\"CPU type:\", platform.machine())\nprint(\"Operating system:\", platform.system())\nprint(\"Computer name:\", platform.node())\n\n* Why wasm32 and Emscripten? This box runs Python inside your web browser, using Pyodide, so it describes a small virtual computer in this browser tab. Run the program in Thonny, IDLE, or VS Code to see your computer’s real answers.\n\n\nTEACHER PROMPT (first use of the step-through box): “Nothing has run yet. The red arrow on a yellow line is the NEXT line Python will run. When I press Step, that line runs and turns GREEN — green means just ran. Anything printed appears in Output the moment its line turns green. Back replays a step; Run all jumps to the end; Start over resets.” NEW BUTTON: “Step is greyed out on purpose. First you type your prediction and press Lock in prediction. You can press Change to edit it until you press Step. After that it stays locked, but Start over gives you another try, and your first try is kept. When the program finishes, the box lines up your prediction with the real output: a check for every line you got right, a cross for every line you didn’t.” On the projector: “Write your prediction in your tracing notebook. I’ll type the class’s most common answer and lock it in.” Mention that the copy button lets them hand in a prediction when you ask for one. Ask first: How many lines will it print? Which words appear exactly as written? Which parts depend on the computer? Have students commit to a prediction (in their tracing notebooks; on their own computers, typed and locked in), then press Step one line at a time. At the end, open the comparison and talk through each ✗ line. Afterwards, click once to show the asterisk note explaining the odd answers (wasm32, Emscripten): the box runs Python inside the browser with Pyodide, so it describes a virtual computer in the tab. Then run the same program on the classroom computer and compare.",
     "crumbs": [
       "For the class",
       "Lesson 1 slides"
@@ -2930,7 +2930,7 @@
     "href": "modules/module-01-about-this-computer/lesson-02-exploring-platform-slides.html#predict-then-step",
     "title": "Exploring the platform Library",
     "section": "Predict, then step",
-    "text": "Predict, then step\nimport platform\n\ncpu = platform.machine()\nsystem = platform.system()\nname = platform.node()\n\nprint(\"Computer report for\", name)\nprint(\"CPU type:\", cpu)\nprint(\"Operating system:\", system)\n\nTEACHER PROMPT (first use of the Variables panel): “Same colours as last lesson. New panel: Variables. A variable is a name that holds a value — watch a row appear when line 3 runs.” After line 3: “Nothing printed, but the answer was stored under the name cpu. The quotation marks around ‘wasm32’ mean the value is text — a string. They won’t be printed.” This is Lesson 1’s report with each answer stored in a variable first. Ask: Which lines ask a question? Which lines print? What will the first line of output be? After predicting, step through and watch the Variables panel: lines 3–5 print nothing, but the variables appear.",
+    "text": "Predict, then step\nimport platform\n\ncpu = platform.machine()\nsystem = platform.system()\nname = platform.node()\n\nprint(\"Computer report for\", name)\nprint(\"CPU type:\", cpu)\nprint(\"Operating system:\", system)\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nTEACHER PROMPT (first use of the Variables panel): “Same colours as last lesson. New panel: Variables. A variable is a name that holds a value — watch a row appear when line 3 runs.” After line 3: “Nothing printed, but the answer was stored under the name cpu. The quotation marks around ‘wasm32’ mean the value is text — a string. They won’t be printed.” This is Lesson 1’s report with each answer stored in a variable first. Ask: Which lines ask a question? Which lines print? What will the first line of output be? After predicting, step through and watch the Variables panel: lines 3–5 print nothing, but the variables appear.",
     "crumbs": [
       "For the class",
       "Lesson 2 slides"
@@ -2952,7 +2952,7 @@
     "href": "modules/module-01-about-this-computer/lesson-02-exploring-platform-slides.html#a-variable-can-change",
     "title": "Exploring the platform Library",
     "section": "A variable can change",
-    "text": "A variable can change\nimport platform\n\nsystem = platform.system()\nprint(\"Before:\", system)\nsystem = \"my computer\"\nprint(\"After:\", system)\n\nAbout 5 minutes. Read first: what will each output line be? Step through and watch the system row in Variables. TEACHER PROMPT (first time a variable changes): “Line 5 uses the same name again. Watch the Variables panel.” After line 5: “The old value is gone. A variable holds one value at a time; a new value replaces the old one. Line 4 already printed the old value, and Python never goes back.”",
+    "text": "A variable can change\nimport platform\n\nsystem = platform.system()\nprint(\"Before:\", system)\nsystem = \"my computer\"\nprint(\"After:\", system)\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nAbout 5 minutes. Read first: what will each output line be? Step through and watch the system row in Variables. TEACHER PROMPT (first time a variable changes): “Line 5 uses the same name again. Watch the Variables panel.” After line 5: “The old value is gone. A variable holds one value at a time; a new value replaces the old one. Line 4 already printed the old value, and Python never goes back.”",
     "crumbs": [
       "For the class",
       "Lesson 2 slides"
@@ -2963,7 +2963,7 @@
     "href": "modules/module-01-about-this-computer/lesson-02-exploring-platform-slides.html#spot-the-problem-a",
     "title": "Exploring the platform Library",
     "section": "Spot the problem: A",
-    "text": "Spot the problem: A\nimport platform\n\nprint(platform.machine)\n\nNo parentheses, so Python prints the tool itself, not its answer.",
+    "text": "Spot the problem: A\nimport platform\n\nprint(platform.machine)\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nNo parentheses, so Python prints the tool itself, not its answer.",
     "crumbs": [
       "For the class",
       "Lesson 2 slides"
@@ -2974,7 +2974,7 @@
     "href": "modules/module-01-about-this-computer/lesson-02-exploring-platform-slides.html#spot-the-problem-b",
     "title": "Exploring the platform Library",
     "section": "Spot the problem: B",
-    "text": "Spot the problem: B\nimport platform\n\nprint(platform.cpu())\n\nTEACHER PROMPT (first error): “A red line means Python stopped there because of an error; the lines below never ran. Read the message in order: line number, kind of error, description. Errors are Python telling us exactly where to look.” AttributeError on line 3: the module has no tool called cpu. Then run it in Thonny, IDLE, or VS Code and read the full traceback.",
+    "text": "Spot the problem: B\nimport platform\n\nprint(platform.cpu())\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nTEACHER PROMPT (first error): “A red line means Python stopped there because of an error; the lines below never ran. Read the message in order: line number, kind of error, description. Errors are Python telling us exactly where to look.” AttributeError on line 3: the module has no tool called cpu. Then run it in Thonny, IDLE, or VS Code and read the full traceback.",
     "crumbs": [
       "For the class",
       "Lesson 2 slides"
@@ -3062,7 +3062,7 @@
     "href": "modules/module-01-about-this-computer/lesson-03-getting-output-right-slides.html#predict-then-step",
     "title": "Getting Output Right",
     "section": "Predict, then step",
-    "text": "Predict, then step\nimport platform\n\nsystem = platform.system()\nprint(\"System\", system)\nprint(\"System\", system, sep=\": \")\nprint(\"Checking\", end=\"... \")\nprint(\"done\")\nprint()\nprint(\"End of report\")\n\nAbout 10 minutes. Students write the exact output first, showing spaces as dots on the sep and end lines. Ask: Which line prints nothing but still changes the output? Why do lines 6 and 7 end up on one line? After line 6: “end replaced the new line with ‘…’, so the next print carries on from there.” After line 8: “An empty print() prints only its end, a new line. That’s how we make a blank line.”",
+    "text": "Predict, then step\nimport platform\n\nsystem = platform.system()\nprint(\"System\", system)\nprint(\"System\", system, sep=\": \")\nprint(\"Checking\", end=\"... \")\nprint(\"done\")\nprint()\nprint(\"End of report\")\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nAbout 10 minutes. Students write the exact output first, showing spaces as dots on the sep and end lines. Ask: Which line prints nothing but still changes the output? Why do lines 6 and 7 end up on one line? After line 6: “end replaced the new line with ‘…’, so the next print carries on from there.” After line 8: “An empty print() prints only its end, a new line. That’s how we make a blank line.”",
     "crumbs": [
       "For the class",
       "Lesson 3 slides"
@@ -3073,7 +3073,7 @@
     "href": "modules/module-01-about-this-computer/lesson-03-getting-output-right-slides.html#special-characters",
     "title": "Getting Output Right",
     "section": "Special characters",
-    "text": "Special characters\nprint(\"Name:\\tLAB-PC-14\")\nprint(\"System:\\tWindows\")\nprint(\"Computer name:\\tLAB-PC-14\")\nprint(\"Line one\\nLine two\")\n\nTEACHER PROMPT (first use of escape characters): “means new line. eans tab: jump to the next tab stop. The backslash tells Python the next letter is special; it won’t be printed.” Ask: lines 1 and 2 line up, line 3 doesn’t. Why? Tab stops are every 8 characters, and “Computer name:” is 14 characters long. How many lines does line 4 make?",
+    "text": "Special characters\nprint(\"Name:\\tLAB-PC-14\")\nprint(\"System:\\tWindows\")\nprint(\"Computer name:\\tLAB-PC-14\")\nprint(\"Line one\\nLine two\")\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nTEACHER PROMPT (first use of escape characters): “means new line. eans tab: jump to the next tab stop. The backslash tells Python the next letter is special; it won’t be printed.” Ask: lines 1 and 2 line up, line 3 doesn’t. Why? Tab stops are every 8 characters, and “Computer name:” is 14 characters long. How many lines does line 4 make?",
     "crumbs": [
       "For the class",
       "Lesson 3 slides"
@@ -3084,7 +3084,7 @@
     "href": "modules/module-01-about-this-computer/lesson-03-getting-output-right-slides.html#quotes-commas-and-plus",
     "title": "Getting Output Right",
     "section": "Quotes, commas, and plus",
-    "text": "Quotes, commas, and plus\nimport platform\n\ncpu = platform.machine()\nprint(\"This computer's CPU is\", cpu)\nprint('The label says \"', cpu, '\"')\nprint(\"CPU:\" + cpu)\nprint(\"CPU: \" + cpu)\n\nAsk: Why doesn’t the apostrophe in line 4 end the string? How does line 5 print double quotes, and why the spaces inside them? What’s different about lines 6 and 7? Challenge: rewrite line 5 with sep=“” so there are no spaces inside the quotes. TEACHER PROMPT: “A comma gives print() separate things, and print() adds the spaces. A plus sign joins two strings into one thing first, with nothing added. If you want a space, you type it.” Keep + with numbers for Lesson 5.",
+    "text": "Quotes, commas, and plus\nimport platform\n\ncpu = platform.machine()\nprint(\"This computer's CPU is\", cpu)\nprint('The label says \"', cpu, '\"')\nprint(\"CPU:\" + cpu)\nprint(\"CPU: \" + cpu)\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nAsk: Why doesn’t the apostrophe in line 4 end the string? How does line 5 print double quotes, and why the spaces inside them? What’s different about lines 6 and 7? Challenge: rewrite line 5 with sep=“” so there are no spaces inside the quotes. TEACHER PROMPT: “A comma gives print() separate things, and print() adds the spaces. A plus sign joins two strings into one thing first, with nothing added. If you want a space, you type it.” Keep + with numbers for Lesson 5.",
     "crumbs": [
       "For the class",
       "Lesson 3 slides"
@@ -3095,7 +3095,7 @@
     "href": "modules/module-01-about-this-computer/lesson-03-getting-output-right-slides.html#spot-the-problem-a",
     "title": "Getting Output Right",
     "section": "Spot the problem: A",
-    "text": "Spot the problem: A\nimport platform\n\nprint('It's a', platform.system(), 'computer')\nprint(\"Done\")\n\nTEACHER PROMPT (first syntax error): “Nothing ran, not even line 1. A syntax error means Python couldn’t understand the program at all, so it refused to start. The message points to the line where it got confused.” Fix it two ways: double quotes around the string, or '.",
+    "text": "Spot the problem: A\nimport platform\n\nprint('It's a', platform.system(), 'computer')\nprint(\"Done\")\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nTEACHER PROMPT (first syntax error): “Nothing ran, not even line 1. A syntax error means Python couldn’t understand the program at all, so it refused to start. The message points to the line where it got confused.” Fix it two ways: double quotes around the string, or '.",
     "crumbs": [
       "For the class",
       "Lesson 3 slides"
@@ -3106,7 +3106,7 @@
     "href": "modules/module-01-about-this-computer/lesson-03-getting-output-right-slides.html#spot-the-problem-b",
     "title": "Getting Output Right",
     "section": "Spot the problem: B",
-    "text": "Spot the problem: B\nprint(\"Save your work in C:\\temp\\new\")\nprint(\"Done\")\n\n“This one ran to the end, and it’s still wrong. That’s a logic error: no message, just the wrong output. You only catch it by predicting what should happen.” nd changed the folder name. Fix with \\ (or forward slashes). This matters again in Lesson 6, with paths.",
+    "text": "Spot the problem: B\nprint(\"Save your work in C:\\temp\\new\")\nprint(\"Done\")\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\n“This one ran to the end, and it’s still wrong. That’s a logic error: no message, just the wrong output. You only catch it by predicting what should happen.” nd changed the folder name. Fix with \\ (or forward slashes). This matters again in Lesson 6, with paths.",
     "crumbs": [
       "For the class",
       "Lesson 3 slides"
@@ -3172,7 +3172,7 @@
     "href": "modules/module-01-about-this-computer/lesson-04-better-reports-with-f-strings-slides.html#perfect-on-my-computer",
     "title": "Better Reports with f-strings",
     "section": "Perfect on my computer…",
-    "text": "Perfect on my computer…\nname = \"student-laptop-in-room-214\"\ncpu = \"arm64\"\n\nprint(\"+----------------------------+\")\nprint(f\"| Name:   {name:&lt;18} |\")\nprint(f\"| CPU:    {cpu:&lt;18} |\")\nprint(\"+----------------------------+\")\n\nOpen with the problem: “Here’s a banner with the name inside the box. It looks perfect on my computer. Watch what happens with a longer name.” Press Run all. “Today we fix this properly.”",
+    "text": "Perfect on my computer…\nname = \"student-laptop-in-room-214\"\ncpu = \"arm64\"\n\nprint(\"+----------------------------+\")\nprint(f\"| Name:   {name:&lt;18} |\")\nprint(f\"| CPU:    {cpu:&lt;18} |\")\nprint(\"+----------------------------+\")\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nOpen with the problem: “Here’s a banner with the name inside the box. It looks perfect on my computer. Watch what happens with a longer name.” Press Run all. “Today we fix this properly.”",
     "crumbs": [
       "For the class",
       "Lesson 4 slides"
@@ -3205,7 +3205,7 @@
     "href": "modules/module-01-about-this-computer/lesson-04-better-reports-with-f-strings-slides.html#predict-then-step",
     "title": "Better Reports with f-strings",
     "section": "Predict, then step",
-    "text": "Predict, then step\nimport platform\n\nname = platform.node()\ncpu = platform.machine()\nprint(f\"Name: {name}\")\nprint(f\"CPU: {cpu}\")\nprint(f\"{name} has a {cpu} processor.\")\nprint(\"{name} has a {cpu} processor.\")\n\nAbout 10 minutes. Students write the exact output first. Ask: lines 7 and 8 look almost the same; what will each print? After line 8: “No f, so no holes. The braces print as ordinary characters. The most common f-string mistake, and Python doesn’t warn you: a logic error.”",
+    "text": "Predict, then step\nimport platform\n\nname = platform.node()\ncpu = platform.machine()\nprint(f\"Name: {name}\")\nprint(f\"CPU: {cpu}\")\nprint(f\"{name} has a {cpu} processor.\")\nprint(\"{name} has a {cpu} processor.\")\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nAbout 10 minutes. Students write the exact output first. Ask: lines 7 and 8 look almost the same; what will each print? After line 8: “No f, so no holes. The braces print as ordinary characters. The most common f-string mistake, and Python doesn’t warn you: a logic error.”",
     "crumbs": [
       "For the class",
       "Lesson 4 slides"
@@ -3216,7 +3216,7 @@
     "href": "modules/module-01-about-this-computer/lesson-04-better-reports-with-f-strings-slides.html#padding-inside-a-box",
     "title": "Better Reports with f-strings",
     "section": "Padding inside a box",
-    "text": "Padding inside a box\nimport platform\n\ntitle = \"SYSTEM BANNER\"\nname = platform.node()\nsystem = platform.system()\n\nprint(\"+----------------------------+\")\nprint(f\"|{title:^28}|\")\nprint(f\"| Name:   {name:&lt;18} |\")\nprint(f\"| System: {system:&lt;18} |\")\nprint(\"+----------------------------+\")\n\nAsk: the top line is 30 characters. Show line 8 is too (1 + 28 + 1). Where does 18 come from on line 9? (10 characters before the hole, 2 after: 30 − 12.) Then go back to the “too long” slide: does Python cut the name off? TEACHER PROMPT: “Padding only ever adds spaces; it never cuts a value short. Pick a width bigger than any value you expect: slightly too wide looks fine, too narrow breaks.”",
+    "text": "Padding inside a box\nimport platform\n\ntitle = \"SYSTEM BANNER\"\nname = platform.node()\nsystem = platform.system()\n\nprint(\"+----------------------------+\")\nprint(f\"|{title:^28}|\")\nprint(f\"| Name:   {name:&lt;18} |\")\nprint(f\"| System: {system:&lt;18} |\")\nprint(\"+----------------------------+\")\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nAsk: the top line is 30 characters. Show line 8 is too (1 + 28 + 1). Where does 18 come from on line 9? (10 characters before the hole, 2 after: 30 − 12.) Then go back to the “too long” slide: does Python cut the name off? TEACHER PROMPT: “Padding only ever adds spaces; it never cuts a value short. Pick a width bigger than any value you expect: slightly too wide looks fine, too narrow breaks.”",
     "crumbs": [
       "For the class",
       "Lesson 4 slides"
@@ -3238,7 +3238,7 @@
     "href": "modules/module-01-about-this-computer/lesson-04-better-reports-with-f-strings-slides.html#spot-the-problem-a",
     "title": "Better Reports with f-strings",
     "section": "Spot the problem: A",
-    "text": "Spot the problem: A\nimport platform\n\ncpu = platform.machine()\nprint(f\"CPU: {cpu\")\n\nSyntax error: the program never starts. The message says Python expected a closing brace.",
+    "text": "Spot the problem: A\nimport platform\n\ncpu = platform.machine()\nprint(f\"CPU: {cpu\")\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nSyntax error: the program never starts. The message says Python expected a closing brace.",
     "crumbs": [
       "For the class",
       "Lesson 4 slides"
@@ -3249,7 +3249,7 @@
     "href": "modules/module-01-about-this-computer/lesson-04-better-reports-with-f-strings-slides.html#spot-the-problem-b",
     "title": "Better Reports with f-strings",
     "section": "Spot the problem: B",
-    "text": "Spot the problem: B\nimport platform\n\nname = platform.node()\nprint(\"Report starting\")\nprint(f\"Name: {nme}\")\n\nTEACHER PROMPT (run-time error): “Line 4 ran: Report starting printed. Then Python stopped on line 5. That’s a run-time error: the program started fine and broke while running. Program A never started; that was a syntax error.” NameError: there’s no variable called nme. Run it in Thonny or IDLE to show the “Did you mean: ‘name’?” suggestion, which the step-through box doesn’t show.",
+    "text": "Spot the problem: B\nimport platform\n\nname = platform.node()\nprint(\"Report starting\")\nprint(f\"Name: {nme}\")\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nTEACHER PROMPT (run-time error): “Line 4 ran: Report starting printed. Then Python stopped on line 5. That’s a run-time error: the program started fine and broke while running. Program A never started; that was a syntax error.” NameError: there’s no variable called nme. Run it in Thonny or IDLE to show the “Did you mean: ‘name’?” suggestion, which the step-through box doesn’t show.",
     "crumbs": [
       "For the class",
       "Lesson 4 slides"
@@ -3337,7 +3337,7 @@
     "href": "modules/module-01-about-this-computer/lesson-05-values-and-types-slides.html#predict-then-step",
     "title": "Values and Types",
     "section": "Predict, then step",
-    "text": "Predict, then step\nram = \"8\"\nextra = \"8\"\nprint(ram + extra)\nram = 8\nextra = 8\nprint(ram + extra)\nprice = 89.99\nis_laptop = True\nprint(type(ram), type(price), type(is_laptop), type(\"8\"))\n\nAbout 10 minutes. Ask: what do lines 3 and 6 print, and why different? After line 4, how does the Variables panel show the difference? What will line 9 print (Python writes a type as &lt;class ‘int’&gt;)? After line 4: “Same name, new value, and a new type: ‘8’ became 8.” After line 9: “bool is short for Boolean, after George Boole. Every yes-or-no question a program asks ends up True or False.”",
+    "text": "Predict, then step\nram = \"8\"\nextra = \"8\"\nprint(ram + extra)\nram = 8\nextra = 8\nprint(ram + extra)\nprice = 89.99\nis_laptop = True\nprint(type(ram), type(price), type(is_laptop), type(\"8\"))\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nAbout 10 minutes. Ask: what do lines 3 and 6 print, and why different? After line 4, how does the Variables panel show the difference? What will line 9 print (Python writes a type as &lt;class ‘int’&gt;)? After line 4: “Same name, new value, and a new type: ‘8’ became 8.” After line 9: “bool is short for Boolean, after George Boole. Every yes-or-no question a program asks ends up True or False.”",
     "crumbs": [
       "For the class",
       "Lesson 5 slides"
@@ -3348,7 +3348,7 @@
     "href": "modules/module-01-about-this-computer/lesson-05-values-and-types-slides.html#calculating-with-specs-and-prices",
     "title": "Values and Types",
     "section": "Calculating with specs and prices",
-    "text": "Calculating with specs and prices\nram_per_stick = 8\nsticks = 2\ntotal_ram = ram_per_stick * sticks\nprint(\"Total RAM:\", total_ram, \"GB\")\nprint(\"Per stick:\", total_ram / sticks, \"GB\")\ndrive_price = 89.99\nprint(\"Three drives:\", drive_price * 3)\nprint(f\"Three drives: ${drive_price * 3:.2f}\")\n\nAsk: why does line 5 print 8.0? What went wrong on line 7; is Python bad at arithmetic? What does :.2f do? TEACHER PROMPT (decimals and :.2f): “Division with / always gives a float. Computers store decimals in binary, and most decimals can’t be stored exactly, so you get tiny errors. That’s normal in every language. :.2f means show this as a float rounded to 2 decimal places. Use it for every amount of money.”",
+    "text": "Calculating with specs and prices\nram_per_stick = 8\nsticks = 2\ntotal_ram = ram_per_stick * sticks\nprint(\"Total RAM:\", total_ram, \"GB\")\nprint(\"Per stick:\", total_ram / sticks, \"GB\")\ndrive_price = 89.99\nprint(\"Three drives:\", drive_price * 3)\nprint(f\"Three drives: ${drive_price * 3:.2f}\")\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nAsk: why does line 5 print 8.0? What went wrong on line 7; is Python bad at arithmetic? What does :.2f do? TEACHER PROMPT (decimals and :.2f): “Division with / always gives a float. Computers store decimals in binary, and most decimals can’t be stored exactly, so you get tiny errors. That’s normal in every language. :.2f means show this as a float rounded to 2 decimal places. Use it for every amount of money.”",
     "crumbs": [
       "For the class",
       "Lesson 5 slides"
@@ -3359,7 +3359,7 @@
     "href": "modules/module-01-about-this-computer/lesson-05-values-and-types-slides.html#same-fact-different-types",
     "title": "Values and Types",
     "section": "Same fact, different types",
-    "text": "Same fact, different types\nimport platform\nimport sys\n\ntext_version = platform.python_version()\nminor = sys.version_info.minor\nprint(text_version, type(text_version))\nprint(minor, type(minor))\nprint(\"Next version: 3.\" + str(minor + 1))\nprint(\"New enough for this course:\", minor &gt;= 8)\n\nAsk: what type is each version? Why does line 8 need str()? Line 9 prints True or False: which type, and what question is it asking? “sys is another module that comes with Python; it knows about Python itself. You’ll see &gt;= properly in Module 2. Today, notice that the answer to a comparison is a Boolean.”",
+    "text": "Same fact, different types\nimport platform\nimport sys\n\ntext_version = platform.python_version()\nminor = sys.version_info.minor\nprint(text_version, type(text_version))\nprint(minor, type(minor))\nprint(\"Next version: 3.\" + str(minor + 1))\nprint(\"New enough for this course:\", minor &gt;= 8)\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nAsk: what type is each version? Why does line 8 need str()? Line 9 prints True or False: which type, and what question is it asking? “sys is another module that comes with Python; it knows about Python itself. You’ll see &gt;= properly in Module 2. Today, notice that the answer to a comparison is a Boolean.”",
     "crumbs": [
       "For the class",
       "Lesson 5 slides"
@@ -3370,7 +3370,7 @@
     "href": "modules/module-01-about-this-computer/lesson-05-values-and-types-slides.html#spot-the-problem-a",
     "title": "Values and Types",
     "section": "Spot the problem: A",
-    "text": "Spot the problem: A\nram_gb = 8\nprint(\"Checking memory\")\nprint(\"RAM: \" + ram_gb + \" GB\")\n\nRun-time error: “Checking memory” printed first. TypeError: can’t join a string and an integer with +. Fix with str(ram_gb) or an f-string. “A TypeError means the right operation on the wrong type.”",
+    "text": "Spot the problem: A\nram_gb = 8\nprint(\"Checking memory\")\nprint(\"RAM: \" + ram_gb + \" GB\")\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nRun-time error: “Checking memory” printed first. TypeError: can’t join a string and an integer with +. Fix with str(ram_gb) or an f-string. “A TypeError means the right operation on the wrong type.”",
     "crumbs": [
       "For the class",
       "Lesson 5 slides"
@@ -3381,7 +3381,7 @@
     "href": "modules/module-01-about-this-computer/lesson-05-values-and-types-slides.html#spot-the-problem-b",
     "title": "Values and Types",
     "section": "Spot the problem: B",
-    "text": "Spot the problem: B\nprice = \"49.99\"\nquantity = 2\nprint(\"Total:\", price * quantity)\n\nNo crash, wrong answer: * repeats a string. Fix with float(price). “When numbers come from somewhere as text, convert them before you calculate.”",
+    "text": "Spot the problem: B\nprice = \"49.99\"\nquantity = 2\nprint(\"Total:\", price * quantity)\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nNo crash, wrong answer: * repeats a string. Fix with float(price). “When numbers come from somewhere as text, convert them before you calculate.”",
     "crumbs": [
       "For the class",
       "Lesson 5 slides"
@@ -3447,7 +3447,7 @@
     "href": "modules/module-01-about-this-computer/lesson-06-where-do-my-programs-live-slides.html#where-is-this-program",
     "title": "Where Do My Programs Live?",
     "section": "Where is this program?",
-    "text": "Where is this program?\nimport os\n\nprint(os.getcwd())\n\nOpen with the problem: “Hands up if you’ve saved something and couldn’t find it. When your program runs, where is it, and what can it see from there?” Run it on the classroom computer too. TEACHER PROMPT (paths): “os talks to the operating system. getcwd() means get current working directory; directory means folder. The answer is a path: the address, folder by folder from the top of the drive. Windows uses backslashes and a drive letter; macOS and Linux use forward slashes. On this page it’s /home/pyodide: a folder inside the browser’s virtual computer. Lesson 1 again.”",
+    "text": "Where is this program?\nimport os\n\nprint(os.getcwd())\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nOpen with the problem: “Hands up if you’ve saved something and couldn’t find it. When your program runs, where is it, and what can it see from there?” Run it on the classroom computer too. TEACHER PROMPT (paths): “os talks to the operating system. getcwd() means get current working directory; directory means folder. The answer is a path: the address, folder by folder from the top of the drive. Windows uses backslashes and a drive letter; macOS and Linux use forward slashes. On this page it’s /home/pyodide: a folder inside the browser’s virtual computer. Lesson 1 again.”",
     "crumbs": [
       "For the class",
       "Lesson 6 slides"
@@ -3469,7 +3469,7 @@
     "href": "modules/module-01-about-this-computer/lesson-06-where-do-my-programs-live-slides.html#predict-then-step",
     "title": "Where Do My Programs Live?",
     "section": "Predict, then step",
-    "text": "Predict, then step\nimport os\n\nfolder = os.getcwd()\nprint(\"Running in:\", folder)\nprint(\"This folder's name:\", os.path.basename(folder))\nprint(\"The folder it's inside:\", os.path.dirname(folder))\nprint(os.path.join(folder, \"toolkit\", \"report_card.py\"))\n\nAbout 10 minutes. Ask: what will each line print here? What do basename and dirname do? Does report_card.py have to exist for line 7? “os.path.join glues folder names together with the right slash for the computer it runs on. It only builds the address; it doesn’t check whether anything lives there.”",
+    "text": "Predict, then step\nimport os\n\nfolder = os.getcwd()\nprint(\"Running in:\", folder)\nprint(\"This folder's name:\", os.path.basename(folder))\nprint(\"The folder it's inside:\", os.path.dirname(folder))\nprint(os.path.join(folder, \"toolkit\", \"report_card.py\"))\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nAbout 10 minutes. Ask: what will each line print here? What do basename and dirname do? Does report_card.py have to exist for line 7? “os.path.join glues folder names together with the right slash for the computer it runs on. It only builds the address; it doesn’t check whether anything lives there.”",
     "crumbs": [
       "For the class",
       "Lesson 6 slides"
@@ -3502,7 +3502,7 @@
     "href": "modules/module-01-about-this-computer/lesson-06-where-do-my-programs-live-slides.html#spot-the-problem",
     "title": "Where Do My Programs Live?",
     "section": "Spot the problem",
-    "text": "Spot the problem\nimport os\n\nprint(\"Looking for the toolkit...\")\nprint(os.listdir(\"toolkit\"))\n\nRun-time error (line 3 printed). FileNotFoundError: there’s no toolkit folder in the current folder (here /home/pyodide; Errno 44 in the browser, Errno 2 on a real computer). Ask: the same file works when run from ics3u but crashes when double-clicked in lesson-06. Why?",
+    "text": "Spot the problem\nimport os\n\nprint(\"Looking for the toolkit...\")\nprint(os.listdir(\"toolkit\"))\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nRun-time error (line 3 printed). FileNotFoundError: there’s no toolkit folder in the current folder (here /home/pyodide; Errno 44 in the browser, Errno 2 on a real computer). Ask: the same file works when run from ics3u but crashes when double-clicked in lesson-06. Why?",
     "crumbs": [
       "For the class",
       "Lesson 6 slides"
@@ -3590,7 +3590,7 @@
     "href": "modules/module-01-about-this-computer/lesson-07-what-python-actually-runs-slides.html#predict-a",
     "title": "What Python Actually Runs",
     "section": "Predict: A",
-    "text": "Predict: A\nprint(\"Line 1 runs\")\nprint(\"Line 2 runs\")\nprint(\"Line 3 runs\", 10 / 0)\nprint(\"Line 4 runs\")\n\nStudents predict both programs before stepping either. How many lines will each print? Which has a syntax error, which a run-time error?",
+    "text": "Predict: A\nprint(\"Line 1 runs\")\nprint(\"Line 2 runs\")\nprint(\"Line 3 runs\", 10 / 0)\nprint(\"Line 4 runs\")\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nStudents predict both programs before stepping either. How many lines will each print? Which has a syntax error, which a run-time error?",
     "crumbs": [
       "For the class",
       "Lesson 7 slides"
@@ -3601,7 +3601,7 @@
     "href": "modules/module-01-about-this-computer/lesson-07-what-python-actually-runs-slides.html#predict-b",
     "title": "What Python Actually Runs",
     "section": "Predict: B",
-    "text": "Predict: B\nprint(\"Line 1 runs\")\nprint(\"Line 2 runs\")\nprint(\"Line 3 runs\"\n\n“Program B’s mistake is on the last line, and nothing ran, not even line 1. So Python reads the whole file before running any of it: that’s the compiling step, and the syntax error is found then. Program A compiled fine; dividing by zero only fails when line 3 runs. Two kinds of error, two steps.”",
+    "text": "Predict: B\nprint(\"Line 1 runs\")\nprint(\"Line 2 runs\")\nprint(\"Line 3 runs\"\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\n“Program B’s mistake is on the last line, and nothing ran, not even line 1. So Python reads the whole file before running any of it: that’s the compiling step, and the syntax error is found then. Program A compiled fine; dividing by zero only fails when line 3 runs. Two kinds of error, two steps.”",
     "crumbs": [
       "For the class",
       "Lesson 7 slides"
@@ -3623,7 +3623,7 @@
     "href": "modules/module-01-about-this-computer/lesson-07-what-python-actually-runs-slides.html#who-built-your-python",
     "title": "What Python Actually Runs",
     "section": "Who built your Python?",
-    "text": "Who built your Python?\nimport platform\n\nprint(\"Operating system:\", platform.system())\nprint(\"Language:\", platform.python_implementation(), platform.python_version())\nprint(\"Python was compiled by:\", platform.python_compiler())\n\nRun it here, then on the classroom computer. Windows: usually MSC (Microsoft’s compiler). macOS: Clang. Linux: GCC. The web page: Emscripten’s Clang, compiling to WebAssembly. If a compiler made the interpreter, what was it written in? CPython is written in C.",
+    "text": "Who built your Python?\nimport platform\n\nprint(\"Operating system:\", platform.system())\nprint(\"Language:\", platform.python_implementation(), platform.python_version())\nprint(\"Python was compiled by:\", platform.python_compiler())\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nRun it here, then on the classroom computer. Windows: usually MSC (Microsoft’s compiler). macOS: Clang. Linux: GCC. The web page: Emscripten’s Clang, compiling to WebAssembly. If a compiler made the interpreter, what was it written in? CPython is written in C.",
     "crumbs": [
       "For the class",
       "Lesson 7 slides"
@@ -3722,7 +3722,7 @@
     "href": "modules/module-01-about-this-computer/lesson-08-inside-the-computer-slides.html#label-then-step",
     "title": "Inside the Computer: RAM and CPU",
     "section": "Label, then step",
-    "text": "Label, then step\ncores = 8\nspeed_ghz = 3.2\ntotal_ghz = cores * speed_ghz\nprint(\"Total:\", total_ghz, \"GHz\")\n\nBefore stepping: students label each line RAM, CPU, or screen. After line 3: “Two values were copied from RAM into the CPU, multiplied, and the answer went back to RAM as total_ghz.” After line 4: “The CPU fetches total_ghz again; the OS and video card put text on the screen.”",
+    "text": "Label, then step\ncores = 8\nspeed_ghz = 3.2\ntotal_ghz = cores * speed_ghz\nprint(\"Total:\", total_ghz, \"GHz\")\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nBefore stepping: students label each line RAM, CPU, or screen. After line 3: “Two values were copied from RAM into the CPU, multiplied, and the answer went back to RAM as total_ghz.” After line 4: “The CPU fetches total_ghz again; the OS and video card put text on the screen.”",
     "crumbs": [
       "For the class",
       "Lesson 8 slides"
@@ -3733,7 +3733,7 @@
     "href": "modules/module-01-about-this-computer/lesson-08-inside-the-computer-slides.html#how-big-is-a-value",
     "title": "Inside the Computer: RAM and CPU",
     "section": "How big is a value?",
-    "text": "How big is a value?\nimport sys\n\nprint(\"8:\", sys.getsizeof(8), \"bytes\")\nprint(\"8 with 21 zeros:\", sys.getsizeof(8 * 10**21), \"bytes\")\nprint(\"3.2:\", sys.getsizeof(3.2), \"bytes\")\nprint(\"'8':\", sys.getsizeof(\"8\"), \"bytes\")\nprint(\"'LAB-PC-14':\", sys.getsizeof(\"LAB-PC-14\"), \"bytes\")\n\nRun here, then on the classroom computer; record both. Ask: 8 or ‘8’, which is bigger? How many bytes per extra character? Why different here (Lesson 1: a 32-bit virtual computer)? “Every value carries extra information about itself, like its type, so even small values take dozens of bytes. A gigabyte is a billion bytes: tens of millions of values like these.”",
+    "text": "How big is a value?\nimport sys\n\nprint(\"8:\", sys.getsizeof(8), \"bytes\")\nprint(\"8 with 21 zeros:\", sys.getsizeof(8 * 10**21), \"bytes\")\nprint(\"3.2:\", sys.getsizeof(3.2), \"bytes\")\nprint(\"'8':\", sys.getsizeof(\"8\"), \"bytes\")\nprint(\"'LAB-PC-14':\", sys.getsizeof(\"LAB-PC-14\"), \"bytes\")\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nRun here, then on the classroom computer; record both. Ask: 8 or ‘8’, which is bigger? How many bytes per extra character? Why different here (Lesson 1: a 32-bit virtual computer)? “Every value carries extra information about itself, like its type, so even small values take dozens of bytes. A gigabyte is a billion bytes: tens of millions of values like these.”",
     "crumbs": [
       "For the class",
       "Lesson 8 slides"
@@ -3744,7 +3744,7 @@
     "href": "modules/module-01-about-this-computer/lesson-08-inside-the-computer-slides.html#where-is-it",
     "title": "Inside the Computer: RAM and CPU",
     "section": "Where is it?",
-    "text": "Where is it?\ncores = 1000\nbackup = cores\nprint(id(cores), id(backup))\ncores = 2000\nprint(id(cores), id(backup))\nprint(cores, backup)\n\nid() identifies a value while the program runs; in CPython it’s the address in RAM. Ask: same id after line 2 means? New id for cores after line 4 means? Why does backup still hold 1000? “A variable is a name pointing at a value in RAM. backup = cores pointed a second name at the same value. Line 4 made a new value somewhere else and moved the name cores to it.”",
+    "text": "Where is it?\ncores = 1000\nbackup = cores\nprint(id(cores), id(backup))\ncores = 2000\nprint(id(cores), id(backup))\nprint(cores, backup)\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nid() identifies a value while the program runs; in CPython it’s the address in RAM. Ask: same id after line 2 means? New id for cores after line 4 means? Why does backup still hold 1000? “A variable is a name pointing at a value in RAM. backup = cores pointed a second name at the same value. Line 4 made a new value somewhere else and moved the name cores to it.”",
     "crumbs": [
       "For the class",
       "Lesson 8 slides"
@@ -3832,7 +3832,7 @@
     "href": "modules/module-01-about-this-computer/lesson-09-talking-back-slides.html#in-the-step-through-box",
     "title": "Talking Back, and a First Look Ahead",
     "section": "In the step-through box",
-    "text": "In the step-through box\nimport platform\n\nname = input(\"What's your name? \")\nprint(f\"Hi, {name}! This computer runs {platform.system()}.\")\nprint(f\"Its processor is {platform.machine()}.\")\n\nThe box can’t wait for a keyboard, so it types a preset answer, shown under the code.",
+    "text": "In the step-through box\nimport platform\n\nname = input(\"What's your name? \")\nprint(f\"Hi, {name}! This computer runs {platform.system()}.\")\nprint(f\"Its processor is {platform.machine()}.\")\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nThe box can’t wait for a keyboard, so it types a preset answer, shown under the code.",
     "crumbs": [
       "For the class",
       "Lesson 9 slides"
@@ -3843,7 +3843,7 @@
     "href": "modules/module-01-about-this-computer/lesson-09-talking-back-slides.html#predict-then-step",
     "title": "Talking Back, and a First Look Ahead",
     "section": "Predict, then step",
-    "text": "Predict, then step\nram = input(\"How many GB of RAM now? \")\nextra = input(\"How many GB are you adding? \")\nprint(\"Total:\", ram + extra, \"GB\")\nprint(\"Total:\", int(ram) + int(extra), \"GB\")\n\nThe box types 8 both times. Ask: what will lines 3 and 4 print? What does the Variables panel show for ram: quotation marks or not? “Lesson 5’s 88 GB computer again. input() always gives back a string, even when the user types digits. Convert with int() before doing arithmetic.”",
+    "text": "Predict, then step\nram = input(\"How many GB of RAM now? \")\nextra = input(\"How many GB are you adding? \")\nprint(\"Total:\", ram + extra, \"GB\")\nprint(\"Total:\", int(ram) + int(extra), \"GB\")\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nThe box types 8 both times. Ask: what will lines 3 and 4 print? What does the Variables panel show for ram: quotation marks or not? “Lesson 5’s 88 GB computer again. input() always gives back a string, even when the user types digits. Convert with int() before doing arithmetic.”",
     "crumbs": [
       "For the class",
       "Lesson 9 slides"
@@ -3854,7 +3854,7 @@
     "href": "modules/module-01-about-this-computer/lesson-09-talking-back-slides.html#a-first-look-at-decisions",
     "title": "Talking Back, and a First Look Ahead",
     "section": "A first look at decisions",
-    "text": "A first look at decisions\nimport platform\n\nsystem = platform.system()\nif system == \"Windows\":\n    print(\"Open File Explorer to see your files.\")\nelif system == \"Darwin\":\n    print(\"Open Finder to see your files.\")\nelse:\n    print(\"Open your file browser to see your files.\")\nprint(\"Your course folder is called ics3u.\")\n\nPredict on three computers first: Windows, Mac (Darwin), this web page. Which lines are skipped here? Does line 10 run everywhere? TEACHER PROMPT (if, first reading): “if asks a yes-or-no question. == means is equal to: two equals signs, because one already means store. If True, Python runs the indented lines and skips the rest of the if; if not, it checks the elif, then falls through to else. Exactly one branch runs. Module 2 is all about decisions; today, just read them.”",
+    "text": "A first look at decisions\nimport platform\n\nsystem = platform.system()\nif system == \"Windows\":\n    print(\"Open File Explorer to see your files.\")\nelif system == \"Darwin\":\n    print(\"Open Finder to see your files.\")\nelse:\n    print(\"Open your file browser to see your files.\")\nprint(\"Your course folder is called ics3u.\")\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nPredict on three computers first: Windows, Mac (Darwin), this web page. Which lines are skipped here? Does line 10 run everywhere? TEACHER PROMPT (if, first reading): “if asks a yes-or-no question. == means is equal to: two equals signs, because one already means store. If True, Python runs the indented lines and skips the rest of the if; if not, it checks the elif, then falls through to else. Exactly one branch runs. Module 2 is all about decisions; today, just read them.”",
     "crumbs": [
       "For the class",
       "Lesson 9 slides"
@@ -3865,7 +3865,7 @@
     "href": "modules/module-01-about-this-computer/lesson-09-talking-back-slides.html#a-first-look-at-loops",
     "title": "Talking Back, and a First Look Ahead",
     "section": "A first look at loops",
-    "text": "A first look at loops\nimport platform\n\nfacts = [platform.machine(), platform.system(), platform.node()]\nfor fact in facts:\n    print(\"-\", fact)\nprint(\"Done:\", len(facts), \"facts\")\n\nAsk: how many values in the list (square brackets)? How many times does line 5 run? What does fact hold each time (Variables panel)? TEACHER PROMPT (for, first reading): “for fact in facts means: take each value in the list, one at a time, call it fact, and run the indented lines. When the list runs out, carry on below. Loops are Module 3; lists are Module 5.”",
+    "text": "A first look at loops\nimport platform\n\nfacts = [platform.machine(), platform.system(), platform.node()]\nfor fact in facts:\n    print(\"-\", fact)\nprint(\"Done:\", len(facts), \"facts\")\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nAsk: how many values in the list (square brackets)? How many times does line 5 run? What does fact hold each time (Variables panel)? TEACHER PROMPT (for, first reading): “for fact in facts means: take each value in the list, one at a time, call it fact, and run the indented lines. When the list runs out, carry on below. Loops are Module 3; lists are Module 5.”",
     "crumbs": [
       "For the class",
       "Lesson 9 slides"
@@ -3876,7 +3876,7 @@
     "href": "modules/module-01-about-this-computer/lesson-09-talking-back-slides.html#spot-the-problem",
     "title": "Talking Back, and a First Look Ahead",
     "section": "Spot the problem",
-    "text": "Spot the problem\ncores = input(\"How many cores? \")\nprint(\"Threads:\", cores * 2)\n\nLogic error: no crash, wrong answer. cores is the string “4”, and * repeats a string: 44. Fix: int(cores) * 2.",
+    "text": "Spot the problem\ncores = input(\"How many cores? \")\nprint(\"Threads:\", cores * 2)\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nLogic error: no crash, wrong answer. cores is the string “4”, and * repeats a string: 44. Fix: int(cores) * 2.",
     "crumbs": [
       "For the class",
       "Lesson 9 slides"
@@ -3964,7 +3964,7 @@
     "href": "modules/module-01-about-this-computer/lesson-10-error-clinic-slides.html#when-the-error-is-in-pythons-code",
     "title": "Error Clinic",
     "section": "When the error is in Python’s code",
-    "text": "When the error is in Python’s code\nimport os\n\nyear = 2026\nfolder = os.path.join(\"ics3u\", \"backups\", year)\nprint(folder)\n  File \"/Users/sam/ics3u/module-01/lesson-10/l10_library_error.py\", line 4, in &lt;module&gt;\n  File \"&lt;frozen posixpath&gt;\", line 90, in join\n  File \"&lt;frozen genericpath&gt;\", line 152, in _check_arg_types\nTypeError: join() argument must be str, bytes, or os.PathLike object, not 'int'\n\nAsk: which files did you write? Which belong to Python? Which line was the real cause? “When a traceback goes into Python’s own files, the bug is almost never in Python. Work up from the bottom to the first file that’s yours.”",
+    "text": "When the error is in Python’s code\nimport os\n\nyear = 2026\nfolder = os.path.join(\"ics3u\", \"backups\", year)\nprint(folder)\n  File \"/Users/sam/ics3u/module-01/lesson-10/l10_library_error.py\", line 4, in &lt;module&gt;\n  File \"&lt;frozen posixpath&gt;\", line 90, in join\n  File \"&lt;frozen genericpath&gt;\", line 152, in _check_arg_types\nTypeError: join() argument must be str, bytes, or os.PathLike object, not 'int'\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nAsk: which files did you write? Which belong to Python? Which line was the real cause? “When a traceback goes into Python’s own files, the bug is almost never in Python. Work up from the bottom to the first file that’s yours.”",
     "crumbs": [
       "For the class",
       "Lesson 10 slides"
@@ -3986,7 +3986,7 @@
     "href": "modules/module-01-about-this-computer/lesson-10-error-clinic-slides.html#patient-1",
     "title": "Error Clinic",
     "section": "Patient 1",
-    "text": "Patient 1\nimport platform\n\ncpu = platform.machine()\nprint(\"CPU:\", Cpu)",
+    "text": "Patient 1\nimport platform\n\ncpu = platform.machine()\nprint(\"CPU:\", Cpu)\n\nPREDICT THE ERROR: “This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won’t step until every pencil is down.” Type the class’s most common answer into the box (any output first, then the error line, such as NameError: …), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.",
     "crumbs": [
       "For the class",
       "Lesson 10 slides"
@@ -3997,7 +3997,7 @@
     "href": "modules/module-01-about-this-computer/lesson-10-error-clinic-slides.html#patient-2",
     "title": "Error Clinic",
     "section": "Patient 2",
-    "text": "Patient 2\nimport platform\n\nsystem = platform.system()\nif system == \"Windows\"\n    print(\"This is a Windows computer.\")\nprint(\"Checked\")",
+    "text": "Patient 2\nimport platform\n\nsystem = platform.system()\nif system == \"Windows\"\n    print(\"This is a Windows computer.\")\nprint(\"Checked\")\n\nPREDICT THE ERROR: “This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won’t step until every pencil is down.” Type the class’s most common answer into the box (any output first, then the error line, such as NameError: …), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.",
     "crumbs": [
       "For the class",
       "Lesson 10 slides"
@@ -4008,7 +4008,7 @@
     "href": "modules/module-01-about-this-computer/lesson-10-error-clinic-slides.html#patient-3",
     "title": "Error Clinic",
     "section": "Patient 3",
-    "text": "Patient 3\nram_text = \"8 GB\"\nram = int(ram_text)\nprint(\"Doubled:\", ram * 2, \"GB\")",
+    "text": "Patient 3\nram_text = \"8 GB\"\nram = int(ram_text)\nprint(\"Doubled:\", ram * 2, \"GB\")\n\nPREDICT THE ERROR: “This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won’t step until every pencil is down.” Type the class’s most common answer into the box (any output first, then the error line, such as NameError: …), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.",
     "crumbs": [
       "For the class",
       "Lesson 10 slides"
@@ -4019,7 +4019,7 @@
     "href": "modules/module-01-about-this-computer/lesson-10-error-clinic-slides.html#patient-4",
     "title": "Error Clinic",
     "section": "Patient 4",
-    "text": "Patient 4\nstorage_gb = 512\nstorage_mb = storage_gb / 1000\nprint(\"Storage:\", storage_mb, \"MB\")\n\nNo error. How did you know it was broken? Only by predicting first: 512 GB is about 512,000 MB, not 0.512.",
+    "text": "Patient 4\nstorage_gb = 512\nstorage_mb = storage_gb / 1000\nprint(\"Storage:\", storage_mb, \"MB\")\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.\nNo error. How did you know it was broken? Only by predicting first: 512 GB is about 512,000 MB, not 0.512.",
     "crumbs": [
       "For the class",
       "Lesson 10 slides"
@@ -4030,7 +4030,7 @@
     "href": "modules/module-01-about-this-computer/lesson-10-error-clinic-slides.html#patient-5",
     "title": "Error Clinic",
     "section": "Patient 5",
-    "text": "Patient 5\nimport platform\n\nprint(\"Checking the system...\")\nprint(\"System:\", platform.sytem())",
+    "text": "Patient 5\nimport platform\n\nprint(\"Checking the system...\")\nprint(\"System:\", platform.sytem())\n\nPREDICT THE ERROR: “This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won’t step until every pencil is down.” Type the class’s most common answer into the box (any output first, then the error line, such as NameError: …), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.",
     "crumbs": [
       "For the class",
       "Lesson 10 slides"
@@ -4096,7 +4096,7 @@
     "href": "modules/module-01-about-this-computer/lesson-11-review-and-work-period-slides.html#round-1",
     "title": "Review and Work Period",
     "section": "Round 1",
-    "text": "Round 1\nprint(\"CPU\", \"check\", sep=\": \", end=\" \")\nprint(\"done\")\nprint(\"Path: C:\\\\temp\")",
+    "text": "Round 1\nprint(\"CPU\", \"check\", sep=\": \", end=\" \")\nprint(\"done\")\nprint(\"Path: C:\\\\temp\")\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.",
     "crumbs": [
       "For the class",
       "Lesson 11 slides"
@@ -4107,7 +4107,7 @@
     "href": "modules/module-01-about-this-computer/lesson-11-review-and-work-period-slides.html#round-2",
     "title": "Review and Work Period",
     "section": "Round 2",
-    "text": "Round 2\nmodel = \"LAB-PC-14\"\nram = 16\nprint(f\"[{model:&gt;12}]\")\nprint(f\"{ram / 4} GB per stick\")",
+    "text": "Round 2\nmodel = \"LAB-PC-14\"\nram = 16\nprint(f\"[{model:&gt;12}]\")\nprint(f\"{ram / 4} GB per stick\")\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.",
     "crumbs": [
       "For the class",
       "Lesson 11 slides"
@@ -4118,7 +4118,7 @@
     "href": "modules/module-01-about-this-computer/lesson-11-review-and-work-period-slides.html#round-3",
     "title": "Review and Work Period",
     "section": "Round 3",
-    "text": "Round 3\nram = \"8\"\nextra = 8\nprint(ram * 2)\nprint(extra * 2)\nprint(int(ram) + extra)",
+    "text": "Round 3\nram = \"8\"\nextra = 8\nprint(ram * 2)\nprint(extra * 2)\nprint(int(ram) + extra)\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.",
     "crumbs": [
       "For the class",
       "Lesson 11 slides"
@@ -4129,7 +4129,7 @@
     "href": "modules/module-01-about-this-computer/lesson-11-review-and-work-period-slides.html#round-4",
     "title": "Review and Work Period",
     "section": "Round 4",
-    "text": "Round 4\nsystem = \"Linux\"\nif system == \"Windows\":\n    print(\"Start menu\")\nelif system == \"Darwin\":\n    print(\"Dock\")\nelse:\n    print(\"Panel\")\nprint(type(system == \"Linux\"))",
+    "text": "Round 4\nsystem = \"Linux\"\nif system == \"Windows\":\n    print(\"Start menu\")\nelif system == \"Darwin\":\n    print(\"Dock\")\nelse:\n    print(\"Panel\")\nprint(type(system == \"Linux\"))\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.",
     "crumbs": [
       "For the class",
       "Lesson 11 slides"
@@ -4140,7 +4140,7 @@
     "href": "modules/module-01-about-this-computer/lesson-11-review-and-work-period-slides.html#round-5",
     "title": "Review and Work Period",
     "section": "Round 5",
-    "text": "Round 5\nspeeds = [2.4, 3.2]\nfor speed in speeds:\n    print(f\"{speed:.2f} GHz\")\nprint(\"Checked\", len(speeds), \"speeds\")",
+    "text": "Round 5\nspeeds = [2.4, 3.2]\nfor speed in speeds:\n    print(f\"{speed:.2f} GHz\")\nprint(\"Checked\", len(speeds), \"speeds\")\n\nPREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.",
     "crumbs": [
       "For the class",
       "Lesson 11 slides"
@@ -4151,7 +4151,7 @@
     "href": "modules/module-01-about-this-computer/lesson-11-review-and-work-period-slides.html#round-6",
     "title": "Review and Work Period",
     "section": "Round 6",
-    "text": "Round 6\ncores = 8\nprint(\"Cores:\", cores)\nprint(\"Threads:\", Cores * 2)\nprint(\"Done\")\n\nRun-time error after one line of output: Cores vs. cores. “Cores: 8” then NameError gets full marks.",
+    "text": "Round 6\ncores = 8\nprint(\"Cores:\", cores)\nprint(\"Threads:\", Cores * 2)\nprint(\"Done\")\n\nPREDICT THE ERROR: “This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won’t step until every pencil is down.” Type the class’s most common answer into the box (any output first, then the error line, such as NameError: …), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.\nRun-time error after one line of output: Cores vs. cores. “Cores: 8” then NameError gets full marks.",
     "crumbs": [
       "For the class",
       "Lesson 11 slides"

@@ -4,6 +4,8 @@ subtitle: "Module 1, Lesson 8"
 format:
   live-revealjs:
     theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
     slide-number: true
     history: false
     code-line-numbers: true
@@ -50,6 +52,8 @@ TEACHER PROMPT (RAM and CPU): "The Variables panel is a window into RAM: every r
 {{< stepper file="examples/l08_ram_cpu.py" >}}
 
 ::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
 Before stepping: students label each line RAM, CPU, or screen. After line 3: "Two values were copied from RAM into the CPU, multiplied, and the answer went back to RAM as total_ghz." After line 4: "The CPU fetches total_ghz again; the OS and video card put text on the screen."
 :::
 
@@ -58,6 +62,8 @@ Before stepping: students label each line RAM, CPU, or screen. After line 3: "Tw
 {{< stepper file="examples/l08_sizes.py" >}}
 
 ::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
 Run here, then on the classroom computer; record both. Ask: 8 or '8', which is bigger? How many bytes per extra character? Why different here (Lesson 1: a 32-bit virtual computer)? "Every value carries extra information about itself, like its type, so even small values take dozens of bytes. A gigabyte is a billion bytes: tens of millions of values like these."
 :::
 
@@ -66,6 +72,8 @@ Run here, then on the classroom computer; record both. Ask: 8 or '8', which is b
 {{< stepper file="examples/l08_ids.py" >}}
 
 ::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
 id() identifies a value while the program runs; in CPython it's the address in RAM. Ask: same id after line 2 means? New id for cores after line 4 means? Why does backup still hold 1000? "A variable is a name pointing at a value in RAM. backup = cores pointed a second name at the same value. Line 4 made a new value somewhere else and moved the name cores to it."
 :::
 

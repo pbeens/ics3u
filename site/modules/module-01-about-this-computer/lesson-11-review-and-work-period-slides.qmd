@@ -4,6 +4,8 @@ subtitle: "Module 1, Lesson 11"
 format:
   live-revealjs:
     theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
     slide-number: true
     history: false
     code-line-numbers: true
@@ -26,27 +28,49 @@ engine: markdown
 
 {{< stepper file="examples/l11_review_1.py" >}}
 
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+:::
+
 ## Round 2
 
 {{< stepper file="examples/l11_review_2.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+:::
 
 ## Round 3
 
 {{< stepper file="examples/l11_review_3.py" >}}
 
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+:::
+
 ## Round 4
 
 {{< stepper file="examples/l11_review_4.py" >}}
 
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+:::
+
 ## Round 5
 
 {{< stepper file="examples/l11_review_5.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+:::
 
 ## Round 6
 
 {{< stepper file="examples/l11_review_6.py" >}}
 
 ::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
 Run-time error after one line of output: Cores vs. cores. "Cores: 8" then NameError gets full marks.
 :::
 

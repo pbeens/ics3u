@@ -770,12 +770,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>One has a syntax error and one has a run-time error. Which is which?</li>
 </ol>
 <p><strong>Program A</strong></p>
-<div class="stepper"><pre class="stepper-source" hidden="">print("Line 1 runs")
+<div class="stepper" data-file="l07_runtime_error.py"><pre class="stepper-source" hidden="">print("Line 1 runs")
 print("Line 2 runs")
 print("Line 3 runs", 10 / 0)
 print("Line 4 runs")</pre></div>
 <p><strong>Program B</strong></p>
-<div class="stepper"><pre class="stepper-source" hidden="">print("Line 1 runs")
+<div class="stepper" data-file="l07_syntax_error.py"><pre class="stepper-source" hidden="">print("Line 1 runs")
 print("Line 2 runs")
 print("Line 3 runs"</pre></div>
 <div class="callout callout-style-default callout-tip callout-titled" title="Teacher prompt">
@@ -827,7 +827,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiaW1wb3J0IGRpc1xuXG5zb3Vy
 </section>
 <section id="who-built-your-python-5-min" class="level3">
 <h3 class="anchored" data-anchor-id="who-built-your-python-5-min">Who built your Python? (5 min)</h3>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l07_who_built_python.py"><pre class="stepper-source" hidden="">import platform
 
 print("Operating system:", platform.system())
 print("Language:", platform.python_implementation(), platform.python_version())

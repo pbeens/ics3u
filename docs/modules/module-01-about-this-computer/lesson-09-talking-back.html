@@ -762,7 +762,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Then show it in the step-through box. It can’t wait for a keyboard, so it types a preset answer (shown under the code).</p>
-<div class="stepper" data-input="Sam"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l09_greeter.py" data-input="Sam"><pre class="stepper-source" hidden="">import platform
 
 name = input("What's your name? ")
 print(f"Hi, {name}! This computer runs {platform.system()}.")
@@ -775,7 +775,7 @@ print(f"Its processor is {platform.machine()}.")</pre></div>
 <li>What will lines 3 and 4 print?</li>
 <li>After line 1, what does the Variables panel show for <code>ram</code>? Quotation marks or not?</li>
 </ol>
-<div class="stepper" data-input="8|8"><pre class="stepper-source" hidden="">ram = input("How many GB of RAM now? ")
+<div class="stepper" data-file="l09_ram_upgrade.py" data-input="8|8"><pre class="stepper-source" hidden="">ram = input("How many GB of RAM now? ")
 extra = input("How many GB are you adding? ")
 print("Total:", ram + extra, "GB")
 print("Total:", int(ram) + int(extra), "GB")</pre></div>
@@ -797,7 +797,7 @@ print("Total:", int(ram) + int(extra), "GB")</pre></div>
 <h2 class="anchored" data-anchor-id="investigate-20-min">Investigate (20 min)</h2>
 <section id="a-first-look-at-decisions-8-min" class="level3">
 <h3 class="anchored" data-anchor-id="a-first-look-at-decisions-8-min">A first look at decisions (8 min)</h3>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l09_if_system.py"><pre class="stepper-source" hidden="">import platform
 
 system = platform.system()
 if system == "Windows":
@@ -834,7 +834,7 @@ print("Your course folder is called ics3u.")</pre></div>
 </section>
 <section id="a-first-look-at-loops-7-min" class="level3">
 <h3 class="anchored" data-anchor-id="a-first-look-at-loops-7-min">A first look at loops (7 min)</h3>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l09_for_facts.py"><pre class="stepper-source" hidden="">import platform
 
 facts = [platform.machine(), platform.system(), platform.node()]
 for fact in facts:
@@ -862,7 +862,7 @@ print("Done:", len(facts), "facts")</pre></div>
 <section id="spot-the-problem-5-min" class="level3">
 <h3 class="anchored" data-anchor-id="spot-the-problem-5-min">Spot the problem (5 min)</h3>
 <p>The box types <code>4</code>. Predict the output, then step.</p>
-<div class="stepper" data-input="4"><pre class="stepper-source" hidden="">cores = input("How many cores? ")
+<div class="stepper" data-file="l09_mistake_input.py" data-input="4"><pre class="stepper-source" hidden="">cores = input("How many cores? ")
 print("Threads:", cores * 2)</pre></div>
 <ol type="1">
 <li>Is this a syntax error, a run-time error, or a logic error?</li>

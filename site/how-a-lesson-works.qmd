@@ -65,7 +65,47 @@ The step-through boxes are cramped on a phone. In class, students should use a c
 
 - **Tracing notebook:** every student keeps a paper notebook for predictions, trace tables, and short answers, in class and on Practice pages. Tracing by hand is the point, and there's nothing to save or lose. (It's called a *tracing* notebook so it isn't confused with Jupyter notebooks.)
 - **Anything handed in:** written answers go in comments in the `.py` file, at the top. Assignments come with a starter file that has a space for every answer.
-- The prediction box in the step-through boxes isn't saved. It keeps the prediction next to the real output while students compare.
+- **Step-through boxes:** students type a prediction, lock it in, and compare it with the real output. Nothing is saved, but students can copy the result to hand it in. See below.
+
+### The Prediction Box: Lock, Compare, Copy {#prediction-box}
+
+Every step-through box works the same way, on slides, lesson plans, and practice pages:
+
+1. **Lock in.** **Step** and **Run all** stay greyed out until the student types a prediction and presses **Lock in prediction**. Until the program starts, **✎ Change** opens the prediction for editing again. Once the student presses **Step** or **Run all**, it stays locked for that try, so it can't be rewritten to match output they've already seen. **Start over** begins a new try with the prediction open again, and the copied record lists every earlier try with its score. Reloading the page clears everything.
+2. **Compare.** When the program finishes, the box lines up the prediction with the real output, one line at a time: ✓ for each matching line, ✗ with the predicted line (red) above what the program actually printed (green), plus a score such as "3 of 4 lines match". Spaces count, because exact output is the point. If the program stops with an error, the error message counts as the last line of output. On slides the comparison opens over the code; **Back to the code** closes it, and **Compare** opens it again.
+3. **Copy.** The **Copy my prediction and the result** button puts a short record on the clipboard, ready to paste:
+
+   ```text
+   ICS3U · Module 1, Lesson 4
+   Slide 3 of 14: Perfect on my computer…
+   Program: l04_too_long.py
+   Link: https://peter.beens.ca/ics3u/modules/...
+
+   MY PREDICTION
+   | CPU: arm64 |
+   ...
+
+   ACTUAL OUTPUT
+   | CPU:    arm64              |
+   ...
+
+   RESULT: 3 of 4 lines match
+   ```
+
+   After a second try, the record is labelled TRY 2 and ends with each earlier try (EARLIER TRY 1, with its score and prediction), so you see how a student's thinking changed.
+
+   On a lesson plan or practice page, the slide line becomes the page title and section heading.
+
+**Using the copied result** (your choice; nothing on the site collects it):
+
+- **Padlet** or a similar wall: one post per student per program, so the class can see the common wrong predictions. The 0-of-4 posts are often the best discussion starters.
+- **A Google Doc:** each student keeps a "prediction log" doc and pastes each result into it, or the class pastes into one shared doc under a heading for each program.
+- **Your learning management system:** a discussion reply or a short assignment submission.
+- **An exit ticket:** have students paste the result of one chosen box.
+
+**On the projector:** you'll need to lock in a prediction before stepping too. Ask the class first ("Write your prediction in your tracing notebook. Hands up when you're done."), then type the class's most common answer and lock it in. The comparison then shows where the class's thinking went wrong.
+
+**What it can't do:** a student can type anything to unlock the box. The comparison makes a careless guess obvious to them, and the copied record shows it to you, so how much the box counts is up to you.
 
 ### Handing In Work {#handing-in-work}
 

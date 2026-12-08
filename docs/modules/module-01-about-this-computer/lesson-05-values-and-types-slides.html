@@ -107,6 +107,7 @@
   </style>
   <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-4acba538537102877edb8514a3e71d97.css">
   <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../slides.css">
   <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -302,7 +303,7 @@
 </section>
 <section id="predict-then-step" class="slide level2">
 <h2>Predict, then step</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">ram = "8"
+<div class="stepper" data-file="l05_types.py"><pre class="stepper-source" hidden="">ram = "8"
 extra = "8"
 print(ram + extra)
 ram = 8
@@ -312,6 +313,7 @@ price = 89.99
 is_laptop = True
 print(type(ram), type(price), type(is_laptop), type("8"))</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>About 10 minutes. Ask: what do lines 3 and 6 print, and why different? After line 4, how does the Variables panel show the difference? What will line 9 print (Python writes a type as &lt;class ‘int’&gt;)? After line 4: “Same name, new value, and a new type: ‘8’ became 8.” After line 9: “bool is short for Boolean, after George Boole. Every yes-or-no question a program asks ends up True or False.”</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -327,7 +329,7 @@ print(type(ram), type(price), type(is_laptop), type("8"))</pre></div>
 </section>
 <section id="calculating-with-specs-and-prices" class="slide level2">
 <h2>Calculating with specs and prices</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">ram_per_stick = 8
+<div class="stepper" data-file="l05_arithmetic.py"><pre class="stepper-source" hidden="">ram_per_stick = 8
 sticks = 2
 total_ram = ram_per_stick * sticks
 print("Total RAM:", total_ram, "GB")
@@ -336,6 +338,7 @@ drive_price = 89.99
 print("Three drives:", drive_price * 3)
 print(f"Three drives: ${drive_price * 3:.2f}")</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>Ask: why does line 5 print 8.0? What went wrong on line 7; is Python bad at arithmetic? What does :.2f do? TEACHER PROMPT (decimals and :.2f): “Division with / always gives a float. Computers store decimals in binary, and most decimals can’t be stored exactly, so you get tiny errors. That’s normal in every language. :.2f means show this as a float rounded to 2 decimal places. Use it for every amount of money.”</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -351,7 +354,7 @@ print(f"Three drives: ${drive_price * 3:.2f}")</pre></div>
 </section>
 <section id="same-fact-different-types" class="slide level2">
 <h2>Same fact, different types</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l05_version_numbers.py"><pre class="stepper-source" hidden="">import platform
 import sys
 
 text_version = platform.python_version()
@@ -361,6 +364,7 @@ print(minor, type(minor))
 print("Next version: 3." + str(minor + 1))
 print("New enough for this course:", minor &gt;= 8)</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>Ask: what type is each version? Why does line 8 need str()? Line 9 prints True or False: which type, and what question is it asking? “sys is another module that comes with Python; it knows about Python itself. You’ll see &gt;= properly in Module 2. Today, notice that the answer to a comparison is a Boolean.”</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -376,10 +380,11 @@ print("New enough for this course:", minor &gt;= 8)</pre></div>
 </section>
 <section id="spot-the-problem-a" class="slide level2">
 <h2>Spot the problem: A</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">ram_gb = 8
+<div class="stepper" data-file="l05_mistake_concat.py"><pre class="stepper-source" hidden="">ram_gb = 8
 print("Checking memory")
 print("RAM: " + ram_gb + " GB")</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>Run-time error: “Checking memory” printed first. TypeError: can’t join a string and an integer with +. Fix with str(ram_gb) or an f-string. “A TypeError means the right operation on the wrong type.”</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -395,10 +400,11 @@ print("RAM: " + ram_gb + " GB")</pre></div>
 </section>
 <section id="spot-the-problem-b" class="slide level2">
 <h2>Spot the problem: B</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">price = "49.99"
+<div class="stepper" data-file="l05_mistake_repeat.py"><pre class="stepper-source" hidden="">price = "49.99"
 quantity = 2
 print("Total:", price * quantity)</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>No crash, wrong answer: * repeats a string. Fix with float(price). “When numbers come from somewhere as text, convert them before you calculate.”</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -502,6 +508,7 @@ W10=
 </section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="../../images/logo.svg" class="slide-logo"></p>
 <div class="footer footer-default">
 <p><a href="lesson-05-values-and-types.html">← Lesson 5 plan</a> · <a href="index.html">Module 1</a></p>
 </div>

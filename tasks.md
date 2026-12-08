@@ -22,7 +22,11 @@ Home page candidates, in suggested order:
 - [x] Course folder page visuals (2026-12-08; awaiting author review): Windows/macOS/Linux tabs; the folder tree as a file-explorer window; naming rules as rule-then-example rows with folder/Python-file icons and ✓/✗ pairs; a "two places" backup diagram. New icons added to the README icon set.
 - [x] OS tabs adopted site-wide (decision 2026-12-08): shared `group="os"` remembers the reader's choice across pages. Applied to the course folder page, Lesson 3 (system tools), and Lesson 6 (terminal steps; Windows `cd` fixed for PowerShell). Apply to every new page with OS-specific steps (Modules 2–7: `os.cpu_count()`, `shutil`, network commands, file paths).
 
-After the home page: apply what works to module overviews, lesson plans (At a Glance), and slide decks (a shared slide theme).
+- [x] Prediction box: lock, compare, copy (2026-12-08; awaiting author review). Change before running; Start over = new try, earlier tries kept in the copied record. Error slides (Lesson 10 Patients 1–3 and 5, Lesson 11 Round 6) use a PREDICT THE ERROR notes line. Step-through boxes need a locked-in prediction before Step; line-by-line comparison at the end (panel over the box on slides); copy button with module, lesson, slide/page, program, and link. Teacher write-up on How a Lesson Works (#prediction-box). Lesson 1 first-use teacher prompt (slides and plan) now introduces Lock in, the comparison, and the copy button; every other step-through slide (45) has a PREDICT FIRST speaker-notes line, new notes blocks added where missing (Lesson 10 Patients 1–3 and 5, Lesson 11 Rounds 1–5).
+- [ ] Later: three slide step-through boxes already run past the footer once Output and Variables fill (Lesson 4 "Padding inside a box", Lesson 5 slides 1–2). Not caused by the prediction box; trim code or split the slide.
+- [x] Shared slide theme (2026-12-08): `site/slides.css` and the logo on all 11 Module 1 decks; step-through boxes in teal. Optional tweaks offered: grey table-header rule, no inline-code tint.
+
+After the home page: apply what works to module overviews and lesson plans (At a Glance).
 
 ### Module 1, Lesson 3: Getting Output Right (built 2026-11-21; awaiting author review)
 

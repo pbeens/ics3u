@@ -819,7 +819,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="predict-then-step-10-min" class="level2">
 <h2 class="anchored" data-anchor-id="predict-then-step-10-min">Predict, Then Step (10 min)</h2>
 <p>Before stepping, students copy the four lines into tracing notebooks and label each with the components it uses: <strong>RAM</strong>, <strong>CPU</strong>, or <strong>screen</strong> (more than one is fine).</p>
-<div class="stepper"><pre class="stepper-source" hidden="">cores = 8
+<div class="stepper" data-file="l08_ram_cpu.py"><pre class="stepper-source" hidden="">cores = 8
 speed_ghz = 3.2
 total_ghz = cores * speed_ghz
 print("Total:", total_ghz, "GHz")</pre></div>
@@ -841,7 +841,7 @@ print("Total:", total_ghz, "GHz")</pre></div>
 <h2 class="anchored" data-anchor-id="investigate-20-min">Investigate (20 min)</h2>
 <section id="how-big-is-a-value-8-min" class="level3">
 <h3 class="anchored" data-anchor-id="how-big-is-a-value-8-min">How big is a value? (8 min)</h3>
-<div class="stepper"><pre class="stepper-source" hidden="">import sys
+<div class="stepper" data-file="l08_sizes.py"><pre class="stepper-source" hidden="">import sys
 
 print("8:", sys.getsizeof(8), "bytes")
 print("8 with 21 zeros:", sys.getsizeof(8 * 10**21), "bytes")
@@ -870,7 +870,7 @@ print("'LAB-PC-14':", sys.getsizeof("LAB-PC-14"), "bytes")</pre></div>
 </section>
 <section id="where-is-it-7-min" class="level3">
 <h3 class="anchored" data-anchor-id="where-is-it-7-min">Where is it? (7 min)</h3>
-<div class="stepper"><pre class="stepper-source" hidden="">cores = 1000
+<div class="stepper" data-file="l08_ids.py"><pre class="stepper-source" hidden="">cores = 1000
 backup = cores
 print(id(cores), id(backup))
 cores = 2000

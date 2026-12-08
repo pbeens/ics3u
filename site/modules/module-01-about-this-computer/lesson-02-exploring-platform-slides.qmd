@@ -4,6 +4,8 @@ subtitle: "Module 1, Lesson 2"
 format:
   live-revealjs:
     theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
     slide-number: true
     history: false
     code-line-numbers: true
@@ -38,6 +40,8 @@ Open with the problem: "Lesson 1 asked platform three questions. What else does 
 {{< stepper file="examples/l02_report_variables.py" >}}
 
 ::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
 TEACHER PROMPT (first use of the Variables panel): "Same colours as last lesson. New panel: Variables. A variable is a name that holds a value — watch a row appear when line 3 runs." After line 3: "Nothing printed, but the answer was stored under the name cpu. The quotation marks around 'wasm32' mean the value is text — a string. They won't be printed." This is Lesson 1's report with each answer stored in a variable first. Ask: Which lines ask a question? Which lines print? What will the first line of output be? After predicting, step through and watch the Variables panel: lines 3–5 print nothing, but the variables appear.
 :::
 
@@ -56,6 +60,8 @@ Quotation marks in the Variables panel (e.g. 'wasm32') show the value is text (a
 {{< stepper file="examples/l02_change_variable.py" >}}
 
 ::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
 About 5 minutes. Read first: what will each output line be? Step through and watch the system row in Variables. TEACHER PROMPT (first time a variable changes): "Line 5 uses the same name again. Watch the Variables panel." After line 5: "The old value is gone. A variable holds one value at a time; a new value replaces the old one. Line 4 already printed the old value, and Python never goes back."
 :::
 
@@ -64,6 +70,8 @@ About 5 minutes. Read first: what will each output line be? Step through and wat
 {{< stepper file="examples/l02_mistake_parentheses.py" >}}
 
 ::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
 No parentheses, so Python prints the tool itself, not its answer.
 :::
 
@@ -72,6 +80,8 @@ No parentheses, so Python prints the tool itself, not its answer.
 {{< stepper file="examples/l02_mistake_attribute.py" >}}
 
 ::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
 TEACHER PROMPT (first error): "A red line means Python stopped there because of an error; the lines below never ran. Read the message in order: line number, kind of error, description. Errors are Python telling us exactly where to look." AttributeError on line 3: the module has no tool called cpu. Then run it in Thonny, IDLE, or VS Code and read the full traceback.
 :::
 

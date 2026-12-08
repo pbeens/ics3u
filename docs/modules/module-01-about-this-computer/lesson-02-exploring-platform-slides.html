@@ -107,6 +107,7 @@
   </style>
   <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-4acba538537102877edb8514a3e71d97.css">
   <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../slides.css">
   <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -256,7 +257,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiaW1wb3J0IHBsYXRmb3JtXG5c
 </section>
 <section id="predict-then-step" class="slide level2">
 <h2>Predict, then step</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l02_report_variables.py"><pre class="stepper-source" hidden="">import platform
 
 cpu = platform.machine()
 system = platform.system()
@@ -266,6 +267,7 @@ print("Computer report for", name)
 print("CPU type:", cpu)
 print("Operating system:", system)</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>TEACHER PROMPT (first use of the Variables panel): “Same colours as last lesson. New panel: Variables. A variable is a name that holds a value — watch a row appear when line 3 runs.” After line 3: “Nothing printed, but the answer was stored under the name cpu. The quotation marks around ‘wasm32’ mean the value is text — a string. They won’t be printed.” This is Lesson 1’s report with each answer stored in a variable first. Ask: Which lines ask a question? Which lines print? What will the first line of output be? After predicting, step through and watch the Variables panel: lines 3–5 print nothing, but the variables appear.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -302,13 +304,14 @@ print("Operating system:", system)</pre></div>
 </section>
 <section id="a-variable-can-change" class="slide level2">
 <h2>A variable can change</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l02_change_variable.py"><pre class="stepper-source" hidden="">import platform
 
 system = platform.system()
 print("Before:", system)
 system = "my computer"
 print("After:", system)</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>About 5 minutes. Read first: what will each output line be? Step through and watch the system row in Variables. TEACHER PROMPT (first time a variable changes): “Line 5 uses the same name again. Watch the Variables panel.” After line 5: “The old value is gone. A variable holds one value at a time; a new value replaces the old one. Line 4 already printed the old value, and Python never goes back.”</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -324,10 +327,11 @@ print("After:", system)</pre></div>
 </section>
 <section id="spot-the-problem-a" class="slide level2">
 <h2>Spot the problem: A</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l02_mistake_parentheses.py"><pre class="stepper-source" hidden="">import platform
 
 print(platform.machine)</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>No parentheses, so Python prints the tool itself, not its answer.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -343,10 +347,11 @@ print(platform.machine)</pre></div>
 </section>
 <section id="spot-the-problem-b" class="slide level2">
 <h2>Spot the problem: B</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l02_mistake_attribute.py"><pre class="stepper-source" hidden="">import platform
 
 print(platform.cpu())</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>TEACHER PROMPT (first error): “A red line means Python stopped there because of an error; the lines below never ran. Read the message in order: line number, kind of error, description. Errors are Python telling us exactly where to look.” AttributeError on line 3: the module has no tool called cpu. Then run it in Thonny, IDLE, or VS Code and read the full traceback.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -442,6 +447,7 @@ W10=
 </section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="../../images/logo.svg" class="slide-logo"></p>
 <div class="footer footer-default">
 <p><a href="lesson-02-exploring-platform.html">← Lesson 2 plan</a> · <a href="index.html">Module 1</a></p>
 </div>

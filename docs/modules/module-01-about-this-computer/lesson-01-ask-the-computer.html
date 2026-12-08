@@ -808,16 +808,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="callout-body-container callout-body">
 <p>Before anyone presses Step, explain the colours:</p>
 <ul>
+<li>“First, type your prediction in the box and press <strong>Lock in prediction</strong>. <strong>Step</strong> stays grey until you do. You can press <strong>Change</strong> to edit it until you press Step. After that it stays locked, but <strong>Start over</strong> gives you another try, and your first try is kept.”</li>
 <li>“This box runs the program <strong>one line at a time</strong>. Nothing has run yet.”</li>
 <li>“The <strong>red arrow on a yellow line</strong> marks the <em>next</em> line Python will run. It hasn’t run yet.”</li>
 <li>“When I press <strong>Step</strong>, that line runs and turns <strong>green</strong>. Green means <em>just ran</em>. The arrow moves to the next line.”</li>
-<li>“Anything the program prints appears in the <strong>Output</strong> box the moment its line turns green. Your prediction stays above it, so you can compare.”</li>
+<li>“Anything the program prints appears in the <strong>Output</strong> box the moment its line turns green.”</li>
+<li>“When the program finishes, the box lines up your prediction with the real output: a ✓ for every line you got right, a ✗ for every line you didn’t, with your line in red and the real one in green.”</li>
 <li>“<strong>Back</strong> replays a step. <strong>Run all</strong> jumps to the end. <strong>Start over</strong> resets everything.”</li>
 </ul>
-<p>Then: “Write your prediction first. No pressing Step until you’ve committed.”</p>
+<p>On the projector, students write their predictions in their tracing notebooks; type the class’s most common answer and lock it in before stepping. The <strong>Copy my prediction and the result</strong> button lets students hand in a prediction when you ask for one; see <a href="../../how-a-lesson-works.html#prediction-box">The Prediction Box</a>.</p>
 </div>
 </div>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l01_computer_report.py"><pre class="stepper-source" hidden="">import platform
 
 print("CPU type:", platform.machine())
 print("Operating system:", platform.system())

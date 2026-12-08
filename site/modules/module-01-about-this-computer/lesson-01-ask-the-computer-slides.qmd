@@ -4,6 +4,8 @@ subtitle: "Module 1, Lesson 1"
 format:
   live-revealjs:
     theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
     slide-number: true
     history: false
     code-line-numbers: true
@@ -58,7 +60,7 @@ Windows reports Intel and AMD processors as AMD64 because AMD designed the 64-bi
 :::
 
 ::: {.notes}
-TEACHER PROMPT (first use of the step-through box): "Nothing has run yet. The red arrow on a yellow line is the NEXT line Python will run. When I press Step, that line runs and turns GREEN — green means just ran. Anything printed appears in Output the moment its line turns green. Back replays a step; Run all jumps to the end; Start over resets." Then: "Write your prediction first — no pressing Step until you've committed." Ask first: How many lines will it print? Which words appear exactly as written? Which parts depend on the computer? Have students commit to a prediction (type it in the box or write it down), then press Step one line at a time. Afterwards, click once to show the asterisk note explaining the odd answers (wasm32, Emscripten): the box runs Python inside the browser with Pyodide, so it describes a virtual computer in the tab. Then run the same program on the classroom computer and compare.
+TEACHER PROMPT (first use of the step-through box): "Nothing has run yet. The red arrow on a yellow line is the NEXT line Python will run. When I press Step, that line runs and turns GREEN — green means just ran. Anything printed appears in Output the moment its line turns green. Back replays a step; Run all jumps to the end; Start over resets." NEW BUTTON: "Step is greyed out on purpose. First you type your prediction and press Lock in prediction. You can press Change to edit it until you press Step. After that it stays locked, but Start over gives you another try, and your first try is kept. When the program finishes, the box lines up your prediction with the real output: a check for every line you got right, a cross for every line you didn't." On the projector: "Write your prediction in your tracing notebook. I'll type the class's most common answer and lock it in." Mention that the copy button lets them hand in a prediction when you ask for one. Ask first: How many lines will it print? Which words appear exactly as written? Which parts depend on the computer? Have students commit to a prediction (in their tracing notebooks; on their own computers, typed and locked in), then press Step one line at a time. At the end, open the comparison and talk through each ✗ line. Afterwards, click once to show the asterisk note explaining the odd answers (wasm32, Emscripten): the box runs Python inside the browser with Pyodide, so it describes a virtual computer in the tab. Then run the same program on the classroom computer and compare.
 :::
 
 ## Compare: where did it run?

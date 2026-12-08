@@ -8,7 +8,7 @@
   --stepper-ran: #d7f5dd;
   --stepper-next: #fff1c2;
   --stepper-error: #ffd8d8;
-  --stepper-accent: #0d6efd;
+  --stepper-accent: #0f766e; /* site teal */
   border: 1px solid var(--stepper-border);
   border-radius: 6px;
   background: var(--stepper-bg);
@@ -80,11 +80,42 @@
 .stepper-status { font-size: 0.8em; color: var(--stepper-muted); margin-top: 0.4rem; }
 .stepper-status-error { color: #b42318; font-weight: 600; }
 
+/* Lock in, then compare */
+.stepper-pred-head { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; margin-bottom: 0.15rem; }
+.stepper-btn-lock { font-size: 0.75em; padding: 0.1rem 0.5rem; white-space: nowrap; }
+.stepper-btn-lock:not(:disabled) { border-color: var(--stepper-accent); color: var(--stepper-accent); font-weight: 600; }
+.stepper-btn-lock.stepper-btn-change { border-color: var(--stepper-border); color: var(--stepper-text); font-weight: 400; }
+.stepper-locked .stepper-btn-lock:disabled { opacity: 1; color: var(--stepper-muted); border-style: dashed; }
+.stepper-locked .stepper-prediction { background: var(--stepper-panel); color: var(--stepper-muted); }
+.stepper-compare { margin-top: 0.5rem; border-top: 1px solid var(--stepper-border); padding-top: 0.5rem; }
+.stepper-compare-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.stepper-compare-score { font-size: 0.85em; font-weight: 600; color: var(--stepper-accent); }
+.stepper-compare-key { font-size: 0.75em; color: var(--stepper-muted); margin-bottom: 0.2rem; }
+.stepper-compare-list { font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 0.85em; border: 1px solid var(--stepper-border); border-radius: 4px; overflow: hidden; }
+.stepper-compare-row { display: flex; gap: 0.5rem; padding: 0.1rem 0.5rem; white-space: pre-wrap; }
+.stepper-compare-row + .stepper-compare-row { border-top: 1px solid var(--stepper-border); }
+.stepper-compare-row.match { background: var(--stepper-ran); }
+.stepper-compare-mark { flex: none; width: 1em; font-weight: bold; }
+.stepper-compare-row.match .stepper-compare-mark { color: #1a7f37; }
+.stepper-compare-row.miss .stepper-compare-mark { color: #b42318; }
+.stepper-compare-text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; display: flex; flex-direction: column; }
+.stepper-compare-you { background: var(--stepper-error); text-decoration: line-through; text-decoration-color: rgba(180,35,24,.5); padding: 0 0.2rem; }
+.stepper-compare-real { background: var(--stepper-ran); padding: 0 0.2rem; }
+.stepper-btn-copy { margin-top: 0.5rem; margin-right: 0.4rem; }
+.stepper { position: relative; }
+.stepper-compare-overlay {
+  position: absolute; inset: 0; z-index: 5; margin: 0; border-top: 0;
+  padding: 0.75rem; background: var(--stepper-bg); border-radius: 6px; overflow-y: auto;
+}
+.stepper .stepper-compare[hidden] { display: none; }
+
 /* Slides: smaller base size so the widget fits. */
 .reveal .stepper { font-size: 0.6em; }
 .reveal .stepper pre.stepper-output { box-shadow: none; }
 
 /* Dark mode on pages (Quarto adds quarto-dark to body). */
+body.quarto-dark .stepper-compare-row.match .stepper-compare-mark { color: #7ee2a8; }
+body.quarto-dark .stepper-compare-row.miss .stepper-compare-mark { color: #ff9b9b; }
 body.quarto-dark .stepper {
   --stepper-border: #495057;
   --stepper-bg: #222;

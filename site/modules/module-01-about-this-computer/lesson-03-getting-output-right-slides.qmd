@@ -4,6 +4,8 @@ subtitle: "Module 1, Lesson 3"
 format:
   live-revealjs:
     theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
     slide-number: true
     history: false
     code-line-numbers: true
@@ -63,6 +65,8 @@ TEACHER PROMPT (first use of keyword arguments): "When we give print() several t
 {{< stepper file="examples/l03_print_arguments.py" >}}
 
 ::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
 About 10 minutes. Students write the exact output first, showing spaces as dots on the sep and end lines. Ask: Which line prints nothing but still changes the output? Why do lines 6 and 7 end up on one line? After line 6: "end replaced the new line with '... ', so the next print carries on from there." After line 8: "An empty print() prints only its end, a new line. That's how we make a blank line."
 :::
 
@@ -71,6 +75,8 @@ About 10 minutes. Students write the exact output first, showing spaces as dots 
 {{< stepper file="examples/l03_escapes.py" >}}
 
 ::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
 TEACHER PROMPT (first use of escape characters): "\n means new line. \t means tab: jump to the next tab stop. The backslash tells Python the next letter is special; it won't be printed." Ask: lines 1 and 2 line up, line 3 doesn't. Why? Tab stops are every 8 characters, and "Computer name:" is 14 characters long. How many lines does line 4 make?
 :::
 
@@ -79,6 +85,8 @@ TEACHER PROMPT (first use of escape characters): "\n means new line. \t means ta
 {{< stepper file="examples/l03_quotes_plus.py" >}}
 
 ::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
 Ask: Why doesn't the apostrophe in line 4 end the string? How does line 5 print double quotes, and why the spaces inside them? What's different about lines 6 and 7? Challenge: rewrite line 5 with sep="" so there are no spaces inside the quotes. TEACHER PROMPT: "A comma gives print() separate things, and print() adds the spaces. A plus sign joins two strings into one thing first, with nothing added. If you want a space, you type it." Keep + with numbers for Lesson 5.
 :::
 
@@ -87,6 +95,8 @@ Ask: Why doesn't the apostrophe in line 4 end the string? How does line 5 print 
 {{< stepper file="examples/l03_mistake_quote.py" >}}
 
 ::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
 TEACHER PROMPT (first syntax error): "Nothing ran, not even line 1. A syntax error means Python couldn't understand the program at all, so it refused to start. The message points to the line where it got confused." Fix it two ways: double quotes around the string, or \'.
 :::
 
@@ -95,6 +105,8 @@ TEACHER PROMPT (first syntax error): "Nothing ran, not even line 1. A syntax err
 {{< stepper file="examples/l03_mistake_path.py" >}}
 
 ::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
 "This one ran to the end, and it's still wrong. That's a logic error: no message, just the wrong output. You only catch it by predicting what should happen." \t and \n changed the folder name. Fix with \\ (or forward slashes). This matters again in Lesson 6, with paths.
 :::
 

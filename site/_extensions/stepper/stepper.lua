@@ -55,8 +55,11 @@ return {
       input_attr = ' data-input="' .. html_escape(input):gsub('"', "&quot;") .. '"'
     end
 
+    local name = file:match("([^/]+)$") or file
+    local file_attr = ' data-file="' .. html_escape(name):gsub('"', "&quot;") .. '"'
+
     return pandoc.RawBlock("html",
-      '<div class="stepper"' .. input_attr .. '><pre class="stepper-source" hidden>'
+      '<div class="stepper"' .. file_attr .. input_attr .. '><pre class="stepper-source" hidden>'
       .. html_escape(code) .. '</pre></div>')
   end
 }

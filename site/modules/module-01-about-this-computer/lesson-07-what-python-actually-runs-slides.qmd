@@ -4,6 +4,8 @@ subtitle: "Module 1, Lesson 7"
 format:
   live-revealjs:
     theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
     slide-number: true
     history: false
     code-line-numbers: true
@@ -48,6 +50,8 @@ TEACHER PROMPT (first use): "Source code is what we write, for people. Machine c
 {{< stepper file="examples/l07_runtime_error.py" >}}
 
 ::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
 Students predict both programs before stepping either. How many lines will each print? Which has a syntax error, which a run-time error?
 :::
 
@@ -56,6 +60,8 @@ Students predict both programs before stepping either. How many lines will each 
 {{< stepper file="examples/l07_syntax_error.py" >}}
 
 ::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
 "Program B's mistake is on the last line, and nothing ran, not even line 1. So Python reads the whole file before running any of it: that's the compiling step, and the syntax error is found then. Program A compiled fine; dividing by zero only fails when line 3 runs. Two kinds of error, two steps."
 :::
 
@@ -77,6 +83,8 @@ Ask: which instructions came from line 2 (left-hand numbers)? Find the multiplic
 {{< stepper file="examples/l07_who_built_python.py" >}}
 
 ::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
 Run it here, then on the classroom computer. Windows: usually MSC (Microsoft's compiler). macOS: Clang. Linux: GCC. The web page: Emscripten's Clang, compiling to WebAssembly. If a compiler made the interpreter, what was it written in? CPython is written in C.
 :::
 

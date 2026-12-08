@@ -107,6 +107,7 @@
   </style>
   <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-4acba538537102877edb8514a3e71d97.css">
   <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../slides.css">
   <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -244,7 +245,7 @@
 </section>
 <section id="perfect-on-my-computer" class="slide level2">
 <h2>Perfect on my computer…</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">name = "student-laptop-in-room-214"
+<div class="stepper" data-file="l04_too_long.py"><pre class="stepper-source" hidden="">name = "student-laptop-in-room-214"
 cpu = "arm64"
 
 print("+----------------------------+")
@@ -252,6 +253,7 @@ print(f"| Name:   {name:&lt;18} |")
 print(f"| CPU:    {cpu:&lt;18} |")
 print("+----------------------------+")</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>Open with the problem: “Here’s a banner with the name inside the box. It looks perfect on my computer. Watch what happens with a longer name.” Press Run all. “Today we fix this properly.”</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -317,7 +319,7 @@ print("+----------------------------+")</pre></div>
 </section>
 <section id="predict-then-step" class="slide level2">
 <h2>Predict, then step</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l04_fstring_report.py"><pre class="stepper-source" hidden="">import platform
 
 name = platform.node()
 cpu = platform.machine()
@@ -326,6 +328,7 @@ print(f"CPU: {cpu}")
 print(f"{name} has a {cpu} processor.")
 print("{name} has a {cpu} processor.")</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>About 10 minutes. Students write the exact output first. Ask: lines 7 and 8 look almost the same; what will each print? After line 8: “No f, so no holes. The braces print as ordinary characters. The most common f-string mistake, and Python doesn’t warn you: a logic error.”</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -341,7 +344,7 @@ print("{name} has a {cpu} processor.")</pre></div>
 </section>
 <section id="padding-inside-a-box" class="slide level2">
 <h2>Padding inside a box</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l04_padding.py"><pre class="stepper-source" hidden="">import platform
 
 title = "SYSTEM BANNER"
 name = platform.node()
@@ -353,6 +356,7 @@ print(f"| Name:   {name:&lt;18} |")
 print(f"| System: {system:&lt;18} |")
 print("+----------------------------+")</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>Ask: the top line is 30 characters. Show line 8 is too (1 + 28 + 1). Where does 18 come from on line 9? (10 characters before the hole, 2 after: 30 − 12.) Then go back to the “too long” slide: does Python cut the name off? TEACHER PROMPT: “Padding only ever adds spaces; it never cuts a value short. Pick a width bigger than any value you expect: slightly too wide looks fine, too narrow breaks.”</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -393,11 +397,12 @@ print("+----------------------------+")</pre></div>
 </section>
 <section id="spot-the-problem-a" class="slide level2">
 <h2>Spot the problem: A</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l04_mistake_brace.py"><pre class="stepper-source" hidden="">import platform
 
 cpu = platform.machine()
 print(f"CPU: {cpu")</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>Syntax error: the program never starts. The message says Python expected a closing brace.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -413,12 +418,13 @@ print(f"CPU: {cpu")</pre></div>
 </section>
 <section id="spot-the-problem-b" class="slide level2">
 <h2>Spot the problem: B</h2>
-<div class="stepper"><pre class="stepper-source" hidden="">import platform
+<div class="stepper" data-file="l04_mistake_name.py"><pre class="stepper-source" hidden="">import platform
 
 name = platform.node()
 print("Report starting")
 print(f"Name: {nme}")</pre></div>
 <aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
 <p>TEACHER PROMPT (run-time error): “Line 4 ran: Report starting printed. Then Python stopped on line 5. That’s a run-time error: the program started fine and broke while running. Program A never started; that was a syntax error.” NameError: there’s no variable called nme. Run it in Thonny or IDLE to show the “Did you mean: ‘name’?” suggestion, which the step-through box doesn’t show.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -507,6 +513,7 @@ W10=
 </section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="../../images/logo.svg" class="slide-logo"></p>
 <div class="footer footer-default">
 <p><a href="lesson-04-better-reports-with-f-strings.html">← Lesson 4 plan</a> · <a href="index.html">Module 1</a></p>
 </div>
