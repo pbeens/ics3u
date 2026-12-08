@@ -1,10 +1,78 @@
 ---
-title: "ICS3U: Introduction to Computer Science"
-subtitle: "Grade 11, University Preparation · Taught in Python"
+pagetitle: "ICS3U: Introduction to Computer Science"
+description: "Ready-to-teach lessons for Ontario ICS3U (Grade 11, University Preparation), taught in Python."
 toc: false
 ---
 
+::: {.hero .column-page}
+
+::: {.hero-text}
+[ICS3U · Grade 11 · University Preparation · Taught in Python]{.hero-eyebrow}
+
+# Introduction to Computer Science {.hero-title}
+
 Ready-to-teach lessons for Ontario ICS3U, each with slides, runnable code, and teacher prompts. Teaching a similar course in Python somewhere else? These lessons work for you too.
+
+Day one starts here: three lines of Python that ask the computer about itself.
+
+[Start Lesson 1](modules/module-01-about-this-computer/lesson-01-ask-the-computer.qmd){.btn .btn-primary .btn-lg .me-2 .mb-2} [Before You Begin](before-you-begin.qmd){.btn .btn-outline-secondary .btn-lg .mb-2}
+:::
+
+::: {.hero-demo}
+
+::: {.demo-window .demo-editor}
+[l01_computer_report.py]{.demo-titlebar}
+
+```python
+import platform
+
+print("CPU type:", platform.machine())
+print("Operating system:", platform.system())
+print("Computer name:", platform.node())
+```
+:::
+
+```{=html}
+<div class="demo-window demo-terminal">
+  <div class="demo-titlebar">
+    <span>Terminal</span>
+    <span class="demo-os" role="group" aria-label="Show the output on">
+      <button type="button" data-os="win" aria-pressed="true">Windows</button>
+      <button type="button" data-os="mac" aria-pressed="false">Mac</button>
+      <button type="button" data-os="pi" aria-pressed="false">Raspberry Pi</button>
+    </span>
+  </div>
+  <pre class="demo-output" aria-live="polite"><code data-os="win"><span class="demo-prompt">C:\course&gt;</span> py l01_computer_report.py
+CPU type: AMD64
+Operating system: Windows
+Computer name: LAB-214-07</code><code data-os="mac" hidden><span class="demo-prompt">course %</span> python3 l01_computer_report.py
+CPU type: arm64
+Operating system: Darwin
+Computer name: Room-214-Mac</code><code data-os="pi" hidden><span class="demo-prompt">course $</span> python3 l01_computer_report.py
+CPU type: aarch64
+Operating system: Linux
+Computer name: raspberrypi</code></pre>
+</div>
+<script>
+document.querySelectorAll(".demo-os button").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var os = btn.dataset.os;
+    var term = btn.closest(".demo-terminal");
+    term.querySelectorAll(".demo-os button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    });
+    term.querySelectorAll(".demo-output code").forEach(function (c) {
+      c.hidden = c.dataset.os !== os;
+    });
+  });
+});
+</script>
+```
+
+[Same program, different computer, different answer. Sample output.]{.demo-caption}
+:::
+
+:::
 
 **How the course works**
 

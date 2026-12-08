@@ -2,6 +2,22 @@
 
 ## Current Focus
 
+### Visual design pass (started 2026-12-08)
+
+The site is almost all text. Make it more inviting, starting with the home page, **one item at a time**: build one, author reviews, then pick the next. Stay with Quarto and Bootstrap (no new frameworks); keep pages accessible (alt text, contrast, dark mode) and quick to load.
+
+Home page candidates, in suggested order:
+
+1. [x] **Show the first program on the home page.** (Built 2026-12-08; awaiting author review.) Hero section above "How the course works": the course title, intro, and Start Lesson 1 / Before You Begin buttons on the left; on the right, `l01_computer_report.py` in an editor-style window and its output in a terminal window with a Windows / Mac / Raspberry Pi switch ("same program, different computer, different answer"; sample output). Styles in `site/styles.css`; the page uses `pagetitle` so the old title block no longer repeats the heading. Checked at 1280 px and 390 px, light and dark, in Chromium.
+2. [ ] **Site identity.** A small logo or wordmark and a favicon (none set now), one accent colour applied to the navbar, buttons, and headings through a custom SCSS layer over `cosmo`/`darkly`, and a social preview image for shared links.
+3. [ ] **Icons for "How the course works".** Replace the three bullets with three icon tiles (Bootstrap Icons ship with Quarto): read first, spiral, real programs.
+4. [ ] **Livelier getting-started cards.** Numbered step badges or icons, a coloured top edge, and the link as a button; the cards currently look like plain boxes.
+5. [ ] **Lesson table → lesson cards or a compact grid.** Replace 30+ underlined links with small labelled buttons (Plan · Slides · Practice) or one card per lesson with an icon and a one-line hook; keep it scannable on phones.
+6. [ ] **Course map graphic.** The seven modules as a visual roadmap (or a spiral) with each module's theme and status (built / planned), linking to the overview pages and the Scope and Sequence.
+7. [ ] **"What a lesson looks like" strip.** Screenshots of a slide, a step-through box, and a practice page, so a visiting teacher sees what they get before clicking.
+
+After the home page: apply what works to module overviews, lesson plans (At a Glance), and slide decks (a shared slide theme).
+
 ### Module 1, Lesson 3: Getting Output Right (built 2026-11-21; awaiting author review)
 
 The seven-module plan is approved (`decisions.md`, 2026-11-21). Lesson 3 is the first lesson built to the new rules: a practical opening problem, reading first, and a Quick Build (System Banner) as its Make product.

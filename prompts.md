@@ -4,6 +4,24 @@ Program-related prompts for this project, newest first. Paraphrased, not verbati
 
 ---
 
+## User Prompt 77
+
+- **Timestamp:** 2026-12-08T00:30
+- **Goal:** Build visual item 1: show the first program on the home page.
+- **Summary:** Proceed with the first item on the visual design list.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Hero section in `site/index.qmd` (editor and terminal windows, OS switch in a small inline script) with styles in `site/styles.css`; checked desktop, phone, and dark mode with Playwright screenshots.
+
+## User Prompt 76
+
+- **Timestamp:** 2026-12-08T00:10
+- **Goal:** Plan a visual design pass, starting with the home page.
+- **Summary:** The site feels too text-heavy. Identify ways to make it more visually appealing, starting with the home page, and add them to the task list to tackle one at a time instead of all at once.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Reviewed a screenshot of the rendered home page; added a seven-item "Visual design pass" list to `tasks.md`. Nothing built yet.
+
 ## User Prompt 75
 
 - **Timestamp:** 2026-12-08T00:00

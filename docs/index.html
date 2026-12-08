@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Ready-to-teach lessons for Ontario ICS3U (Grade 11, University Preparation), taught in Python.">
 
 <title>ICS3U: Introduction to Computer Science – ICS3U</title>
 <style>
@@ -25,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -354,30 +390,68 @@ ul.task-list li input[type="checkbox"] {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content">
-
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">ICS3U: Introduction to Computer Science</h1>
-<p class="subtitle lead">Grade 11, University Preparation · Taught in Python</p>
-</div>
+<main class="content page-columns page-full" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
 
 
 
-<div class="quarto-title-meta">
-
-    
-  
-    
-  </div>
-  
 
 
-</header>
-
-
+<div class="hero column-page">
+<div class="hero-text">
+<p><span class="hero-eyebrow">ICS3U · Grade 11 · University Preparation · Taught in Python</span></p>
+<section id="introduction-to-computer-science" class="level1 hero-title">
+<h1 class="hero-title">Introduction to Computer Science</h1>
 <p>Ready-to-teach lessons for Ontario ICS3U, each with slides, runnable code, and teacher prompts. Teaching a similar course in Python somewhere else? These lessons work for you too.</p>
+<p>Day one starts here: three lines of Python that ask the computer about itself.</p>
+<p><a href="./modules/module-01-about-this-computer/lesson-01-ask-the-computer.html" class="btn btn-primary btn-lg me-2 mb-2">Start Lesson 1</a> <a href="./before-you-begin.html" class="btn btn-outline-secondary btn-lg mb-2">Before You Begin</a></p>
+</section>
+</div>
+<div class="hero-demo">
+<div class="demo-window demo-editor">
+<p><span class="demo-titlebar">l01_computer_report.py</span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> platform</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"CPU type:"</span>, platform.machine())</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Operating system:"</span>, platform.system())</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Computer name:"</span>, platform.node())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="demo-window demo-terminal">
+  <div class="demo-titlebar">
+    <span>Terminal</span>
+    <span class="demo-os" role="group" aria-label="Show the output on">
+      <button type="button" data-os="win" aria-pressed="true">Windows</button>
+      <button type="button" data-os="mac" aria-pressed="false">Mac</button>
+      <button type="button" data-os="pi" aria-pressed="false">Raspberry Pi</button>
+    </span>
+  </div>
+  <pre class="demo-output" aria-live="polite"><code data-os="win"><span class="demo-prompt">C:\course&gt;</span> py l01_computer_report.py
+CPU type: AMD64
+Operating system: Windows
+Computer name: LAB-214-07</code><code data-os="mac" hidden=""><span class="demo-prompt">course %</span> python3 l01_computer_report.py
+CPU type: arm64
+Operating system: Darwin
+Computer name: Room-214-Mac</code><code data-os="pi" hidden=""><span class="demo-prompt">course $</span> python3 l01_computer_report.py
+CPU type: aarch64
+Operating system: Linux
+Computer name: raspberrypi</code></pre>
+</div>
+<script>
+document.querySelectorAll(".demo-os button").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var os = btn.dataset.os;
+    var term = btn.closest(".demo-terminal");
+    term.querySelectorAll(".demo-os button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    });
+    term.querySelectorAll(".demo-output code").forEach(function (c) {
+      c.hidden = c.dataset.os !== os;
+    });
+  });
+});
+</script>
+<p><span class="demo-caption">Same program, different computer, different answer. Sample output.</span></p>
+</div>
+</div>
 <p><strong>How the course works</strong></p>
 <ul>
 <li><strong>Read first.</strong> Students read, predict, and trace real code before they write their own.</li>

@@ -2656,14 +2656,14 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "ICS3U: Introduction to Computer Science",
+    "title": "Introduction to Computer Science",
     "section": "",
-    "text": "Ready-to-teach lessons for Ontario ICS3U, each with slides, runnable code, and teacher prompts. Teaching a similar course in Python somewhere else? These lessons work for you too.\nHow the course works\nMore about the course design →\nThe whole course is free, with no ads and no sign-up. If it saves you time, a coffee now and then is always appreciated."
+    "text": "ICS3U · Grade 11 · University Preparation · Taught in Python\n\n\nReady-to-teach lessons for Ontario ICS3U, each with slides, runnable code, and teacher prompts. Teaching a similar course in Python somewhere else? These lessons work for you too.\nDay one starts here: three lines of Python that ask the computer about itself.\nStart Lesson 1 Before You Begin\n\n\n\n\nl01_computer_report.py\nimport platform\n\nprint(\"CPU type:\", platform.machine())\nprint(\"Operating system:\", platform.system())\nprint(\"Computer name:\", platform.node())\n\n\n  \n    Terminal\n    \n      Windows\n      Mac\n      Raspberry Pi\n    \n  \n  C:\\course&gt; py l01_computer_report.py\nCPU type: AMD64\nOperating system: Windows\nComputer name: LAB-214-07course % python3 l01_computer_report.py\nCPU type: arm64\nOperating system: Darwin\nComputer name: Room-214-Maccourse $ python3 l01_computer_report.py\nCPU type: aarch64\nOperating system: Linux\nComputer name: raspberrypi\n\n\nSame program, different computer, different answer. Sample output.\nHow the course works\nMore about the course design →\nThe whole course is free, with no ads and no sign-up. If it saves you time, a coffee now and then is always appreciated."
   },
   {
     "objectID": "index.html#lessons",
     "href": "index.html#lessons",
-    "title": "ICS3U: Introduction to Computer Science",
+    "title": "Introduction to Computer Science",
     "section": "Lessons",
     "text": "Lessons\nModule 1: About This Computer\n\n\n\nLesson\nFor teachers\nFor the class\nFor students\n\n\n\n\n1. Ask the Computer About Itself\nLesson plan\nSlides\nPractice\n\n\n2. Exploring the platform Library\nLesson plan\nSlides\nPractice\n\n\n3. Getting Output Right\nLesson plan\nSlides\nPractice · Quick Build: System Banner\n\n\n4. Better Reports with f-strings\nLesson plan\nSlides\nPractice\n\n\n5. Values and Types\nLesson plan\nSlides\nPractice · Quick Build: Parts Receipt\n\n\n6. Where Do My Programs Live?\nLesson plan\nSlides\nPractice\n\n\n7. What Python Actually Runs\nLesson plan\nSlides\nPractice\n\n\n8. Inside the Computer: RAM and CPU\nLesson plan\nSlides\nPractice\n\n\n9. Talking Back, and a First Look Ahead\nLesson plan\nSlides\nPractice\n\n\n10. Error Clinic\nLesson plan\nSlides\nPractice\n\n\n11. Review and Assignment Work Period\nLesson plan\nSlides\n\n\n\nModule assignment\n\n\nComputer Report Card\n\n\n\nMore modules are on the way. See the Scope and Sequence for the full plan of seven modules; each planned module already has an overview page under Modules."
   },
