@@ -14,3 +14,9 @@ __pycache__/
 
 # Site audits (local only)
 audits/
+
+# quarto preview writes temporary pages and libraries into the source folder
+/site/site_libs/
+/site/**/*.html
+!/site/_feedback.html
+!/site/_extensions/**
