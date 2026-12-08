@@ -1,0 +1,16 @@
+/*-- scss:defaults --*/
+// Site accent for dark mode: a lighter teal that reads on dark backgrounds.
+$primary: #2dd4bf;
+$link-color: $primary;
+$navbar-bg: #222222;
+$navbar-fg: #e6e6e6;
+$navbar-hl: $primary;
+
+/*-- scss:rules --*/
+.navbar {
+  border-bottom: 3px solid $primary;
+}
+
+.navbar-title {
+  font-weight: 700;
+}

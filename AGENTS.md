@@ -53,6 +53,7 @@ Students read code before they write code. This applies to every lesson, workshe
 
 - Take expectation codes and wording only from `references/official-curriculum/ics3u-expectations.md`, never from the raw `sections/` extraction.
 - Tag every lesson, worksheet, and assessment with the expectation codes it addresses.
+- After changing expectation tags (lesson plans, module overviews, planned-lesson tables), run `python3 scripts/build_coverage.py`; it regenerates the Expectation Coverage page and reports mismatches. Short labels live in `references/official-curriculum/ics3u-expectation-summaries.md`.
 - Do not publish Ministry text on the site beyond short expectation quotations.
 
 ## Public vs Private

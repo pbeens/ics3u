@@ -19,7 +19,13 @@ website:
   repo-subdir: site
   repo-actions: [issue]
   search: true
+  favicon: images/logo.svg
+  image: images/social-preview.png
+  open-graph: true
+  twitter-card: true
   navbar:
+    logo: images/logo.svg
+    logo-alt: ""
     left:
       - href: index.qmd
         text: Home
@@ -31,6 +37,8 @@ website:
             text: How a Lesson Works
           - href: scope-and-sequence.qmd
             text: Scope and Sequence
+          - href: expectation-coverage.qmd
+            text: Expectation Coverage
           - text: "---"
           - text: "For students"
           - href: course-folder.qmd
@@ -62,7 +70,7 @@ website:
   sidebar:
     - id: module-01
       title: "Module 1: About This Computer"
-      style: docked
+      style: floating
       collapse-level: 2
       contents:
         - href: modules/module-01-about-this-computer/index.qmd
@@ -133,8 +141,8 @@ website:
 # Shared options apply to every page format (html and live-html).
 # Slide decks override theme in their own front matter.
 theme:
-  light: cosmo
-  dark: darkly
+  light: [cosmo, theme-light.scss]
+  dark: [darkly, theme-dark.scss]
 toc: true
 code-copy: true
 link-external-newwindow: true

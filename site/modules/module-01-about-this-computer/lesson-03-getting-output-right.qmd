@@ -52,11 +52,21 @@ Open with the problem: "Our Lesson 2 report works, but would you hand it to some
 
 On your demonstration computer, open a terminal and run the tool for your operating system:
 
-| Operating system | Command | What it shows |
-|---|---|---|
-| Windows | `systeminfo` | Host name, OS name and version, processor, memory |
-| macOS | `system_profiler SPSoftwareDataType` | macOS version, computer name, time since start-up |
-| Linux or Raspberry Pi | `hostnamectl` | Host name, operating system, kernel, architecture |
+::: {.panel-tabset group="os"}
+
+## <i class="bi bi-windows" aria-hidden="true"></i> Windows
+
+`systeminfo` shows the host name, OS name and version, processor, and memory.
+
+## <i class="bi bi-apple" aria-hidden="true"></i> macOS
+
+`system_profiler SPSoftwareDataType` shows the macOS version, computer name, and time since start-up.
+
+## <i class="bi bi-ubuntu" aria-hidden="true"></i> Linux or Raspberry Pi
+
+`hostnamectl` shows the host name, operating system, kernel, and architecture.
+
+:::
 
 A few lines of `systeminfo` look like this:
 

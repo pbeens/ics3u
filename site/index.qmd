@@ -74,11 +74,76 @@ document.querySelectorAll(".demo-os button").forEach(function (btn) {
 
 :::
 
-**How the course works**
+::: {.how-section .column-page}
 
-- **Read first.** Students read, predict, and trace real code before they write their own.
-- **A spiral, not a list of topics.** Output, input, decisions, loops, and lists all appear early inside programs students read, then return in every module at a deeper level.
-- **Real programs from day one.** The first program asks the computer what processor it has, not "Hello, World". Later modules check specs, run benchmarks, test password strength, troubleshoot the network, and track down what's filling the hard drive.
+## How the course works {.how-heading}
+
+::: {.how-grid}
+
+::: {.how-card}
+<i class="bi bi-book how-icon" aria-hidden="true"></i>
+
+### Read first.
+
+Students read, predict, and trace real code before they write their own.
+
+::: {.how-art}
+<p class="how-label">What will this print?</p>
+<pre class="how-code">import platform
+
+print(platform.system())</pre>
+:::
+:::
+
+::: {.how-card}
+<i class="bi bi-arrow-repeat how-icon" aria-hidden="true"></i>
+
+### A spiral, not a list of topics.
+
+Output, input, decisions, loops, and lists all appear early inside programs students read, then return in every module at a deeper level.
+
+::: {.how-art}
+```{=html}
+<table class="spiral-mini" aria-label="How five ideas grow across Modules 1 to 7">
+<thead><tr><th scope="col"><span class="visually-hidden">Idea</span></th><th scope="col">M1</th><th scope="col">M2</th><th scope="col">M3</th><th scope="col">M4</th><th scope="col">M5</th><th scope="col">M6</th><th scope="col">M7</th></tr></thead>
+<tbody>
+<tr><th scope="row">Decisions</th><td><span class="lv lv-R" title="read">R</span></td><td><span class="lv lv-W" title="write">W</span></td><td><span class="lv lv-W" title="write">W</span></td><td><span class="lv lv-W" title="write">W</span></td><td><span class="lv lv-W" title="write">W</span></td><td><span class="lv lv-W" title="write">W</span></td><td><span class="lv lv-D" title="design">D</span></td></tr>
+<tr><th scope="row">Loops</th><td><span class="lv lv-R" title="read">R</span></td><td><span class="lv lv-M" title="modify">M</span></td><td><span class="lv lv-W" title="write">W</span></td><td><span class="lv lv-W" title="write">W</span></td><td><span class="lv lv-W" title="write">W</span></td><td><span class="lv lv-W" title="write">W</span></td><td><span class="lv lv-D" title="design">D</span></td></tr>
+<tr><th scope="row">Strings</th><td><span class="lv lv-R" title="read">R</span></td><td><span class="lv lv-M" title="modify">M</span></td><td><span class="lv lv-M" title="modify">M</span></td><td><span class="lv lv-W" title="write">W</span></td><td><span class="lv lv-W" title="write">W</span></td><td><span class="lv lv-W" title="write">W</span></td><td><span class="lv lv-D" title="design">D</span></td></tr>
+<tr><th scope="row">Lists</th><td><span class="lv lv-R" title="read">R</span></td><td><span class="lv lv-M" title="modify">M</span></td><td><span class="lv lv-M" title="modify">M</span></td><td><span class="lv lv-M" title="modify">M</span></td><td><span class="lv lv-W" title="write">W</span></td><td><span class="lv lv-W" title="write">W</span></td><td><span class="lv lv-D" title="design">D</span></td></tr>
+<tr><th scope="row">Writing functions</th><td><span class="lv lv-R" title="read">R</span></td><td><span class="lv lv-R" title="read">R</span></td><td><span class="lv lv-M" title="modify">M</span></td><td><span class="lv lv-W" title="write">W</span></td><td><span class="lv lv-W" title="write">W</span></td><td><span class="lv lv-W" title="write">W</span></td><td><span class="lv lv-D" title="design">D</span></td></tr>
+</tbody>
+</table>
+<p class="how-key">R read · M modify · W write · D design. From the <a href="scope-and-sequence.qmd#the-spiral">Scope and Sequence</a>.</p>
+```
+:::
+:::
+
+::: {.how-card}
+<i class="bi bi-terminal how-icon" aria-hidden="true"></i>
+
+### Real programs from day one.
+
+The first program asks the computer what processor it has, not "Hello, World". Later modules check specs, run benchmarks, and troubleshoot the network.
+
+::: {.how-art}
+<p class="how-label">The toolkit students build</p>
+<pre class="how-code">toolkit/
+  report_card.py
+  drive_check.py
+  benchmark.py
+  password_tools.py
+  network_check.py
+  folder_detective.py
+  backup.py</pre>
+:::
+:::
+
+:::
+
+:::
+
+::: {.column-page}
 
 [More about the course design →](about.qmd)
 
@@ -135,3 +200,5 @@ Students ask the computer about itself, using one line of Python.
 | Module assignment | | | [Computer Report Card](modules/module-01-about-this-computer/assignment.qmd) |
 
 More modules are on the way. See the [Scope and Sequence](scope-and-sequence.qmd) for the full plan of seven modules; each planned module already has an overview page under **Modules**.
+
+:::

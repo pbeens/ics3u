@@ -4,6 +4,167 @@ Program-related prompts for this project, newest first. Paraphrased, not verbati
 
 ---
 
+## User Prompt 95
+
+- **Timestamp:** 2026-12-08T04:05
+- **Goal:** Make operating-system tabs a site-wide standard.
+- **Summary:** Adopt the Windows/macOS/Linux tabs from the course folder page as the standard everywhere OS-specific examples appear.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Shared `panel-tabset group="os"`; applied to Lessons 3 and 6 (and fixed Lesson 6's Windows `cd` for PowerShell); convention in `site/README.md`, decision recorded; persistence checked over HTTP.
+
+## User Prompt 94
+
+- **Timestamp:** 2026-12-08T03:55
+- **Goal:** Build the course folder visuals, with naming rules fixed.
+- **Summary:** Approved all four visuals, but the naming examples came before the rules and didn't show which names were folders and which were files; restructure so each rule leads to its own examples.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** `site/course-folder.qmd` and `site/styles.css`: OS tabs, explorer-window tree, rule-then-example naming rows with folder/file icons, backup diagram; checked light, dark, and 390 px.
+
+## User Prompt 93
+
+- **Timestamp:** 2026-12-08T03:40
+- **Goal:** Add visuals to the course folder page.
+- **Summary:** While focused on the course folder page, asked what graphics could dress it up.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Previewed four ideas on a temporary page (deleted after): file-explorer window for the folder tree, Windows/macOS/Linux tabs, naming do/don't pairs, and a two-places backup diagram. Awaiting the author's choice.
+
+## User Prompt 92
+
+- **Timestamp:** 2026-12-08T03:25
+- **Goal:** Reflect realistic storage and a backup habit on the course folder page.
+- **Summary:** First suggested noting OneDrive or Google Drive home folders, then revised: students will likely use standalone computers, may be given a USB key or external drive as an option, and should be strongly encouraged to back up regularly.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** `site/course-folder.qmd`: USB/external drive subsection (path changes, single-copy risk) and a rewritten Back It Up section (end of every class, two places, cloud as a backup destination).
+
+## User Prompt 91
+
+- **Timestamp:** 2026-12-08T03:15
+- **Goal:** Keep one comprehensive coverage table.
+- **Summary:** Keep the standalone Expectation Coverage page; reduce the Scope and Sequence section to a paragraph introducing it, since two full tables are unnecessary.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Removed the generated include and its code from `scripts/build_coverage.py`; updated `AGENTS.md`, `scripts/README.md`, `tasks.md`.
+
+## User Prompt 90
+
+- **Timestamp:** 2026-12-08T03:05
+- **Goal:** Clarify which coverage table to improve.
+- **Summary:** Pointed to the Expectation Coverage table on the Scope and Sequence page as the one meant.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Replaced the hand-typed table (verified identical to the module overviews) with a generated include, `site/_expectation-coverage-summary.md`.
+
+## User Prompt 89
+
+- **Timestamp:** 2026-12-08T02:55
+- **Goal:** Show lessons and short summaries in the coverage table.
+- **Summary:** List lesson numbers as well as modules for each expectation, and give a short summary of each expectation instead of only its code.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Wrote 57 summaries in `references/official-curriculum/ics3u-expectation-summaries.md`; planned lessons parsed from module overview tables.
+
+## User Prompt 88
+
+- **Timestamp:** 2026-12-08T02:40
+- **Goal:** Create a curriculum compliance chart.
+- **Summary:** Add a task for a compliance chart showing each expectation and where it is addressed; build it now if it can be done efficiently.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** New `scripts/build_coverage.py` and generated `site/expectation-coverage.qmd`, linked from the Getting Started menu.
+
+## User Prompt 87
+
+- **Timestamp:** 2026-12-08T02:30
+- **Goal:** Centre module pages like the main pages.
+- **Summary:** Switch the module sidebar to the floating style.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** `style: floating` in `site/_quarto.yml`; inline code now wraps (`site/styles.css`); a 390 px scan of all pages found existing table and code overflow, added to the Later list in `tasks.md`.
+
+## User Prompt 86
+
+- **Timestamp:** 2026-12-08T02:20
+- **Goal:** Understand why module pages are left-aligned.
+- **Summary:** Asked why the main pages are centred horizontally while module pages shift to the left.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Module sidebars use `style: docked`, which pins the sidebar to the window's left edge. Previewed `style: floating` (centred group) at 1280 and 1920 px, then restored `docked`; awaiting the author's choice.
+
+## User Prompt 85
+
+- **Timestamp:** 2026-12-08T02:10
+- **Goal:** Understand why the home page has no "On this page" menu.
+- **Summary:** Asked why the home page lacks the table-of-contents sidebar that other pages have.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** `toc: false` in `site/index.qmd`; the page-width hero and cards use the margin where the TOC would sit. Recommended keeping it off; no change made.
+
+## User Prompt 84
+
+- **Timestamp:** 2026-12-08T02:00
+- **Goal:** Fix inconsistent margins on the home page.
+- **Summary:** Reported that the page margins suddenly indent below the new "How the course works" cards.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** The hero and cards used `.column-page` while later content used the narrower body column; wrapped the rest of `site/index.qmd` in `.column-page` and widened the feedback line on the home page only (`main:has(.hero)` in `site/styles.css`).
+
+## User Prompt 83
+
+- **Timestamp:** 2026-12-08T01:45
+- **Goal:** Build the combined "How the course works" cards.
+- **Summary:** Approved the combined icon-and-artifact cards with shorter third-card text, an icon rule in the site README, and a follow-up task to reuse the icons elsewhere.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Cards in `site/index.qmd` (Bootstrap Icons, spiral mini-table from the Scope and Sequence data, toolkit list incl. `backup.py`); styles in `site/styles.css`; checked light/dark and three widths.
+
+## User Prompt 82
+
+- **Timestamp:** 2026-12-08T01:35
+- **Goal:** Decide how icons would work site-wide.
+- **Summary:** Asked whether the icons in option A would be consistent across the site, and suggested combining A's icons with B's real course material.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Proposed a fixed icon set (one icon per idea, reused everywhere); mocked up the A+B combination.
+
+## User Prompt 81
+
+- **Timestamp:** 2026-12-08T01:20
+- **Goal:** Preview visual item 3 before building it.
+- **Summary:** Asked to see a preview of the icon bullets first, concerned that graphical bullets might look like generic AI-generated design.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Mocked up three versions in the scratchpad: icon tiles, "show, don't tell" with real course material, and text only.
+
+## User Prompt 80
+
+- **Timestamp:** 2026-12-08T01:10
+- **Goal:** Apply the chosen site identity.
+- **Summary:** Go with option A, terminal teal, for the site's accent colour, logo, favicon, and link preview.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** SCSS theme layers over Cosmo/Darkly, light navbar with a teal rule, `site/images/logo.svg` as logo and favicon, Open Graph/Twitter image from new `scripts/make_social_preview.py`; decision recorded.
+
+## User Prompt 79
+
+- **Timestamp:** 2026-12-08T00:55
+- **Goal:** Compare the three accent colour options visually.
+- **Summary:** Mock up all three proposed colour schemes (teal, indigo, orange) so they can be compared side by side.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Injected CSS into the built home page with Playwright; light and dark screenshots combined into one comparison sheet in the scratchpad. Site unchanged.
+
+## User Prompt 78
+
+- **Timestamp:** 2026-12-08T00:45
+- **Goal:** Propose the next visual improvement.
+- **Summary:** Asked for the next idea; proposed site identity (logo, accent colour, favicon, link preview) with three colour options.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+
 ## User Prompt 77
 
 - **Timestamp:** 2026-12-08T00:30

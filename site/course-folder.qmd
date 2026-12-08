@@ -13,44 +13,87 @@ Every lesson gives you programs to download and asks you to write your own. You'
 
 ## Where to Put It
 
-Make a folder called `ics3u` in your **home folder**:
+Make a folder called `ics3u` in your **home folder** on the computer you use for this course. Not on the Desktop, and not in Downloads. Choose your computer:
 
-| Computer | Your course folder |
-|---|---|
-| Windows | `C:\Users\yourname\ics3u` |
-| macOS | `/Users/yourname/ics3u` |
-| Linux or Raspberry Pi | `/home/yourname/ics3u` |
+::: {.panel-tabset group="os"}
 
-Not on the Desktop, and not in Downloads. On Windows, also avoid a Documents folder that syncs to OneDrive, unless your teacher says otherwise: later in the course you'll create hundreds of sample files, and syncing them all is slow.
+## <i class="bi bi-windows" aria-hidden="true"></i> Windows
 
-**To make it:**
+Your course folder: `C:\Users\yourname\ics3u`
 
-- **Windows:** open File Explorer, type `%USERPROFILE%` in the address bar and press Enter, then right-click and choose **New → Folder**.
-- **macOS:** in Finder, choose **Go → Home**, then **File → New Folder**.
-- **Linux or Raspberry Pi:** in the Files app, open **Home** and create a new folder.
+1. Open **File Explorer**.
+2. Type `%USERPROFILE%` in the address bar and press **Enter**.
+3. Right-click an empty space and choose **New → Folder**. Name it `ics3u`.
+
+Avoid a Documents folder that syncs to OneDrive, unless your teacher says otherwise: later in the course you'll create hundreds of sample files, and syncing them all is slow.
+
+## <i class="bi bi-apple" aria-hidden="true"></i> macOS
+
+Your course folder: `/Users/yourname/ics3u`
+
+1. In **Finder**, choose **Go → Home**.
+2. Choose **File → New Folder**. Name it `ics3u`.
+
+## <i class="bi bi-ubuntu" aria-hidden="true"></i> Linux or Raspberry Pi
+
+Your course folder: `/home/yourname/ics3u`
+
+1. Open the **Files** app and choose **Home**.
+2. Create a new folder called `ics3u`.
+
+:::
+
+### Working from a USB key or external drive
+
+If you move between computers, or your teacher gives you a USB key, you can keep the `ics3u` folder on the drive instead, set up exactly the same way. Two things to know:
+
+- **The path changes.** On Windows the drive gets a letter, such as `E:\ics3u`, and the letter can change from one computer to the next. On macOS it's `/Volumes/DRIVENAME/ics3u`. Programs that use your course folder's path will need the right one.
+- **A USB key is easy to lose, and it can fail.** If your only copy is on the key, back it up to the computer or another drive (see [Back It Up](#back-it-up)).
 
 ## How to Organize It
 
 Make the first module's folders now, and add the rest as you reach each module:
 
-```text
-ics3u/
-├── module-01/
-│   ├── lesson-01/        ← lesson downloads and the programs you write
-│   ├── lesson-02/
-│   └── assignment/       ← starter file and your finished work
-├── module-02/
-├── toolkit/              ← My Computer Toolkit: programs you keep improving all year
-├── sample-folder/        ← Module 6: built by a course tool; safe to delete and rebuild
-└── backups/              ← Module 6: your backups
+```{=html}
+<div class="demo-window fx-window" role="figure" aria-label="The ics3u folder and what goes in it">
+  <div class="demo-titlebar">ics3u</div>
+  <ul class="fx-tree">
+    <li style="--depth:0"><i class="bi bi-folder-fill fx-folder" aria-hidden="true"></i> <code>ics3u</code></li>
+    <li style="--depth:1"><i class="bi bi-folder-fill fx-folder" aria-hidden="true"></i> <code>module-01</code></li>
+    <li style="--depth:2"><i class="bi bi-folder-fill fx-folder" aria-hidden="true"></i> <code>lesson-01</code> <span class="fx-note">lesson downloads and the programs you write</span></li>
+    <li style="--depth:3"><i class="bi bi-filetype-py fx-py" aria-hidden="true"></i> <code>l01_computer_report.py</code> <span class="fx-note">a lesson download</span></li>
+    <li style="--depth:2"><i class="bi bi-folder-fill fx-folder" aria-hidden="true"></i> <code>lesson-02</code></li>
+    <li style="--depth:2"><i class="bi bi-folder-fill fx-folder" aria-hidden="true"></i> <code>assignment</code> <span class="fx-note">starter file and your finished work</span></li>
+    <li style="--depth:1"><i class="bi bi-folder-fill fx-folder" aria-hidden="true"></i> <code>module-02</code></li>
+    <li style="--depth:1"><i class="bi bi-folder-fill fx-folder" aria-hidden="true"></i> <code>toolkit</code> <span class="fx-note">My Computer Toolkit: programs you keep improving all year</span></li>
+    <li style="--depth:1"><i class="bi bi-folder-fill fx-folder" aria-hidden="true"></i> <code>sample-folder</code> <span class="fx-note">Module 6: built by a course tool; safe to delete and rebuild</span></li>
+    <li style="--depth:1"><i class="bi bi-folder-fill fx-folder" aria-hidden="true"></i> <code>backups</code> <span class="fx-note">Module 6: your backups</span></li>
+  </ul>
+</div>
 ```
 
 ## Naming Rules
 
-- **Lowercase, no spaces.** Spaces and capitals cause problems in the terminal and in code.
-- **Folders use dashes:** `module-01`, `lesson-02`.
-- **Python files use underscores:** `report_card.py`, not `report-card.py` or `Report Card.py`. From Module 4 on, your programs will `import` each other, and Python can't import a file name with a dash or a space.
-- **Hand-in files:** name them the way your teacher asks, for example `lastname_m01_report_card.py`.
+```{=html}
+<div class="nm-rules">
+  <div class="nm-rule">
+    <div class="nm-text"><strong>Lowercase, no spaces.</strong> Spaces and capitals cause problems in the terminal and in code. This goes for folders and files.</div>
+    <div class="nm-examples"><span class="nm nm-yes"><i class="bi bi-check-lg nm-mark" aria-hidden="true"></i><span class="visually-hidden">Yes: </span><i class="bi bi-folder-fill fx-folder" aria-hidden="true"></i><code>toolkit</code></span><span class="nm nm-no"><i class="bi bi-x-lg nm-mark" aria-hidden="true"></i><span class="visually-hidden">No: </span><i class="bi bi-folder-fill fx-folder" aria-hidden="true"></i><code>My Toolkit</code></span></div>
+  </div>
+  <div class="nm-rule">
+    <div class="nm-text"><strong>Folders use dashes.</strong> Number them with two digits so they stay in order.</div>
+    <div class="nm-examples"><span class="nm nm-yes"><i class="bi bi-check-lg nm-mark" aria-hidden="true"></i><span class="visually-hidden">Yes: </span><i class="bi bi-folder-fill fx-folder" aria-hidden="true"></i><code>module-01</code></span><span class="nm nm-no"><i class="bi bi-x-lg nm-mark" aria-hidden="true"></i><span class="visually-hidden">No: </span><i class="bi bi-folder-fill fx-folder" aria-hidden="true"></i><code>Module 1</code></span></div>
+  </div>
+  <div class="nm-rule">
+    <div class="nm-text"><strong>Python files use underscores.</strong> From Module 4 on, your programs will <code>import</code> each other, and Python can’t import a file name with a dash or a space.</div>
+    <div class="nm-examples"><span class="nm nm-yes"><i class="bi bi-check-lg nm-mark" aria-hidden="true"></i><span class="visually-hidden">Yes: </span><i class="bi bi-filetype-py fx-py" aria-hidden="true"></i><code>report_card.py</code></span><span class="nm nm-no"><i class="bi bi-x-lg nm-mark" aria-hidden="true"></i><span class="visually-hidden">No: </span><i class="bi bi-filetype-py fx-py" aria-hidden="true"></i><code>report-card.py</code></span><span class="nm nm-no"><i class="bi bi-x-lg nm-mark" aria-hidden="true"></i><span class="visually-hidden">No: </span><i class="bi bi-filetype-py fx-py" aria-hidden="true"></i><code>Report Card.py</code></span></div>
+  </div>
+  <div class="nm-rule">
+    <div class="nm-text"><strong>Hand-in files</strong> follow your teacher’s pattern, for example:</div>
+    <div class="nm-examples"><span class="nm nm-yes"><i class="bi bi-check-lg nm-mark" aria-hidden="true"></i><span class="visually-hidden">Yes: </span><i class="bi bi-filetype-py fx-py" aria-hidden="true"></i><code>lastname_m01_report_card.py</code></span></div>
+  </div>
+</div>
+```
 
 ## Saving Downloads
 
@@ -58,7 +101,26 @@ When you download a lesson's `.py` file, it lands in Downloads. **Move it into t
 
 ## Back It Up
 
-Once a week, copy your whole `ics3u` folder to a USB key or a cloud drive. A lost or broken computer shouldn't cost you a semester of work. In Module 6 you'll write a program that does this for you.
+**Your work should always be in two places.** Computers get reimaged, drives fail, and USB keys get lost. Make backing up a habit now, while there's little to copy:
+
+```{=html}
+<div class="bk" role="figure" aria-label="Copy the whole ics3u folder from this computer to a USB key or cloud drive at the end of every class">
+  <div class="bk-box"><i class="bi bi-laptop" aria-hidden="true"></i><div><strong>This computer</strong><br><code>ics3u</code></div></div>
+  <div class="bk-arrow"><span>copy the whole folder<br><strong>end of every class</strong></span><i class="bi bi-arrow-right" aria-hidden="true"></i></div>
+  <div class="bk-box"><i class="bi bi-usb-drive" aria-hidden="true"></i><div><strong>USB key or cloud drive</strong><br><code>ics3u-2026-09-15</code></div></div>
+</div>
+```
+
+- **At the end of every class,** copy your whole `ics3u` folder to a second place:
+  - a **USB key or external drive**, if your course folder is on the computer;
+  - the **computer**, if your course folder is on a USB key;
+  - or a **cloud drive** such as OneDrive or Google Drive (upload the folder in the browser, or drag it into the drive's folder).
+- **Copy the whole folder,** not just today's file. Name the copy with the date if you keep more than one, for example `ics3u-2026-09-15`.
+- **Check it worked:** open the copy and make sure today's programs are there.
+
+Keep the backup separate from the folder you work in. A synced folder that you work in directly is not a backup: if you delete a file by mistake, the deletion syncs too.
+
+In Module 6 you'll write a program that makes these backups for you.
 
 You'll learn more about files, folders, and paths in [Module 1, Lesson 6](modules/module-01-about-this-computer/lesson-06-where-do-my-programs-live-slides.qmd). For now, a tidy folder is enough.
 

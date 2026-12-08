@@ -179,67 +179,7 @@ Five short lessons, each placed after a module and tied to it (careers in hardwa
 
 ## Expectation Coverage
 
-Every specific expectation is addressed in at least one module. "World" is Computer Science in the World.
-
-| Expectation | Modules |
-|---|---|
-| A1.1 | 1, 2 |
-| A1.2 | 4, 5 |
-| A1.3 | 2 |
-| A1.4 | 2 |
-| A1.5 | 5, 6 |
-| A1.6 | 5, 6 |
-| A2.1 | 1, 2 |
-| A2.2 | 1, 2, 3 |
-| A2.3 | 3, 5, 6 |
-| A3.1 | 1, 3, 4, 5 |
-| A3.2 | 3, 4, 5, 6 |
-| A4.1 | 1, 2, 3, 4 |
-| A4.2 | 1, 7 |
-| A4.3 | 1, 2 |
-| A4.4 | 1, 3, 6 |
-| A4.5 | 2, 5, 6, 7 |
-| B1.1 | 2, 3, 4, 5 |
-| B1.2 | 7 |
-| B1.3 | 2 |
-| B2.1 | 3, 7 |
-| B2.2 | 6, 7 |
-| B2.3 | 4, 6, 7 |
-| B2.4 | 3, 5, 6, 7 |
-| B2.5 | 2, 7 |
-| B3.1 | 6 |
-| B3.2 | 2, 3 |
-| B3.3 | 2, 5 |
-| B4.1 | 7 |
-| B4.2 | 7 |
-| B4.3 | 7 |
-| B4.4 | 2, 4, 7 |
-| B4.5 | 3, 7 |
-| B4.6 | 7 |
-| C1.1 | 1, 2 |
-| C1.2 | 2, 3 |
-| C1.3 | 2 |
-| C1.4 | 1, 3 |
-| C2.1 | 1, 6 |
-| C2.2 | 4 |
-| C2.3 | 6 |
-| C3.1 | 1 |
-| C3.2 | 7 |
-| C3.3 | 1 |
-| C3.4 | 1 |
-| C3.5 | 1 |
-| D1.1 | 6 |
-| D1.2 | 6 |
-| D1.3 | 6 |
-| D1.4 | 6 |
-| D2.1 | 4, 5, World |
-| D2.2 | World |
-| D2.3 | World |
-| D3.1 | World |
-| D3.2 | World |
-| D3.3 | World |
-| D3.4 | World |
-| D3.5 | World |
+All 57 specific expectations are addressed in at least one module. The [Expectation Coverage](expectation-coverage.qmd) page shows where: one row per expectation, with a short summary, grouped by strand, and one column per module plus Computer Science in the World. In written modules each entry links to the lessons that teach it; in modules still being planned it names the planned lessons. It is built from the expectation codes on the lesson plans and module overviews, so it stays in step as lessons are written.
 
 ## Assessment Overview
 

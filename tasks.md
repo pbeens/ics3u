@@ -9,12 +9,18 @@ The site is almost all text. Make it more inviting, starting with the home page,
 Home page candidates, in suggested order:
 
 1. [x] **Show the first program on the home page.** (Built 2026-12-08; awaiting author review.) Hero section above "How the course works": the course title, intro, and Start Lesson 1 / Before You Begin buttons on the left; on the right, `l01_computer_report.py` in an editor-style window and its output in a terminal window with a Windows / Mac / Raspberry Pi switch ("same program, different computer, different answer"; sample output). Styles in `site/styles.css`; the page uses `pagetitle` so the old title block no longer repeats the heading. Checked at 1280 px and 390 px, light and dark, in Chromium.
-2. [ ] **Site identity.** A small logo or wordmark and a favicon (none set now), one accent colour applied to the navbar, buttons, and headings through a custom SCSS layer over `cosmo`/`darkly`, and a social preview image for shared links.
-3. [ ] **Icons for "How the course works".** Replace the three bullets with three icon tiles (Bootstrap Icons ship with Quarto): read first, spiral, real programs.
+2. [x] **Site identity.** (Built 2026-12-08; awaiting author review.) Author chose "terminal teal" from three mock-ups. `theme-light.scss` / `theme-dark.scss` set the accent over Cosmo and Darkly; light navbar with a teal rule; `>_` logo and SVG favicon (`site/images/logo.svg`); Open Graph and Twitter card with `site/images/social-preview.png` (made by `scripts/make_social_preview.py`). Checked home and lesson pages in light and dark mode. Slide decks not yet themed (see the last line of this list).
+3. [x] **"How the course works" as cards.** (Built 2026-12-08; awaiting author review.) Author compared icon tiles, "show, don't tell", and text-only mock-ups and chose icons combined with real course material: each card has an icon, the point, and an artifact (a "What will this print?" snippet; five rows of the real spiral table, R/M/W/D across M1–M7, linking to the Scope and Sequence; the toolkit file list). Icon rules and the current set are in `site/README.md`. Checked at 1280, 1024, and 390 px, light and dark.
+   - [ ] Follow-up: use the same icons wherever those ideas recur (lesson plan Predict sections, Scope and Sequence, "Code for This Lesson"), and add audience icons when the lesson table is redone (#5). Proposed: `bi-journal-text` lesson plan (for teachers), `bi-easel` slides (for the class), `bi-laptop` practice (for students). Confirm with the author before adding them to the README set.
 4. [ ] **Livelier getting-started cards.** Numbered step badges or icons, a coloured top edge, and the link as a button; the cards currently look like plain boxes.
 5. [ ] **Lesson table → lesson cards or a compact grid.** Replace 30+ underlined links with small labelled buttons (Plan · Slides · Practice) or one card per lesson with an icon and a one-line hook; keep it scannable on phones.
 6. [ ] **Course map graphic.** The seven modules as a visual roadmap (or a spiral) with each module's theme and status (built / planned), linking to the overview pages and the Scope and Sequence.
 7. [ ] **"What a lesson looks like" strip.** Screenshots of a slide, a step-through box, and a practice page, so a visiting teacher sees what they get before clicking.
+
+- [x] Module sidebars switched from `docked` to `floating` (2026-12-08) so module pages centre on wide screens like the main pages. Long inline code now wraps on phones.
+
+- [x] Course folder page visuals (2026-12-08; awaiting author review): Windows/macOS/Linux tabs; the folder tree as a file-explorer window; naming rules as rule-then-example rows with folder/Python-file icons and ✓/✗ pairs; a "two places" backup diagram. New icons added to the README icon set.
+- [x] OS tabs adopted site-wide (decision 2026-12-08): shared `group="os"` remembers the reader's choice across pages. Applied to the course folder page, Lesson 3 (system tools), and Lesson 6 (terminal steps; Windows `cd` fixed for PowerShell). Apply to every new page with OS-specific steps (Modules 2–7: `os.cpu_count()`, `shutil`, network commands, file paths).
 
 After the home page: apply what works to module overviews, lesson plans (At a Glance), and slide decks (a shared slide theme).
 
@@ -84,6 +90,13 @@ The seven-module plan is approved (`decisions.md`, 2026-11-21). Lesson 3 is the 
 - [ ] Author review of Lesson 11, the assignment changes, and the test
 - [ ] Decide: split the Practice page into one page per lesson (it now has ten sections), and group the Module 1 sidebar by lesson instead of by audience (22 links)
 
+### Expectation coverage chart (built 2026-12-08; awaiting author review)
+
+- [x] `scripts/build_coverage.py` reads the official expectations, the module overviews (planned codes and planned-lesson tables), and lesson plan tags, and writes the new **Expectation Coverage** page (`site/expectation-coverage.qmd`: 57 rows by strand, one column per module plus World, built lessons linked, planned lessons in grey) The Scope and Sequence's Expectation Coverage section is now a paragraph introducing that page (author's choice: one comprehensive table, not two); the hand-typed table it replaced matched the overviews exactly.
+- [x] Short plain-language labels for all 57 expectations: `references/official-curriculum/ics3u-expectation-summaries.md` (author to review wording).
+- [x] Linked from Getting Started → Expectation Coverage; current status: 15 of 57 taught in built lessons, 57 of 57 planned, no mismatches.
+- [ ] Tag the Module 1 assignment, Quick Builds, practice page, and test with expectation codes (AGENTS.md asks for it; they have none yet), then add an "assessed in" column to the chart.
+
 ### Next
 
 1. Sample folder tool: add `--download` (files hosted on the site, licence-checked, falling back to local generation) before Module 5 Lesson 7 reads its download code.
@@ -95,7 +108,7 @@ The seven-module plan is approved (`decisions.md`, 2026-11-21). Lesson 3 is the 
 
 ### Later
 
-- From the audits: screen-reader duplication in line-highlight fragments; skip link; wide tables on phones (rubric, Scope and Sequence); expectation-code glosses; one practice page per lesson (decide when Lesson 3's practice is added); dark-mode check of steppers and live editors; cycle diagram at 390 px.
+- From the audits: screen-reader duplication in line-highlight fragments; skip link; wide tables on phones (rubric, Scope and Sequence; a 2026-12-08 scan at 390 px also found sideways scrolling on the assignment, both Quick Builds, and Lessons 2, 4, 6, 7, 10 from tables, long code lines, and heading anchor icons); expectation-code glosses; one practice page per lesson (decide when Lesson 3's practice is added); dark-mode check of steppers and live editors; cycle diagram at 390 px.
 - Lesson plans name the `answer-keys` folder in plain text (no link). Confirm that's wanted.
 
 ## Open Questions

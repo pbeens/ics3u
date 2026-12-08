@@ -203,10 +203,6 @@ html {
   color: var(--bs-body-bg);
 }
 
-body.quarto-dark .hero-eyebrow {
-  color: #8ab4f8;
-}
-
 @media (max-width: 575.98px) {
   .demo-terminal .demo-titlebar > span:first-child {
     display: none;
@@ -221,4 +217,316 @@ body.quarto-dark .hero-eyebrow {
   .demo-output {
     font-size: 0.74rem;
   }
+}
+
+/* ---------- Home page: How the course works ---------- */
+
+.how-heading {
+  border: none;
+  margin-top: 0;
+}
+
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 991.98px) {
+  .how-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.how-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(127, 127, 127, 0.25);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+.how-icon {
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--bs-primary);
+  margin-bottom: 0.6rem;
+}
+
+.how-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 0.4rem;
+}
+
+.how-card p {
+  font-size: 0.95rem;
+}
+
+.how-art {
+  border: 1px solid rgba(127, 127, 127, 0.25);
+  border-radius: 8px;
+  padding: 0.7rem 0.8rem;
+  background: rgba(127, 127, 127, 0.06);
+}
+
+.how-card .how-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--bs-secondary-color);
+  margin: 0 0 0.4rem;
+}
+
+.how-code {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.spiral-mini {
+  width: auto;
+  font-size: 0.76rem;
+  border-collapse: collapse;
+  margin: 0;
+}
+
+.spiral-mini th,
+.spiral-mini td {
+  padding: 0.12rem 0;
+  text-align: center;
+  border: none;
+  background: none;
+}
+
+.spiral-mini thead th {
+  font-weight: 600;
+  color: var(--bs-secondary-color);
+}
+
+.spiral-mini tbody th {
+  font-weight: 400;
+  text-align: left;
+  line-height: 1.15;
+  padding-right: 0.4rem;
+}
+
+.lv {
+  display: inline-block;
+  width: 1.3rem;
+  border-radius: 3px;
+  font-family: var(--bs-font-monospace);
+  font-size: 0.7rem;
+  line-height: 1.25rem;
+}
+
+.lv-R { background: rgba(15, 118, 110, 0.12); }
+.lv-M { background: rgba(15, 118, 110, 0.32); }
+.lv-W { background: rgba(15, 118, 110, 0.65); color: #fff; }
+.lv-D { background: #0f766e; color: #fff; }
+
+body.quarto-dark .lv-R { background: rgba(45, 212, 191, 0.15); }
+body.quarto-dark .lv-M { background: rgba(45, 212, 191, 0.35); }
+body.quarto-dark .lv-W { background: rgba(45, 212, 191, 0.7); color: #111; }
+body.quarto-dark .lv-D { background: #2dd4bf; color: #111; }
+
+.how-card .how-key {
+  font-size: 0.75rem;
+  color: var(--bs-secondary-color);
+  margin: 0.4rem 0 0;
+}
+
+/* The home page runs at page width; keep the feedback line in step with it. */
+main:has(.hero) > .feedback-link {
+  grid-column: page-start / page-end;
+}
+
+/* Let long inline code (paths, calls) wrap on phones instead of widening the page. */
+main :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Expectation Coverage chart ---------- */
+
+.coverage-table {
+  overflow-x: auto;
+}
+
+.coverage-table table {
+  font-size: 0.88rem;
+}
+
+.coverage-table td:first-child {
+  white-space: nowrap;
+}
+
+.coverage-table td:nth-child(n + 3),
+.coverage-table th:nth-child(n + 3) {
+  min-width: 3.2rem;
+}
+
+.coverage-table .planned {
+  color: var(--bs-secondary-color);
+  font-size: 0.8rem;
+}
+
+/* ---------- Course folder page ---------- */
+
+/* Folder and file icons, wherever a folder tree or file name is shown. */
+.fx-folder { color: #d9a400; }
+.fx-py { color: #3572a5; }
+body.quarto-dark .fx-py { color: #79b0e6; }
+
+/* The ics3u folder as a file-explorer window. */
+.fx-window {
+  max-width: 600px;
+  margin: 1rem 0 1.5rem;
+}
+
+.fx-window .demo-titlebar {
+  display: block;
+  background: rgba(127, 127, 127, 0.12);
+  border-bottom: 1px solid rgba(127, 127, 127, 0.2);
+}
+
+.fx-tree {
+  list-style: none;
+  margin: 0;
+  padding: 0.8rem 1rem;
+  font-size: 0.9rem;
+  line-height: 1.9;
+  background: var(--bs-body-bg);
+}
+
+.fx-tree li {
+  padding-left: calc(var(--depth) * 1.4rem);
+}
+
+.fx-tree li code:not(.sourceCode) {
+  background: none;
+  padding: 0;
+  color: var(--bs-body-color);
+}
+
+.fx-note {
+  color: var(--bs-secondary-color);
+  font-size: 0.8rem;
+  margin-left: 0.4rem;
+}
+
+/* Naming rules: the rule, then its examples. */
+.nm-rules {
+  margin: 0.5rem 0 1.5rem;
+  border-top: 1px solid rgba(127, 127, 127, 0.25);
+}
+
+.nm-rule {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.5rem 1.5rem;
+  align-items: center;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.25);
+}
+
+@media (max-width: 767.98px) {
+  .nm-rule {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.nm-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.nm {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid;
+  border-radius: 6px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.9rem;
+}
+
+.nm code:not(.sourceCode) {
+  background: none;
+  padding: 0;
+  color: var(--bs-body-color);
+}
+
+.nm-yes {
+  border-color: rgba(15, 118, 110, 0.45);
+  background: rgba(15, 118, 110, 0.07);
+}
+
+.nm-yes .nm-mark { color: var(--bs-primary); }
+
+.nm-no {
+  border-color: rgba(190, 40, 40, 0.4);
+  background: rgba(190, 40, 40, 0.06);
+}
+
+.nm-no .nm-mark { color: #b42318; }
+body.quarto-dark .nm-no .nm-mark { color: #f97066; }
+
+.nm-no code:not(.sourceCode) {
+  text-decoration: line-through;
+  text-decoration-color: rgba(180, 35, 24, 0.6);
+}
+
+/* Backup: two places. */
+.bk {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 1rem 0 1.5rem;
+}
+
+.bk-box {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  border: 1px solid rgba(127, 127, 127, 0.3);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+}
+
+.bk-box i {
+  font-size: 1.8rem;
+  color: var(--bs-primary);
+}
+
+.bk-box code:not(.sourceCode) {
+  background: none;
+  padding: 0;
+}
+
+.bk-arrow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--bs-secondary-color);
+  text-align: center;
+}
+
+.bk-arrow i {
+  font-size: 1.4rem;
+  color: var(--bs-primary);
+}
+
+.nm-text code {
+  background: rgba(127, 127, 127, 0.15);
+  color: inherit;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
 }

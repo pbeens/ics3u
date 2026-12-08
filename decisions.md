@@ -4,6 +4,24 @@ Consequential project decisions, newest first. Current files and newer instructi
 
 ---
 
+## 2026-12-08 — Operating-system instructions go in tabs
+
+- **Decision:** Wherever instructions differ by operating system, pages use Quarto tabs in a shared group (`::: {.panel-tabset group="os"}`): Windows, macOS, Linux or Raspberry Pi, each with its Bootstrap icon. Shared steps stay outside the tabs. Comparison tables stay tables when comparing is the point. Conventions in `site/README.md`.
+- **Context:** The author liked the tabs on the course folder page and asked for them site-wide. Students then read only their own system's steps, and the shared group remembers their choice across pages.
+- **Applied so far:** course folder page, Lesson 3 (system tools), Lesson 6 (terminal steps; also fixed the Windows `cd`, which needs `cd ~\ics3u` in PowerShell, Windows Terminal's default).
+- **Revisit if:** Slides need the same treatment (they keep short inline notes for now).
+
+---
+
+## 2026-12-08 — Site identity: terminal teal and the `>_` logo
+
+- **Decision:** The site's accent colour is "terminal teal": `#0f766e` in light mode, `#2dd4bf` in dark mode, set as `$primary` and `$link-color` in `site/theme-light.scss` and `site/theme-dark.scss` over Cosmo and Darkly. The navbar stays light (`#222` in dark mode) with a 3 px teal rule. The logo and favicon are a `>_` prompt on a teal rounded square (`site/images/logo.svg`, drawn with paths). Shared links show `site/images/social-preview.png`, a screenshot of the home page hero.
+- **Context:** Visual design pass; the author compared mock-ups of teal, indigo, and orange in light and dark mode and chose teal. It echoes the green prompt in the home page terminal.
+- **Alternatives:** Deep indigo (closest to the old default blue); warm orange (most distinctive, but tiring for long lesson pages); a solid teal navbar (Quarto's default with `$primary`), rejected for the lighter look of the mock-up.
+- **Revisit if:** Slide decks get a shared theme (they still use reveal.js `default`), or the site is renamed.
+
+---
+
 ## 2026-11-19 — Quick Builds are lesson Make products; every module has a work period
 
 - **Decision:** Each module's two Quick Builds are the graded Make products of named lessons, so they cost no extra class time. In Modules 1–6 the period before the test is "Review and assignment work period". To make room without changing hours (110 total), lessons were merged: Module 1 Lessons 9–10 (`input()` and the first look at `if`/`for`), Module 3 "Plan Before You Code" + "Your First Functions", Module 4 "Reusable Code" into "Password Strength Checker", Module 5 "Who Am I on the Network?" + "IP Addresses", Module 6 "Counting by Type" + "Where Did My Space Go?".

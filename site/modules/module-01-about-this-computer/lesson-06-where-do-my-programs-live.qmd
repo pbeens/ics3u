@@ -116,13 +116,49 @@ The terminal is a window where you type commands instead of clicking.
 - "Nothing here can break the computer. If you get lost, close the window and open a new one."
 :::
 
-1. Open a terminal. (Windows: **Terminal** or **Command Prompt**. macOS: **Terminal**. Linux or Raspberry Pi: **Terminal**.)
-2. Go to the course folder: `cd ics3u` (works if the terminal opens in your home folder; otherwise `cd %USERPROFILE%\ics3u` on Windows, `cd ~/ics3u` on macOS and Linux).
-3. Download [`make_sample_folder.py`](../../tools/make_sample_folder.py){download="make_sample_folder.py"} and save it directly in your `ics3u` folder.
-4. Before running it, open it in your editor and read the comment at the top. What will it make? What will it never delete?
-5. Run it: `python3 make_sample_folder.py` (Windows: `py make_sample_folder.py`).
-6. Open your `ics3u` folder in the file browser. Where did `sample-folder` appear? Why there?
-7. Save `l06_where_am_i.py` (from the code table at the end of the lesson) in `ics3u/module-01/lesson-06/`. Run it from the terminal, from the `ics3u` folder: `python3 module-01/lesson-06/l06_where_am_i.py`. It prints `ics3u`'s path, not `lesson-06`'s. Why?
+1. Download [`make_sample_folder.py`](../../tools/make_sample_folder.py){download="make_sample_folder.py"} and save it directly in your `ics3u` folder.
+2. Before running it, open it in your editor and read the comment at the top. What will it make? What will it never delete?
+3. Save `l06_where_am_i.py` (from the code table at the end of the lesson) in `ics3u/module-01/lesson-06/`.
+4. Open a terminal, go to the course folder, and run both programs:
+
+::: {.panel-tabset group="os"}
+
+## <i class="bi bi-windows" aria-hidden="true"></i> Windows
+
+Open **Terminal** (it starts in PowerShell) or **Command Prompt**.
+
+```text
+cd ~\ics3u
+py make_sample_folder.py
+py module-01\lesson-06\l06_where_am_i.py
+```
+
+In Command Prompt, the first line is `cd %USERPROFILE%\ics3u` instead.
+
+## <i class="bi bi-apple" aria-hidden="true"></i> macOS
+
+Open **Terminal** (in Applications → Utilities).
+
+```text
+cd ~/ics3u
+python3 make_sample_folder.py
+python3 module-01/lesson-06/l06_where_am_i.py
+```
+
+## <i class="bi bi-ubuntu" aria-hidden="true"></i> Linux or Raspberry Pi
+
+Open **Terminal**.
+
+```text
+cd ~/ics3u
+python3 make_sample_folder.py
+python3 module-01/lesson-06/l06_where_am_i.py
+```
+
+:::
+
+5. Open your `ics3u` folder in the file browser. Where did `sample-folder` appear? Why there?
+6. `l06_where_am_i.py` printed `ics3u`'s path, not `lesson-06`'s. Why?
 
 ::: {.callout-tip title="Teacher prompt"}
 "The current folder is where you *started* the program, not where the program file lives. That's why the sample folder appeared inside `ics3u`: that's where we were standing. Run the tool from your Downloads folder, and the sample folder appears in Downloads."

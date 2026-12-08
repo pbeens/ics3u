@@ -36,6 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./images/logo.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -47,9 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f1b8ffe018e27b3e49848c173bc17ec4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-4d63793e1695400d669a5382393e356d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-f1b8ffe018e27b3e49848c173bc17ec4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-70e6ac4c2bf3d0217192f470ddb3b698.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-9785a595f2983b58490fed32fee35998.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-70e6ac4c2bf3d0217192f470ddb3b698.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -80,9 +81,21 @@ ul.task-list li input[type="checkbox"] {
 
 
 <link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="Set Up Your Course Folder – ICS3U">
+<meta property="og:description" content="For students · Do this before you save your first program">
+<meta property="og:image" content="https://peter.beens.ca/ics3u/images/social-preview.png">
+<meta property="og:site_name" content="ICS3U">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="Set Up Your Course Folder – ICS3U">
+<meta name="twitter:description" content="For students · Do this before you save your first program">
+<meta name="twitter:image" content="https://peter.beens.ca/ics3u/images/social-preview.png">
+<meta name="twitter:image-height" content="630">
+<meta name="twitter:image-width" content="1200">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -251,6 +264,10 @@ ul.task-list li input[type="checkbox"] {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./images/logo.svg" alt="" class="navbar-logo light-content">
+    <img src="./images/logo.svg" alt="" class="navbar-logo dark-content">
+    </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">ICS3U</span>
     </a>
@@ -281,6 +298,10 @@ ul.task-list li input[type="checkbox"] {
         <li>
     <a class="dropdown-item" href="./scope-and-sequence.html">
  <span class="dropdown-text">Scope and Sequence</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./expectation-coverage.html">
+ <span class="dropdown-text">Expectation Coverage</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">For students</li>
@@ -361,7 +382,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -576,7 +597,10 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#why-you-need-it" id="toc-why-you-need-it" class="nav-link active" data-scroll-target="#why-you-need-it">Why You Need It</a></li>
-  <li><a href="#where-to-put-it" id="toc-where-to-put-it" class="nav-link" data-scroll-target="#where-to-put-it">Where to Put It</a></li>
+  <li><a href="#where-to-put-it" id="toc-where-to-put-it" class="nav-link" data-scroll-target="#where-to-put-it">Where to Put It</a>
+  <ul class="collapse">
+  <li><a href="#working-from-a-usb-key-or-external-drive" id="toc-working-from-a-usb-key-or-external-drive" class="nav-link" data-scroll-target="#working-from-a-usb-key-or-external-drive">Working from a USB key or external drive</a></li>
+  </ul></li>
   <li><a href="#how-to-organize-it" id="toc-how-to-organize-it" class="nav-link" data-scroll-target="#how-to-organize-it">How to Organize It</a></li>
   <li><a href="#naming-rules" id="toc-naming-rules" class="nav-link" data-scroll-target="#naming-rules">Naming Rules</a></li>
   <li><a href="#saving-downloads" id="toc-saving-downloads" class="nav-link" data-scroll-target="#saving-downloads">Saving Downloads</a></li>
@@ -624,58 +648,83 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="where-to-put-it" class="level2">
 <h2 class="anchored" data-anchor-id="where-to-put-it">Where to Put It</h2>
-<p>Make a folder called <code>ics3u</code> in your <strong>home folder</strong>:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Computer</th>
-<th>Your course folder</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Windows</td>
-<td><code>C:\Users\yourname\ics3u</code></td>
-</tr>
-<tr class="even">
-<td>macOS</td>
-<td><code>/Users/yourname/ics3u</code></td>
-</tr>
-<tr class="odd">
-<td>Linux or Raspberry Pi</td>
-<td><code>/home/yourname/ics3u</code></td>
-</tr>
-</tbody>
-</table>
-<p>Not on the Desktop, and not in Downloads. On Windows, also avoid a Documents folder that syncs to OneDrive, unless your teacher says otherwise: later in the course you’ll create hundreds of sample files, and syncing them all is slow.</p>
-<p><strong>To make it:</strong></p>
+<p>Make a folder called <code>ics3u</code> in your <strong>home folder</strong> on the computer you use for this course. Not on the Desktop, and not in Downloads. Choose your computer:</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="os">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href=""><i class="bi bi-windows" aria-hidden="true"></i> Windows</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href=""><i class="bi bi-apple" aria-hidden="true"></i> macOS</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href=""><i class="bi bi-ubuntu" aria-hidden="true"></i> Linux or Raspberry Pi</a></li></ul>
+<div class="tab-content" data-group="os">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<p>Your course folder: <code>C:\Users\yourname\ics3u</code></p>
+<ol type="1">
+<li>Open <strong>File Explorer</strong>.</li>
+<li>Type <code>%USERPROFILE%</code> in the address bar and press <strong>Enter</strong>.</li>
+<li>Right-click an empty space and choose <strong>New → Folder</strong>. Name it <code>ics3u</code>.</li>
+</ol>
+<p>Avoid a Documents folder that syncs to OneDrive, unless your teacher says otherwise: later in the course you’ll create hundreds of sample files, and syncing them all is slow.</p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<p>Your course folder: <code>/Users/yourname/ics3u</code></p>
+<ol type="1">
+<li>In <strong>Finder</strong>, choose <strong>Go → Home</strong>.</li>
+<li>Choose <strong>File → New Folder</strong>. Name it <code>ics3u</code>.</li>
+</ol>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<p>Your course folder: <code>/home/yourname/ics3u</code></p>
+<ol type="1">
+<li>Open the <strong>Files</strong> app and choose <strong>Home</strong>.</li>
+<li>Create a new folder called <code>ics3u</code>.</li>
+</ol>
+</div>
+</div>
+</div>
+<section id="working-from-a-usb-key-or-external-drive" class="level3">
+<h3 class="anchored" data-anchor-id="working-from-a-usb-key-or-external-drive">Working from a USB key or external drive</h3>
+<p>If you move between computers, or your teacher gives you a USB key, you can keep the <code>ics3u</code> folder on the drive instead, set up exactly the same way. Two things to know:</p>
 <ul>
-<li><strong>Windows:</strong> open File Explorer, type <code>%USERPROFILE%</code> in the address bar and press Enter, then right-click and choose <strong>New → Folder</strong>.</li>
-<li><strong>macOS:</strong> in Finder, choose <strong>Go → Home</strong>, then <strong>File → New Folder</strong>.</li>
-<li><strong>Linux or Raspberry Pi:</strong> in the Files app, open <strong>Home</strong> and create a new folder.</li>
+<li><strong>The path changes.</strong> On Windows the drive gets a letter, such as <code>E:\ics3u</code>, and the letter can change from one computer to the next. On macOS it’s <code>/Volumes/DRIVENAME/ics3u</code>. Programs that use your course folder’s path will need the right one.</li>
+<li><strong>A USB key is easy to lose, and it can fail.</strong> If your only copy is on the key, back it up to the computer or another drive (see <a href="#back-it-up">Back It Up</a>).</li>
 </ul>
+</section>
 </section>
 <section id="how-to-organize-it" class="level2">
 <h2 class="anchored" data-anchor-id="how-to-organize-it">How to Organize It</h2>
 <p>Make the first module’s folders now, and add the rest as you reach each module:</p>
-<pre class="text"><code>ics3u/
-├── module-01/
-│   ├── lesson-01/        ← lesson downloads and the programs you write
-│   ├── lesson-02/
-│   └── assignment/       ← starter file and your finished work
-├── module-02/
-├── toolkit/              ← My Computer Toolkit: programs you keep improving all year
-├── sample-folder/        ← Module 6: built by a course tool; safe to delete and rebuild
-└── backups/              ← Module 6: your backups</code></pre>
+<div class="demo-window fx-window" role="figure" aria-label="The ics3u folder and what goes in it">
+  <div class="demo-titlebar">ics3u</div>
+  <ul class="fx-tree">
+    <li style="--depth:0"><i class="bi bi-folder-fill fx-folder" aria-hidden="true"></i> <code>ics3u</code></li>
+    <li style="--depth:1"><i class="bi bi-folder-fill fx-folder" aria-hidden="true"></i> <code>module-01</code></li>
+    <li style="--depth:2"><i class="bi bi-folder-fill fx-folder" aria-hidden="true"></i> <code>lesson-01</code> <span class="fx-note">lesson downloads and the programs you write</span></li>
+    <li style="--depth:3"><i class="bi bi-filetype-py fx-py" aria-hidden="true"></i> <code>l01_computer_report.py</code> <span class="fx-note">a lesson download</span></li>
+    <li style="--depth:2"><i class="bi bi-folder-fill fx-folder" aria-hidden="true"></i> <code>lesson-02</code></li>
+    <li style="--depth:2"><i class="bi bi-folder-fill fx-folder" aria-hidden="true"></i> <code>assignment</code> <span class="fx-note">starter file and your finished work</span></li>
+    <li style="--depth:1"><i class="bi bi-folder-fill fx-folder" aria-hidden="true"></i> <code>module-02</code></li>
+    <li style="--depth:1"><i class="bi bi-folder-fill fx-folder" aria-hidden="true"></i> <code>toolkit</code> <span class="fx-note">My Computer Toolkit: programs you keep improving all year</span></li>
+    <li style="--depth:1"><i class="bi bi-folder-fill fx-folder" aria-hidden="true"></i> <code>sample-folder</code> <span class="fx-note">Module 6: built by a course tool; safe to delete and rebuild</span></li>
+    <li style="--depth:1"><i class="bi bi-folder-fill fx-folder" aria-hidden="true"></i> <code>backups</code> <span class="fx-note">Module 6: your backups</span></li>
+  </ul>
+</div>
 </section>
 <section id="naming-rules" class="level2">
 <h2 class="anchored" data-anchor-id="naming-rules">Naming Rules</h2>
-<ul>
-<li><strong>Lowercase, no spaces.</strong> Spaces and capitals cause problems in the terminal and in code.</li>
-<li><strong>Folders use dashes:</strong> <code>module-01</code>, <code>lesson-02</code>.</li>
-<li><strong>Python files use underscores:</strong> <code>report_card.py</code>, not <code>report-card.py</code> or <code>Report Card.py</code>. From Module 4 on, your programs will <code>import</code> each other, and Python can’t import a file name with a dash or a space.</li>
-<li><strong>Hand-in files:</strong> name them the way your teacher asks, for example <code>lastname_m01_report_card.py</code>.</li>
-</ul>
+<div class="nm-rules">
+  <div class="nm-rule">
+    <div class="nm-text"><strong>Lowercase, no spaces.</strong> Spaces and capitals cause problems in the terminal and in code. This goes for folders and files.</div>
+    <div class="nm-examples"><span class="nm nm-yes"><i class="bi bi-check-lg nm-mark" aria-hidden="true"></i><span class="visually-hidden">Yes: </span><i class="bi bi-folder-fill fx-folder" aria-hidden="true"></i><code>toolkit</code></span><span class="nm nm-no"><i class="bi bi-x-lg nm-mark" aria-hidden="true"></i><span class="visually-hidden">No: </span><i class="bi bi-folder-fill fx-folder" aria-hidden="true"></i><code>My Toolkit</code></span></div>
+  </div>
+  <div class="nm-rule">
+    <div class="nm-text"><strong>Folders use dashes.</strong> Number them with two digits so they stay in order.</div>
+    <div class="nm-examples"><span class="nm nm-yes"><i class="bi bi-check-lg nm-mark" aria-hidden="true"></i><span class="visually-hidden">Yes: </span><i class="bi bi-folder-fill fx-folder" aria-hidden="true"></i><code>module-01</code></span><span class="nm nm-no"><i class="bi bi-x-lg nm-mark" aria-hidden="true"></i><span class="visually-hidden">No: </span><i class="bi bi-folder-fill fx-folder" aria-hidden="true"></i><code>Module 1</code></span></div>
+  </div>
+  <div class="nm-rule">
+    <div class="nm-text"><strong>Python files use underscores.</strong> From Module 4 on, your programs will <code>import</code> each other, and Python can’t import a file name with a dash or a space.</div>
+    <div class="nm-examples"><span class="nm nm-yes"><i class="bi bi-check-lg nm-mark" aria-hidden="true"></i><span class="visually-hidden">Yes: </span><i class="bi bi-filetype-py fx-py" aria-hidden="true"></i><code>report_card.py</code></span><span class="nm nm-no"><i class="bi bi-x-lg nm-mark" aria-hidden="true"></i><span class="visually-hidden">No: </span><i class="bi bi-filetype-py fx-py" aria-hidden="true"></i><code>report-card.py</code></span><span class="nm nm-no"><i class="bi bi-x-lg nm-mark" aria-hidden="true"></i><span class="visually-hidden">No: </span><i class="bi bi-filetype-py fx-py" aria-hidden="true"></i><code>Report Card.py</code></span></div>
+  </div>
+  <div class="nm-rule">
+    <div class="nm-text"><strong>Hand-in files</strong> follow your teacher’s pattern, for example:</div>
+    <div class="nm-examples"><span class="nm nm-yes"><i class="bi bi-check-lg nm-mark" aria-hidden="true"></i><span class="visually-hidden">Yes: </span><i class="bi bi-filetype-py fx-py" aria-hidden="true"></i><code>lastname_m01_report_card.py</code></span></div>
+  </div>
+</div>
 </section>
 <section id="saving-downloads" class="level2">
 <h2 class="anchored" data-anchor-id="saving-downloads">Saving Downloads</h2>
@@ -683,7 +732,24 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="back-it-up" class="level2">
 <h2 class="anchored" data-anchor-id="back-it-up">Back It Up</h2>
-<p>Once a week, copy your whole <code>ics3u</code> folder to a USB key or a cloud drive. A lost or broken computer shouldn’t cost you a semester of work. In Module 6 you’ll write a program that does this for you.</p>
+<p><strong>Your work should always be in two places.</strong> Computers get reimaged, drives fail, and USB keys get lost. Make backing up a habit now, while there’s little to copy:</p>
+<div class="bk" role="figure" aria-label="Copy the whole ics3u folder from this computer to a USB key or cloud drive at the end of every class">
+  <div class="bk-box"><i class="bi bi-laptop" aria-hidden="true"></i><div><strong>This computer</strong><br><code>ics3u</code></div></div>
+  <div class="bk-arrow"><span>copy the whole folder<br><strong>end of every class</strong></span><i class="bi bi-arrow-right" aria-hidden="true"></i></div>
+  <div class="bk-box"><i class="bi bi-usb-drive" aria-hidden="true"></i><div><strong>USB key or cloud drive</strong><br><code>ics3u-2026-09-15</code></div></div>
+</div>
+<ul>
+<li><strong>At the end of every class,</strong> copy your whole <code>ics3u</code> folder to a second place:
+<ul>
+<li>a <strong>USB key or external drive</strong>, if your course folder is on the computer;</li>
+<li>the <strong>computer</strong>, if your course folder is on a USB key;</li>
+<li>or a <strong>cloud drive</strong> such as OneDrive or Google Drive (upload the folder in the browser, or drag it into the drive’s folder).</li>
+</ul></li>
+<li><strong>Copy the whole folder,</strong> not just today’s file. Name the copy with the date if you keep more than one, for example <code>ics3u-2026-09-15</code>.</li>
+<li><strong>Check it worked:</strong> open the copy and make sure today’s programs are there.</li>
+</ul>
+<p>Keep the backup separate from the folder you work in. A synced folder that you work in directly is not a backup: if you delete a file by mistake, the deletion syncs too.</p>
+<p>In Module 6 you’ll write a program that makes these backups for you.</p>
 <p>You’ll learn more about files, folders, and paths in <a href="./modules/module-01-about-this-computer/lesson-06-where-do-my-programs-live-slides.html">Module 1, Lesson 6</a>. For now, a tidy folder is enough.</p>
 </section>
 <section id="previous-and-next" class="level2 unlisted">

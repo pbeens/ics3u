@@ -1,0 +1,17 @@
+/*-- scss:defaults --*/
+// Site accent: "terminal teal" (decisions.md, 2026-12-08).
+$primary: #0f766e;
+$link-color: $primary;
+// Keep the navbar light, with a teal rule underneath (as in the approved mock-up).
+$navbar-bg: #f8f9fa;
+$navbar-fg: #343a40;
+$navbar-hl: $primary;
+
+/*-- scss:rules --*/
+.navbar {
+  border-bottom: 3px solid $primary;
+}
+
+.navbar-title {
+  font-weight: 700;
+}
