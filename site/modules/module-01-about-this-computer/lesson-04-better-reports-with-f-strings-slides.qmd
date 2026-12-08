@@ -5,6 +5,7 @@ format:
   live-revealjs:
     theme: default
     slide-number: true
+    history: false
     code-line-numbers: true
     toc: false
     footer: "[← Lesson 4 plan](lesson-04-better-reports-with-f-strings.html) · [Module 1](index.html)"

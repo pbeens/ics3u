@@ -5,6 +5,7 @@ format:
   live-revealjs:
     theme: default
     slide-number: true
+    history: false
     code-line-numbers: true
     toc: false
     footer: "[← Lesson 6 plan](lesson-06-where-do-my-programs-live.html) · [Module 1](index.html)"

@@ -4,11 +4,20 @@ Program-related prompts for this project, newest first. Paraphrased, not verbati
 
 ---
 
+## User Prompt 75
+
+- **Timestamp:** 2026-12-08T00:00
+- **Goal:** Make it quick to leave a slide deck and return to the website.
+- **Summary:** Leaving a slide deck takes one Back click per slide viewed, which is poor UX during demonstrations; find a way to return to the site quickly.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Added `history: false` to every `live-revealjs` deck so slide changes no longer push browser-history entries; documented the setting in `site/README.md`.
+
 ## User Prompt 74
 
 - **Timestamp:** 2026-11-21T11:40
 - **Goal:** Park the naming question and keep building Module 1.
-- **Summary:** The author is away in Manitoba for a week. Add the generic-name and multi-curriculum alignment idea to the tasks for later, and keep working on the Module 1 lessons.
+- **Summary:** Add the generic-name and multi-curriculum alignment idea to the tasks for later, and keep working on the Module 1 lessons.
 - **Host:** m4-mini
 - **Agent:** Claude Code
 - **Technical context:** Parked item in `tasks.md`; built Lessons 4 (f-strings) and 5 (values and types, Parts Receipt Quick Build) with slides, examples, practice, answer keys; steppers checked in Playwright Chromium.
