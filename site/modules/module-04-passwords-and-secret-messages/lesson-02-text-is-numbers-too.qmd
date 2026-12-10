@@ -1,0 +1,189 @@
+---
+title: "Lesson 2: Text Is Numbers Too"
+subtitle: "Module 4 — Passwords and Secret Messages"
+format: live-html
+engine: markdown
+expectations: [A1.2, A3.1, A4.1, A4.4]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A1.2, A3.1, A4.1, A4.4 · [Module 4 overview](index.qmd) · **Previous:** [Lesson 1](lesson-01-everything-is-a-number.qmd) · **Next:** Lesson 3, *Strings Up Close* (not yet written)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-02-text-is-numbers-too-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-2-text-is-numbers-too){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** every character is stored as a number. `A` is 65, `a` is 97, and 😀 is 128,512. **ASCII** gave numbers to the 128 characters of American typewriters; **Unicode** gives numbers to more than 150,000 characters from every writing system, plus emoji. Some characters take more bytes than others, which is why one emoji can cut the length of a text message in half.
+- **Students will:** convert characters to codes and back with `ord()` and `chr()`; read a loop that prints the code of every character in a message; find out why capital letters sort before small ones; measure how many bytes an emoji takes.
+- **Students make:** `message_inspector.py`, which prints every character of a message with its code and its size in bytes, and the totals.
+- **Prepare:** a phone, to show a text message's character counter if yours has one (optional). Open the slides a few minutes before class.
+- **After class:** [Lesson 2 practice](practice.qmd#after-lesson-2-text-is-numbers-too).
+- **Where it fits:** Lesson 1 showed that numbers are stored in binary; today, text is numbers too, so text is binary. Passwords are text, so the rest of the module builds on this: Lesson 3 takes strings apart, and Lesson 9's Caesar cipher works by adding to character codes, exactly as today's "next letter" bug does.
+
+## Learning Goals
+
+- Explain how a computer stores text as numbers, using ASCII and Unicode.
+- Use `ord()` and `chr()` to convert between characters and codes.
+- Explain why some characters take more bytes than others.
+
+## Success Criteria
+
+Students can say:
+
+- I can find a character's code with `ord()` and turn a code back into a character with `chr()`.
+- I can explain why `"Zebra" < "apple"` is `True` in Python.
+- I can explain the difference between ASCII and Unicode, and why an emoji takes four bytes.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Last lesson: what is `1101` in binary as a decimal number? What does `hex(255)` give?
+2. Last lesson: how many different values can one byte hold?
+3. Module 3: what does this print? `for ch in "cat": print(ch)`
+
+Then pose the problem: "Last lesson, everything was a number. But you type letters, not numbers. How does a computer that only has 0s and 1s store the word *Hi*?"
+
+## Teach: Characters Have Codes (15 min)
+
+Predict as much as you can, then step.
+
+{{< stepper file="examples/l02_ord_chr.py" >}}
+
+::: {.callout-tip title="Teacher prompt: ord() and chr() (first use)"}
+- "Every character has a number, called its **code**. `ord()` gives you a character's code; `chr()` gives you the character for a code. They undo each other."
+- "The codes were agreed on so that every computer stores `A` the same way. The first agreement was **ASCII**, from the 1960s: 128 characters, enough for English letters, digits, punctuation, and some control codes. `A` is 65, `a` is 97, a space is 32."
+- "`chr(ord("a") + 1)` is the next character after `a`. Keep that trick in mind: it's how the cipher at the end of this module works."
+:::
+
+## Predict, Then Step: What's in a Message? (10 min)
+
+Read this **without running it**, then answer in tracing notebooks:
+
+1. How many times does the loop run?
+2. What are the codes for `H` and `i`? (Use the pattern: `A` is 65, `a` is 97.)
+3. How many bits does `H` need? Is that more or less than one byte?
+
+{{< stepper file="examples/l02_message_codes.py" >}}
+
+"So *Hi!* is stored as three numbers, and each number is stored in binary. Every message you've ever sent was a list of numbers."
+
+## Investigate (25 min)
+
+### Capitals and small letters (8 min)
+
+Predict, then step.
+
+{{< stepper file="examples/l02_case_gap.py" >}}
+
+1. What's the gap between a capital letter and its small letter?
+2. How would you turn `m` into `M` with `ord()` and `chr()`?
+3. Write `32` in binary. Why is this gap handy for a computer? (Changing one bit changes the case.)
+
+Now predict this one before stepping. Most people get the second line wrong.
+
+{{< stepper file="examples/l02_compare_text.py" >}}
+
+::: {.callout-tip title="Teacher prompt: comparing text"}
+"Python compares text one character at a time, by code. `Z` is 90 and `a` is 97, so `"Zebra"` comes before `"apple"`. That's why a list sorted by a computer sometimes puts all the capitals first. It's not alphabetical order; it's code order."
+:::
+
+### Unicode and emoji (10 min)
+
+Ask: "Has anyone's phone ever shown that a text message got shorter, or split in two, when you added an emoji?" Then predict, then step.
+
+{{< stepper file="examples/l02_unicode_bytes.py" >}}
+
+::: {.callout-tip title="Teacher prompt: Unicode and UTF-8 (first use)"}
+- "ASCII had no room for `é`, `€`, Chinese characters, or emoji. **Unicode** gives a code to more than 150,000 characters from every writing system in the world. The first 128 codes are the same as ASCII, so old text still works."
+- "`.encode("utf-8")` shows the bytes the computer actually stores. **UTF-8** is the most common way to store Unicode: 1 byte for ASCII characters, and 2, 3, or 4 bytes for everything else. That's why an emoji takes 4 bytes."
+- "Old-style text messages (SMS) fit 160 plain characters in one message. Add one emoji, and the phone has to switch to a bigger code for the whole message, so only 70 characters fit."
+:::
+
+1. Which characters take 1 byte? Which take more?
+2. Run `print(ord("ç"), ord("中"), ord("🎮"))` in the Modify box below. Predict the number of bytes for each before you check.
+3. Why might a password with an emoji in it cause problems on some websites?
+
+### Spot the problem (7 min)
+
+Predict what will happen, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l02_mistake_chr.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l02_mistake_next_letter.py" >}}
+
+1. Program A: what does `chr()` need? What did it get?
+2. Program B: what comes after `z` in the code table? What *should* come after `z` if the alphabet wraps around?
+3. Which is the logic error? (We'll fix Program B properly in Lesson 9, with `%`.)
+
+## Modify (5 min)
+
+Predict each change, then run it.
+
+1. Change the message to your first name.
+2. Print the size of each character in bytes, using `len(ch.encode("utf-8"))`.
+3. After the loop, print the total number of bytes. Try a message with an emoji.
+
+```{pyodide}
+message = "Hi!"
+for ch in message:
+    print(ch, ord(ch))
+```
+
+## Make: Message Inspector (10 min)
+
+On the classroom computer, students save `message_inspector.py` in `ics3u/module-04/lesson-02/`. It:
+
+1. Asks for a message.
+2. Prints every character with its code, its code in binary, and its size in bytes, lined up.
+3. Finishes with the number of characters (`len(message)`) and the number of bytes.
+
+Students test it with a plain message, one with an accented letter, and one with an emoji, and paste the three outputs as comments. **Never type a real password into a program you're testing**: use made-up examples.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+print(ord("C") - ord("A"))
+print(chr(ord("a") - 32))
+```
+
+## After the Lesson
+
+- Students do the [Lesson 2 practice](practice.qmd#after-lesson-2-text-is-numbers-too).
+- Read the exit tickets. Students who wrote `C - A` or `1` need another look at what `ord()` returns. Start Lesson 3 with the case gap.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Codes, not alphabetical order.** Comparing text by code catches out adults too. If time allows, have students predict `sorted(["banana", "apple", "Cherry"])`, then run it: `['Cherry', 'apple', 'banana']`. The capital comes first because its code is smaller.
+- **Emoji are sometimes more than one character.** A family emoji or a skin-tone emoji is several Unicode characters joined together, so `len()` can be more than 1. Mention it only if a student finds one; it's a good "computers are stranger than they look" moment.
+- **SMS.** The 160-or-70 rule is for old-style text messages (SMS). Chat apps and RCS messages use other limits, so not every phone shows it. Don't spend long on it.
+- **Passwords and emoji.** Some websites accept any Unicode character in a password and some don't, and a password typed on a phone may not be typeable on a school computer. A short, practical discussion; no real passwords.
+- **A1.2** names ASCII and Unicode directly. **A3.1** (use existing subprograms) is `ord()`, `chr()`, and `.encode()`. **A4.1** (identify and correct syntax, logic, and run-time errors) is Spot the Problem: a `TypeError` from giving `chr()` text, and the logic error of the letter after `z`. **A4.4** (tracing) is the predict-then-step work and the loop trace.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 1](lesson-01-everything-is-a-number.qmd) · [Lesson 2 slides](lesson-02-text-is-numbers-too-slides.qmd) · [Module 4 overview](index.qmd) · [Practice →](practice.qmd#after-lesson-2-text-is-numbers-too)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

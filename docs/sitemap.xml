@@ -2,222 +2,154 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://peter.beens.ca/ics3u/scope-and-sequence.html</loc>
-    <lastmod>2026-12-10T17:36:14.392Z</lastmod>
+    <lastmod>2026-12-10T18:19:36.975Z</lastmod>
   </url>
   <url>
     <loc>https://peter.beens.ca/ics3u/modules/module-06-data-detective/index.html</loc>
     <lastmod>2026-11-21T14:03:17.888Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-04-passwords-and-secret-messages/index.html</loc>
-    <lastmod>2026-11-19T15:13:32.587Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-04-passwords-and-secret-messages/practice.html</loc>
+    <lastmod>2026-12-10T18:19:45.826Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/quick-build-download-time-table.html</loc>
-    <lastmod>2026-12-10T17:34:32.902Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-04-passwords-and-secret-messages/lesson-02-text-is-numbers-too-slides.html</loc>
+    <lastmod>2026-12-10T18:18:49.730Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-10-review-and-work-period.html</loc>
-    <lastmod>2026-12-10T17:32:59.031Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-04-passwords-and-secret-messages/lesson-01-everything-is-a-number-slides.html</loc>
+    <lastmod>2026-12-10T18:17:45.884Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-09-debugging-a-loop.html</loc>
-    <lastmod>2026-12-10T17:38:02.363Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/quick-build-study-timer.html</loc>
+    <lastmod>2026-12-10T17:34:32.904Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-08-plan-it-then-wrap-it.html</loc>
-    <lastmod>2026-12-10T17:48:35.702Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/practice.html</loc>
+    <lastmod>2026-12-10T17:46:47.754Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-07-is-shuffle-really-random.html</loc>
-    <lastmod>2026-12-10T17:28:53.829Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-10-review-and-work-period-slides.html</loc>
+    <lastmod>2026-12-10T17:32:59.100Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-06-reaction-timer.html</loc>
-    <lastmod>2026-12-10T17:28:02.803Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-09-debugging-a-loop-slides.html</loc>
+    <lastmod>2026-12-10T17:38:02.366Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-05-keep-going-until.html</loc>
-    <lastmod>2026-12-10T17:27:14.537Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-08-plan-it-then-wrap-it-slides.html</loc>
+    <lastmod>2026-12-10T17:30:05.053Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-04-run-it-everywhere.html</loc>
-    <lastmod>2026-12-10T17:26:25.623Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-07-is-shuffle-really-random-slides.html</loc>
+    <lastmod>2026-12-10T17:28:53.840Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-03-a-fair-benchmark-suite.html</loc>
-    <lastmod>2026-12-10T17:25:34.321Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-06-reaction-timer-slides.html</loc>
+    <lastmod>2026-12-10T17:28:02.828Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-02-counting-and-adding.html</loc>
-    <lastmod>2026-12-10T17:24:44.564Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-05-keep-going-until-slides.html</loc>
+    <lastmod>2026-12-10T17:27:14.558Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-01-how-fast-is-this-computer.html</loc>
-    <lastmod>2026-12-10T17:23:56.164Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-04-run-it-everywhere-slides.html</loc>
+    <lastmod>2026-12-10T17:26:25.638Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/index.html</loc>
-    <lastmod>2026-12-10T17:35:58.513Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-03-a-fair-benchmark-suite-slides.html</loc>
+    <lastmod>2026-12-10T17:25:34.345Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/quick-build-storage-unit-converter.html</loc>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-02-counting-and-adding-slides.html</loc>
+    <lastmod>2026-12-10T17:24:44.574Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-01-how-fast-is-this-computer-slides.html</loc>
+    <lastmod>2026-12-10T17:23:56.180Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/assignment.html</loc>
+    <lastmod>2026-12-10T17:35:27.030Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/quick-build-battery-life-estimator.html</loc>
     <lastmod>2026-12-10T16:59:29.444Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/practice.html</loc>
-    <lastmod>2026-12-10T16:58:42.654Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-11-review-and-work-period.html</loc>
+    <lastmod>2026-12-10T16:57:18.340Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-11-review-and-work-period-slides.html</loc>
-    <lastmod>2026-12-10T16:57:23.487Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-10-peripherals-and-people.html</loc>
+    <lastmod>2026-12-10T16:56:32.401Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-10-peripherals-and-people-slides.html</loc>
-    <lastmod>2026-12-10T16:56:32.449Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-09-will-this-game-run.html</loc>
+    <lastmod>2026-12-10T16:55:36.046Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-09-will-this-game-run-slides.html</loc>
-    <lastmod>2026-12-10T16:55:24.193Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-08-testing-with-a-test-plan.html</loc>
+    <lastmod>2026-12-10T16:55:36.046Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-08-testing-with-a-test-plan-slides.html</loc>
-    <lastmod>2026-12-10T16:57:23.487Z</lastmod>
-  </url>
-  <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-07-when-users-type-nonsense-slides.html</loc>
+    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-07-when-users-type-nonsense.html</loc>
     <lastmod>2026-12-10T17:03:35.168Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-06-more-than-two-choices-slides.html</loc>
-    <lastmod>2026-12-10T16:51:18.116Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-06-more-than-two-choices.html</loc>
+    <lastmod>2026-12-10T16:51:18.093Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-05-making-decisions-slides.html</loc>
-    <lastmod>2026-12-10T16:57:23.486Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-05-making-decisions.html</loc>
+    <lastmod>2026-12-10T16:50:32.505Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-04-asking-the-user-slides.html</loc>
-    <lastmod>2026-12-10T16:57:23.485Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-04-asking-the-user.html</loc>
+    <lastmod>2026-12-10T16:49:41.161Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-03-how-full-is-my-drive-slides.html</loc>
-    <lastmod>2026-12-10T16:57:23.485Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-03-how-full-is-my-drive.html</loc>
+    <lastmod>2026-12-10T16:48:50.397Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-02-bytes-to-gigabytes-slides.html</loc>
-    <lastmod>2026-12-10T16:47:57.538Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-02-bytes-to-gigabytes.html</loc>
+    <lastmod>2026-12-10T16:47:57.514Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-01-how-many-cores-slides.html</loc>
-    <lastmod>2026-12-10T16:57:23.484Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-01-how-many-cores.html</loc>
+    <lastmod>2026-12-10T16:46:57.002Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/assignment.html</loc>
-    <lastmod>2026-12-10T16:59:55.687Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/index.html</loc>
+    <lastmod>2026-12-10T17:00:41.347Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/quick-build-parts-receipt.html</loc>
-    <lastmod>2026-11-21T13:58:14.045Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/quick-build-system-banner.html</loc>
+    <lastmod>2026-11-21T13:55:54.160Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-11-review-and-work-period.html</loc>
-    <lastmod>2026-12-10T16:13:47.169Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/practice.html</loc>
+    <lastmod>2026-11-21T14:19:19.507Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-10-error-clinic.html</loc>
-    <lastmod>2026-12-10T16:13:47.168Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-11-review-and-work-period-slides.html</loc>
+    <lastmod>2026-12-08T16:03:44.811Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-09-talking-back.html</loc>
-    <lastmod>2026-12-10T16:13:47.168Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-10-error-clinic-slides.html</loc>
+    <lastmod>2026-12-08T16:03:44.802Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-08-inside-the-computer.html</loc>
-    <lastmod>2026-12-10T16:13:47.167Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-09-talking-back-slides.html</loc>
+    <lastmod>2026-12-08T16:00:33.707Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-07-what-python-actually-runs.html</loc>
-    <lastmod>2026-12-10T16:13:47.167Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-08-inside-the-computer-slides.html</loc>
+    <lastmod>2026-12-08T16:00:33.707Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-06-where-do-my-programs-live.html</loc>
-    <lastmod>2026-12-10T16:13:47.167Z</lastmod>
-  </url>
-  <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-05-values-and-types.html</loc>
-    <lastmod>2026-12-10T16:13:47.166Z</lastmod>
-  </url>
-  <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-04-better-reports-with-f-strings.html</loc>
-    <lastmod>2026-12-10T16:13:47.166Z</lastmod>
-  </url>
-  <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-03-getting-output-right.html</loc>
-    <lastmod>2026-12-10T16:13:47.166Z</lastmod>
-  </url>
-  <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-02-exploring-platform.html</loc>
-    <lastmod>2026-12-10T16:13:47.165Z</lastmod>
-  </url>
-  <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-01-ask-the-computer.html</loc>
-    <lastmod>2026-12-10T16:13:47.165Z</lastmod>
-  </url>
-  <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/index.html</loc>
-    <lastmod>2026-12-10T16:14:04.071Z</lastmod>
-  </url>
-  <url>
-    <loc>https://peter.beens.ca/ics3u/modules/computer-science-in-the-world/index.html</loc>
-    <lastmod>2026-11-19T15:13:41.757Z</lastmod>
-  </url>
-  <url>
-    <loc>https://peter.beens.ca/ics3u/how-a-lesson-works.html</loc>
-    <lastmod>2026-12-10T16:15:59.396Z</lastmod>
-  </url>
-  <url>
-    <loc>https://peter.beens.ca/ics3u/course-folder.html</loc>
-    <lastmod>2026-12-08T14:09:16.403Z</lastmod>
-  </url>
-  <url>
-    <loc>https://peter.beens.ca/ics3u/about.html</loc>
-    <lastmod>2026-12-10T16:14:28.725Z</lastmod>
-  </url>
-  <url>
-    <loc>https://peter.beens.ca/ics3u/before-you-begin.html</loc>
-    <lastmod>2026-11-19T15:14:04.171Z</lastmod>
-  </url>
-  <url>
-    <loc>https://peter.beens.ca/ics3u/expectation-coverage.html</loc>
-    <lastmod>2026-12-10T17:48:38.538Z</lastmod>
-  </url>
-  <url>
-    <loc>https://peter.beens.ca/ics3u/index.html</loc>
-    <lastmod>2026-12-10T17:36:27.121Z</lastmod>
-  </url>
-  <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/assignment.html</loc>
-    <lastmod>2026-11-21T14:22:12.149Z</lastmod>
-  </url>
-  <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-01-ask-the-computer-slides.html</loc>
-    <lastmod>2026-12-08T16:05:24.441Z</lastmod>
-  </url>
-  <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-02-exploring-platform-slides.html</loc>
-    <lastmod>2026-12-08T16:00:33.705Z</lastmod>
-  </url>
-  <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-03-getting-output-right-slides.html</loc>
-    <lastmod>2026-12-08T16:00:33.705Z</lastmod>
-  </url>
-  <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-04-better-reports-with-f-strings-slides.html</loc>
-    <lastmod>2026-12-08T16:00:33.706Z</lastmod>
-  </url>
-  <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-05-values-and-types-slides.html</loc>
+    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-07-what-python-actually-runs-slides.html</loc>
     <lastmod>2026-12-08T16:00:33.706Z</lastmod>
   </url>
   <url>
@@ -225,136 +157,224 @@
     <lastmod>2026-12-08T16:00:33.706Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-07-what-python-actually-runs-slides.html</loc>
+    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-05-values-and-types-slides.html</loc>
     <lastmod>2026-12-08T16:00:33.706Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-08-inside-the-computer-slides.html</loc>
-    <lastmod>2026-12-08T16:00:33.707Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-04-better-reports-with-f-strings-slides.html</loc>
+    <lastmod>2026-12-08T16:00:33.706Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-09-talking-back-slides.html</loc>
-    <lastmod>2026-12-08T16:00:33.707Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-03-getting-output-right-slides.html</loc>
+    <lastmod>2026-12-08T16:00:33.705Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-10-error-clinic-slides.html</loc>
-    <lastmod>2026-12-08T16:03:44.802Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-02-exploring-platform-slides.html</loc>
+    <lastmod>2026-12-08T16:00:33.705Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-11-review-and-work-period-slides.html</loc>
-    <lastmod>2026-12-08T16:03:44.811Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-01-ask-the-computer-slides.html</loc>
+    <lastmod>2026-12-08T16:05:24.441Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/practice.html</loc>
-    <lastmod>2026-11-21T14:19:19.507Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/assignment.html</loc>
+    <lastmod>2026-11-21T14:22:12.149Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/quick-build-system-banner.html</loc>
-    <lastmod>2026-11-21T13:55:54.160Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/index.html</loc>
+    <lastmod>2026-12-10T18:19:36.974Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/index.html</loc>
-    <lastmod>2026-12-10T17:00:41.347Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/expectation-coverage.html</loc>
+    <lastmod>2026-12-10T18:20:32.350Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-01-how-many-cores.html</loc>
-    <lastmod>2026-12-10T16:46:57.002Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/before-you-begin.html</loc>
+    <lastmod>2026-11-19T15:14:04.171Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-02-bytes-to-gigabytes.html</loc>
-    <lastmod>2026-12-10T16:47:57.514Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/about.html</loc>
+    <lastmod>2026-12-10T16:14:28.725Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-03-how-full-is-my-drive.html</loc>
-    <lastmod>2026-12-10T16:48:50.397Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/course-folder.html</loc>
+    <lastmod>2026-12-08T14:09:16.403Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-04-asking-the-user.html</loc>
-    <lastmod>2026-12-10T16:49:41.161Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/how-a-lesson-works.html</loc>
+    <lastmod>2026-12-10T16:15:59.396Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-05-making-decisions.html</loc>
-    <lastmod>2026-12-10T16:50:32.505Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/computer-science-in-the-world/index.html</loc>
+    <lastmod>2026-11-19T15:13:41.757Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-06-more-than-two-choices.html</loc>
-    <lastmod>2026-12-10T16:51:18.093Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/index.html</loc>
+    <lastmod>2026-12-10T16:14:04.071Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-07-when-users-type-nonsense.html</loc>
+    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-01-ask-the-computer.html</loc>
+    <lastmod>2026-12-10T16:13:47.165Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-02-exploring-platform.html</loc>
+    <lastmod>2026-12-10T16:13:47.165Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-03-getting-output-right.html</loc>
+    <lastmod>2026-12-10T16:13:47.166Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-04-better-reports-with-f-strings.html</loc>
+    <lastmod>2026-12-10T16:13:47.166Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-05-values-and-types.html</loc>
+    <lastmod>2026-12-10T16:13:47.166Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-06-where-do-my-programs-live.html</loc>
+    <lastmod>2026-12-10T16:13:47.167Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-07-what-python-actually-runs.html</loc>
+    <lastmod>2026-12-10T16:13:47.167Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-08-inside-the-computer.html</loc>
+    <lastmod>2026-12-10T16:13:47.167Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-09-talking-back.html</loc>
+    <lastmod>2026-12-10T16:13:47.168Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-10-error-clinic.html</loc>
+    <lastmod>2026-12-10T16:13:47.168Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/lesson-11-review-and-work-period.html</loc>
+    <lastmod>2026-12-10T16:13:47.169Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/quick-build-parts-receipt.html</loc>
+    <lastmod>2026-11-21T13:58:14.045Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/assignment.html</loc>
+    <lastmod>2026-12-10T16:59:55.687Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-01-how-many-cores-slides.html</loc>
+    <lastmod>2026-12-10T16:57:23.484Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-02-bytes-to-gigabytes-slides.html</loc>
+    <lastmod>2026-12-10T16:47:57.538Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-03-how-full-is-my-drive-slides.html</loc>
+    <lastmod>2026-12-10T16:57:23.485Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-04-asking-the-user-slides.html</loc>
+    <lastmod>2026-12-10T16:57:23.485Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-05-making-decisions-slides.html</loc>
+    <lastmod>2026-12-10T16:57:23.486Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-06-more-than-two-choices-slides.html</loc>
+    <lastmod>2026-12-10T16:51:18.116Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-07-when-users-type-nonsense-slides.html</loc>
     <lastmod>2026-12-10T17:03:35.168Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-08-testing-with-a-test-plan.html</loc>
-    <lastmod>2026-12-10T16:55:36.046Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-08-testing-with-a-test-plan-slides.html</loc>
+    <lastmod>2026-12-10T16:57:23.487Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-09-will-this-game-run.html</loc>
-    <lastmod>2026-12-10T16:55:36.046Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-09-will-this-game-run-slides.html</loc>
+    <lastmod>2026-12-10T16:55:24.193Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-10-peripherals-and-people.html</loc>
-    <lastmod>2026-12-10T16:56:32.401Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-10-peripherals-and-people-slides.html</loc>
+    <lastmod>2026-12-10T16:56:32.449Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-11-review-and-work-period.html</loc>
-    <lastmod>2026-12-10T16:57:18.340Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/lesson-11-review-and-work-period-slides.html</loc>
+    <lastmod>2026-12-10T16:57:23.487Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/quick-build-battery-life-estimator.html</loc>
+    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/practice.html</loc>
+    <lastmod>2026-12-10T16:58:42.654Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/quick-build-storage-unit-converter.html</loc>
     <lastmod>2026-12-10T16:59:29.444Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/assignment.html</loc>
-    <lastmod>2026-12-10T17:35:27.030Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/index.html</loc>
+    <lastmod>2026-12-10T17:35:58.513Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-01-how-fast-is-this-computer-slides.html</loc>
-    <lastmod>2026-12-10T17:23:56.180Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-01-how-fast-is-this-computer.html</loc>
+    <lastmod>2026-12-10T17:23:56.164Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-02-counting-and-adding-slides.html</loc>
-    <lastmod>2026-12-10T17:24:44.574Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-02-counting-and-adding.html</loc>
+    <lastmod>2026-12-10T17:24:44.564Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-03-a-fair-benchmark-suite-slides.html</loc>
-    <lastmod>2026-12-10T17:25:34.345Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-03-a-fair-benchmark-suite.html</loc>
+    <lastmod>2026-12-10T17:25:34.321Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-04-run-it-everywhere-slides.html</loc>
-    <lastmod>2026-12-10T17:26:25.638Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-04-run-it-everywhere.html</loc>
+    <lastmod>2026-12-10T17:26:25.623Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-05-keep-going-until-slides.html</loc>
-    <lastmod>2026-12-10T17:27:14.558Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-05-keep-going-until.html</loc>
+    <lastmod>2026-12-10T17:27:14.537Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-06-reaction-timer-slides.html</loc>
-    <lastmod>2026-12-10T17:28:02.828Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-06-reaction-timer.html</loc>
+    <lastmod>2026-12-10T17:28:02.803Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-07-is-shuffle-really-random-slides.html</loc>
-    <lastmod>2026-12-10T17:28:53.840Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-07-is-shuffle-really-random.html</loc>
+    <lastmod>2026-12-10T17:28:53.829Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-08-plan-it-then-wrap-it-slides.html</loc>
-    <lastmod>2026-12-10T17:30:05.053Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-08-plan-it-then-wrap-it.html</loc>
+    <lastmod>2026-12-10T17:48:35.702Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-09-debugging-a-loop-slides.html</loc>
-    <lastmod>2026-12-10T17:38:02.366Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-09-debugging-a-loop.html</loc>
+    <lastmod>2026-12-10T17:38:02.363Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-10-review-and-work-period-slides.html</loc>
-    <lastmod>2026-12-10T17:32:59.100Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-10-review-and-work-period.html</loc>
+    <lastmod>2026-12-10T17:32:59.031Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/practice.html</loc>
-    <lastmod>2026-12-10T17:46:47.754Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/quick-build-download-time-table.html</loc>
+    <lastmod>2026-12-10T17:34:32.902Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/quick-build-study-timer.html</loc>
-    <lastmod>2026-12-10T17:34:32.904Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-04-passwords-and-secret-messages/index.html</loc>
+    <lastmod>2026-12-10T18:19:45.820Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-04-passwords-and-secret-messages/lesson-01-everything-is-a-number.html</loc>
+    <lastmod>2026-12-10T18:19:45.854Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-04-passwords-and-secret-messages/lesson-02-text-is-numbers-too.html</loc>
+    <lastmod>2026-12-10T18:19:45.855Z</lastmod>
   </url>
   <url>
     <loc>https://peter.beens.ca/ics3u/modules/module-05-on-the-network/index.html</loc>

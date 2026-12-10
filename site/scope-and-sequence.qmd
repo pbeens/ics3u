@@ -135,7 +135,7 @@ Each module's overview page has its planned lessons, anchor programs, and assign
 - **Taught explicitly:** strings as sequences (indexing, slicing, traversal, methods); `ord()` and `chr()`; writing functions with parameters and return values; local and global scope; reusable modules; `secrets` and `hashlib`
 - **Computer science:** binary, hexadecimal, ASCII, and Unicode; how websites store passwords; cryptography as a research area; malware and a system protection plan
 
-**Quick Builds:** Username Maker, File Name Cleaner. **Assignment:** Password Toolkit, with a home system protection plan. **Expectations:** A1.2, A3.1, A3.2, A4.1, B1.1, B2.3, B4.4, C2.2, D2.1
+**Quick Builds:** Username Maker, File Name Cleaner. **Assignment:** Password Toolkit, with a home system protection plan. **Expectations:** A1.2, A3.1, A3.2, A4.1, A4.4, B1.1, B2.3, B4.4, C2.2, D2.1
 
 ### Module 5 — On the Network (14 h)
 

@@ -1,0 +1,139 @@
+---
+title: "Text Is Numbers Too"
+subtitle: "Module 4, Lesson 2"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 2 plan](lesson-02-text-is-numbers-too.html) · [Module 4](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. What is binary `1101` in decimal? What does `hex(255)` give?
+2. How many different values can one byte hold?
+3. What does this print? `for ch in "cat": print(ch)`
+
+## 0s and 1s, but you type letters
+
+How does a computer that only has 0s and 1s store the word *Hi*?
+
+## Characters have codes
+
+{{< stepper file="examples/l02_ord_chr.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (ord and chr, first use): "Every character has a number, its code. ord() gives the code; chr() gives the character. They undo each other. ASCII, from the 1960s, has 128 characters: A is 65, a is 97, a space is 32. chr(ord("a") + 1) is the next character: remember that trick for the cipher later in the module."
+:::
+
+## What's in a message?
+
+1. How many times does the loop run?
+2. What are the codes for `H` and `i`?
+3. How many bits does `H` need?
+
+{{< stepper file="examples/l02_message_codes.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Every message is a list of numbers, and each number is stored in binary.
+:::
+
+## Capitals and small letters
+
+{{< stepper file="examples/l02_case_gap.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+The gap is 32, which is 100000 in binary: changing one bit changes the case.
+:::
+
+## Which comes first?
+
+{{< stepper file="examples/l02_compare_text.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT: "Python compares text one character at a time, by code. Z is 90 and a is 97, so Zebra comes before apple. It's code order, not alphabetical order."
+:::
+
+## Emoji
+
+Has a text message ever got shorter when you added an emoji?
+
+{{< stepper file="examples/l02_unicode_bytes.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (Unicode and UTF-8, first use): "Unicode gives a code to more than 150,000 characters from every writing system, plus emoji. The first 128 are the same as ASCII. UTF-8 stores them in 1 byte for ASCII and 2, 3, or 4 bytes for the rest. Old-style text messages fit 160 plain characters; one emoji switches the whole message to a bigger code, so only 70 fit."
+:::
+
+## Spot the problem: A
+
+{{< stepper file="examples/l02_mistake_chr.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+H i, then TypeError on line 2: chr() needs a number. ord("!") would give 33.
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l02_mistake_next_letter.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+The code after z (122) is 123, which is {. A logic error. Wrapping around to a needs %, which comes in Lesson 9's cipher.
+:::
+
+## Modify
+
+1. Use your first name
+2. Print each character's size: `len(ch.encode("utf-8"))`
+3. After the loop, print the total bytes. Try an emoji.
+
+```{pyodide}
+message = "Hi!"
+for ch in message:
+    print(ch, ord(ch))
+```
+
+## Make: message inspector
+
+`message_inspector.py` in `ics3u/module-04/lesson-02/`:
+
+- Ask for a message
+- Each character: code, binary, bytes, lined up
+- Totals: characters and bytes
+- Test: plain, accented, emoji
+
+**Never type a real password into a program you're testing.**
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+print(ord("C") - ord("A"))
+print(chr(ord("a") - 32))
+```
+
+## After class
+
+Do the [Lesson 2 practice](practice.qmd#after-lesson-2-text-is-numbers-too).

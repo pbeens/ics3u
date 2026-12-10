@@ -55,6 +55,9 @@ Answer keys and teacher-only material. This folder is in the public GitHub repos
 - [module-03-benchmark-lab/assignment-marking.md](module-03-benchmark-lab/assignment-marking.md) — marking notes, a sample solution, and a sample benchmark report for the Module 3 assignment.
 - [module-03-benchmark-lab/quick-build-download-time-table-marking.md](module-03-benchmark-lab/quick-build-download-time-table-marking.md) — marking notes and a sample solution for the Download Time Table Quick Build.
 - [module-03-benchmark-lab/quick-build-study-timer-marking.md](module-03-benchmark-lab/quick-build-study-timer-marking.md) — marking notes and a sample solution for the Study Timer Quick Build.
+- [module-04-passwords-and-secret-messages/lesson-01-answers.md](module-04-passwords-and-secret-messages/lesson-01-answers.md) — answers for Module 4, Lesson 1.
+- [module-04-passwords-and-secret-messages/lesson-02-answers.md](module-04-passwords-and-secret-messages/lesson-02-answers.md) — answers for Module 4, Lesson 2.
+- [module-04-passwords-and-secret-messages/practice-answers.md](module-04-passwords-and-secret-messages/practice-answers.md) — answers for the Module 4 practice (Lessons 1–2 so far).
 
 Organize by module, matching the folder names in `site/modules/`.
 

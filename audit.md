@@ -7,7 +7,7 @@
 
 **Sources:** Quarto source under `site/` and teacher-only files under `answer-keys/module-01-about-this-computer/`. This is a materials review, not a live-site crawl.
 
-**Later addition (same date):** Module 2 has since been written. A full source review of that module is appended as [Module 2 supplement](#module-2-supplement). The original verdict and Module 1 sections below are unchanged.
+**Later additions (same date):** Modules 2 and 3 have since been written. Their source reviews are in [Module 2](#module-2) and [Module 3](#module-3). The original verdict and Module 1 sections below are unchanged.
 
 ---
 
@@ -314,12 +314,12 @@ Not reviewed: Module 2 lesson files and examples; live rendering, steppers in Ch
 
 ---
 
-# Module 2 supplement
+# Module 2
 
 **Date:** 10 December 2026 (same day as the original audit; Module 2 had shipped by this pass)  
 **Auditor:** Grok, same dual lens (pedagogy + first-time teacher)  
 **Scope:** Module 2 lesson plans 1–11, slide-deck structure, Practice (Lessons 1–10 sections), both Quick Builds, assignment and starter file, Module 2 test and the presence of matching answer keys, Module 2 overview, home-page Module 2 panel, Scope and Sequence Module 2 summary, and the Module 2 column of Expectation Coverage.  
-**Still out of scope:** Module 3 lesson details; a live-site crawl of Module 2 (Chromium stepper checks are recorded in `tasks.md`).
+**Out of scope for this pass:** live-site crawl of Module 2 (Chromium stepper checks are recorded in `tasks.md`).
 
 This section adds Module 2 to the audit above. It does not revise the original verdict or the Module 1 write-up.
 
@@ -499,7 +499,7 @@ Lesson 10’s 3-4-5 check of the hypotenuse formula is the right way to introduc
 7. **Skill Builder and quizzes still vapour**, now through two Ready modules. Scope and Sequence still talks as if each module has them.
 8. **World *Who Builds Computers?*** is still a planned row. A teacher who finishes Lesson 11 on Friday has nowhere to go on Monday for D3.1/D3.5 except the overview table.
 9. **L1 “only `platform`” line** and the missing A3.1/A4.2/A4.4 tags are trust nits, same family as Module 1’s About “one library” sentence.
-10. **Author review.** `tasks.md` still marks the whole of Module 2 as awaiting author review. This supplement is not a substitute for that pass.
+10. **Author review.** `tasks.md` still marks the whole of Module 2 as awaiting author review. This write-up is not a substitute for that pass.
 
 ---
 
@@ -531,9 +531,232 @@ Suggested next writes in the original audit (Skill Builder, quizzes, About “on
 
 ---
 
-## Method notes (this supplement)
+## Method notes (Module 2)
 
 Reviewed in source: Module 2 overview; Lessons 1–11 plans (At a Glance through After / Teacher Notes); slide-deck headings for the same lessons; Practice headings and Lesson 1 section; both Quick Builds; assignment and `examples/m02_will_it_run_starter.py`; Module 2 test (all three parts) and the file list under `answer-keys/module-02-spec-checker/`; home-page Module 2 panel; Scope and Sequence Module 2 block; Expectation Coverage rows for A1–A4, B1–B4, and C1.
 
-Not reviewed in this pass: live rendering of Module 2 steppers (see `tasks.md`: 106 steppers run in Chromium); Module 3 lesson files; World lesson pages beyond the planned table.
+Not reviewed in this pass: live rendering of Module 2 steppers (see `tasks.md`: 106 steppers run in Chromium); World lesson pages beyond the planned table.
+
+---
+
+# Module 3
+
+**Date:** 10 December 2026  
+**Auditor:** Grok, same dual lens (pedagogy + first-time teacher)  
+**Scope:** Module 3 lesson plans 1–10, slide-deck structure, Practice (Lessons 1–9 sections), both Quick Builds, assignment and skeleton file, Module 3 test and the presence of matching answer keys, Module 3 overview, home-page Module 3 panel, Scope and Sequence Module 3 summary, and the Module 3 column of Expectation Coverage.  
+**Out of scope:** Module 4 lesson details; a live-site crawl of Module 3 (66 steppers in Chromium are recorded in `tasks.md`).
+
+This section adds Module 3 to the audit. It does not revise the original verdict or the Module 1 write-up.
+
+---
+
+## Verdict (Module 3)
+
+Module 3 is a finished, teachable unit at the same standard as Modules 1 and 2, in ten lessons rather than eleven (14 hours on the year plan). A first-time teacher can walk in with the same 75-minute script, slides, practice that starts with reading, two graded Quick Builds, a four-part assignment with a skeleton, a work period, and a 60-mark test that is half code-reading.
+
+This is where the spiral pays its first large dividend. Students who only *read* `for` in Module 1 and *modified* one in Module 2 now *write* `for`, `while`, nested loops, counters, and a short `def`. The computer-in-front-of-you theme becomes a stopwatch: the same loop is slower in the browser than on the classroom computer, a single Python loop uses one core, and a formula beats a loop for 1 + 2 + … + *n*.
+
+The year around it is still a plan. Skill Builders, quizzes, and the World lesson *Faster Than One Computer* remain promised. A Sunday-night teacher can now teach Modules 1–3 in sequence.
+
+---
+
+## What a first-time teacher actually does
+
+### Home and overview
+
+The home page Module 3 panel is **Ready**, with 10 lesson rows, Quick Build buttons on Lessons 3 and 5, an assignment row, and a test row that names `answer-keys`. Like Module 2, it starts **closed**. Navbar “3. Benchmark Lab” no longer says planned.
+
+The overview matches the earlier modules: big idea, why students care, 13 tagged expectations, lesson rows, anchor programs, assignment, practising, teacher notes, Before / Next / Then. Two notes a first-timer needs are already on the page: step-through boxes stop after 2,000 steps (so infinite-loop examples end safely), and functions arrive late and lightly. The Skill Builder is still **planned**.
+
+Reaction timers need a real keyboard, so they run only on the classroom computer. Timing programs use runnable cells; step-through boxes hold short loops you can trace. That split is the right engineering for Pyodide.
+
+### Lesson 1 — How Fast Is This Computer?
+
+A benchmark is named as a loop with a stopwatch around it. Students write `for` / `range()` and `time.perf_counter()`, and start `benchmark.py`. Off-by-one and indentation mistakes appear on day one.
+
+Clock: Review 5 + Teach 15 + Predict 10 + Investigate 20 + Modify 10 + Make 10 + Check 5 = 75.
+
+### Lesson 2 — Counting and Adding
+
+Counters, accumulators, `+=`, and Gauss’s formula versus a loop. The formula often prints `0.000000` in the browser; that is the teaching point (C1.4: the CPU did almost no work). Make is five minutes plus homework: add 1 to *n* both ways for a thousand, a million, and ten million.
+
+Clock: Review 5 + Teach 15 + Predict 5 + Investigate 25 + Modify 10 + Make 5 + Check 5 = **70**. Steal five from Investigate or extend Make.
+
+### Lesson 3 — A Fair Benchmark Suite
+
+Nested loops, prime checking (B3.2), a three-test suite, median of three runs. `break` is first met here. Make is the Download Time Table Quick Build: nested loops, bits versus bytes, aligned columns.
+
+Clock: Review 5 + Teach 15 + Predict 10 + Investigate 25 + Modify 10 + Make 10 + Check 5 = **80**. The suite itself is a long read. Cut five from Investigate, or accept that the Quick Build is almost all homework.
+
+### Lesson 4 — Run It Everywhere
+
+The same code in Thonny, the browser, and Colab. WebAssembly and data-centre prompts; a class table; a paragraph that rehearses the assignment report. A simple Python loop uses one core, so extra cores do not help. Prepare: check that Colab works on school accounts. Teacher notes already say: if Colab is blocked, demo it or use Callysto. `tasks.md` still flags Colab sample values as unconfirmed.
+
+Clock adds to 75. There is no named Predict stage; Teach is 10 minutes and Investigate is 30, which fits a measurement lesson.
+
+### Lesson 5 — Keep Going Until…
+
+`while`, ask-until-valid (the promise from Module 2 Lesson 7), infinite loops that the stepper stops at 2,000 steps, OS-specific stop keys. Make is the Study Timer Quick Build, with `SECONDS_PER_MIN = 0.01` so it can be tested in class.
+
+Clock: Review 5 + Teach 15 + Predict 10 + Investigate 25 + Modify 10 + Make 10 + Check 5 = **80**. Same squeeze as Lesson 3.
+
+### Lesson 6 — Reaction Timer
+
+People as the thing being timed. `random.randint()`, `uniform()`, `choice()`, `seed()`. Best-of-five tracks the lowest time. Seeded examples make the lesson testable. Classroom computer only for the live timer.
+
+Clock adds to 75.
+
+### Lesson 7 — Is Shuffle Really Random?
+
+The music-app complaint, answered by simulation: 20 shuffles look unfair, 1000 even out. First time students *change* items in a list (`counts[i] += 1`). Two-dice chart shows an uneven distribution that is still fair. Make is five minutes plus homework.
+
+Clock adds to 75.
+
+### Lesson 8 — Plan It, Then Wrap It
+
+Flow chart (Mermaid, checked in Chromium), pseudocode, skeleton, `def` / parameters / `return` / local versus global. Students have called functions since Module 1; today they write them. Make: rebuild the Lesson 3 suite as functions and copy `benchmark.py` into the toolkit. Assignment and its flow chart are introduced at the end.
+
+The overview’s “functions arrive late and lightly” is half true. Predict and Investigate are reading. Make asks for three job functions, timing functions, `median_of_three`, and a results table, then homework. The assignment then writes `words_per_minute` and `one_round` from a skeleton. Scope and Sequence is the more accurate sentence: students write short ones with `def`.
+
+Clock: Review 5 + Teach 15 + Predict 15 + Investigate 15 + Make 10 + Check 5 = **65**. There is no Modify stage. Ten minutes of Make for a first `def` plus wrapping a whole suite is the tightest period in the module. Use the optional `l08_reaction_skeleton.py` in class, and treat the suite wrap as homework.
+
+Lesson 8 answer keys note that the string test can run much faster inside a function (a CPython optimization). Students may notice; have a one-line answer ready.
+
+### Lesson 9 — Debugging a Loop
+
+Bugs that give no traceback: trace table, debug print, off-by-one. Three broken benchmarks, each with a different method. This is B4.5 taught as a craft, after Module 1’s Error Clinic taught tracebacks.
+
+Clock: Review 5 + Teach 15 + Predict 10 + Investigate 30 + Modify 5 + Make 5 + Check 5 = 75. Investigate is long on purpose.
+
+### Lesson 10 — Review and work period
+
+Predict-Off, test check-in, 40 minutes of conferencing. Checklist asks for `typing_test.py` **and** toolkit `benchmark.py`. Two products, same pattern as Module 2.
+
+### Practice, Quick Builds, assignment, test
+
+**Practice** is one long page, After Lesson 1–9, each opening with Read and predict then Spot the mistake.
+
+**Download Time Table** (Lesson 3): nested loops, `size * 8 / speed`, `end=""`, four sizes and four speeds. Level 3 is a lot after one nested-loop lesson; the 1000 MB at 100 Mbps = 1.3 minutes check is the right anchor.
+
+**Study Timer** (Lesson 5): two `while` loops, constants, no break after the last session. The test constant is the pedagogical gift: students can finish in a period. Level 4 (longer break every fourth session) stays inside `if`/`while`.
+
+**Typing Speed Test:** four parts. Part A traces `accuracy()` (a missed space wrecks later characters). Part B completes a skeleton: two DONE functions, two TODO functions, a TODO main loop. Part C is a flow chart *before* writing Part B. Part D is a benchmark report on at least two computers (classroom, home, browser, or Colab). Staged dates all cluster after Lesson 8, except Part D which also needs Lesson 4. Put those dates on the overview.
+
+Part D allows the browser as the second computer. That is the same physical machine as the classroom run, which is exactly Lesson 4’s point if the paragraph names WebAssembly. A home computer or a phone is the stronger comparison; say so when you set the task.
+
+**Test:** 75 minutes, 60 marks. Part 1 tracing 30, Part 2 benchmarks/planning/computers 16 (median versus mean, browser slower, extra cores, a flow chart, formula versus loop, `seed` and `shuffle`), Part 3 write 14, including `is_prime(n)` as a function. Half the marks are reading. Question 16 is the first test item that requires writing `def`.
+
+Answer keys are complete, including a sample `benchmark.py` and a sample report. Off the site.
+
+---
+
+## Alignment with the course’s own rules
+
+| Rule | Module 3 status |
+|---|---|
+| Read before write | Held in every lesson, practice section, assignment Part A, and test Part 1. |
+| Start deep | Held. First program times counting to a million on this computer. |
+| One new idea at a time | Held inside each lesson. `for` then counters then nested then `while` then `random` then `def`. |
+| Spiral, not silos | Held. Loops move from R/M to W. Functions start here and deepen in Module 4. Lists of counts preview Module 6. |
+| Practical first | Held. Benchmark suite, study timer, reaction test, shuffle fairness, typing test. |
+| Teacher prompts at first use | Held: `for`/`range()`, `perf_counter()`, counters, `+=`, nested loops, `break`, median, WebAssembly, `while`, infinite loops, `random`, `shuffle`, indexes, flow charts, pseudocode, `def`/`return`, locals, debug prints, off-by-one. |
+| PRIMM + Review + Check | Held in spirit. Lesson 4 has no named Predict; Lesson 8 has no Modify. Lessons 2, 3, 5, and 8 clocks do not add to 75. |
+| Skill Builder per module | **Not built.** Now through three Ready modules. |
+| Two Quick Builds | Built. |
+| Work period before the test | Built (Lesson 10). |
+| Spaced review | Held (Reviews reach back to Module 2; Lesson 10 mixes the module). |
+| Toolkit thread | `benchmark.py` built in Lessons 1, 3, and 8; copied in Lesson 10. Assignment product is a second file, `typing_test.py`. Module 4 is written to import the toolkit copy. |
+| Expectation tags on lessons | Present. Overview’s 13 codes match lesson tags (`tasks.md`: no mismatches; 31 of 57 taught). |
+| Canadian spelling | Held. |
+| No answer keys on the site | Held. |
+
+**Spiral table versus what students actually write in Module 3**
+
+| Idea | Table says (M3) | What happens |
+|---|---|---|
+| Decisions | (already W in M2) | Reused inside loops (primes, best-so-far, ask-until-valid). |
+| Loops | W | Accurate: `for` written from Lesson 1, `while` from Lesson 5, nested from Lesson 3. |
+| Functions | R/M originally; Scope now says write short `def` | Accurate as revised: read in Predict, write in Lesson 8 Make and assignment Part B. |
+| Lists | M | Accurate: a list of counts is updated; creating list algorithms is Module 6. |
+| Errors | W | Accurate: infinite loops, off-by-one, `IndexError`, bugs with no traceback. |
+
+---
+
+## Expectation tagging (Module 3)
+
+The overview lists A2.2, A2.3, A3.1, A3.2, A4.1, A4.4, B1.1, B2.1, B2.4, B3.2, B4.5, C1.2, C1.4. Coverage confirms those land on lessons. A3.1 is tagged here (unlike Module 2). A3.2 and B2.1/B2.4 land on Lesson 8, which is the right home.
+
+Codes the work also does, still silent in the Module 3 column:
+
+- **A4.2** (conventions). Constants, comments, and skeletons are required in both Quick Builds and the assignment.
+- **A4.5 / B4.4** (test cases / test plans). Lesson 3’s median-of-three and the Study Timer’s 1-session / 3-session checks are testing. The formal test-plan table stays in Module 2; a one-line tag or a “reused from Module 2” note would tell the truth.
+- **B3.3** (exceptions). Lesson 5’s ask-until-valid loop finishes Module 2’s job with `while`, not `except`. Fair to leave the code on Module 2 if the overview says the loop is the new piece.
+
+---
+
+## Pedagogy (what to keep)
+
+A benchmark as a loop plus a stopwatch is the right deep start. Fair tests (repeat, take the median, close other programs) make “how fast is this computer?” a science question, not a single `print` of `perf_counter()`.
+
+The three-place run (classroom, browser, Colab) turns Module 1’s platform contrast into a measurement. “More cores ≠ faster for this program” is the honest C1.4 follow-up, and it tees up the World lesson *Faster Than One Computer*.
+
+Ask-until-valid in Lesson 5 keeps a promise from Module 2. The 2,000-step stepper limit is used as a teaching tool for infinite loops, not hidden as a platform quirk.
+
+Shuffle-as-simulation is authentic: students already believe the music app is broken. Twenty trials versus a thousand is a statistics lesson they can see in hash marks.
+
+Functions wrapped around a suite students already own is a better first `def` than a toy `add(a, b)`. The assignment skeleton (DONE versus TODO) is B2.1 done properly.
+
+Lesson 9’s three methods for bugs that do not crash is the missing half of Module 1’s Error Clinic.
+
+---
+
+## First-time teacher risks (Module 3, priority order)
+
+1. **Lesson 8’s labelled clock is 65 minutes, and Make is a whole suite in functions.** Use the reaction skeleton in class. Send the suite wrap home. Introduce the assignment in the last five minutes, as the plan says.
+2. **Lessons 3 and 5 add to 80.** Nested loops plus a table Quick Build, and `while` plus a Study Timer, will run long. Protect Modify; let Make start as homework.
+3. **Lesson 2 adds to 70, with a five-minute Make.** The loop-versus-formula program is the homework.
+4. **Colab may be blocked.** Have the projector demo and the Callysto fallback ready before period 4. Sample Colab numbers in the materials are still unconfirmed.
+5. **Reaction timers are classroom-only.** Do not try to run them in the stepper. Students on Chromebooks need a real key press that `input()` can see.
+6. **Two files at hand-in.** `typing_test.py` is the assignment; `benchmark.py` is the toolkit copy Module 4 will import.
+7. **Part D’s “second computer” can be the browser.** Accept it when the paragraph names WebAssembly; push for a home machine when you can.
+8. **Skill Builder and quizzes still vapour**, now through three Ready modules. The original audit said that if they stayed vapour through Module 3, the spiral’s deliberate-practice claim would not be true. That is now the situation. Practice pages and exit tickets are carrying the load.
+9. **World *Faster Than One Computer*** is still a planned row. Lesson 4 already teaches “one core”; the World hour is where D2.1 (parallel and distributed) should land.
+10. **Author review.** `tasks.md` still marks the whole of Module 3 as awaiting author review.
+
+---
+
+## What is already excellent in Module 3 (do not dilute)
+
+- A million counted with a stopwatch as the first loop students write.
+- Median of three as the meaning of a fair test.
+- The same program timed in three places, with WebAssembly named.
+- Ask-until-valid delivered after Module 2 promised it.
+- `SECONDS_PER_MIN = 0.01` so a study timer can be tested.
+- Shuffle simulation that lets 20 trials lie and 1000 tell the truth.
+- A skeleton with DONE and TODO, and a flow chart required before the write.
+- Debug prints and trace tables for loops that do not crash.
+- Complete teacher-only keys, including a sample report.
+
+---
+
+## How this updates the original later-module remarks
+
+The original audit’s Module 3 plan named the right theme, hours, Quick Builds, assignment, and toolkit file. Those all shipped. Scope and Sequence was updated so “first functions” includes writing short `def`s, matching Lesson 8 and the assignment.
+
+Confirmed from source:
+
+- Skill Builder still planned (the original watch, now through three Ready modules).
+- Functions are written, more than “read and modify,” which is why the Scope sentence changed.
+- Home panel is Ready and starts closed, like Module 2.
+- The 2,000-step stepper limit and classroom-only reaction timers are documented on the overview.
+
+Suggested next writes from the original list still apply. Add: fix the Lesson 2 / 3 / 5 / 8 clocks; put both hand-in filenames and the assignment’s staged dates on the Module 3 overview; decide in print whether the browser counts as Part D’s second computer; confirm Colab sample times; build one Skill Builder before Module 4 ships.
+
+---
+
+## Method notes (Module 3)
+
+Reviewed in source: Module 3 overview; Lessons 1–10 plans (At a Glance through After / Teacher Notes); slide-deck headings for the same lessons; Practice headings; both Quick Builds; assignment and `examples/m03_typing_test_skeleton.py`; Module 3 test (all three parts) and the file list under `answer-keys/module-03-benchmark-lab/`; home-page Module 3 panel; Scope and Sequence Module 3 block; Expectation Coverage rows that list Module 3 lessons.
+
+Not reviewed in this pass: live rendering of Module 3 steppers (see `tasks.md`: 66 steppers run in Chromium); Module 4 lesson files; World lesson pages beyond the planned table.
 )

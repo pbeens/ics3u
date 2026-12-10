@@ -47,6 +47,25 @@ Home page candidates, in suggested order:
 
 After the home page: apply what works to module overviews and lesson plans (At a Glance).
 
+### Module 4: Passwords and Secret Messages, Lessons 1–2 (built 2026-12-10; awaiting author review)
+
+The first partly written module (see `decisions.md`, 2026-12-10). Coverage reports no mismatches: 32 of 57 taught, 57 of 57 planned. A4.4 (tracing) is now on the Module 4 overview, and Lessons 1–2 also tag A4.1, since both have Spot the Problem work.
+
+- [x] 21 example programs, each run on Python 3.11; notebooks built
+- [x] Lesson plans and slides for Lesson 1 (Everything Is a Number) and Lesson 2 (Text Is Numbers Too), with teacher prompts at first uses (binary, `bin()`/`int(text, 2)`, hexadecimal, `ord()`/`chr()`, comparing text, Unicode and UTF-8)
+- [x] Practice page (Lessons 1–2); answer keys for both lessons and the practice, listed in `answer-keys/README.md`
+- [x] Overview (In progress callout, lesson rows, A4.4 added), sidebar, navbar "(in progress)", home page panel (In progress badge, two lesson rows), Scope and Sequence expectations line
+- [x] `scripts/build_coverage.py` handles partly written modules: written lessons link, planned ones stay grey
+- [x] Render (no warnings), link check (0 problems), and all 18 Module 4 steppers run in Chromium: every output and error as expected
+- [ ] Author review. Links go to the published site, so they work after you push; before that, run `quarto preview site` and open the same path.
+  - [ ] [Home page](https://peter.beens.ca/ics3u/index.html): the Module 4 panel's new "In progress" badge (grey, like Planned) and its two lesson rows. Say if In progress should have its own colour.
+  - [ ] [Module 4 overview](https://peter.beens.ca/ics3u/modules/module-04-passwords-and-secret-messages/index.html): the In progress callout and "Lessons Written So Far" rows above the Anchor Programs; the Planned Lessons table is unchanged apart from the codes on rows 1–2.
+  - [ ] Lesson 1, Everything Is a Number: [lesson plan](https://peter.beens.ca/ics3u/modules/module-04-passwords-and-secret-messages/lesson-01-everything-is-a-number.html) · [slides](https://peter.beens.ca/ics3u/modules/module-04-passwords-and-secret-messages/lesson-01-everything-is-a-number-slides.html). Look at the MAC address activity: `uuid.getnode()` gives the real address on the classroom computer and a made-up one in the browser (the "browser is a different computer" thread). Check the OS tabs for finding the address, and the privacy teacher note. The colour example uses this site's own teal, `#0f766e`.
+  - [ ] Lesson 2, Text Is Numbers Too: [lesson plan](https://peter.beens.ca/ics3u/modules/module-04-passwords-and-secret-messages/lesson-02-text-is-numbers-too.html) · [slides](https://peter.beens.ca/ics3u/modules/module-04-passwords-and-secret-messages/lesson-02-text-is-numbers-too-slides.html). Look at the SMS hook (160 characters, or 70 with an emoji), the `"Zebra" < "apple"` surprise, and the "letter after z" bug that sets up Lesson 9's cipher. Lesson 2 names Lesson 3 in plain text, not as a link, until Lesson 3 exists.
+  - [ ] [Practice](https://peter.beens.ca/ics3u/modules/module-04-passwords-and-secret-messages/practice.html): sections for Lessons 1–2, and a "never type a real password" line at the top.
+  - [ ] Answers: [Lesson 1](answer-keys/module-04-passwords-and-secret-messages/lesson-01-answers.md) · [Lesson 2](answer-keys/module-04-passwords-and-secret-messages/lesson-02-answers.md) · [Practice](answer-keys/module-04-passwords-and-secret-messages/practice-answers.md). The MAC address answer uses a made-up address.
+  - [ ] [Expectation Coverage](https://peter.beens.ca/ics3u/expectation-coverage.html): Module 4's column shows L1 and L2 as links and the rest grey. Where written and planned lessons share a code, the cell mixes both: A3.1 shows L1 and L2 as links, then L4 in grey.
+
 ### Module 3: Benchmark Lab, all lessons (built 2026-12-10; awaiting author review)
 
 Built to the Module 2 pattern. All 13 overview codes are covered by lesson tags; the coverage script reports no mismatches (31 of 57 taught, 57 of 57 planned). The overview's 11 planned lessons became 10 lessons plus the test, as planned.

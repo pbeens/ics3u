@@ -1,0 +1,231 @@
+---
+title: "Lesson 1: Everything Is a Number"
+subtitle: "Module 4 — Passwords and Secret Messages"
+format: live-html
+engine: markdown
+expectations: [A1.2, A3.1, A4.1, A4.4]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A1.2, A3.1, A4.1, A4.4 · [Module 4 overview](index.qmd) · **Previous:** [Module 3, Lesson 10](../module-03-benchmark-lab/lesson-10-review-and-work-period.qmd) · **Next:** [Lesson 2](lesson-02-text-is-numbers-too.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-01-everything-is-a-number-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-1-everything-is-a-number){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** inside the computer, everything is stored as binary: numbers made only of 0s and 1s. Hexadecimal is a short way for people to write binary, so it turns up wherever computers show their insides: colour codes, network card addresses, error codes.
+- **Students will:** count in binary; see why storage sizes are powers of two; convert with `bin()`, `hex()`, and `int(text, base)`; decode this website's own colour; read their computer's network card address in hex.
+- **Students make:** `number_converter.py`, which shows a number in decimal, binary, and hex, and checks itself by converting back.
+- **Prepare:** know how to find a network card's address (the MAC address) on your classroom computers (see the tabs under Investigate). Open the slides a few minutes before class so Python finishes loading.
+- **After class:** [Lesson 1 practice](practice.qmd#after-lesson-1-everything-is-a-number).
+- **Where it fits:** Module 2 explained why a "1 TB" drive shows 931 GB, using 1024; today shows where 1024 comes from. Lesson 2 uses the same idea for text: every character is a number. The module ends with passwords and ciphers, which are numbers too.
+
+## Learning Goals
+
+- Explain how a computer stores numbers in binary, and why storage sizes are powers of two.
+- Convert between decimal, binary, and hexadecimal by hand and with Python.
+- Recognize hexadecimal where it appears on a real computer.
+
+## Success Criteria
+
+Students can say:
+
+- I can count in binary and convert a small binary number to decimal by hand.
+- I can use `bin()`, `hex()`, and `int(text, base)` to convert numbers.
+- I can decode a web colour and explain what a MAC address is.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Module 2: a "1 TB" drive shows about 931 GB. Which number does the operating system divide by: 1000 or 1024?
+2. Module 3: what does this print? `for n in range(1, 5): print(2 ** n)`
+3. Module 3: what does `int("42")` give? What about `int("forty-two")`?
+
+Then pose the problem: "Why 1024 and not 1000? Why do memory cards come in 32, 64, 128, and 256 GB, never 100? The answer is how the computer counts."
+
+## Teach: Counting with Two Digits (15 min)
+
+Start on the board, with no code. Draw four light switches. "Each switch is off (0) or on (1). How many different patterns can four switches make?" Build up the pattern for 0 to 8 together, then step through the program to check.
+
+{{< stepper file="examples/l01_count_in_binary.py" >}}
+
+::: {.callout-tip title="Teacher prompt: binary (first use)"}
+- "A computer stores everything with tiny switches that are either off or on. Off is 0, on is 1. Counting with only two digits is called **binary**, or base 2."
+- "In decimal, the places are worth 1, 10, 100, 1000: each place is worth ten times the one to its right. In binary, each place is worth **two** times: 1, 2, 4, 8, 16. So `1101` is 8 + 4 + 0 + 1 = 13."
+- "One binary digit is a **bit**. Eight bits make a **byte**."
+- "`f"{n:04b}"` is an f-string format, like `:.2f` from Module 2: `b` means binary, and `04` means at least four digits, with zeros in front."
+:::
+
+Now Python's tools. Predict, then step.
+
+{{< stepper file="examples/l01_binary_tools.py" >}}
+
+::: {.callout-tip title="Teacher prompt: bin() and int(text, 2)"}
+"`bin()` turns a number into its binary **text**, with `0b` in front to say 'this is binary'. `int()` can go the other way: the second argument is the base. `int("1101", 2)` reads the text as binary. You can also type a binary number straight into Python with `0b` in front, like `0b1010`."
+:::
+
+## Predict, Then Step: Powers of Two (10 min)
+
+Read this **without running it**, then answer in tracing notebooks:
+
+1. How many lines does it print?
+2. What does the last line say?
+3. How many different values can one byte (8 bits) hold?
+
+{{< stepper file="examples/l01_powers_of_two.py" >}}
+
+"Ten bits make 1024 different values. That's why 1024 is everywhere: memory is built from chips whose sizes are powers of two, so 'one kilobyte' of memory became 1024 bytes. And a memory card that holds 64 GB, not 60? Powers of two again."
+
+## Investigate: Hexadecimal on a Real Computer (20 min)
+
+### Hex (5 min)
+
+"Binary is long. `11111111` is only 255. People who work with computers use **hexadecimal** instead: base 16."
+
+::: {.callout-tip title="Teacher prompt: hexadecimal (first use)"}
+- "Hexadecimal needs sixteen digits: 0 to 9, then `a` to `f` for 10 to 15. So `f` is 15, and `ff` is 15 × 16 + 15 = 255."
+- "One hex digit is exactly four bits, so two hex digits are exactly one byte. That's why people use hex: it's binary, written four times shorter."
+- "`hex()` works like `bin()`, with `0x` in front. `int(text, 16)` goes back."
+:::
+
+Predict, then step.
+
+{{< stepper file="examples/l01_hex_tools.py" >}}
+
+### This website's colour (7 min)
+
+"This site's teal is `#0f766e` in its style sheet. That's three bytes in hex: red, green, blue." Predict the three numbers, then step.
+
+{{< stepper file="examples/l01_colour.py" >}}
+
+1. Which colour has the most: red, green, or blue? Does that match teal?
+2. What's the biggest number one colour can have? Why?
+3. What would `#ffffff` be? And `#000000`?
+
+Students then open any colour picker (search "colour picker" in a browser, or the one in a drawing program), type `0f766e`, and check the red, green, and blue numbers match.
+
+### Your network card's address (8 min)
+
+"Every network card has an address built in at the factory, so the network can tell it apart from every other: the **MAC address**. It's 48 bits, usually written as six bytes in hex." Read the program first, then run it here and on the classroom computer.
+
+```{pyodide}
+import uuid
+
+mac = uuid.getnode()
+print("As a number:", mac)
+print("In hex:     ", f"{mac:012x}")
+print("In binary:  ", f"{mac:048b}")
+print("Bits needed:", len(f"{mac:b}"))
+```
+
+1. Which way of writing it is easiest to read aloud? Why do people use hex?
+2. Run it twice in the browser, refreshing the page in between. Does it change? Now run `l01_mac_address.py` twice on the classroom computer. What do you notice?
+3. Find the address the operating system shows, and compare it with the classroom output:
+
+::: {.panel-tabset group="os"}
+
+## <i class="bi bi-windows"></i> Windows
+
+**Settings → Network & internet → Ethernet** (or **Wi-Fi**) **→ Hardware properties**: the **Physical address (MAC)**. Or type `getmac` in Command Prompt.
+
+## <i class="bi bi-apple"></i> macOS
+
+**System Settings → Network → Wi-Fi** (or **Ethernet**) **→ Details → Hardware**: the **MAC address**. Or type `ifconfig en0 | grep ether` in Terminal.
+
+## <i class="bi bi-ubuntu"></i> Linux
+
+Type `ip link` in a terminal: the address after `link/ether`.
+
+:::
+
+::: {.callout-tip title="Teacher prompt: where the address comes from"}
+"The browser isn't allowed to see your network card: a web page that could read it could track you. So Python in the browser makes up a random address, and sets one special bit to say 'this one is made up'. It's the same lesson as the browser's one core in Module 2: the browser is a different computer. On the classroom computer, Python asks the operating system and gets the real one."
+:::
+
+## Spot the Problem (5 min)
+
+Predict what will happen, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l01_mistake_base.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l01_mistake_compare.py" >}}
+
+1. Program A: why is `"102"` not a binary number? What kind of error is this?
+2. Program B: `bin(8)` *is* binary for 8. Why doesn't it match? Fix the comparison.
+3. Which one is a logic error?
+
+## Modify (5 min)
+
+Predict each change, then run it.
+
+1. Convert 200 instead of 42.
+2. Add a line that prints the number in hex, without `0x`, using `f"{number:x}"`.
+3. Add a line that converts the binary text back to a number with `int(..., 2)`, and prints whether it matches.
+
+```{pyodide}
+number = 42
+print("Decimal:", number)
+print("Binary: ", bin(number))
+print("Hex:    ", hex(number))
+```
+
+## Make: Number Converter (10 min)
+
+On the classroom computer, students save `number_converter.py` in `ics3u/module-04/lesson-01/`. It:
+
+1. Asks for a whole number, with `try`/`except` for anything that isn't one (Module 2).
+2. Prints it in decimal, binary, and hex, lined up.
+3. Converts the binary and hex text back with `int(..., 2)` and `int(..., 16)`, and prints `Check: OK` if both match the original.
+
+Early finishers add a second part: ask for a six-digit web colour such as `0f766e`, and print its red, green, and blue values. (Taking the colour apart needs slicing, which is Lesson 3; for now, they can ask for the three pairs separately.)
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+print(int("110", 2))
+print(hex(16))
+print(bin(4))
+```
+
+## After the Lesson
+
+- Students do the [Lesson 1 practice](practice.qmd#after-lesson-1-everything-is-a-number).
+- Read the exit tickets. Students who wrote `100` for the last line have the idea but missed the `0b`; students who wrote `10` for the second line forgot that hex `10` is sixteen, not ten. Start Lesson 2 with one of each.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Light switches first.** Students who build the 0-to-8 pattern by hand before seeing code understand place value; students who only see `bin()` learn a function. Ten minutes on the board is well spent.
+- **Hand conversion** is worth one or two examples (13 to binary, `ff` to decimal), not drills. The point is that the computer's numbers are ordinary numbers written differently.
+- **MAC addresses and privacy.** Phones and many laptops now use a different, random Wi-Fi address for each network, so the address in Wi-Fi settings may not match the one printed by Python. That's a privacy feature, and a good answer to "so can't websites track my MAC address?": web pages can't see it at all, and the local network sees only the random one. Students don't need to post their addresses anywhere; keep the comparison in their notebooks.
+- **`uuid`** is in Python's standard library; it makes unique IDs, and asking for the computer's address is one small part of it. Students only need `uuid.getnode()`.
+- **Colour pickers** that show RGB values are built into most drawing programs and browsers' developer tools. If web searches are blocked, show one on the projector.
+- **A1.2** (how a computer uses binary, hexadecimal, ASCII, and Unicode to represent data) is the whole lesson; ASCII and Unicode are Lesson 2. **A3.1** (use existing subprograms) is `bin()`, `hex()`, `int()` with a base, and `uuid.getnode()`. **A4.1** (identify and correct syntax, logic, and run-time errors) is Spot the Problem: a `ValueError` from a digit binary doesn't have, and a logic error from comparing with `bin()`'s `0b`. **A4.4** (tracing) is the predict-then-step work.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Module 3, Lesson 10](../module-03-benchmark-lab/lesson-10-review-and-work-period.qmd) · [Lesson 1 slides](lesson-01-everything-is-a-number-slides.qmd) · [Module 4 overview](index.qmd) · [Practice →](practice.qmd#after-lesson-1-everything-is-a-number) · [Lesson 2 →](lesson-02-text-is-numbers-too.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

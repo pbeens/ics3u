@@ -4,14 +4,48 @@ subtitle: "About 15 hours · For teachers"
 ---
 
 ::: {.callout-note appearance="simple"}
-**Planned module.** This page shows the direction for Module 4. Lessons, slides, and practice pages are not written yet.
+**In progress.** Lessons 1 and 2 are written, with slides and practice. The rest of the module is planned below.
 :::
 
 **The big idea:** students learn how computers store text, and how to keep it safe. They start with binary and hexadecimal, discover that every character is a number, then build tools for everyday security: a password strength checker, a password generator, a crack-time estimator, and a Caesar cipher they then learn to break.
 
 **Why students care:** every student has passwords, and most reuse them. This module shows, with their own programs, why length matters, how websites store passwords, and how to protect a home computer.
 
-**Expectations:** A1.2, A3.1, A3.2, A4.1, B1.1, B2.3, B4.4, C2.2, D2.1
+**Expectations:** A1.2, A3.1, A3.2, A4.1, A4.4, B1.1, B2.3, B4.4, C2.2, D2.1
+
+## Lessons Written So Far
+
+::: {.lesson-list}
+
+::: {.lesson-row}
+[1]{.lesson-num}
+
+::: {.lesson-text}
+[Everything Is a Number]{.lesson-title}
+[Binary, hex, this website's colour, and your network card's address.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-01-everything-is-a-number.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-01-everything-is-a-number-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-1-everything-is-a-number){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[2]{.lesson-num}
+
+::: {.lesson-text}
+[Text Is Numbers Too]{.lesson-title}
+[ord(), chr(), ASCII, Unicode, and why an emoji takes four bytes.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-02-text-is-numbers-too.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-02-text-is-numbers-too-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-2-text-is-numbers-too){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+:::
+
+Each lesson plan's **Code for This Lesson** section has the `.py` files and notebooks.
 
 ## Anchor Programs
 
@@ -25,8 +59,8 @@ subtitle: "About 15 hours · For teachers"
 
 | Lesson | Focus | Students read, then build |
 |---|---|---|
-| 1. Everything Is a Number | Binary and hexadecimal; why storage sizes are powers of two; where hex appears on a real computer (A1.2) | A binary and hex converter; decode a web colour and a MAC address |
-| 2. Text Is Numbers Too | `ord()`, `chr()`; ASCII and Unicode; how many bytes an emoji takes | Print the code of every character in a message |
+| 1. Everything Is a Number | Binary and hexadecimal; why storage sizes are powers of two; where hex appears on a real computer (A1.2, A3.1, A4.1, A4.4) | A binary and hex converter; decode a web colour and a MAC address |
+| 2. Text Is Numbers Too | `ord()`, `chr()`; ASCII and Unicode; how many bytes an emoji takes (A1.2, A3.1, A4.1, A4.4) | Print the code of every character in a message |
 | 3. Strings Up Close | Indexing, slicing, `len()`, looping through a string | Show a password with all but the last two characters hidden |
 | 4. String Methods | `.isdigit()`, `.isupper()`, `.count()`, `.replace()`, `in` (A3.1) | Count the character types in a password; Make: the **Username Maker** Quick Build |
 | 5. Writing Functions | Parameters, return values, local and global scope (A3.2) | `has_digit(password)` and friends; Make: the **File Name Cleaner** Quick Build |
@@ -66,7 +100,7 @@ Students build `password_tools.py`, a module of their own functions (strength ch
 
 ## Previous and Next {.unlisted}
 
-[← Module 3](../module-03-benchmark-lab/index.qmd) · [Scope and Sequence](../../scope-and-sequence.qmd) · [Module 5 →](../module-05-on-the-network/index.qmd)
+[← Module 3](../module-03-benchmark-lab/index.qmd) · [Lesson 1 plan →](lesson-01-everything-is-a-number.qmd) · [Module 5 →](../module-05-on-the-network/index.qmd)
 
 ## Feedback {.unlisted}
 

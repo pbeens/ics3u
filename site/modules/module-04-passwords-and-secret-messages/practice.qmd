@@ -1,0 +1,121 @@
+---
+title: "Module 4 Practice"
+subtitle: "Module 4 — Passwords and Secret Messages · For students"
+format: live-html
+engine: markdown
+expectations: [A1.2, A3.1, A4.1, A4.4]
+---
+
+::: {.callout-note appearance="simple"}
+**For students.** Do each lesson's practice after that lesson. Read first: predict before you run anything. Write your answers in your **tracing notebook** (paper). The prediction box beside the code isn't saved. If your teacher asks you to hand something in, put your written answers in a comment at the top of your `.py` file. · [Module 4 overview](index.qmd)
+
+Save every file in your [course folder](../../course-folder.qmd), in the folder for that lesson (`ics3u/module-04/lesson-01/`, and so on).
+
+**Never type a real password into any program in this module.** Make one up.
+:::
+
+## After Lesson 1: Everything Is a Number
+
+### Read and predict
+
+Read this program **without running it**. Write the exact output in your tracing notebook, then type your prediction in the box and press **Step**.
+
+1. What do all the numbers in the list have in common?
+2. What pattern do you see in the binary column?
+3. Why does the hex column change from `0x8` to `0x10`?
+
+{{< stepper file="examples/l01_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. The box types `12`. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. What type is `number` after line 1?
+2. What error happens on line 2?
+3. Fix it with five characters.
+
+{{< stepper file="examples/l01_practice_mistake.py" input="12" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Decode the colour `#ff8800`. What colour do you expect?
+2. Change `green` so the colour becomes pure red.
+3. Add a line that prints how bright the colour is, as the average of the three values.
+
+```{pyodide}
+red = int("ff", 16)
+green = int("88", 16)
+blue = int("00", 16)
+print(f"rgb({red}, {green}, {blue})")
+```
+
+### Make
+
+Write `binary_table.py`: a loop that prints the numbers 0 to 16 in decimal, binary (five digits, with `:05b`), and hex, lined up in three columns.
+
+### Code files
+
+Lesson 1's programs, including the ones above. Download a `.py` file for Thonny, IDLE, or VS Code, or open the notebook in Callysto or Colab.
+
+{{< lesson-code lesson="01" hide="exit_ticket" >}}
+
+## After Lesson 2: Text Is Numbers Too
+
+### Read and predict
+
+Read this program **without running it**. Trace `ch` and `total` in a table, then press **Step**.
+
+1. How many times does the loop run?
+2. What are the codes for `C`, `a`, and `b`?
+3. Write the exact output.
+
+{{< stepper file="examples/l02_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. What does `ord()` expect? What does it get?
+2. What error happens on line 2?
+3. Fix it so it prints the code of the first letter only. (Hint: `initial` could be just `"S"`.)
+
+{{< stepper file="examples/l02_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Print the character 10 places after `A`.
+2. Print the whole alphabet in capitals on one line, using a loop over `range(26)`.
+3. Print it backwards, from `Z` to `A`.
+
+```{pyodide}
+start = ord("A")
+for n in range(5):
+    print(chr(start + n), end=" ")
+print()
+```
+
+### Make
+
+Write `secret_codes.py`: it asks for a message (make one up) and prints the codes of its characters on one line, separated by spaces, such as `72 105 33`. Then give the numbers to a partner and have them decode your message by hand or with `chr()`.
+
+### Code files
+
+Lesson 2's programs, including the ones above.
+
+{{< lesson-code lesson="02" hide="exit_ticket" >}}
+
+## Next
+
+Practice for the later lessons in this module will appear here as they're added.
+
+## Previous and Next {.unlisted}
+
+[← Module 4 overview](index.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

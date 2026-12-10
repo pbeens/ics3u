@@ -1,0 +1,176 @@
+---
+title: "Everything Is a Number"
+subtitle: "Module 4, Lesson 1"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 1 plan](lesson-01-everything-is-a-number.html) · [Module 4](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. A "1 TB" drive shows about 931 GB. Does the operating system divide by 1000 or 1024?
+2. What does this print? `for n in range(1, 5): print(2 ** n)`
+3. What does `int("42")` give? And `int("forty-two")`?
+
+## Why 1024?
+
+Memory cards come in 32, 64, 128, and 256 GB.
+
+Never 100. Why not?
+
+## Four switches
+
+Each switch is **off (0)** or **on (1)**.
+
+How many patterns can four switches make?
+
+::: {.notes}
+Build 0 to 8 on the board together before stepping. Place values 8, 4, 2, 1.
+:::
+
+## Counting in binary
+
+{{< stepper file="examples/l01_count_in_binary.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (binary, first use): "A computer stores everything with tiny switches, off or on: 0 or 1. Counting with two digits is binary, base 2. Each place is worth two times the one to its right: 1, 2, 4, 8, 16. So 1101 is 8 + 4 + 0 + 1 = 13. One binary digit is a bit; eight bits make a byte. f"{n:04b}" means binary, at least four digits, zeros in front."
+:::
+
+## Python's binary tools
+
+{{< stepper file="examples/l01_binary_tools.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT: "bin() gives binary text with 0b in front. int(text, 2) reads text as binary: the second argument is the base. 0b1010 types a binary number straight into Python."
+:::
+
+## Powers of two
+
+1. How many lines?
+2. What does the last line say?
+3. How many values can one byte hold?
+
+{{< stepper file="examples/l01_powers_of_two.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Ten bits make 1024 values. Memory is built from chips whose sizes are powers of two, so a kilobyte of memory became 1024 bytes.
+:::
+
+## Hexadecimal
+
+{{< stepper file="examples/l01_hex_tools.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (hexadecimal, first use): "Base 16 needs sixteen digits: 0 to 9, then a to f for 10 to 15. ff is 15 × 16 + 15 = 255. One hex digit is exactly four bits, so two hex digits are one byte. hex() works like bin(), with 0x in front; int(text, 16) goes back."
+:::
+
+## This website's colour: `#0f766e`
+
+{{< stepper file="examples/l01_colour.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Questions: which colour has the most? Biggest value for one colour (255, one byte)? What are #ffffff and #000000? Then check 0f766e in a colour picker.
+:::
+
+## Your network card's address
+
+```{pyodide}
+import uuid
+
+mac = uuid.getnode()
+print("As a number:", mac)
+print("In hex:     ", f"{mac:012x}")
+print("In binary:  ", f"{mac:048b}")
+print("Bits needed:", len(f"{mac:b}"))
+```
+
+::: {.notes}
+Run it here, refresh, run again; then run l01_mac_address.py twice on the classroom computer, and compare with the operating system (Windows: getmac; macOS: ifconfig en0 | grep ether; Linux: ip link).
+
+TEACHER PROMPT: "The browser isn't allowed to see your network card: a page that could read it could track you. So Python in the browser makes up an address and sets one bit to say 'made up'. The browser is a different computer, again."
+:::
+
+## Find it yourself
+
+- **Windows:** Settings → Network & internet → Hardware properties, or `getmac`
+- **macOS:** System Settings → Network → Details → Hardware, or `ifconfig en0 | grep ether`
+- **Linux:** `ip link`, after `link/ether`
+
+Does it match the classroom output?
+
+## Spot the problem: A
+
+{{< stepper file="examples/l01_mistake_base.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+13, then ValueError on line 2: binary has no digit 2.
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l01_mistake_compare.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+bin(8) is "0b1000", so it doesn't equal "1000". A logic error. Fix: compare with "0b1000", or use f"{8:b}".
+:::
+
+## Modify
+
+1. Convert 200 instead of 42
+2. Print hex without `0x`: `f"{number:x}"`
+3. Convert the binary back with `int(..., 2)`: does it match?
+
+```{pyodide}
+number = 42
+print("Decimal:", number)
+print("Binary: ", bin(number))
+print("Hex:    ", hex(number))
+```
+
+## Make: number converter
+
+`number_converter.py` in `ics3u/module-04/lesson-01/`:
+
+- Ask for a whole number (`try`/`except`)
+- Print decimal, binary, and hex, lined up
+- Convert back with `int(..., 2)` and `int(..., 16)`: print `Check: OK`
+
+Early finishers: ask for a colour's three hex pairs and print its RGB values.
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+print(int("110", 2))
+print(hex(16))
+print(bin(4))
+```
+
+## After class
+
+Do the [Lesson 1 practice](practice.qmd#after-lesson-1-everything-is-a-number).

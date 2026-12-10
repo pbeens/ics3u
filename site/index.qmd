@@ -779,12 +779,42 @@ Students find out how fast the computer really is. [Module overview →](modules
 
 ```{=html}
 <details class="mod-panel">
-<summary><span class="mod-badge">Planned</span><span class="mod-title">Module 4: Passwords and Secret Messages</span><span class="mod-meta">about 15 hours · overview ready</span><i class="bi bi-chevron-down mod-chev" aria-hidden="true"></i></summary>
+<summary><span class="mod-badge">In progress</span><span class="mod-title">Module 4: Passwords and Secret Messages</span><span class="mod-meta">about 15 hours · 2 of 11 lessons</span><i class="bi bi-chevron-down mod-chev" aria-hidden="true"></i></summary>
 ```
 
 ::: {.mod-body}
 
-Students learn how computers store text, and how to keep it safe. Lessons are on the way. [Read the module overview →](modules/module-04-passwords-and-secret-messages/index.qmd)
+Students learn how computers store text, and how to keep it safe. Lessons 1 and 2 are ready; the rest are on the way. [Module overview →](modules/module-04-passwords-and-secret-messages/index.qmd)
+
+::: {.lesson-list}
+
+::: {.lesson-row}
+[1]{.lesson-num}
+
+::: {.lesson-text}
+[Everything Is a Number]{.lesson-title}
+[Binary, hex, this website's colour, and your network card's address.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-04-passwords-and-secret-messages/lesson-01-everything-is-a-number.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-04-passwords-and-secret-messages/lesson-01-everything-is-a-number-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-04-passwords-and-secret-messages/practice.qmd#after-lesson-1-everything-is-a-number){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[2]{.lesson-num}
+
+::: {.lesson-text}
+[Text Is Numbers Too]{.lesson-title}
+[ord(), chr(), ASCII, Unicode, and why an emoji takes four bytes.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-04-passwords-and-secret-messages/lesson-02-text-is-numbers-too.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-04-passwords-and-secret-messages/lesson-02-text-is-numbers-too-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-04-passwords-and-secret-messages/practice.qmd#after-lesson-2-text-is-numbers-too){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+:::
 
 :::
 

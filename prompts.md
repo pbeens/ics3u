@@ -4,6 +4,28 @@ Program-related prompts for this project, newest first. Paraphrased, not verbati
 
 ---
 
+## User Prompt 116
+
+- **Timestamp:** 2026-12-10T17:15
+- **Goal:** Add Module 3 to the course audit and drop the “supplement” framing.
+- **Summary:** Treat later modules as ordinary additions to `audit.md`, not as supplements. Review Module 3 (Benchmark Lab) the same way as Module 2, and append that review without rewriting the original Module 1 material.
+- **Host:** m4-mini
+- **Agent:** Grok
+- **Technical context:** Dual-lens source review; Module 3 has 10 lessons, two Quick Builds, Typing Speed Test assignment, and a 60-mark test.
+
+---
+
+## User Prompt 116
+
+- **Timestamp:** 2026-12-10T18:10
+- **Goal:** Build the first two lessons of Module 4, Passwords and Secret Messages.
+- **Summary:** Write Lessons 1 and 2 of Module 4 (binary and hexadecimal; text as numbers with ASCII and Unicode) to the same standard as Modules 2 and 3: lesson plans, slides, example programs, practice, and answer keys, with the overview, navigation, and review list updated.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** First partly written module; the coverage script now handles written and planned lessons in the same module. Every step-through is run in Chromium (Pyodide).
+
+---
+
 ## User Prompt 115
 
 - **Timestamp:** 2026-12-10T16:30

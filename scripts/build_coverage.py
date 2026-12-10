@@ -10,15 +10,17 @@ Sources (nothing is typed by hand):
 - Taught coverage: the "**Expectations:**" line on each lesson plan
   (site/modules/*/lesson-NN-*.qmd, slides excluded).
 - Planned lessons: codes in brackets in the "Planned Lessons" table of a module
-  overview that has no lesson plans yet (Computer Science in the World uses
-  "After Module N" rows instead of numbers).
+  overview, for every lesson that has no lesson plan yet (Computer Science in
+  the World uses "After Module N" rows instead of numbers). A module can be
+  written a few lessons at a time: written lessons show as links, the rest
+  stay grey.
 - Short summaries: references/official-curriculum/ics3u-expectation-summaries.md
   (the project's own labels, not Ministry wording).
 
 A module counts as "built" once it has lesson plans. The script also prints
 mismatches (a lesson tags an expectation its module overview does not list,
-or a built module lists one that no lesson tags) and checks that every
-expectation is planned somewhere.
+or a built module lists one that neither a lesson plan nor a planned lesson
+tags) and checks that every expectation is planned somewhere.
 
 Run after changing any expectation tags:
 
@@ -145,14 +147,18 @@ def main():
                 if code not in planned[col]:
                     problems.append(f"{col} Lesson {lesson_number(lesson)} tags {code}, not listed on the module overview")
         upcoming[col] = {}
-        if col not in built:
-            for label, codes in planned_lessons(mod / "index.qmd"):
-                for code in sorted(codes):
-                    upcoming[col].setdefault(code, []).append(label)
-                    if code not in planned[col]:
-                        problems.append(f"{col} planned {label} tags {code}, not listed on the module overview")
+        # Planned rows for lessons not yet written still count, so a module
+        # can be built a few lessons at a time.
+        written = {f"L{lesson_number(p)}" for p in lessons}
+        for label, codes in planned_lessons(mod / "index.qmd"):
+            if label in written:
+                continue
+            for code in sorted(codes):
+                upcoming[col].setdefault(code, []).append(label)
+                if code not in planned[col]:
+                    problems.append(f"{col} planned {label} tags {code}, not listed on the module overview")
         if col in built:
-            for code in sorted(planned[col] - set(taught[col])):
+            for code in sorted(planned[col] - set(taught[col]) - set(upcoming[col])):
                 problems.append(f"{col} overview lists {code}, but no lesson plan tags it")
 
     unplanned = [c for c in all_codes if not any(c in planned[col] for _, col in COLUMNS)]
@@ -161,7 +167,10 @@ def main():
 
     def cell(col, code):
         if code in taught[col]:
-            return ", ".join(f"[L{n}]({href})" for n, href in taught[col][code])
+            done = ", ".join(f"[L{n}]({href})" for n, href in taught[col][code])
+            if code in upcoming[col]:
+                done += ", [" + ", ".join(upcoming[col][code]) + "]{.planned}"
+            return done
         if code in upcoming[col]:
             return "[" + ", ".join(upcoming[col][code]) + "]{.planned}"
         if code in planned[col]:

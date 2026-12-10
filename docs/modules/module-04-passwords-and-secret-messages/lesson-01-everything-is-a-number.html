@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-CA" xml:lang="en-CA"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Lesson 1: Everything Is a Number – ICS3U</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../images/logo.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-70e6ac4c2bf3d0217192f470ddb3b698.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-9785a595f2983b58490fed32fee35998.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-70e6ac4c2bf3d0217192f470ddb3b698.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
+<link href="../../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
+<script src="../../site_libs/quarto-contrib/stepper-1.0.0/stepper.js"></script>
+<link href="../../site_libs/quarto-contrib/stepper-1.0.0/stepper.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="module" src="../../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="../../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="Lesson 1: Everything Is a Number – ICS3U">
+<meta property="og:description" content="Module 4 — Passwords and Secret Messages">
+<meta property="og:image" content="https://peter.beens.ca/ics3u/modules/module-04-passwords-and-secret-messages/images/social-preview.png">
+<meta property="og:site_name" content="ICS3U">
+<meta name="twitter:title" content="Lesson 1: Everything Is a Number – ICS3U">
+<meta name="twitter:description" content="Module 4 — Passwords and Secret Messages">
+<meta name="twitter:image" content="https://peter.beens.ca/ics3u/modules/module-04-passwords-and-secret-messages/images/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../images/logo.svg" alt="" class="navbar-logo light-content">
+    <img src="../../images/logo.svg" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">ICS3U</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-getting-started" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Getting Started</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-getting-started">    
+        <li>
+    <a class="dropdown-item" href="../../before-you-begin.html">
+ <span class="dropdown-text">Before You Begin</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../how-a-lesson-works.html">
+ <span class="dropdown-text">How a Lesson Works</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../scope-and-sequence.html">
+ <span class="dropdown-text">Scope and Sequence</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../expectation-coverage.html">
+ <span class="dropdown-text">Expectation Coverage</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">For students</li>
+        <li>
+    <a class="dropdown-item" href="../../course-folder.html">
+ <span class="dropdown-text">Set Up Your Course Folder</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-modules" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Modules</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-modules">    
+        <li>
+    <a class="dropdown-item" href="../../modules/module-01-about-this-computer/index.html">
+ <span class="dropdown-text">1. About This Computer</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/module-02-spec-checker/index.html">
+ <span class="dropdown-text">2. Spec Checker</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/module-03-benchmark-lab/index.html">
+ <span class="dropdown-text">3. Benchmark Lab</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/module-04-passwords-and-secret-messages/index.html">
+ <span class="dropdown-text">4. Passwords and Secret Messages (in progress)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/module-05-on-the-network/index.html">
+ <span class="dropdown-text">5. On the Network (planned)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/module-06-data-detective/index.html">
+ <span class="dropdown-text">6. Data Detective (planned)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/module-07-software-project/index.html">
+ <span class="dropdown-text">7. Software Development Project (planned)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../../modules/computer-science-in-the-world/index.html">
+ <span class="dropdown-text">Computer Science in the World (planned)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://buymeacoffee.com/pbeens"> 
+<span class="menu-text">☕ Buy me a coffee</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../modules/module-04-passwords-and-secret-messages/lesson-01-everything-is-a-number.html">For teachers</a></li><li class="breadcrumb-item"><a href="../../modules/module-04-passwords-and-secret-messages/lesson-01-everything-is-a-number.html">Lesson 1 plan</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-04-passwords-and-secret-messages/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 4 overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">For teachers</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-04-passwords-and-secret-messages/lesson-01-everything-is-a-number.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Lesson 1 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-04-passwords-and-secret-messages/lesson-02-text-is-numbers-too.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 2 plan</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">For the class</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-04-passwords-and-secret-messages/lesson-01-everything-is-a-number-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 1 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-04-passwords-and-secret-messages/lesson-02-text-is-numbers-too-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 2 slides</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">For students</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../course-folder.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Set Up Your Course Folder</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-04-passwords-and-secret-messages/practice.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Practice</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#at-a-glance" id="toc-at-a-glance" class="nav-link active" data-scroll-target="#at-a-glance">At a Glance</a></li>
+  <li><a href="#learning-goals" id="toc-learning-goals" class="nav-link" data-scroll-target="#learning-goals">Learning Goals</a></li>
+  <li><a href="#success-criteria" id="toc-success-criteria" class="nav-link" data-scroll-target="#success-criteria">Success Criteria</a></li>
+  <li><a href="#review-5-min" id="toc-review-5-min" class="nav-link" data-scroll-target="#review-5-min">Review (5 min)</a></li>
+  <li><a href="#teach-counting-with-two-digits-15-min" id="toc-teach-counting-with-two-digits-15-min" class="nav-link" data-scroll-target="#teach-counting-with-two-digits-15-min">Teach: Counting with Two Digits (15 min)</a></li>
+  <li><a href="#predict-then-step-powers-of-two-10-min" id="toc-predict-then-step-powers-of-two-10-min" class="nav-link" data-scroll-target="#predict-then-step-powers-of-two-10-min">Predict, Then Step: Powers of Two (10 min)</a></li>
+  <li><a href="#investigate-hexadecimal-on-a-real-computer-20-min" id="toc-investigate-hexadecimal-on-a-real-computer-20-min" class="nav-link" data-scroll-target="#investigate-hexadecimal-on-a-real-computer-20-min">Investigate: Hexadecimal on a Real Computer (20 min)</a>
+  <ul class="collapse">
+  <li><a href="#hex-5-min" id="toc-hex-5-min" class="nav-link" data-scroll-target="#hex-5-min">Hex (5 min)</a></li>
+  <li><a href="#this-websites-colour-7-min" id="toc-this-websites-colour-7-min" class="nav-link" data-scroll-target="#this-websites-colour-7-min">This website’s colour (7 min)</a></li>
+  <li><a href="#your-network-cards-address-8-min" id="toc-your-network-cards-address-8-min" class="nav-link" data-scroll-target="#your-network-cards-address-8-min">Your network card’s address (8 min)</a></li>
+  </ul></li>
+  <li><a href="#spot-the-problem-5-min" id="toc-spot-the-problem-5-min" class="nav-link" data-scroll-target="#spot-the-problem-5-min">Spot the Problem (5 min)</a></li>
+  <li><a href="#modify-5-min" id="toc-modify-5-min" class="nav-link" data-scroll-target="#modify-5-min">Modify (5 min)</a></li>
+  <li><a href="#make-number-converter-10-min" id="toc-make-number-converter-10-min" class="nav-link" data-scroll-target="#make-number-converter-10-min">Make: Number Converter (10 min)</a></li>
+  <li><a href="#check-exit-ticket-5-min" id="toc-check-exit-ticket-5-min" class="nav-link" data-scroll-target="#check-exit-ticket-5-min">Check: Exit Ticket (5 min)</a></li>
+  <li><a href="#after-the-lesson" id="toc-after-the-lesson" class="nav-link" data-scroll-target="#after-the-lesson">After the Lesson</a></li>
+  <li><a href="#code-for-this-lesson" id="toc-code-for-this-lesson" class="nav-link" data-scroll-target="#code-for-this-lesson">Code for This Lesson</a></li>
+  <li><a href="#teacher-notes" id="toc-teacher-notes" class="nav-link" data-scroll-target="#teacher-notes">Teacher Notes</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/pbeens/ics3u/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../modules/module-04-passwords-and-secret-messages/lesson-01-everything-is-a-number.html">For teachers</a></li><li class="breadcrumb-item"><a href="../../modules/module-04-passwords-and-secret-messages/lesson-01-everything-is-a-number.html">Lesson 1 plan</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Lesson 1: Everything Is a Number</h1>
+<p class="subtitle lead">Module 4 — Passwords and Secret Messages</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-important no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>For teachers.</strong> This is the lesson plan: use it to prepare and as your script in class. Students work from the <strong>slides</strong>, the <strong>code files and notebooks</strong>, and the <strong>practice</strong> page. The step-through boxes and runnable code are here so you can try every activity first. <a href="../../how-a-lesson-works.html">How a lesson works →</a></p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Time:</strong> 75 minutes · <strong>Expectations:</strong> A1.2, A3.1, A4.1, A4.4 · <a href="../../modules/module-04-passwords-and-secret-messages/index.html">Module 4 overview</a> · <strong>Previous:</strong> <a href="../../modules/module-03-benchmark-lab/lesson-10-review-and-work-period.html">Module 3, Lesson 10</a> · <strong>Next:</strong> <a href="../../modules/module-04-passwords-and-secret-messages/lesson-02-text-is-numbers-too.html">Lesson 2</a></p>
+<div class="info-buttons">
+<p><a href="../../modules/module-04-passwords-and-secret-messages/lesson-01-everything-is-a-number-slides.html" class="btn btn-sm btn-outline-primary"><i class="bi bi-easel" aria-hidden="true"></i> Slides</a> <a href="../../modules/module-04-passwords-and-secret-messages/practice.html#after-lesson-1-everything-is-a-number" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil-square" aria-hidden="true"></i> Practice</a> <span class="btn-hint">Press <strong>S</strong> in the slides for speaker notes.</span></p>
+</div>
+</div>
+</div>
+</div>
+<section id="at-a-glance" class="level2">
+<h2 class="anchored" data-anchor-id="at-a-glance">At a Glance</h2>
+<ul>
+<li><strong>Big idea:</strong> inside the computer, everything is stored as binary: numbers made only of 0s and 1s. Hexadecimal is a short way for people to write binary, so it turns up wherever computers show their insides: colour codes, network card addresses, error codes.</li>
+<li><strong>Students will:</strong> count in binary; see why storage sizes are powers of two; convert with <code>bin()</code>, <code>hex()</code>, and <code>int(text, base)</code>; decode this website’s own colour; read their computer’s network card address in hex.</li>
+<li><strong>Students make:</strong> <code>number_converter.py</code>, which shows a number in decimal, binary, and hex, and checks itself by converting back.</li>
+<li><strong>Prepare:</strong> know how to find a network card’s address (the MAC address) on your classroom computers (see the tabs under Investigate). Open the slides a few minutes before class so Python finishes loading.</li>
+<li><strong>After class:</strong> <a href="../../modules/module-04-passwords-and-secret-messages/practice.html#after-lesson-1-everything-is-a-number">Lesson 1 practice</a>.</li>
+<li><strong>Where it fits:</strong> Module 2 explained why a “1 TB” drive shows 931 GB, using 1024; today shows where 1024 comes from. Lesson 2 uses the same idea for text: every character is a number. The module ends with passwords and ciphers, which are numbers too.</li>
+</ul>
+</section>
+<section id="learning-goals" class="level2">
+<h2 class="anchored" data-anchor-id="learning-goals">Learning Goals</h2>
+<ul>
+<li>Explain how a computer stores numbers in binary, and why storage sizes are powers of two.</li>
+<li>Convert between decimal, binary, and hexadecimal by hand and with Python.</li>
+<li>Recognize hexadecimal where it appears on a real computer.</li>
+</ul>
+</section>
+<section id="success-criteria" class="level2">
+<h2 class="anchored" data-anchor-id="success-criteria">Success Criteria</h2>
+<p>Students can say:</p>
+<ul>
+<li>I can count in binary and convert a small binary number to decimal by hand.</li>
+<li>I can use <code>bin()</code>, <code>hex()</code>, and <code>int(text, base)</code> to convert numbers.</li>
+<li>I can decode a web colour and explain what a MAC address is.</li>
+</ul>
+</section>
+<section id="review-5-min" class="level2">
+<h2 class="anchored" data-anchor-id="review-5-min">Review (5 min)</h2>
+<p>Without running anything, answer in tracing notebooks:</p>
+<ol type="1">
+<li>Module 2: a “1 TB” drive shows about 931 GB. Which number does the operating system divide by: 1000 or 1024?</li>
+<li>Module 3: what does this print? <code>for n in range(1, 5): print(2 ** n)</code></li>
+<li>Module 3: what does <code>int("42")</code> give? What about <code>int("forty-two")</code>?</li>
+</ol>
+<p>Then pose the problem: “Why 1024 and not 1000? Why do memory cards come in 32, 64, 128, and 256 GB, never 100? The answer is how the computer counts.”</p>
+</section>
+<section id="teach-counting-with-two-digits-15-min" class="level2">
+<h2 class="anchored" data-anchor-id="teach-counting-with-two-digits-15-min">Teach: Counting with Two Digits (15 min)</h2>
+<p>Start on the board, with no code. Draw four light switches. “Each switch is off (0) or on (1). How many different patterns can four switches make?” Build up the pattern for 0 to 8 together, then step through the program to check.</p>
+<div class="stepper" data-file="l01_count_in_binary.py"><pre class="stepper-source" hidden="">for n in range(9):
+    print(n, f"{n:04b}")</pre></div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Teacher prompt: binary (first use)">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Teacher prompt: binary (first use)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>“A computer stores everything with tiny switches that are either off or on. Off is 0, on is 1. Counting with only two digits is called <strong>binary</strong>, or base 2.”</li>
+<li>“In decimal, the places are worth 1, 10, 100, 1000: each place is worth ten times the one to its right. In binary, each place is worth <strong>two</strong> times: 1, 2, 4, 8, 16. So <code>1101</code> is 8 + 4 + 0 + 1 = 13.”</li>
+<li>“One binary digit is a <strong>bit</strong>. Eight bits make a <strong>byte</strong>.”</li>
+<li>“<code>f"{n:04b}"</code> is an f-string format, like <code>:.2f</code> from Module 2: <code>b</code> means binary, and <code>04</code> means at least four digits, with zeros in front.”</li>
+</ul>
+</div>
+</div>
+<p>Now Python’s tools. Predict, then step.</p>
+<div class="stepper" data-file="l01_binary_tools.py"><pre class="stepper-source" hidden="">print(bin(5))
+print(bin(13))
+print(int("1101", 2))
+print(0b1010 + 1)</pre></div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Teacher prompt: bin() and int(text, 2)">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Teacher prompt: bin() and int(text, 2)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>“<code>bin()</code> turns a number into its binary <strong>text</strong>, with <code>0b</code> in front to say ‘this is binary’. <code>int()</code> can go the other way: the second argument is the base. <code>int("1101", 2)</code> reads the text as binary. You can also type a binary number straight into Python with <code>0b</code> in front, like <code>0b1010</code>.”</p>
+</div>
+</div>
+</section>
+<section id="predict-then-step-powers-of-two-10-min" class="level2">
+<h2 class="anchored" data-anchor-id="predict-then-step-powers-of-two-10-min">Predict, Then Step: Powers of Two (10 min)</h2>
+<p>Read this <strong>without running it</strong>, then answer in tracing notebooks:</p>
+<ol type="1">
+<li>How many lines does it print?</li>
+<li>What does the last line say?</li>
+<li>How many different values can one byte (8 bits) hold?</li>
+</ol>
+<div class="stepper" data-file="l01_powers_of_two.py"><pre class="stepper-source" hidden="">for bits in range(1, 11):
+    print(bits, "bits:", 2 ** bits, "values")</pre></div>
+<p>“Ten bits make 1024 different values. That’s why 1024 is everywhere: memory is built from chips whose sizes are powers of two, so ‘one kilobyte’ of memory became 1024 bytes. And a memory card that holds 64 GB, not 60? Powers of two again.”</p>
+</section>
+<section id="investigate-hexadecimal-on-a-real-computer-20-min" class="level2">
+<h2 class="anchored" data-anchor-id="investigate-hexadecimal-on-a-real-computer-20-min">Investigate: Hexadecimal on a Real Computer (20 min)</h2>
+<section id="hex-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="hex-5-min">Hex (5 min)</h3>
+<p>“Binary is long. <code>11111111</code> is only 255. People who work with computers use <strong>hexadecimal</strong> instead: base 16.”</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Teacher prompt: hexadecimal (first use)">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Teacher prompt: hexadecimal (first use)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>“Hexadecimal needs sixteen digits: 0 to 9, then <code>a</code> to <code>f</code> for 10 to 15. So <code>f</code> is 15, and <code>ff</code> is 15 × 16 + 15 = 255.”</li>
+<li>“One hex digit is exactly four bits, so two hex digits are exactly one byte. That’s why people use hex: it’s binary, written four times shorter.”</li>
+<li>“<code>hex()</code> works like <code>bin()</code>, with <code>0x</code> in front. <code>int(text, 16)</code> goes back.”</li>
+</ul>
+</div>
+</div>
+<p>Predict, then step.</p>
+<div class="stepper" data-file="l01_hex_tools.py"><pre class="stepper-source" hidden="">print(hex(255))
+print(hex(16))
+print(int("ff", 16))
+print(f"{10:02x}", f"{171:02x}")</pre></div>
+</section>
+<section id="this-websites-colour-7-min" class="level3">
+<h3 class="anchored" data-anchor-id="this-websites-colour-7-min">This website’s colour (7 min)</h3>
+<p>“This site’s teal is <code>#0f766e</code> in its style sheet. That’s three bytes in hex: red, green, blue.” Predict the three numbers, then step.</p>
+<div class="stepper" data-file="l01_colour.py"><pre class="stepper-source" hidden=""># This site's teal is #0f766e
+red = int("0f", 16)
+green = int("76", 16)
+blue = int("6e", 16)
+print(f"rgb({red}, {green}, {blue})")
+print(f"Back to hex: #{red:02x}{green:02x}{blue:02x}")</pre></div>
+<ol type="1">
+<li>Which colour has the most: red, green, or blue? Does that match teal?</li>
+<li>What’s the biggest number one colour can have? Why?</li>
+<li>What would <code>#ffffff</code> be? And <code>#000000</code>?</li>
+</ol>
+<p>Students then open any colour picker (search “colour picker” in a browser, or the one in a drawing program), type <code>0f766e</code>, and check the red, green, and blue numbers match.</p>
+</section>
+<section id="your-network-cards-address-8-min" class="level3">
+<h3 class="anchored" data-anchor-id="your-network-cards-address-8-min">Your network card’s address (8 min)</h3>
+<p>“Every network card has an address built in at the factory, so the network can tell it apart from every other: the <strong>MAC address</strong>. It’s 48 bits, usually written as six bytes in hex.” Read the program first, then run it here and on the classroom computer.</p>
+<div>
+<div id="pyodide-1" class="exercise-cell">
+
+</div>
+<script type="pyodide-1-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiaW1wb3J0IHV1aWRcblxubWFjID0gdXVpZC5nZXRub2RlKClcbnByaW50KFwiQXMgYSBudW1iZXI6XCIsIG1hYylcbnByaW50KFwiSW4gaGV4OiAgICAgXCIsIGZcInttYWM6MDEyeH1cIilcbnByaW50KFwiSW4gYmluYXJ5OiAgXCIsIGZcInttYWM6MDQ4Yn1cIilcbnByaW50KFwiQml0cyBuZWVkZWQ6XCIsIGxlbihmXCJ7bWFjOmJ9XCIpKSJ9
+</script>
+</div>
+<ol type="1">
+<li>Which way of writing it is easiest to read aloud? Why do people use hex?</li>
+<li>Run it twice in the browser, refreshing the page in between. Does it change? Now run <code>l01_mac_address.py</code> twice on the classroom computer. What do you notice?</li>
+<li>Find the address the operating system shows, and compare it with the classroom output:</li>
+</ol>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="os">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href=""><i class="bi bi-windows"></i> Windows</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href=""><i class="bi bi-apple"></i> macOS</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href=""><i class="bi bi-ubuntu"></i> Linux</a></li></ul>
+<div class="tab-content" data-group="os">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<p><strong>Settings → Network &amp; internet → Ethernet</strong> (or <strong>Wi-Fi</strong>) <strong>→ Hardware properties</strong>: the <strong>Physical address (MAC)</strong>. Or type <code>getmac</code> in Command Prompt.</p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<p><strong>System Settings → Network → Wi-Fi</strong> (or <strong>Ethernet</strong>) <strong>→ Details → Hardware</strong>: the <strong>MAC address</strong>. Or type <code>ifconfig en0 | grep ether</code> in Terminal.</p>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<p>Type <code>ip link</code> in a terminal: the address after <code>link/ether</code>.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Teacher prompt: where the address comes from">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Teacher prompt: where the address comes from
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>“The browser isn’t allowed to see your network card: a web page that could read it could track you. So Python in the browser makes up a random address, and sets one special bit to say ‘this one is made up’. It’s the same lesson as the browser’s one core in Module 2: the browser is a different computer. On the classroom computer, Python asks the operating system and gets the real one.”</p>
+</div>
+</div>
+</section>
+</section>
+<section id="spot-the-problem-5-min" class="level2">
+<h2 class="anchored" data-anchor-id="spot-the-problem-5-min">Spot the Problem (5 min)</h2>
+<p>Predict what will happen, then step through each.</p>
+<p><strong>Program A</strong></p>
+<div class="stepper" data-file="l01_mistake_base.py"><pre class="stepper-source" hidden="">print(int("1101", 2))
+print(int("102", 2))</pre></div>
+<p><strong>Program B</strong></p>
+<div class="stepper" data-file="l01_mistake_compare.py"><pre class="stepper-source" hidden="">code = bin(8)
+if code == "1000":
+    print("8 is 1000 in binary")
+else:
+    print("Not a match:", code)</pre></div>
+<ol type="1">
+<li>Program A: why is <code>"102"</code> not a binary number? What kind of error is this?</li>
+<li>Program B: <code>bin(8)</code> <em>is</em> binary for 8. Why doesn’t it match? Fix the comparison.</li>
+<li>Which one is a logic error?</li>
+</ol>
+</section>
+<section id="modify-5-min" class="level2">
+<h2 class="anchored" data-anchor-id="modify-5-min">Modify (5 min)</h2>
+<p>Predict each change, then run it.</p>
+<ol type="1">
+<li>Convert 200 instead of 42.</li>
+<li>Add a line that prints the number in hex, without <code>0x</code>, using <code>f"{number:x}"</code>.</li>
+<li>Add a line that converts the binary text back to a number with <code>int(..., 2)</code>, and prints whether it matches.</li>
+</ol>
+<div>
+<div id="pyodide-2" class="exercise-cell">
+
+</div>
+<script type="pyodide-2-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibnVtYmVyID0gNDJcbnByaW50KFwiRGVjaW1hbDpcIiwgbnVtYmVyKVxucHJpbnQoXCJCaW5hcnk6IFwiLCBiaW4obnVtYmVyKSlcbnByaW50KFwiSGV4OiAgICBcIiwgaGV4KG51bWJlcikpIn0=
+</script>
+</div>
+</section>
+<section id="make-number-converter-10-min" class="level2">
+<h2 class="anchored" data-anchor-id="make-number-converter-10-min">Make: Number Converter (10 min)</h2>
+<p>On the classroom computer, students save <code>number_converter.py</code> in <code>ics3u/module-04/lesson-01/</code>. It:</p>
+<ol type="1">
+<li>Asks for a whole number, with <code>try</code>/<code>except</code> for anything that isn’t one (Module 2).</li>
+<li>Prints it in decimal, binary, and hex, lined up.</li>
+<li>Converts the binary and hex text back with <code>int(..., 2)</code> and <code>int(..., 16)</code>, and prints <code>Check: OK</code> if both match the original.</li>
+</ol>
+<p>Early finishers add a second part: ask for a six-digit web colour such as <code>0f766e</code>, and print its red, green, and blue values. (Taking the colour apart needs slicing, which is Lesson 3; for now, they can ask for the three pairs separately.)</p>
+</section>
+<section id="check-exit-ticket-5-min" class="level2">
+<h2 class="anchored" data-anchor-id="check-exit-ticket-5-min">Check: Exit Ticket (5 min)</h2>
+<p>Write the exact output:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">int</span>(<span class="st">"110"</span>, <span class="dv">2</span>))</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">hex</span>(<span class="dv">16</span>))</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">bin</span>(<span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="after-the-lesson" class="level2">
+<h2 class="anchored" data-anchor-id="after-the-lesson">After the Lesson</h2>
+<ul>
+<li>Students do the <a href="../../modules/module-04-passwords-and-secret-messages/practice.html#after-lesson-1-everything-is-a-number">Lesson 1 practice</a>.</li>
+<li>Read the exit tickets. Students who wrote <code>100</code> for the last line have the idea but missed the <code>0b</code>; students who wrote <code>10</code> for the second line forgot that hex <code>10</code> is sixteen, not ten. Start Lesson 2 with one of each.</li>
+</ul>
+</section>
+<section id="code-for-this-lesson" class="level2">
+<h2 class="anchored" data-anchor-id="code-for-this-lesson">Code for This Lesson</h2>
+<p>Every program in this lesson, ready to run outside the browser. Download the <code>.py</code> file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Program</th>
+<th>Python file</th>
+<th>Notebook</th>
+<th>Open notebook in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Binary tools</td>
+<td><a href="examples/l01_binary_tools.py" download="l01_binary_tools.py"><code>l01_binary_tools.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/04-01-binary-tools.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/04-01-binary-tools.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/04-01-binary-tools.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Colour</td>
+<td><a href="examples/l01_colour.py" download="l01_colour.py"><code>l01_colour.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/04-01-colour.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/04-01-colour.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/04-01-colour.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Count in binary</td>
+<td><a href="examples/l01_count_in_binary.py" download="l01_count_in_binary.py"><code>l01_count_in_binary.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/04-01-count-in-binary.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/04-01-count-in-binary.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/04-01-count-in-binary.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Exit ticket</td>
+<td><a href="examples/l01_exit_ticket.py" download="l01_exit_ticket.py"><code>l01_exit_ticket.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/04-01-exit-ticket.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/04-01-exit-ticket.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/04-01-exit-ticket.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Hex tools</td>
+<td><a href="examples/l01_hex_tools.py" download="l01_hex_tools.py"><code>l01_hex_tools.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/04-01-hex-tools.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/04-01-hex-tools.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/04-01-hex-tools.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Mac address</td>
+<td><a href="examples/l01_mac_address.py" download="l01_mac_address.py"><code>l01_mac_address.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/04-01-mac-address.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/04-01-mac-address.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/04-01-mac-address.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Mistake: base</td>
+<td><a href="examples/l01_mistake_base.py" download="l01_mistake_base.py"><code>l01_mistake_base.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/04-01-mistake-base.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/04-01-mistake-base.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/04-01-mistake-base.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Mistake: compare</td>
+<td><a href="examples/l01_mistake_compare.py" download="l01_mistake_compare.py"><code>l01_mistake_compare.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/04-01-mistake-compare.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/04-01-mistake-compare.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/04-01-mistake-compare.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Powers of two</td>
+<td><a href="examples/l01_powers_of_two.py" download="l01_powers_of_two.py"><code>l01_powers_of_two.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/04-01-powers-of-two.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/04-01-powers-of-two.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/04-01-powers-of-two.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Practice mistake</td>
+<td><a href="examples/l01_practice_mistake.py" download="l01_practice_mistake.py"><code>l01_practice_mistake.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/04-01-practice-mistake.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/04-01-practice-mistake.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/04-01-practice-mistake.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Practice read</td>
+<td><a href="examples/l01_practice_read.py" download="l01_practice_read.py"><code>l01_practice_read.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/04-01-practice-read.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/04-01-practice-read.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/04-01-practice-read.ipynb">Colab</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="teacher-notes" class="level2">
+<h2 class="anchored" data-anchor-id="teacher-notes">Teacher Notes</h2>
+<ul>
+<li><strong>Light switches first.</strong> Students who build the 0-to-8 pattern by hand before seeing code understand place value; students who only see <code>bin()</code> learn a function. Ten minutes on the board is well spent.</li>
+<li><strong>Hand conversion</strong> is worth one or two examples (13 to binary, <code>ff</code> to decimal), not drills. The point is that the computer’s numbers are ordinary numbers written differently.</li>
+<li><strong>MAC addresses and privacy.</strong> Phones and many laptops now use a different, random Wi-Fi address for each network, so the address in Wi-Fi settings may not match the one printed by Python. That’s a privacy feature, and a good answer to “so can’t websites track my MAC address?”: web pages can’t see it at all, and the local network sees only the random one. Students don’t need to post their addresses anywhere; keep the comparison in their notebooks.</li>
+<li><strong><code>uuid</code></strong> is in Python’s standard library; it makes unique IDs, and asking for the computer’s address is one small part of it. Students only need <code>uuid.getnode()</code>.</li>
+<li><strong>Colour pickers</strong> that show RGB values are built into most drawing programs and browsers’ developer tools. If web searches are blocked, show one on the projector.</li>
+<li><strong>A1.2</strong> (how a computer uses binary, hexadecimal, ASCII, and Unicode to represent data) is the whole lesson; ASCII and Unicode are Lesson 2. <strong>A3.1</strong> (use existing subprograms) is <code>bin()</code>, <code>hex()</code>, <code>int()</code> with a base, and <code>uuid.getnode()</code>. <strong>A4.1</strong> (identify and correct syntax, logic, and run-time errors) is Spot the Problem: a <code>ValueError</code> from a digit binary doesn’t have, and a logic error from comparing with <code>bin()</code>’s <code>0b</code>. <strong>A4.4</strong> (tracing) is the predict-then-step work.</li>
+<li>Answers are in the <code>answer-keys</code> folder of the course’s GitHub repository, not on this site.</li>
+</ul>
+</section>
+<section id="previous-and-next" class="level2 unlisted">
+<h2 class="unlisted anchored" data-anchor-id="previous-and-next">Previous and Next</h2>
+<p><a href="../../modules/module-03-benchmark-lab/lesson-10-review-and-work-period.html">← Module 3, Lesson 10</a> · <a href="../../modules/module-04-passwords-and-secret-messages/lesson-01-everything-is-a-number-slides.html">Lesson 1 slides</a> · <a href="../../modules/module-04-passwords-and-secret-messages/index.html">Module 4 overview</a> · <a href="../../modules/module-04-passwords-and-secret-messages/practice.html#after-lesson-1-everything-is-a-number">Practice →</a> · <a href="../../modules/module-04-passwords-and-secret-messages/lesson-02-text-is-numbers-too.html">Lesson 2 →</a></p>
+</section>
+<section id="feedback" class="level2 unlisted">
+<h2 class="unlisted anchored" data-anchor-id="feedback">Feedback</h2>
+<div class="feedback-section">
+<p>Found a mistake, a code example that doesn't run, or an idea that would make this lesson better? Feedback from teachers and students is always appreciated.</p>
+<p><a href="https://github.com/pbeens/ics3u/issues/new?template=feedback.yml&amp;title=%5BLesson%201%3A%20Everything%20Is%20a%20Number%5D%20&amp;page=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-04-passwords-and-secret-messages%2Flesson-01-everything-is-a-number.html" rel="noopener" target="_blank"><strong>Report an error or suggest a change</strong></a> opens a short form on GitHub with this lesson already filled in. Please don't post answers to worksheets, quizzes, or tests: issues are public.</p>
+<p>No GitHub account? <a href="https://docs.google.com/forms/d/e/1FAIpQLScI9qD_mr02kj8sqVdfarnlmPOxlr66rbpZL0aRaIlB37XQiQ/viewform?usp=pp_url&amp;entry.1446477366=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-04-passwords-and-secret-messages%2Flesson-01-everything-is-a-number.html" rel="noopener" target="_blank"><strong>Send feedback privately</strong></a> with a Google Form instead. This page's address is filled in for you, and only the author sees your response.</p>
+</div>
+
+
+<script type="pyodide-data">
+eyJvcHRpb25zIjp7ImVudiI6eyJQTE9UTFlfUkVOREVSRVIiOiJwbG90bHlfbWltZXR5cGUifSwiaW5kZXhVUkwiOiJodHRwczovL2Nkbi5qc2RlbGl2ci5uZXQvcHlvZGlkZS92MC4yOC4xL2Z1bGwvIn0sInBhY2thZ2VzIjp7InBrZ3MiOlsicHlvZGlkZV9odHRwIiwibWljcm9waXAiLCJpcHl0aG9uIl19fQ==
+</script>
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3siY2VsbE5hbWUiOiJweW9kaWRlLTIiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF9weW9kaWRlX2VkaXRvcl8yID0ge1xuICBjb25zdCB7IFB5b2RpZGVFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuXG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwicHlvZGlkZS0yLWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHB5b2RpZGUtMi1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBQeW9kaWRlRXhlcmNpc2VFZGl0b3IoXG4gICAgcHlvZGlkZU9qcy5weW9kaWRlUHJvbWlzZSxcbiAgICBibG9jay5jb2RlLFxuICAgIG9wdGlvbnNcbiAgKTtcblxuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbl9weW9kaWRlX3ZhbHVlXzIgPSBweW9kaWRlT2pzLnByb2Nlc3MoX3B5b2RpZGVfZWRpdG9yXzIsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJweW9kaWRlLTEiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF9weW9kaWRlX2VkaXRvcl8xID0ge1xuICBjb25zdCB7IFB5b2RpZGVFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuXG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwicHlvZGlkZS0xLWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHB5b2RpZGUtMS1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBQeW9kaWRlRXhlcmNpc2VFZGl0b3IoXG4gICAgcHlvZGlkZU9qcy5weW9kaWRlUHJvbWlzZSxcbiAgICBibG9jay5jb2RlLFxuICAgIG9wdGlvbnNcbiAgKTtcblxuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbl9weW9kaWRlX3ZhbHVlXzEgPSBweW9kaWRlT2pzLnByb2Nlc3MoX3B5b2RpZGVfZWRpdG9yXzEsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJweW9kaWRlLXByZWx1ZGUiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJweW9kaWRlT2pzID0ge1xuICBjb25zdCB7XG4gICAgUHlvZGlkZUV2YWx1YXRvcixcbiAgICBQeW9kaWRlRW52aXJvbm1lbnRNYW5hZ2VyLFxuICAgIHNldHVwUHl0aG9uLFxuICAgIHN0YXJ0UHlvZGlkZVdvcmtlcixcbiAgICBiNjREZWNvZGUsXG4gICAgY29sbGFwc2VQYXRoLFxuICB9ID0gd2luZG93Ll9leGVyY2lzZV9vanNfcnVudGltZTtcblxuICBjb25zdCBzdGF0dXNDb250YWluZXIgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChcImV4ZXJjaXNlLWxvYWRpbmctc3RhdHVzXCIpO1xuICBjb25zdCBpbmRpY2F0b3JDb250YWluZXIgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChcImV4ZXJjaXNlLWxvYWRpbmctaW5kaWNhdG9yXCIpO1xuICBpbmRpY2F0b3JDb250YWluZXIuY2xhc3NMaXN0LnJlbW92ZShcImQtbm9uZVwiKTtcblxuICBsZXQgc3RhdHVzVGV4dCA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoXCJkaXZcIilcbiAgc3RhdHVzVGV4dC5jbGFzc0xpc3QgPSBcImV4ZXJjaXNlLWxvYWRpbmctZGV0YWlsc1wiO1xuICBzdGF0dXNUZXh0ID0gc3RhdHVzQ29udGFpbmVyLmFwcGVuZENoaWxkKHN0YXR1c1RleHQpO1xuICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYEluaXRpYWxpc2VgO1xuXG4gIC8vIEhvaXN0IGluZGljYXRvciBvdXQgZnJvbSBmaW5hbCBzbGlkZSB3aGVuIHJ1bm5pbmcgdW5kZXIgcmV2ZWFsXG4gIGNvbnN0IHJldmVhbFN0YXR1cyA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoXCIucmV2ZWFsIC5leGVyY2lzZS1sb2FkaW5nLWluZGljYXRvclwiKTtcbiAgaWYgKHJldmVhbFN0YXR1cykge1xuICAgIHJldmVhbFN0YXR1cy5yZW1vdmUoKTtcbiAgICBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKFwiLnJldmVhbCA+IC5zbGlkZXNcIikuYXBwZW5kQ2hpbGQocmV2ZWFsU3RhdHVzKTtcbiAgfVxuXG4gIC8vIE1ha2UgYW55IHJldmVhbCBzbGlkZXMgd2l0aCBsaXZlIGNlbGxzIHNjcm9sbGFibGVcbiAgZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbChcIi5yZXZlYWwgLmV4ZXJjaXNlLWNlbGxcIikuZm9yRWFjaCgoZWwpID0+IHtcbiAgICBlbC5jbG9zZXN0KCdzZWN0aW9uLnNsaWRlJykuY2xhc3NMaXN0LmFkZChcInNjcm9sbGFibGVcIik7XG4gIH0pXG5cbiAgLy8gUHlvZGlkZSBzdXBwbGVtZW50YWwgZGF0YSBhbmQgb3B0aW9uc1xuICBjb25zdCBkYXRhQ29udGVudCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoYHNjcmlwdFt0eXBlPVxcXCJweW9kaWRlLWRhdGFcXFwiXWApLnRleHRDb250ZW50O1xuICBjb25zdCBkYXRhID0gSlNPTi5wYXJzZShiNjREZWNvZGUoZGF0YUNvbnRlbnQpKTtcblxuICAvLyBHcmFiIGxpc3Qgb2YgcmVzb3VyY2VzIHRvIGJlIGRvd25sb2FkZWRcbiAgY29uc3QgZmlsZXNDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcInZmcy1maWxlXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgZmlsZXMgPSBKU09OLnBhcnNlKGI2NERlY29kZShmaWxlc0NvbnRlbnQpKTtcblxuICBsZXQgcHlvZGlkZVByb21pc2UgPSAoYXN5bmMgKCkgPT4ge1xuICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBgRG93bmxvYWRpbmcgUHlvZGlkZWA7XG4gICAgY29uc3QgcHlvZGlkZSA9IGF3YWl0IHN0YXJ0UHlvZGlkZVdvcmtlcihkYXRhLm9wdGlvbnMpO1xuXG4gICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBEb3dubG9hZGluZyBwYWNrYWdlOiBtaWNyb3BpcGA7XG4gICAgYXdhaXQgcHlvZGlkZS5sb2FkUGFja2FnZShcIm1pY3JvcGlwXCIpO1xuICAgIGNvbnN0IG1pY3JvcGlwID0gYXdhaXQgcHlvZGlkZS5weWltcG9ydChcIm1pY3JvcGlwXCIpO1xuICAgIGF3YWl0IGRhdGEucGFja2FnZXMucGtncy5tYXAoKHBrZykgPT4gKCkgPT4ge1xuICAgICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBEb3dubG9hZGluZyBwYWNrYWdlOiAke3BrZ31gO1xuICAgICAgcmV0dXJuIG1pY3JvcGlwLmluc3RhbGwocGtnKTtcbiAgICB9KS5yZWR1Y2UoKGN1ciwgbmV4dCkgPT4gY3VyLnRoZW4obmV4dCksIFByb21pc2UucmVzb2x2ZSgpKTtcbiAgICBhd2FpdCBtaWNyb3BpcC5kZXN0cm95KCk7XG5cbiAgICAvLyBEb3dubG9hZCBhbmQgaW5zdGFsbCByZXNvdXJjZXNcbiAgICBhd2FpdCBmaWxlcy5tYXAoKGZpbGUpID0+IGFzeW5jICgpID0+IHtcbiAgICAgIGNvbnN0IG5hbWUgPSBmaWxlLnN1YnN0cmluZyhmaWxlLmxhc3RJbmRleE9mKCcvJykgKyAxKTtcbiAgICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBgRG93bmxvYWRpbmcgcmVzb3VyY2U6ICR7bmFtZX1gO1xuICAgICAgY29uc3QgcmVzcG9uc2UgPSBhd2FpdCBmZXRjaChmaWxlKTtcbiAgICAgIGlmICghcmVzcG9uc2Uub2spIHtcbiAgICAgICAgdGhyb3cgbmV3IEVycm9yKGBDYW4ndCBkb3dubG9hZCBcXGAke2ZpbGV9XFxgLiBFcnJvciAke3Jlc3BvbnNlLnN0YXR1c306IFwiJHtyZXNwb25zZS5zdGF0dXNUZXh0fVwiLmApO1xuICAgICAgfVxuICAgICAgY29uc3QgZGF0YSA9IGF3YWl0IHJlc3BvbnNlLmFycmF5QnVmZmVyKCk7XG5cbiAgICAgIC8vIFN0b3JlIFVSTHMgaW4gdGhlIGN3ZCB3aXRob3V0IGFueSBzdWJkaXJlY3Rvcnkgc3RydWN0dXJlXG4gICAgICBpZiAoZmlsZS5pbmNsdWRlcyhcIjovL1wiKSkge1xuICAgICAgICBmaWxlID0gbmFtZTtcbiAgICAgIH1cblxuICAgICAgLy8gQ29sbGFwc2UgaGlnaGVyIGRpcmVjdG9yeSBzdHJ1Y3R1cmVcbiAgICAgIGZpbGUgPSBjb2xsYXBzZVBhdGgoZmlsZSk7XG5cbiAgICAgIC8vIENyZWF0ZSBkaXJlY3RvcnkgdHJlZSwgaWdub3JpbmcgXCJkaXJlY3RvcnkgZXhpc3RzXCIgVkZTIGVycm9yc1xuICAgICAgY29uc3QgcGFydHMgPSBmaWxlLnNwbGl0KCcvJykuc2xpY2UoMCwgLTEpO1xuICAgICAgbGV0IHBhdGggPSAnJztcbiAgICAgIHdoaWxlIChwYXJ0cy5sZW5ndGggPiAwKSB7XG4gICAgICAgIHBhdGggKz0gcGFydHMuc2hpZnQoKSArICcvJztcbiAgICAgICAgdHJ5IHtcbiAgICAgICAgICBhd2FpdCBweW9kaWRlLkZTLm1rZGlyKHBhdGgpO1xuICAgICAgICB9IGNhdGNoIChlKSB7XG4gICAgICAgICAgaWYgKGUubmFtZSAhPT0gXCJFcnJub0Vycm9yXCIpIHRocm93IGU7XG4gICAgICAgICAgaWYgKGUuZXJybm8gIT09IDIwKSB7XG4gICAgICAgICAgICBjb25zdCBlcnJvclRleHRQdHIgPSBhd2FpdCBweW9kaWRlLl9tb2R1bGUuX3N0cmVycm9yKGUuZXJybm8pO1xuICAgICAgICAgICAgY29uc3QgZXJyb3JUZXh0ID0gYXdhaXQgcHlvZGlkZS5fbW9kdWxlLlVURjhUb1N0cmluZyhlcnJvclRleHRQdHIpO1xuICAgICAgICAgICAgdGhyb3cgbmV3IEVycm9yKGBGaWxlc3lzdGVtIEVycm9yICR7ZS5lcnJub30gXCIke2Vycm9yVGV4dH1cIi5gKTtcbiAgICAgICAgICB9XG4gICAgICAgIH1cbiAgICAgIH1cblxuICAgICAgLy8gV3JpdGUgdGhpcyBmaWxlIHRvIHRoZSBWRlNcbiAgICAgIHRyeSB7XG4gICAgICAgIHJldHVybiBhd2FpdCBweW9kaWRlLkZTLndyaXRlRmlsZShmaWxlLCBuZXcgVWludDhBcnJheShkYXRhKSk7XG4gICAgICB9IGNhdGNoIChlKSB7XG4gICAgICAgIGlmIChlLm5hbWUgIT09IFwiRXJybm9FcnJvclwiKSB0aHJvdyBlO1xuICAgICAgICBjb25zdCBlcnJvclRleHRQdHIgPSBhd2FpdCBweW9kaWRlLl9tb2R1bGUuX3N0cmVycm9yKGUuZXJybm8pO1xuICAgICAgICBjb25zdCBlcnJvclRleHQgPSBhd2FpdCBweW9kaWRlLl9tb2R1bGUuVVRGOFRvU3RyaW5nKGVycm9yVGV4dFB0cik7XG4gICAgICAgIHRocm93IG5ldyBFcnJvcihgRmlsZXN5c3RlbSBFcnJvciAke2UuZXJybm99IFwiJHtlcnJvclRleHR9XCIuYCk7XG4gICAgICB9XG4gICAgfSkucmVkdWNlKChjdXIsIG5leHQpID0+IGN1ci50aGVuKG5leHQpLCBQcm9taXNlLnJlc29sdmUoKSk7XG5cbiAgICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYFB5b2RpZGUgZW52aXJvbm1lbnQgc2V0dXBgO1xuICAgIGF3YWl0IHNldHVwUHl0aG9uKHB5b2RpZGUpO1xuXG4gICAgc3RhdHVzVGV4dC5yZW1vdmUoKTtcbiAgICBpZiAoc3RhdHVzQ29udGFpbmVyLmNoaWxkcmVuLmxlbmd0aCA9PSAwKSB7XG4gICAgICBzdGF0dXNDb250YWluZXIucGFyZW50Tm9kZS5yZW1vdmUoKTtcbiAgICB9XG4gICAgcmV0dXJuIHB5b2RpZGU7XG4gIH0pKCkuY2F0Y2goKGVycikgPT4ge1xuICAgIHN0YXR1c1RleHQuc3R5bGUuY29sb3IgPSBcInZhcigtLWV4ZXJjaXNlLWVkaXRvci1obC1lciwgI0FEMDAwMClcIjtcbiAgICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gZXJyLm1lc3NhZ2U7XG4gICAgLy9pbmRpY2F0b3JDb250YWluZXIucXVlcnlTZWxlY3RvcihcIi5zcGlubmVyLWdyb3dcIikuY2xhc3NMaXN0LmFkZChcImQtbm9uZVwiKTtcbiAgICB0aHJvdyBlcnI7XG4gIH0pO1xuXG4gIC8vIEtlZXAgdHJhY2sgb2YgaW5pdGlhbCBPSlMgYmxvY2sgcmVuZGVyXG4gIGNvbnN0IHJlbmRlcmVkT2pzID0ge307XG5cbiAgY29uc3QgcHJvY2VzcyA9IGFzeW5jIChjb250ZXh0LCBpbnB1dHMpID0+IHtcbiAgICBjb25zdCBweW9kaWRlID0gYXdhaXQgcHlvZGlkZVByb21pc2U7XG4gICAgY29uc3QgZXZhbHVhdG9yID0gbmV3IFB5b2RpZGVFdmFsdWF0b3IocHlvZGlkZSwgY29udGV4dCk7XG4gICAgYXdhaXQgZXZhbHVhdG9yLnByb2Nlc3MoaW5wdXRzKTtcbiAgICByZXR1cm4gZXZhbHVhdG9yLmNvbnRhaW5lcjtcbiAgfVxuXG4gIHJldHVybiB7XG4gICAgcHlvZGlkZVByb21pc2UsXG4gICAgcmVuZGVyZWRPanMsXG4gICAgcHJvY2VzcyxcbiAgfTtcbn1cbiJ9XX0=
+</script>
+<div id="exercise-loading-indicator" class="exercise-loading-indicator d-none d-flex align-items-center gap-2">
+<div id="exercise-loading-status" class="d-flex gap-2">
+
+</div>
+<div class="spinner-grow spinner-grow-sm">
+
+</div>
+</div>
+<script type="vfs-file">
+W10=
+</script>
+</section>
+
+</main> <!-- /main -->
+<script>
+/*
+  Feedback links: open the GitHub feedback form with this page's title and
+  address filled in. Rewrites Quarto's "Report an issue" link in the margin
+  and adds a line at the end of the page, which also links the Google Form
+  (for people without a GitHub account) with this page's address filled in.
+*/
+(function () {
+  var main = document.querySelector("main#quarto-document-content");
+  if (!main) return; // slides and other formats
+  var heading = document.querySelector("h1.title");
+  var pageTitle = (heading ? heading.textContent : document.title).trim();
+  var url = "https://github.com/pbeens/ics3u/issues/new?template=feedback.yml" +
+    "&title=" + encodeURIComponent("[" + pageTitle + "] ") +
+    "&page=" + encodeURIComponent(window.location.href.split("#")[0]);
+  var label = "Report an error or suggest a change";
+  var formUrl = "https://docs.google.com/forms/d/e/1FAIpQLScI9qD_mr02kj8sqVdfarnlmPOxlr66rbpZL0aRaIlB37XQiQ/viewform?usp=pp_url&entry.1446477366=" +
+    encodeURIComponent(window.location.href.split("#")[0]);
+
+  function rewrite(a) {
+    a.href = url;
+    a.setAttribute("data-original-href", url);
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.innerHTML = '<i class="bi bi-github"></i>' + label + ' (GitHub)';
+    addPrivate(a);
+  }
+  // Beside each GitHub link, add the private Google Form option.
+  function addPrivate(a) {
+    var li = a.closest("li");
+    if (!li || (li.nextElementSibling && li.nextElementSibling.classList.contains("feedback-private"))) return;
+    var item = document.createElement("li");
+    item.className = "feedback-private";
+    item.innerHTML = '<a class="' + a.className + '" target="_blank" rel="noopener" href="' + formUrl +
+      '"><i class="bi bi-envelope"></i>Send feedback privately (no account)</a>';
+    li.parentNode.insertBefore(item, li.nextSibling);
+  }
+  function rewriteAll() {
+    document.querySelectorAll('a[href$="/issues/new"], a[href*="/issues/new?template=feedback.yml"]').forEach(rewrite);
+  }
+  // Quarto copies the margin links after this script runs, so repeat on load
+  // and catch any copy at click time.
+  rewriteAll();
+  window.addEventListener("load", rewriteAll);
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href$="/issues/new"]');
+    if (a) rewrite(a);
+  }, true);
+
+  if (document.querySelector(".feedback-section")) return; // page has its own Feedback section
+  var note = document.createElement("p");
+  note.className = "feedback-link small text-muted";
+  note.style.marginTop = "3rem";
+  note.innerHTML = 'Found a mistake or have an idea? <a target="_blank" rel="noopener" href="' +
+    url + '">' + label + '</a> on GitHub, or <a target="_blank" rel="noopener" href="' +
+    formUrl + '">send it privately</a> (no account needed). Feedback is always appreciated.';
+  main.appendChild(note);
+})();
+</script>
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W119
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../modules/module-04-passwords-and-secret-messages";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "../..";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/peter\.beens\.ca\/ics3u\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            // default icon
+            link.classList.add("external");
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>ICS3U · Ontario Curriculum (2008) · <a href="https://github.com/pbeens/ics3u/blob/main/LICENSE">MIT License</a></p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/pbeens/ics3u/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

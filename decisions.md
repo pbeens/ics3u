@@ -4,6 +4,15 @@ Consequential project decisions, newest first. Current files and newer instructi
 
 ---
 
+## 2026-12-10 — Modules can be published a few lessons at a time
+
+- **Decision:** A module may go live with only some lessons written. Its overview gets an "In progress" callout and a "Lessons Written So Far" list of lesson rows, and keeps the Planned Lessons table for the rest. The home page panel shows an "In progress" badge (the neutral style) with the written lessons' rows; the navbar says "(in progress)"; the sidebar lists only written pages. The last written lesson names the next one in plain text, without a link. `scripts/build_coverage.py` shows written lessons as links and unwritten ones in grey, and flags an overview code only if neither covers it.
+- **Context:** The author asked for the first two lessons of Module 4 rather than the whole module. Before this, the coverage script treated any module with a lesson plan as fully built.
+- **Alternatives:** Hold lessons back until the module is finished (teachers lose usable lessons for weeks); publish without overview or home page changes (the lessons would be hard to find).
+- **Revisit if:** a module stays half-written long enough that teachers plan around it; then the overview should say when the rest is expected.
+
+---
+
 ## 2026-12-08 — Step-through boxes require a locked-in prediction
 
 - **Decision:** Step and Run all stay disabled until the student locks in a prediction. It can be changed until the program starts, then stays locked for that try; Start over begins a new try, and the copied record keeps every earlier try with its score. At the end the box compares prediction and output line by line, with exact matching (spaces count), and offers a copy of both with module, lesson, slide or page heading, program file, and link. Nothing is saved or sent; teachers choose how to collect (Padlet, Google Doc, LMS, exit ticket).
