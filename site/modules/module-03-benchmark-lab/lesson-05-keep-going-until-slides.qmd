@@ -1,0 +1,139 @@
+---
+title: "Keep Going Until…"
+subtitle: "Module 3, Lesson 5"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 5 plan](lesson-05-keep-going-until.html) · [Module 3](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. Browser 0.08 s, classroom 0.02 s. How many times as long did the browser take?
+2. What does `try`/`except ValueError` do?
+3. Write a condition that's true when `n` is more than 0 **and** less than 10.
+
+## Turn the benchmark round
+
+Give the computer **five seconds**.
+
+How far does it get?
+
+We don't know how many times to loop, so `for` won't do.
+
+## while
+
+{{< stepper file="examples/l05_countdown.py" >}}
+
+::: {.notes}
+Trace table: seconds, condition, Output.
+
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (while, first use): "while checks its condition before every pass. If True, the indented lines run, then it checks again. When it's False, the loop ends. Something inside must change the condition: here, line 4. Use for when you know how many times; while when you're waiting for something to happen."
+:::
+
+## The reverse benchmark
+
+```{pyodide}
+import time
+
+limit = 2    # seconds
+count = 0
+start = time.perf_counter()
+while time.perf_counter() - start < limit:
+    count += 1
+print(f"Counted to {count:,} in {limit} seconds")
+```
+
+::: {.notes}
+Predict roughly how high it gets; run here and on the classroom computer. Why is it much smaller than two seconds of last lesson's count? Each pass also reads the stopwatch, subtracts, and compares.
+:::
+
+## Predict, then step
+
+{{< stepper file="examples/l05_doubling.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+What would happen with while size_mb < 1? (Never runs: 0 doublings.)
+:::
+
+## Ask until it's right
+
+{{< stepper file="examples/l05_ask_until_valid.py" input="lots|-3|8" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (input validation): "Keep asking until the answer makes sense. In Module 2 the program gave one message and stopped. Now it asks again." Why does cores start at 0?
+:::
+
+## An infinite loop
+
+{{< stepper file="examples/l05_mistake_infinite.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+The box stops itself after 2,000 steps; a real computer wouldn't. Run it on the classroom computer and stop it (Thonny: Stop; IDLE and terminals: Ctrl+C).
+
+TEACHER PROMPT (infinite loops, first use): "An infinite loop's condition never becomes false. Python won't warn you; the program just never finishes. Know how to stop it, then find the line that should change the condition."
+:::
+
+## A loop that never runs
+
+{{< stepper file="examples/l05_mistake_never_runs.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Logic error: battery > 100 is False from the start. Fix: while battery < 100.
+:::
+
+## Modify
+
+1. Count down from 10
+2. Count down by 2s; start at 5. What happens?
+3. `Liftoff!` only if the countdown started at 10 or more
+
+```{pyodide}
+seconds = 5
+while seconds > 0:
+    print(seconds)
+    seconds = seconds - 1
+print("Go!")
+```
+
+## Make: Study Timer
+
+Start the [Quick Build](quick-build-study-timer.qmd): `study_timer.py` in `ics3u/module-03/lesson-05/`.
+
+- In class: one work period counting down, with `time.sleep(1)` and a test speed
+- Homework: breaks, the session count, input checks
+
+## Exit ticket
+
+What does this print? How many times does the loop run?
+
+```python
+n = 1
+while n < 30:
+    n = n * 3
+print(n)
+```
+
+## After class
+
+- Do the [Lesson 5 practice](practice.qmd#after-lesson-5-keep-going-until) and finish the [Study Timer](quick-build-study-timer.qmd)
+- Today's programs are on the practice page: download the `.py` files, or open them as notebooks in Callysto or Colab

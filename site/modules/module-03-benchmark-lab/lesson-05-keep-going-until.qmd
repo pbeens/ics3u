@@ -1,0 +1,188 @@
+---
+title: "Lesson 5: Keep Going Until…"
+subtitle: "Module 3 — Benchmark Lab"
+format: live-html
+engine: markdown
+expectations: [A2.2, A4.1]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A2.2, A4.1 · [Module 3 overview](index.qmd) · **Previous:** [Lesson 4](lesson-04-run-it-everywhere.qmd) · **Next:** [Lesson 6](lesson-06-reaction-timer.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-05-keep-going-until-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-5-keep-going-until){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: Study Timer](quick-build-study-timer.qmd){.btn .btn-sm .btn-soft} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** a `for` loop runs a set number of times. A **`while` loop** keeps going *until* something happens: until the countdown reaches zero, until the user types something sensible, until five seconds have passed. If that something never happens, the loop never stops.
+- **Students will:** trace `while` loops; ask the user again until the answer is valid (finishing the job Module 2 started); turn the benchmark around to count *how much* it does in a fixed time; meet an infinite loop and stop one; find a loop that never runs.
+- **Students make:** the **Study Timer** Quick Build (work and break periods, with a session count), started in class and finished for next class.
+- **Prepare:** know how to stop a running program in your editor (Thonny: the red **Stop** button or **Ctrl+F2**; IDLE and terminals: **Ctrl+C**; VS Code: the trash or stop icon in the terminal). Open the slides a few minutes before class.
+- **After class:** [Lesson 5 practice](practice.qmd#after-lesson-5-keep-going-until) and the [Study Timer Quick Build](quick-build-study-timer.qmd).
+- **Where it fits:** Module 2, Lesson 7 promised that programs would one day ask again instead of giving up; this is that day. The assignment uses a `while` loop for "Play again?".
+
+## Learning Goals
+
+- Write a `while` loop with a condition that eventually becomes false.
+- Choose between `for` (a known number of times) and `while` (until something happens).
+- Recognize and stop an infinite loop, and fix the cause.
+
+## Success Criteria
+
+Students can say:
+
+- I can write a loop that keeps going until a condition changes.
+- I can make a program ask again until the user types a valid answer.
+- I can find out why a loop never stops, or never starts.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Last lesson: the browser took 0.08 s and the classroom 0.02 s. How many times as long did the browser take?
+2. Module 2: what does `try`/`except ValueError` do?
+3. Module 2: write a condition that's true when `n` is more than 0 **and** less than 10.
+
+Then pose the problem: "Our benchmark counts to a million and tells us how long it took. Turn it round: give the computer five seconds, and see how far it gets. We don't know how many times to loop, so `for` won't do."
+
+## Teach: while (15 min)
+
+Predict, then step. Students keep a trace table: `seconds`, the condition (`True`/`False`), Output.
+
+{{< stepper file="examples/l05_countdown.py" >}}
+
+::: {.callout-tip title="Teacher prompt: while (first use)"}
+- "`while` checks its condition **before every pass**. If it's `True`, the indented lines run, then Python goes back and checks again. When it's `False`, the loop ends and the program carries on below."
+- "Something inside the loop must change the condition, or it will never become `False`. Here that's line 4."
+- "Use `for` when you know how many times. Use `while` when you're waiting for something to happen."
+:::
+
+Now the reverse benchmark. Read it, predict roughly how high it gets in two seconds, then run it here and on the classroom computer.
+
+```{pyodide}
+import time
+
+limit = 2    # seconds
+count = 0
+start = time.perf_counter()
+while time.perf_counter() - start < limit:
+    count += 1
+print(f"Counted to {count:,} in {limit} seconds")
+```
+
+"Why is this number much smaller than two seconds' worth of last lesson's count? (Each pass also reads the stopwatch and does a subtraction and a comparison.)"
+
+## Predict, Then Step (10 min)
+
+Read this **without running it**, then answer in tracing notebooks:
+
+1. How many times does the loop run?
+2. What are `size_mb` and `steps` at the end?
+3. What would happen with `while size_mb < 1:`?
+
+{{< stepper file="examples/l05_doubling.py" >}}
+
+## Investigate (25 min)
+
+### Ask until it's right (10 min)
+
+The box types `lots`, then `-3`, then `8`. Predict, then step.
+
+{{< stepper file="examples/l05_ask_until_valid.py" input="lots|-3|8" >}}
+
+1. Why does `cores` start at 0?
+2. Which line handles `lots`? Which handles `-3`?
+3. What's the least number of questions a user could be asked? The most?
+
+::: {.callout-tip title="Teacher prompt: input validation"}
+"This is **input validation**: keep asking until the answer makes sense. In Module 2 the program gave one friendly message and stopped. Now it gives the message and asks again. This is how real programs behave."
+:::
+
+### An infinite loop (8 min)
+
+Predict, then step. The box stops after 2,000 steps, so it can't run forever.
+
+{{< stepper file="examples/l05_mistake_infinite.py" >}}
+
+1. Why does it never stop? Which line is missing?
+2. Run it on the classroom computer, then stop it. (Thonny: **Stop**; IDLE and terminals: **Ctrl+C**; VS Code: stop the terminal.)
+3. What error appears when you stop it with Ctrl+C?
+
+::: {.callout-tip title="Teacher prompt: infinite loops (first use)"}
+"An **infinite loop** is a loop whose condition never becomes false. It isn't a syntax error and Python won't warn you: the program just never finishes. Everyone writes one sooner or later. Know how to stop it, then look for the line that should change the condition."
+:::
+
+### A loop that never runs (7 min)
+
+Predict, then step.
+
+{{< stepper file="examples/l05_mistake_never_runs.py" >}}
+
+1. The comment says 20% to 100%. Why doesn't it charge at all?
+2. Fix the condition. What does it print now? (Careful: the last line printed.)
+3. Is this a syntax, run-time, or logic error?
+
+## Modify (10 min)
+
+Predict each change, then run it.
+
+1. Count down from 10 instead of 5.
+2. Count down by 2s. What happens if you start at 5? (Watch the condition.)
+3. Print `Liftoff!` instead of `Go!` only if the countdown started at 10 or more.
+
+```{pyodide}
+seconds = 5
+while seconds > 0:
+    print(seconds)
+    seconds = seconds - 1
+print("Go!")
+```
+
+## Make: The Study Timer (10 min, then homework)
+
+Students start the [Study Timer Quick Build](quick-build-study-timer.qmd), saved as `study_timer.py` in `ics3u/module-03/lesson-05/`. In class: a countdown for one work period, with `time.sleep(1)` between numbers and a test speed so a "minute" lasts one second. Breaks, the session count, and the input checks are homework.
+
+## Check: Exit Ticket (5 min)
+
+What does this print, and how many times does the loop run?
+
+```python
+n = 1
+while n < 30:
+    n = n * 3
+print(n)
+```
+
+## After the Lesson
+
+- Students do the [Lesson 5 practice](practice.qmd#after-lesson-5-keep-going-until).
+- Read the exit tickets. `27` means the student stopped when `n` passed the test in their head, not when the condition was checked. Trace it on the board: 1, 3, 9, 27, 81 (four passes).
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **`while True` with `break`** is a common pattern for menus. It's fine to show it if students ask; this lesson keeps the condition in the `while` line, where it's easiest to reason about.
+- **Stopping programs.** Ctrl+C raises `KeyboardInterrupt`. In the browser's runnable cells, an infinite loop can freeze the tab; that's why the infinite-loop example is only in the step-through box, which stops itself.
+- **`time.sleep()`** is new in the Quick Build; Lesson 6 uses it properly. One line of explanation is enough: "pause for this many seconds".
+- **A4.1** (identify and correct syntax, logic, and run-time errors) is the infinite loop and the loop that never runs.
+- **Quick Build hand-in:** `study_timer.py`. Marking notes are in the answer keys.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 4](lesson-04-run-it-everywhere.qmd) · [Lesson 5 slides](lesson-05-keep-going-until-slides.qmd) · [Module 3 overview](index.qmd) · [Practice →](practice.qmd#after-lesson-5-keep-going-until) · [Lesson 6 →](lesson-06-reaction-timer.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

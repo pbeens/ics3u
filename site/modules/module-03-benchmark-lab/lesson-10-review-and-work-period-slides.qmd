@@ -1,0 +1,126 @@
+---
+title: "Review and Work Period"
+subtitle: "Module 3, Lesson 10"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 10 plan](lesson-10-review-and-work-period.html) · [Module 3](index.html)"
+engine: markdown
+---
+
+## Predict-Off
+
+- Teams of three or four, one whiteboard
+- 60 seconds: write the **exact** output
+- A point per exactly correct line; a bonus for naming an error's kind
+
+::: {.notes}
+"Exact means exact: spaces, line breaks, and decimal points count. A trace table is allowed, and for the nested loop it's a good idea." After each reveal, one team explains the trickiest line before you do.
+:::
+
+## Round 1
+
+{{< stepper file="examples/l10_review_1.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Counts down by 3 and stops before 0: 10 7 4 1.
+:::
+
+## Round 2
+
+{{< stepper file="examples/l10_review_2.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+1 + 4 + 9 = 14.
+:::
+
+## Round 3
+
+{{< stepper file="examples/l10_review_3.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+The inner loop starts at a, so it gets shorter: three lines, not four.
+:::
+
+## Round 4
+
+{{< stepper file="examples/l10_review_4.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+100 → 33 → 11 → 3: three steps.
+:::
+
+## Round 5
+
+{{< stepper file="examples/l10_review_5.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Once return runs, the function is finished. B, then A.
+:::
+
+## Round 6
+
+{{< stepper file="examples/l10_review_6.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+Off by one: range(1, 4) skips index 0 and asks for index 3. 0.2, 0.4, then IndexError on line 3.
+:::
+
+## Lightning round
+
+1. How do you time a block of code with `time.perf_counter()`?
+2. Counter or accumulator: what's the difference?
+3. Why the median of three, not the mean?
+4. Why is the browser slower than Thonny?
+5. When `while` instead of `for`? How do you stop an infinite loop?
+6. What does `random.seed(7)` do? Why is it useful?
+7. Parameter or return value: what's the difference?
+8. Two ways to find a bug that gives no error message
+
+## On the test
+
+- `for` and `range()`; counters and accumulators
+- Nested loops; checking for primes
+- `time.perf_counter()`; fair tests and the median
+- CPU, cores, and different speeds
+- `while` loops and infinite loops
+- `random`; simulation; a list of counts
+- Flow charts, pseudocode, `def`, `return`
+- Trace tables, debug prints, off by one
+- A short basics section: write a short loop
+
+::: {.notes}
+Students rate themselves 1–3 on each topic and circle the two they'll review first.
+:::
+
+## Work period: Typing Speed Test
+
+- [ ] Part A: six answers in the starter file
+- [ ] Part B: every TODO done; random sentence, timed; WPM and accuracy; `ROUNDS` rounds and the best; header comment
+- [ ] Part C: a flow chart, drawn before Part B
+- [ ] Part D: two or more computers, median of three, CPU and cores, an explanation
+- [ ] Saved as `typing_test.py` in `module-03/assignment/`; `benchmark.py` in `toolkit/`
+
+## Before you go
+
+In your tracing notebook:
+
+"The topic I'm least sure of is ___, and I'll review it by ___."

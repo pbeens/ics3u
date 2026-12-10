@@ -1,0 +1,154 @@
+---
+title: "Lesson 9: Debugging a Loop"
+subtitle: "Module 3 — Benchmark Lab"
+format: live-html
+engine: markdown
+expectations: [A4.1, A4.4, B4.5]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A4.1, A4.4, B4.5 · [Module 3 overview](index.qmd) · **Previous:** [Lesson 8](lesson-08-plan-it-then-wrap-it.qmd) · **Next:** [Lesson 10](lesson-10-review-and-work-period.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-09-debugging-a-loop-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-9-debugging-a-loop){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-clipboard-check" aria-hidden="true"></i> Assignment](assignment.qmd){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** loop bugs hide, because the program runs and gives an answer that looks reasonable. Two tools find them: **tracing** by hand in a table, and **debug prints** that show the variables on every pass. The most common loop bug has its own name: **off by one**.
+- **Students will:** trace a loop in a table; add a debug print to see a bug happen; fix three broken benchmarks (a wrong median, a missing prime, a loop that never ends), each with a different method.
+- **Students make:** fixes for the three broken benchmarks, each with a one-line note: the method used, the bug, and the fix.
+- **Prepare:** try each broken program yourself so you know where students will get stuck. Open the slides a few minutes before class.
+- **After class:** [Lesson 9 practice](practice.qmd#after-lesson-9-debugging-a-loop). Students keep working on the [assignment](assignment.qmd).
+- **Where it fits:** Module 1's Error Clinic read tracebacks; this lesson is about bugs that *don't* give tracebacks. The assignment and the test both include a debugging question.
+
+## Learning Goals
+
+- Trace a loop in a table to predict and check its behaviour.
+- Add temporary debug prints that show the state of variables.
+- Find and fix off-by-one errors, infinite loops, and index errors.
+
+## Success Criteria
+
+Students can say:
+
+- I can trace a loop in a table, one row per pass.
+- I can add a debug print to see what a loop is doing, then remove it.
+- I can find and fix an off-by-one error.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Last lesson: what does `return` do?
+2. Lesson 1: what numbers does `range(1, 10)` give? How many?
+3. Module 1: name the three kinds of error. Which kind gives no error message?
+
+Then pose the problem: "A friend's benchmark says there are 5 primes up to 13. Their program runs perfectly: no error, no traceback. How would you find out what's wrong?"
+
+## Teach: Tracing and Debug Prints (15 min)
+
+The comment says what the answer *should* be. Predict, then step.
+
+{{< stepper file="examples/l09_off_by_one.py" >}}
+
+"45, not 55. No error. Where's the bug?" Before anyone guesses, add a debug print:
+
+{{< stepper file="examples/l09_print_debug.py" >}}
+
+::: {.callout-tip title="Teacher prompt: debug prints (first use)"}
+- "A **debug print** is a temporary line that shows what the variables hold on every pass. Label it, so you can tell it from the real output, and delete it when the bug is fixed."
+- "Look at the last line before `Total`. `n` never reaches 10. `range(1, 10)` stops *before* 10."
+:::
+
+::: {.callout-tip title="Teacher prompt: off by one (first use)"}
+"An **off-by-one error** is a loop that runs one time too many or one too few. They come from `range()` stopping early, `<` instead of `<=`, or counting from 1 when the list counts from 0. When a loop's answer is *nearly* right, suspect off by one first."
+:::
+
+## Predict, Then Step: A Trace Table (10 min)
+
+Students draw a table with columns `i` and `x`, one row per pass, **before** stepping. Then they step to check every row.
+
+{{< stepper file="examples/l09_trace_table.py" >}}
+
+::: {.callout-tip title="Teacher prompt: tracing (first use this module)"}
+"**Tracing** means being the computer: one line at a time, writing down every variable change. It's slow, and that's the point. You see exactly what the computer sees, so you find the step where your idea and the program part ways."
+:::
+
+## Investigate: Three Broken Benchmarks (30 min)
+
+Each program has a comment saying what it *should* do. In pairs, for each one: predict, run (step through), find the bug, fix it, and write one line: *method, bug, fix.* Try a different method on each: a trace table, a debug print, and checking the program against its comment line by line.
+
+### Broken 1: the median (8 min)
+
+{{< stepper file="examples/l09_broken_1.py" >}}
+
+### Broken 2: the prime count (10 min)
+
+{{< stepper file="examples/l09_broken_2.py" >}}
+
+### Broken 3: the average lap (12 min)
+
+The box stops itself after 2,000 steps.
+
+{{< stepper file="examples/l09_broken_3.py" >}}
+
+::: {.callout-tip title="Teacher prompt"}
+"For Broken 3, a debug print inside the loop shows `i` stuck at 0. That's the clue. After you fix it, try `while i <= len(laps):` to see what one character too many does." (An `IndexError`: off by one the other way.)
+:::
+
+## Modify (5 min)
+
+The program should print the even numbers from 2 to 10. Predict first, run it, then fix it two different ways.
+
+```{pyodide}
+for n in range(2, 10, 2):
+    print(n)
+```
+
+## Make: Debugging Notes (5 min)
+
+Students copy their three fixed programs into `ics3u/module-03/lesson-09/`, each with a comment at the top: *method, bug, fix.* Then they run their own `benchmark.py` with a debug print in `median_of_three` to check it sorts and picks the middle value correctly, and remove the print.
+
+## Check: Exit Ticket (5 min)
+
+The program should print the even numbers from 2 to 10. What does it print? Fix it.
+
+```python
+# Print the even numbers from 2 to 10
+for n in range(2, 10, 2):
+    print(n)
+```
+
+## After the Lesson
+
+- Students do the [Lesson 9 practice](practice.qmd#after-lesson-9-debugging-a-loop) and keep working on the [assignment](assignment.qmd).
+- Read the exit tickets. Accept `range(2, 11, 2)` or `range(2, 12, 2)`. Students who wrote `10` in the output need another look at where `range()` stops.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Python Tutor** (linked from the step-through box) and Thonny's debugger also step through code; the step-through box is enough for this lesson. Thonny's **Debug** button is worth a two-minute demo for students who use it at home.
+- **Broken 1's fix** is `runs.sort()` before picking the middle. Some students will hard-code `runs[2]`, which only works for this data: ask them to test with `[0.03, 0.01, 0.02]`.
+- **Broken 2** is off by one at the top: `range(2, 14)`.
+- **Broken 3** needs `i += 1` inside the loop. A `for` loop over the list avoids the problem entirely, a good point to make: choose the loop that can't go wrong.
+- **A4.4** (use tracing to understand flow and find errors) and **B4.5** (debug with code tracing and extra code that outputs variables) are both named directly; **A4.1** is the three kinds of error.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 8](lesson-08-plan-it-then-wrap-it.qmd) · [Lesson 9 slides](lesson-09-debugging-a-loop-slides.qmd) · [Module 3 overview](index.qmd) · [Practice →](practice.qmd#after-lesson-9-debugging-a-loop) · [Lesson 10 →](lesson-10-review-and-work-period.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

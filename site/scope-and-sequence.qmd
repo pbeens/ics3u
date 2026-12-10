@@ -120,7 +120,7 @@ Each module's overview page has its planned lessons, anchor programs, and assign
 
 **Anchor programs:** count to a million with a stopwatch; a benchmark suite (counting, string building, checking primes); a study timer; a reaction timer; "Is shuffle really random?"; a typing speed test.
 
-- **Taught explicitly:** `for` loops and `range()`; `while` loops; counters and accumulators; nested loops and decisions; the `time` and `random` modules; reading and modifying first functions; flow charts and pseudocode; program skeletons; debugging by tracing and printing variables
+- **Taught explicitly:** `for` loops and `range()`; `while` loops; counters and accumulators; nested loops and decisions; the `time` and `random` modules; first functions (reading, modifying, and writing short ones with `def`); flow charts and pseudocode; program skeletons; debugging by tracing and printing variables
 - **Met through modifying:** a list of counts; `random.shuffle()`; strings in prompts and messages
 - **Computer science:** benchmarks and fair tests; how CPU type, cores, and the interpreter affect speed; running the same code on different machines; determining primes
 

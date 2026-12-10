@@ -1,0 +1,194 @@
+---
+title: "Lesson 4: Run It Everywhere"
+subtitle: "Module 3 — Benchmark Lab"
+format: live-html
+engine: markdown
+expectations: [C1.2, C1.4]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** C1.2, C1.4 · [Module 3 overview](index.qmd) · **Previous:** [Lesson 3](lesson-03-a-fair-benchmark-suite.qmd) · **Next:** [Lesson 5](lesson-05-keep-going-until.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-04-run-it-everywhere-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-4-run-it-everywhere){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** the same program runs at different speeds on different machines. The CPU's type and speed matter; so does *what runs the Python*: the classroom computer runs it directly, the browser runs it inside a web page (WebAssembly), and Google Colab runs it on a computer in a data centre. A single Python loop uses **one core**, so more cores don't make it faster.
+- **Students will:** run the same benchmark in three places and record the medians; read a machine report; compare results by working out how many times as long each took; connect each line of a loop to RAM and the CPU.
+- **Students make:** a class results table, and a paragraph explaining the differences.
+- **Prepare:** check that Colab works on school accounts (or have a teacher demo ready). Run `l04_machine_report.py` on the classroom computer. Open the slides a few minutes before class.
+- **After class:** [Lesson 4 practice](practice.qmd#after-lesson-4-run-it-everywhere).
+- **Where it fits:** Module 1 showed that a program reports on wherever it runs; Module 2 showed the browser's 1 core and pretend drive. Today that becomes a measurement. The assignment's benchmark report repeats this with students' own computers.
+
+## Learning Goals
+
+- Run the same benchmark on different computers and compare the results fairly.
+- Relate a computer's specifications (CPU type, cores) and its environment (browser, cloud, desktop) to its benchmark results.
+- Identify which components do the work when a loop runs.
+
+## Success Criteria
+
+Students can say:
+
+- I can compare two benchmark results and say how many times as fast one is.
+- I can explain why the browser is slower than the classroom computer.
+- I can explain why more cores don't make a simple loop faster.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Last lesson: why do we take the median of three runs, not the mean?
+2. Last lesson: how many times does the inner line run in a 4-by-5 nested loop?
+3. Module 2: what did `os.cpu_count()` report in the browser? Why?
+
+Then pose the problem: "Last lesson's suite gave us times on the classroom computer. Is that 'how fast Python is'? Let's run exactly the same code in three different places."
+
+## Teach: Where Does the Work Happen? (10 min)
+
+Step through slowly, and at each line ask: "Which part of the computer is doing this?"
+
+{{< stepper file="examples/l04_where_it_happens.py" >}}
+
+::: {.callout-tip title="Teacher prompt: RAM and CPU in a loop"}
+- "Line 1 stores 0 in **RAM**. Line 3 is two jobs: the **CPU** adds 1, then the result is stored back in RAM. Line 4 sends text to the screen."
+- "The loop itself, deciding whether to go round again, is also CPU work. A benchmark is mostly measuring the CPU, plus how quickly it can reach RAM."
+- "Python runs each line through the **interpreter** (Module 1, Lesson 7). The interpreter is a program too, and how it was built matters."
+:::
+
+## Investigate: Three Machines (30 min)
+
+### Run the same report three times (15 min)
+
+Read the report first. Which lines will be different on each machine?
+
+```{pyodide}
+import os
+import platform
+import sys
+import time
+
+print("Machine:", platform.machine())
+print("System: ", platform.system())
+print("Cores:  ", os.cpu_count())
+print("Python: ", platform.python_implementation(), sys.version.split()[0])
+
+start = time.perf_counter()
+for i in range(1_000_000):
+    pass
+print(f"Count to a million: {time.perf_counter() - start:.3f} s")
+```
+
+1. Run it in the box above three times. Record the median.
+2. Run `l04_machine_report.py` on the classroom computer three times. Record the median.
+3. Open the notebook version in **Colab** (from **Code for This Lesson** below) and run it three times. Record the median.
+
+::: {.callout-tip title="Teacher prompt: three places (first use)"}
+- "The **classroom computer** runs Python directly on its CPU, with the operating system's help."
+- "The **browser** runs a copy of Python that has been translated into **WebAssembly**, a language web pages can run safely. That safety costs speed, and the browser only lends it one core. `platform.machine()` says `wasm32`."
+- "**Colab** runs Python on a computer in a Google data centre. You're sharing it with other people, so times can jump around."
+:::
+
+Build a class table on the board:
+
+| Where | Machine | Cores | Median (s) |
+|---|---|---|---|
+| Classroom | | | |
+| Browser | `wasm32` | 1 | |
+| Colab | | | |
+
+### Comparing fairly (8 min)
+
+Predict, then step.
+
+{{< stepper file="examples/l04_compare_results.py" >}}
+
+1. Why divide, not subtract, to compare times?
+2. If the browser took 4 times as long, how many counts per second did it manage compared with the classroom?
+3. What does `min()` do? Name two other subprograms from Python you've used.
+
+::: {.callout-tip title="Teacher prompt: comparing results"}
+"Say 'four times as long', not 'three seconds slower'. A ratio stays meaningful for any size of test. And always compare medians from the **same** code."
+:::
+
+### More cores? (7 min)
+
+"Colab and the classroom computer have several cores. Why didn't they finish four or eight times faster than the browser?"
+
+Discuss in pairs, then share. Key idea: a single loop is one list of instructions, done one after another, so it runs on one core. Using many cores means splitting the work into pieces that can run at the same time, which this program doesn't do. (The *Faster Than One Computer* lesson after this module looks at that.)
+
+## Spot the Problem (5 min)
+
+Predict, then step.
+
+{{< stepper file="examples/l04_mistake_name.py" >}}
+
+1. Which line stops it, and what kind of error is it?
+2. Python suggests a fix. What is it?
+
+## Modify (10 min)
+
+Predict each change, then run it.
+
+1. Put in your class's real medians.
+2. Add a fourth machine (a phone, a home laptop, or a Chromebook) with its time.
+3. Print which place was fastest by name, not just its time. (Hint: compare with `if`/`elif`.)
+
+```{pyodide}
+classroom = 0.021
+browser = 0.084
+colab = 0.035
+print(f"Browser: {browser / classroom:.1f} times as long as the classroom")
+print(f"Colab:   {colab / classroom:.1f} times as long as the classroom")
+print("Fastest:", min(classroom, browser, colab), "s")
+```
+
+## Make: Explain the Results (10 min)
+
+In `ics3u/module-03/lesson-04/results.txt` (or a document), students paste the class table and write a paragraph of five to seven sentences that explains the differences, using at least four of these terms: *CPU*, *core*, *RAM*, *interpreter*, *WebAssembly*, *data centre*, *median*, *fair test*. This is a rehearsal for the assignment's benchmark report.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+times = [0.040, 0.010, 0.020]
+print(times[0] / times[1])
+print(min(times))
+```
+
+## After the Lesson
+
+- Students do the [Lesson 4 practice](practice.qmd#after-lesson-4-run-it-everywhere).
+- Read the exit tickets. `0.03` on line 1 means the student subtracted. `0.040` on line 2 means they didn't know how Python prints `0.010` (as `0.01`).
+- Keep the class results table: the assignment's report compares against it.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Typical results** (they vary): a recent laptop counts to a million in about 0.01–0.03 s; the browser takes about 3–6 times as long; Colab is usually between the two and less consistent.
+- **If Colab is blocked**, run it yourself on the projector, or have students use Callysto, which is another cloud service.
+- **Cores and Python.** The standard Python interpreter runs one thread of Python code at a time, so a simple loop can't use more than one core. Leave the details for the *Faster Than One Computer* lesson; today's point is "more cores ≠ faster for this program".
+- **Clock speed** (GHz) matters too, but it's hard to read from Python; students can find it in the system settings and add it to the table if they like.
+- **C1.2** (relate computer specifications to user requirements) is the table and the explanation. **C1.4** (components involved in executing operations) is the RAM and CPU walkthrough.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 3](lesson-03-a-fair-benchmark-suite.qmd) · [Lesson 4 slides](lesson-04-run-it-everywhere-slides.qmd) · [Module 3 overview](index.qmd) · [Practice →](practice.qmd#after-lesson-4-run-it-everywhere) · [Lesson 5 →](lesson-05-keep-going-until.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

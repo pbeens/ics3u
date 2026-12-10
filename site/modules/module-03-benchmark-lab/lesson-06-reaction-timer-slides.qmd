@@ -1,0 +1,155 @@
+---
+title: "Reaction Timer"
+subtitle: "Module 3, Lesson 6"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 6 plan](lesson-06-reaction-timer.html) · [Module 3](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. When does a `while` loop check its condition?
+2. What causes an infinite loop? How do you stop one?
+3. What does `time.perf_counter()` measure? Why subtract?
+
+## How fast are you?
+
+The computer counts to a million in a hundredth of a second.
+
+How fast are **you**?
+
+## The random module
+
+{{< stepper file="examples/l06_random_tools.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line. (Predict what kind of value each line gives; the exact numbers come from the seed.)
+
+TEACHER PROMPT (random, first use): "randint(1, 6) gives a whole number from 1 to 6, including 6, unlike range(). uniform(1, 3) gives a decimal. choice(list) picks one item. Computers can't really be random: a formula makes numbers that look random. seed(3) sets where the formula starts, so everyone gets the same numbers."
+:::
+
+## A reaction timer
+
+```python
+import random
+import time
+
+print("Press Enter as soon as you see GO!")
+input("Ready? Press Enter to start.")
+wait = random.uniform(2, 5)
+time.sleep(wait)
+start = time.perf_counter()
+input("GO!")
+reaction = time.perf_counter() - start
+print(f"Your reaction time: {reaction * 1000:.0f} ms")
+```
+
+::: {.notes}
+Read it aloud line by line. Then students run l06_reaction.py on the classroom computer three times (it needs a real keyboard).
+
+TEACHER PROMPT (time.sleep, first use): "time.sleep(wait) pauses for that many seconds. The wait is random so you can't predict GO!. The stopwatch starts when GO! appears; input() stops it when you press Enter."
+:::
+
+## The best time
+
+{{< stepper file="examples/l06_best_score.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (finding the lowest): "Start with the first value as the best so far. Compare every value; if one is lower, it becomes the new best. Python has min(), but the pattern works for anything you can compare."
+:::
+
+## Best of five
+
+```python
+best = 10.0
+total = 0
+for round_number in range(1, 6):
+    input(f"Round {round_number}: press Enter, then wait for GO!")
+    time.sleep(random.uniform(1, 4))
+    start = time.perf_counter()
+    input("GO!")
+    reaction = time.perf_counter() - start
+    print(f"  {reaction * 1000:.0f} ms")
+    total += reaction
+    if reaction < best:
+        best = reaction
+print(f"Best: {best * 1000:.0f} ms   Average: {total / 5 * 1000:.0f} ms")
+```
+
+::: {.notes}
+Which variables are a counter, an accumulator, the best so far? Why does best start at 10.0? What if someone presses Enter before GO!? Run l06_best_of_five.py; collect the class's best times; find the median.
+:::
+
+## Spot the problem: A
+
+{{< stepper file="examples/l06_mistake_seed.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+The seed is reset every pass, so every roll starts the formula from the same place. Move random.seed(1) above the loop (or delete it).
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l06_mistake_args.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+randint needs two numbers: random.randint(1, 6).
+:::
+
+## Modify
+
+1. Roll a 20-sided die
+2. Roll 10 times; count rolls of 15 or higher
+3. Pick a random game from a list of four
+
+```{pyodide}
+import random
+
+for roll in range(5):
+    print(random.randint(1, 6), end=" ")
+print()
+```
+
+## Make: best of five
+
+`reaction_test.py` in `ics3u/module-03/lesson-06/`:
+
+- Five rounds; each time in milliseconds
+- The best and the average at the end
+- Extra: under 100 ms prints `Too soon!` and doesn't count
+
+## Exit ticket
+
+Write the exact output. (The roll is random; the output isn't.)
+
+```python
+import random
+
+low = 1
+high = 6
+roll = random.randint(low, high)
+print(roll >= low and roll <= high)
+print(type(roll))
+print(type(random.uniform(low, high)))
+```
+
+## After class
+
+- Do the [Lesson 6 practice](practice.qmd#after-lesson-6-reaction-timer): read and predict first, then run
+- Today's programs are on the practice page: download the `.py` files, or open them as notebooks in Callysto or Colab

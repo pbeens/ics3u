@@ -1,0 +1,182 @@
+---
+title: "Plan It, Then Wrap It"
+subtitle: "Module 3, Lesson 8"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 8 plan](lesson-08-plan-it-then-wrap-it.html) · [Module 3](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. What does `counts[2] += 1` do?
+2. In best-of-five, which variable was an accumulator? The best so far?
+3. Name four Python functions you've used this year.
+
+## Three copies of one pattern
+
+Start the stopwatch, do a job, stop the stopwatch.
+
+Every fix has to be made three times.
+
+And the typing test needs a plan.
+
+## A flow chart
+
+```{mermaid}
+flowchart TD
+  A([Start]) --> B["best = 10, total = 0, round = 1"]
+  B --> C{"round <= 5?"}
+  C -- Yes --> D[/"Wait a random time, show GO!"/]
+  D --> E[/"User presses Enter"/]
+  E --> F["reaction = time since GO!"]
+  F --> G{"reaction < best?"}
+  G -- Yes --> H["best = reaction"]
+  G -- No --> I["total += reaction, round += 1"]
+  H --> I
+  I --> C
+  C -- No --> J[/"Show best and average"/]
+  J --> K([End])
+```
+
+::: {.notes}
+Students match each shape to lines in Lesson 6's best-of-five code.
+
+TEACHER PROMPT (flow charts, first use): "A flow chart shows the steps and their order. Rounded boxes: start and end. Rectangles: steps. Slanted boxes: input and output. Diamonds: decisions, with Yes and No arrows. A loop is an arrow back up to a decision."
+:::
+
+## Pseudocode
+
+```text
+SET best TO 10, total TO 0
+REPEAT 5 TIMES
+    WAIT a random time, then SHOW "GO!"
+    reaction ← time until the user presses Enter
+    ADD reaction TO total
+    IF reaction < best THEN best ← reaction
+SHOW best and total ÷ 5
+```
+
+In pairs: write pseudocode for Lesson 5's *ask until valid* program.
+
+::: {.notes}
+TEACHER PROMPT (pseudocode, first use): "Pseudocode is the program in plain, careful English, with the structure of code but none of the punctuation. It doesn't run. It's for thinking, and for explaining your plan."
+:::
+
+## Your own function
+
+{{< stepper file="examples/l08_def_basic.py" >}}
+
+::: {.notes}
+Ask first: which lines run first, 1–2 or 5?
+
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (def and parameters, first use): "def defines a function: it teaches Python a new command. Defining doesn't run it; the lines inside run only when it's called. name and seconds are parameters: names for the values handed in."
+:::
+
+## Giving a value back
+
+{{< stepper file="examples/l08_return.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (return, first use): "return sends a value back to where the function was called, and ends the function. mb_to_gb(64000) becomes 64.0, just like random.randint(1, 6) becomes a number."
+:::
+
+## Inside and outside
+
+{{< stepper file="examples/l08_scope.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (local and global, first use): "A variable created inside a function is local: it exists only while the function runs, and it's separate from any variable with the same name outside (global). Pass values in with parameters; get them out with return."
+:::
+
+## Spot the problem: A
+
+{{< stepper file="examples/l08_mistake_no_return.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+The function prints but doesn't return, so the call gives None. Fix: return n * 2.
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l08_mistake_order.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+Python runs top to bottom: the function doesn't exist yet on line 1. Define functions first.
+:::
+
+## The benchmark, wrapped
+
+```{pyodide}
+import time
+
+
+def count_to(n):
+    for i in range(n):
+        pass
+
+
+def time_it(n):
+    start = time.perf_counter()
+    count_to(n)
+    return time.perf_counter() - start
+
+
+for n in [100_000, 1_000_000, 10_000_000]:
+    print(f"{n:>12,}: {time_it(n):.3f} s")
+```
+
+::: {.notes}
+Which function does the job? Which times it? Run here and on the classroom computer.
+:::
+
+## Make: benchmark, version 2
+
+`benchmark.py` in `ics3u/module-03/lesson-08/`:
+
+1. `count_test(n)`, `string_test(n)`, `prime_test(limit)`
+2. A timing function for each (or one `time_it`)
+3. `median_of_three(...)`
+4. A lined-up results table
+
+Then copy it into `ics3u/toolkit/`.
+
+Homework: read the [assignment](assignment.qmd); flow chart one round of the typing test.
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+def area(w, h):
+    return w * h
+
+
+a = area(3, 4)
+print(a)
+print(area(2, 5) + a)
+```
+
+## After class
+
+- Do the [Lesson 8 practice](practice.qmd#after-lesson-8-plan-it-then-wrap-it): read and predict first, then run
+- Read the [assignment](assignment.qmd) and start your flow chart

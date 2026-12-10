@@ -1,0 +1,122 @@
+---
+title: "Module 3 Assignment: Typing Speed Test"
+subtitle: "Module 3 — Benchmark Lab · For students"
+format: live-html
+engine: markdown
+expectations: [A2.2, A2.3, A3.1, A3.2, B2.1, B2.4, C1.2, C1.4]
+---
+
+::: {.callout-note appearance="simple"}
+**For students.** Covers all of Module 3 (Lessons 1–9). Work on your classroom computer (Thonny, IDLE, or VS Code). Download the [skeleton file](examples/m03_typing_test_skeleton.py){download="typing_test.py"}. Save it as `typing_test.py` in `ics3u/module-03/assignment/` in your [course folder](../../course-folder.qmd), answer Part A in its comments, and complete the program in Part B. Hand it in with your Part C flow chart and your Part D benchmark report. When your `benchmark.py` from Lesson 8 works, copy it into `ics3u/toolkit/`. · [Module 3 overview](index.qmd)
+:::
+
+::: {.callout-tip appearance="simple"}
+**When to do each part.** Part C (the flow chart) after Lesson 8, before you write any code. Part A after Lesson 8. Part B after Lesson 8, and debug it with Lesson 9's methods. Part D after Lesson 4 and Lesson 8, once `benchmark.py` works. Finish everything in the work period (Lesson 10).
+:::
+
+## The Job
+
+How fast do you type? Typing tests report two numbers: **words per minute** (WPM) and **accuracy** (the percentage of characters typed correctly). You'll finish a typing test that shows a random sentence, times you as you type it, and reports both numbers, over several rounds. Then you'll go back to the computer's side of the race and report how fast your benchmark runs on different machines.
+
+## Part A: Read
+
+This is the `accuracy()` function from your skeleton, with three test calls. Read it **without running it**, then answer the questions in **Part A of your skeleton file**. Use the line numbers shown.
+
+```{.python .number-lines}
+def accuracy(target, typed):
+    correct = 0
+    for i in range(len(target)):
+        if i < len(typed) and typed[i] == target[i]:
+            correct += 1
+    return correct / len(target) * 100
+
+
+print(f"{accuracy('fast cpu', 'fast cpu'):.0f}%")
+print(f"{accuracy('fast cpu', 'fast cup'):.0f}%")
+print(f"{accuracy('fast cpu', 'fast'):.0f}%")
+```
+
+1. How many times does the loop on line 3 run for each call? Why does it depend on `target` and not on `typed`?
+2. Write the exact output of line 9.
+3. Write the exact output of line 10. Which values of `i` don't count as correct?
+4. Write the exact output of line 11. What error would happen without `i < len(typed)`, and on which line?
+5. What does `accuracy('cpu', 'cpus')` return? Is that fair to the typist? Explain.
+6. The user types `fastcpu` (they missed the space) for the target `fast cpu`. Trace the loop in a table and give the accuracy. Why does one missed key cost so much?
+
+When you've written your answers, check them by stepping through. For questions 5 and 6, add a line to the program on your classroom computer.
+
+{{< stepper file="examples/m03_assignment_read.py" >}}
+
+## Part B: Write
+
+Complete the program in **Part B of `typing_test.py`**. The skeleton has two functions marked **DONE**: don't change them. Complete every **TODO**:
+
+1. Add your name and the date to the header comment, and a sentence about what the program does.
+2. **`words_per_minute(words, seconds)`**: return the words per minute. If `seconds` is less than 1, return 0.
+3. **`one_round(round_number)`**: choose a random sentence from `SENTENCES` (`random.choice()`), show it, time how long the user takes to type it (`time.perf_counter()` before and after `input()`), then print the words per minute and the accuracy, rounded sensibly. Return the words per minute.
+4. **The main program**: use a loop to run `ROUNDS` rounds. Keep track of the **best** words per minute, and print it at the end.
+5. Use comments to explain anything a reader might not understand at a glance.
+
+Test your functions on their own before you put them together. For example, `words_per_minute(10, 30)` should give `20.0`, and `words_per_minute(10, 0.5)` should give `0`.
+
+Example of the style (your messages and layout can be different):
+
+```text
+=== Typing Speed Test ===
+
+Round 1. Type this, then press Enter:
+  a benchmark is a loop with a stopwatch around it
+> a benchmark is a loop with a stopwatch around it
+Time: 9.8 s · Speed: 61 WPM · Accuracy: 100%
+
+Round 2. Type this, then press Enter:
+  every byte on the drive is eight bits
+> every byte on the drive is eihgt bits
+Time: 7.1 s · Speed: 68 WPM · Accuracy: 95%
+
+Round 3. Type this, then press Enter:
+  the browser lends python a single core
+> the browser lends python a single core
+Time: 7.6 s · Speed: 55 WPM · Accuracy: 100%
+
+Best: 68 WPM
+```
+
+## Part C: Flow Chart
+
+Before you write Part B, draw a **flow chart** of the whole program: on paper or in a drawing tool. Use the shapes from Lesson 8: rounded boxes for start and end, rectangles for steps, slanted boxes for input and output, and diamonds for decisions.
+
+Your flow chart must show:
+
+1. The loop over the rounds, with its decision diamond (*more rounds?*) and the arrow back.
+2. Inside the loop: choosing a sentence, timing the user, working out WPM and accuracy, and the decision that keeps track of the best score.
+3. The final output.
+
+If your program ends up different from your plan, don't redraw the first flow chart: hand it in, and add one sentence saying what changed and why.
+
+## Part D: Benchmark Report
+
+Typing tests measure people; benchmarks measure computers. Run your `benchmark.py` (from Lesson 8, in your toolkit) on **at least two different computers**: the classroom computer, a computer or phone at home, the browser, or Google Colab. Run it three times on each and use the median, as in Lesson 3.
+
+Write the report as a document (or in `results.txt`). It must have:
+
+1. A table: for each computer, what it is, its processor type and number of cores (`platform.machine()` and `os.cpu_count()`), and the median time for each test.
+2. A paragraph of five to seven sentences that explains the differences. Which computer was fastest, by how many times, and why? Use at least four of these terms correctly: *CPU*, *core*, *RAM*, *interpreter*, *WebAssembly*, *data centre*, *median*, *fair test*.
+3. One sentence on how you kept the test fair, and one on what could still make it unfair.
+
+## Success Criteria
+
+| | Level 1–2 | Level 3 | Level 4 |
+|---|---|---|---|
+| **Knowledge** (Part A) | Some outputs correct | All outputs correct; the loop traced correctly | Correct, with clear explanations of why, including what's unfair in question 5 and a way to fix it |
+| **Application** (Part B) | Runs, but some TODOs missing or wrong | Every TODO done: correct WPM (0 under a second), a random timed sentence each round, WPM and accuracy printed, `ROUNDS` rounds in a loop, and the best score | Also neat, helpful output, and tested: shows which test values were checked |
+| **Thinking** (Parts C and D) | A flow chart that misses the loop, or results from only one computer | A flow chart with the loop and both decisions; results from two or more computers, median of three, with a reasoned explanation | Thorough: the flow chart matches the program (or explains the change); the report explains differences with evidence and names a real source of unfairness |
+| **Communication** | Few comments; terms used vaguely | Header comment; clear names; four terms used correctly | Clear, consistent comments and names; a report that someone else could repeat |
+
+## Previous and Next {.unlisted}
+
+[← Practice](practice.qmd) · [Module 3 overview](index.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

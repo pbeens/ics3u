@@ -1,0 +1,208 @@
+---
+title: "Lesson 1: How Fast Is This Computer?"
+subtitle: "Module 3 — Benchmark Lab"
+format: live-html
+engine: markdown
+expectations: [A2.2, A3.1]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A2.2, A3.1 · [Module 3 overview](index.qmd) · **Previous:** [Module 2, Lesson 11](../module-02-spec-checker/lesson-11-review-and-work-period.qmd) · **Next:** [Lesson 2](lesson-02-counting-and-adding.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-01-how-fast-is-this-computer-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-1-how-fast-is-this-computer){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** a **benchmark** is a loop with a stopwatch around it. Python's `for` loop and `range()` repeat a job as many times as we like, and `time.perf_counter()` measures how long it took. Today students find out how long this computer takes to count to a million.
+- **Students will:** read and run a benchmark; step through `for` loops to see exactly what `range()` produces; meet the `time` module; find an indentation error and an off-by-one surprise.
+- **Students make:** `benchmark.py` version 1: time counting to one million and to ten million, three runs each.
+- **Prepare:** run `l01_count_to_million.py` on the classroom computer and note the time. Open the slides a few minutes before class.
+- **After class:** [Lesson 1 practice](practice.qmd#after-lesson-1-how-fast-is-this-computer).
+- **Where it fits:** students read `for` loops in Module 1 and modified one in Module 2. This module is where they write loops. `benchmark.py` grows through Lessons 3 and 8 and becomes the toolkit file.
+
+## Learning Goals
+
+- Use `for` with `range()` to repeat code a set number of times.
+- Predict exactly which numbers `range(stop)`, `range(start, stop)`, and `range(start, stop, step)` produce.
+- Use `time.perf_counter()` to time part of a program.
+
+## Success Criteria
+
+Students can say:
+
+- I can write a `for` loop that runs a set number of times.
+- I can predict the numbers that `range()` gives, including where it stops.
+- I can time a piece of code with `time.perf_counter()`.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Module 2: what does `os.cpu_count()` tell you?
+2. Module 2: what does `if cores >= 8:` do when `cores` is 4?
+3. Module 1: in the report-card loop `for fact in facts:`, how many times did the loop run?
+
+Then pose the problem: "Phones, laptops, gaming PCs: everyone argues about which is fastest. How would you *measure* it? Today we build the tool that settles the argument."
+
+## Teach: A Benchmark (15 min)
+
+Show the benchmark and read it aloud before running it:
+
+```python
+import time
+
+start = time.perf_counter()
+for number in range(1_000_000):
+    pass
+end = time.perf_counter()
+seconds = end - start
+print(f"Counted to a million in {seconds:.3f} seconds")
+```
+
+Run it in the box below, then on the classroom computer. Write both times on the board.
+
+```{pyodide}
+import time
+
+start = time.perf_counter()
+for number in range(1_000_000):
+    pass
+end = time.perf_counter()
+seconds = end - start
+print(f"Counted to a million in {seconds:.3f} seconds")
+```
+
+::: {.callout-tip title="Teacher prompt: for and range (first use)"}
+- "A **`for` loop** repeats the indented lines once for each value. `range(1_000_000)` gives the numbers 0, 1, 2, … up to 999,999: a million numbers. Each time round, `number` holds the next one."
+- "`pass` means *do nothing*. Python needs at least one line in the loop, and today the counting *is* the job."
+- "The underscores in `1_000_000` are just to help us read it. Python ignores them."
+:::
+
+::: {.callout-tip title="Teacher prompt: time.perf_counter (first use)"}
+"`time.perf_counter()` is a stopwatch that's always running. Its number on its own means nothing; what matters is the **difference** between two readings. Read it before the job, read it after, subtract. That's every benchmark you'll ever see."
+:::
+
+"Run it again. Is it exactly the same? Why not?" (Other programs share the computer; we'll make the test fair in Lesson 3.)
+
+## Predict, Then Step (10 min)
+
+A million is too many to step through, so here's a small loop. Read it **without running it**, then answer in tracing notebooks:
+
+1. How many times does line 2 run?
+2. What's the first value of `lap`? The last?
+3. Write the exact output.
+
+{{< stepper file="examples/l01_range.py" >}}
+
+::: {.callout-tip title="Teacher prompt: range stops early"}
+"`range(5)` gives **five** numbers, starting at 0: 0, 1, 2, 3, 4. It stops *before* the number you give it. Programmers count from zero, and this one rule causes more bugs than any other. We'll hunt them in Lesson 9."
+:::
+
+## Investigate (20 min)
+
+### Start, stop, and step (8 min)
+
+Predict, then step.
+
+{{< stepper file="examples/l01_range_start_stop.py" >}}
+
+1. What does `range(1, 6)` give? Why does it stop at 5?
+2. What does the third number in `range(0, 20, 5)` do?
+3. Write a `range()` that gives 10, 20, 30, 40, 50.
+
+### Spot the problem (7 min)
+
+Predict what will happen, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l01_mistake_indent.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l01_mistake_range.py" >}}
+
+1. Program A: why doesn't even line 1 print? What is the error telling you to do? Fix it.
+2. Program B: the comment says 1 to 5. What prints instead? Fix the `range()`.
+3. Which is a syntax error, and which is a logic error?
+
+::: {.callout-tip title="Teacher prompt"}
+"Indentation is how Python knows which lines belong to the loop. Everything indented under the `for` repeats; the first line that isn't indented runs once, after the loop."
+:::
+
+### Ten million (5 min)
+
+In the runnable box above, change `1_000_000` to `10_000_000`. Predict first: ten times as long? Run it, then run it on the classroom computer.
+
+## Modify (10 min)
+
+Predict each change, then run it.
+
+1. Make the loop count to 5 million, and change the message to match.
+2. Print the time in milliseconds instead of seconds (`seconds * 1000`, no decimal places).
+3. Add a line that prints how many numbers the computer counted per second (`1_000_000 / seconds`, with commas: `:,.0f`).
+
+```{pyodide}
+import time
+
+start = time.perf_counter()
+for number in range(1_000_000):
+    pass
+seconds = time.perf_counter() - start
+print(f"Counted to a million in {seconds:.3f} seconds")
+```
+
+## Make: Benchmark, Version 1 (10 min)
+
+Students write `benchmark.py` in `ics3u/module-03/lesson-01/` on the classroom computer. It times counting to one million and then to ten million, and prints both times with labels. They run it three times and record the results in a comment at the bottom:
+
+```text
+# Run 1: 1 million 0.014 s, 10 million 0.139 s
+# Run 2: ...
+```
+
+Early finishers add a third test (100 million, or 100,000) and say whether ten times the work takes ten times as long.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+for n in range(2, 8, 2):
+    print(n)
+print("n is now", n)
+```
+
+## After the Lesson
+
+- Students do the [Lesson 1 practice](practice.qmd#after-lesson-1-how-fast-is-this-computer).
+- Read the exit tickets. Students who included `8` think `range()` includes its stop value. Students who left out the last line haven't yet seen that a loop variable keeps its last value after the loop.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Timings vary.** On a recent laptop, counting to a million takes about 0.01–0.03 seconds; the browser takes several times longer. Don't promise numbers; record the class's.
+- **Why loops are slow-ish in Python.** Each pass round the loop, the interpreter reads the bytecode, updates `number`, and checks whether to stop (Module 1, Lesson 7). Lesson 4 compares machines and interpreters.
+- **`time.time()`** also works, but `perf_counter()` is designed for measuring short intervals. Use it consistently.
+- **A3.1** (use existing subprograms) is `time.perf_counter()` here, and `random` in Lesson 6.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Module 2, Lesson 11](../module-02-spec-checker/lesson-11-review-and-work-period.qmd) · [Lesson 1 slides](lesson-01-how-fast-is-this-computer-slides.qmd) · [Module 3 overview](index.qmd) · [Practice →](practice.qmd#after-lesson-1-how-fast-is-this-computer) · [Lesson 2 →](lesson-02-counting-and-adding.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

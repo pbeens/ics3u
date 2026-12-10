@@ -4,6 +4,28 @@ Program-related prompts for this project, newest first. Paraphrased, not verbati
 
 ---
 
+## User Prompt 115
+
+- **Timestamp:** 2026-12-10T16:30
+- **Goal:** Add a Module 2 supplement to the existing course audit.
+- **Summary:** Now that Module 2 is finished, review its lessons, practice, Quick Builds, assignment, and test, and append that review to `audit.md`. Leave the original Module 1 and introductory material unchanged so it can still be shared as an introduction to the course.
+- **Host:** m4-mini
+- **Agent:** Grok
+- **Technical context:** Dual-lens source review (pedagogy and first-time teacher); original audit body preserved; Module 3 lesson details left unread.
+
+---
+
+## User Prompt 114
+
+- **Timestamp:** 2026-12-10T12:25
+- **Goal:** Build every lesson of Module 3, Benchmark Lab.
+- **Summary:** Write all of Module 3 the same way as Module 2: lesson plans, slides, example programs, practice, Quick Builds, the assignment, answer keys, and the overview, sidebar, and home page updates, with a linked author review list in the task list.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Module 3 centres on loops and timing; example programs are run locally and every step-through is run in Chromium (Pyodide) before publishing.
+
+---
+
 ## User Prompt 113
 
 - **Timestamp:** 2026-12-10T12:00

@@ -21,7 +21,9 @@ local FORM_PAGE_ENTRY = "entry.1446477366"
 local SITE = "https://peter.beens.ca/ics3u/"
 
 local function url_encode(s)
-  return (s:gsub("[^%w%-%._~]", function(c)
+  -- Explicit ASCII class: %w depends on the locale and can let bytes of
+  -- multi-byte characters (such as "…") through unencoded.
+  return (s:gsub("[^A-Za-z0-9%-%._~]", function(c)
     return string.format("%%%02X", string.byte(c))
   end))
 end

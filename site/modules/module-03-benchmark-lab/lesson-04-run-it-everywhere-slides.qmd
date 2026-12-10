@@ -1,0 +1,138 @@
+---
+title: "Run It Everywhere"
+subtitle: "Module 3, Lesson 4"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 4 plan](lesson-04-run-it-everywhere.html) · [Module 3](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. Why take the median of three runs, not the mean?
+2. How many times does the inner line run in a 4-by-5 nested loop?
+3. What did `os.cpu_count()` report in the browser? Why?
+
+## Same code, three places
+
+Is our classroom time "how fast Python is"?
+
+Let's run **exactly the same code** in three places.
+
+## Where does the work happen?
+
+{{< stepper file="examples/l04_where_it_happens.py" >}}
+
+::: {.notes}
+Step slowly. At each line: "Which part of the computer is doing this?"
+
+TEACHER PROMPT (RAM and CPU in a loop): "Line 1 stores 0 in RAM. Line 3 is two jobs: the CPU adds 1, then the result is stored back in RAM. Line 4 sends text to the screen. Deciding whether to go round again is CPU work too. Python runs each line through the interpreter, which is a program too."
+:::
+
+## The machine report
+
+```{pyodide}
+import os
+import platform
+import sys
+import time
+
+print("Machine:", platform.machine())
+print("System: ", platform.system())
+print("Cores:  ", os.cpu_count())
+print("Python: ", platform.python_implementation(), sys.version.split()[0])
+
+start = time.perf_counter()
+for i in range(1_000_000):
+    pass
+print(f"Count to a million: {time.perf_counter() - start:.3f} s")
+```
+
+::: {.notes}
+Which lines will differ on each machine? Run three times here; then the classroom computer; then Colab (notebook link on the lesson's code list).
+
+TEACHER PROMPT (three places, first use): "The classroom computer runs Python directly on its CPU. The browser runs a copy of Python translated into WebAssembly, which web pages can run safely; that costs speed, and the browser lends it one core. Colab runs Python on a computer in a Google data centre, shared with other people."
+:::
+
+## Class results
+
+| Where | Machine | Cores | Median (s) |
+|---|---|---|---|
+| Classroom | | | |
+| Browser | `wasm32` | 1 | |
+| Colab | | | |
+
+## Comparing fairly
+
+{{< stepper file="examples/l04_compare_results.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+"Say 'four times as long', not 'three seconds slower'. A ratio stays meaningful for any size of test." Ask: what does min() do? Name two other Python subprograms you've used.
+:::
+
+## More cores?
+
+Colab and the classroom computer have several cores.
+
+Why didn't they finish four or eight times faster than the browser?
+
+::: {.notes}
+Pairs, then share. A single loop is one list of instructions, done one after another: one core. Using many cores means splitting the work, which this program doesn't do.
+:::
+
+## Spot the problem
+
+{{< stepper file="examples/l04_mistake_name.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+:::
+
+## Modify
+
+1. Put in the class's real medians
+2. Add a fourth machine
+3. Print the fastest place **by name** (`if`/`elif`)
+
+```{pyodide}
+classroom = 0.021
+browser = 0.084
+colab = 0.035
+print(f"Browser: {browser / classroom:.1f} times as long as the classroom")
+print(f"Colab:   {colab / classroom:.1f} times as long as the classroom")
+print("Fastest:", min(classroom, browser, colab), "s")
+```
+
+## Make: explain the results
+
+In `ics3u/module-03/lesson-04/results.txt`:
+
+- Paste the class table
+- Five to seven sentences explaining the differences
+- Use at least four: *CPU*, *core*, *RAM*, *interpreter*, *WebAssembly*, *data centre*, *median*, *fair test*
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+times = [0.040, 0.010, 0.020]
+print(times[0] / times[1])
+print(min(times))
+```
+
+## After class
+
+- Do the [Lesson 4 practice](practice.qmd#after-lesson-4-run-it-everywhere): read and predict first, then run
+- Today's programs are on the practice page: download the `.py` files, or open them as notebooks in Callysto or Colab

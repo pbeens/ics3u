@@ -1,0 +1,164 @@
+---
+title: "Counting and Adding"
+subtitle: "Module 3, Lesson 2"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 2 plan](lesson-02-counting-and-adding.html) · [Module 3](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. What does `range(3, 7)` give?
+2. What does `time.perf_counter()` give on its own? Why do we subtract?
+3. What is `20 % 3`?
+
+## Can we beat the computer?
+
+Add every number from 1 to 100.
+
+How long would it take you?
+
+::: {.notes}
+Tell the Gauss story (probably embellished; tell it as a story).
+:::
+
+## A counter
+
+{{< stepper file="examples/l02_counter.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (counters, first use): "count starts at 0 before the loop. Each time the if is true, count = count + 1 adds one. After the loop, count holds the answer."
+:::
+
+## An accumulator
+
+{{< stepper file="examples/l02_accumulator.py" >}}
+
+::: {.notes}
+Students draw a trace table first: n, total, Output.
+
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (accumulators, first use): "An accumulator adds each value to a running total. It starts before the loop, at 0. total is stored in RAM; each total + n is worked out by the CPU, and the answer goes back into RAM. A million passes means a million trips between the two."
+:::
+
+## Shortcuts
+
+{{< stepper file="examples/l02_shortcuts.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (+=, first use): "score += 5 is short for score = score + 5. There's also -=, *=, and /=."
+:::
+
+## Loop against formula
+
+1 + 2 + … + *n* = *n*(*n*+1) ÷ 2
+
+```{pyodide}
+import time
+
+n = 1_000_000
+
+start = time.perf_counter()
+total = 0
+for number in range(1, n + 1):
+    total = total + number
+loop_seconds = time.perf_counter() - start
+
+start = time.perf_counter()
+formula_total = n * (n + 1) // 2
+formula_seconds = time.perf_counter() - start
+
+print(f"Loop:    {total} in {loop_seconds:.4f} s")
+print(f"Formula: {formula_total} in {formula_seconds:.6f} s")
+print("Same answer:", total == formula_total)
+```
+
+::: {.notes}
+Check the formula for n = 4 (10) on the board first. Predict which is faster, then run.
+
+Ask: why range(1, n + 1)? Why //? How many additions does the formula do?
+
+"The loop's time grows with n. The formula does three operations whatever n is. Finding a better method beats buying a faster computer." In the browser the formula often shows 0.000000: the stopwatch isn't fine enough.
+:::
+
+## Spot the problem: A
+
+{{< stepper file="examples/l02_mistake_reset.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Should be 15. total = 0 is inside the loop, so it resets every pass. Move it above the loop.
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l02_mistake_undefined.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+total is used before it has a value. Add total = 0 before the loop. Both bugs are about where the accumulator starts.
+:::
+
+## Count and add together
+
+In pairs, without running anything:
+
+Write a loop that **counts** the even numbers from 1 to 100 **and adds them up**.
+
+What should each answer be?
+
+## Modify
+
+1. Add only the odd numbers from 1 to 9
+2. Add a counter
+3. Print the average
+
+```{pyodide}
+total = 0
+for n in range(1, 6):
+    total += n
+print("Total:", total)
+```
+
+## Make: loop or formula?
+
+Save `loop_vs_formula.py` in `ics3u/module-03/lesson-02/`.
+
+- Time both methods for *n* = 1,000, 1,000,000, and 10,000,000
+- Print a small table
+- Comment: how does each one's time change as *n* grows?
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+count = 0
+total = 0
+for n in range(4, 10, 2):
+    count += 1
+    total += n
+print(count, total)
+```
+
+## After class
+
+- Do the [Lesson 2 practice](practice.qmd#after-lesson-2-counting-and-adding): read and predict first, then run
+- Today's programs are on the practice page: download the `.py` files, or open them as notebooks in Callysto or Colab

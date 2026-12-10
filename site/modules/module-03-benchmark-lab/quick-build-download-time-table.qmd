@@ -1,0 +1,65 @@
+---
+title: "Quick Build: Download Time Table"
+subtitle: "Module 3 — Benchmark Lab · For students"
+expectations: [A2.2, A2.3]
+---
+
+::: {.callout-note appearance="simple"}
+**For students.** After [Lesson 3](lesson-03-a-fair-benchmark-suite-slides.qmd). Start in class, finish for next class. Work on your classroom computer (Thonny, IDLE, or VS Code). **Hand in:** `download_table.py`, saved in `ics3u/module-03/lesson-03/` in your [course folder](../../course-folder.qmd). · [Module 3 overview](index.qmd)
+:::
+
+## The Job
+
+"How long will the new game take to download?" depends on two things: how big it is and how fast the internet is. Write a program that prints a table that answers the question for several file sizes at several speeds, all at once.
+
+Here's one example. Your sizes, speeds, and layout can be different.
+
+```text
+=== Download Time Table (minutes) ===
+
+File             Size    10 Mbps    50 Mbps   100 Mbps  1000 Mbps
+Song album     100 MB        1.3        0.3        0.1        0.0
+Movie         1000 MB       13.3        2.7        1.3        0.1
+HD movie      5000 MB       66.7       13.3        6.7        0.7
+Big game     50000 MB      666.7      133.3       66.7        6.7
+
+1 MB = 8 megabits, so time = size x 8 / speed.
+```
+
+## Your Program Must
+
+1. Start with a comment giving your name, the date, and what the program does.
+2. Store at least **four file sizes** (in MB) and at least **four speeds** (in Mbps) in two lists.
+3. Use **nested loops**: an outer loop for the rows (file sizes) and an inner loop for the columns (speeds).
+4. Work out each time with `size * 8 / speed`, because speeds are in mega**bits** per second and a byte is 8 bits. Show the time in minutes (or in a unit you choose and label).
+5. Print a heading row, and line the columns up with f-string widths (such as `:>10` and `:>10.1f`).
+6. Use `print(..., end="")` to keep a row on one line, and `print()` to end it.
+
+## Plan It First
+
+In your tracing notebook, work out one cell by hand: a 1000 MB movie at 100 Mbps is 1000 × 8 = 8000 megabits, and 8000 ÷ 100 = 80 seconds, or about 1.3 minutes. Your table must give the same answer. Then sketch the table: how many rows, how many columns, and which loop makes which.
+
+## Check Before You Hand In
+
+- [ ] It runs on the classroom computer with no errors.
+- [ ] A 1000 MB file at 100 Mbps gives 80 seconds (1.3 minutes).
+- [ ] Two lists, at least four items in each.
+- [ ] Nested loops make the table: no copied-and-pasted rows.
+- [ ] A heading row, and columns that line up.
+- [ ] Header comment at the top; output pasted as a comment at the bottom.
+
+## Success Criteria
+
+| | Level 1–2 | Level 3 | Level 4 |
+|---|---|---|---|
+| **Application** | Runs, but some times are wrong, or the rows are written out by hand | Correct times from nested loops, with a heading row and aligned columns | Also adds a column or row that makes the table more useful, such as the file's name or your own home internet speed |
+| **Thinking** | Doesn't check its answers | Checked one cell against a hand calculation | Explains in a comment why a "100 Mbps" connection downloads at about 12.5 MB per second |
+| **Communication** | Missing header comment or unclear labels | Header comment; clear labels, units, and names | Clear, consistent names, labels, and comments throughout |
+
+## Previous and Next {.unlisted}
+
+[← Lesson 3 practice](practice.qmd#after-lesson-3-a-fair-benchmark-suite) · [Module 3 overview](index.qmd) · [Lesson 4 →](lesson-04-run-it-everywhere.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

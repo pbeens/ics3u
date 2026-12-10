@@ -1,0 +1,230 @@
+---
+title: "Lesson 8: Plan It, Then Wrap It"
+subtitle: "Module 3 — Benchmark Lab"
+format: live-html
+engine: markdown
+expectations: [A3.2, B2.1, B2.4]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A3.2, B2.1, B2.4 · [Module 3 overview](index.qmd) · **Previous:** [Lesson 7](lesson-07-is-shuffle-really-random.qmd) · **Next:** [Lesson 9](lesson-09-debugging-a-loop.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-08-plan-it-then-wrap-it-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-8-plan-it-then-wrap-it){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-clipboard-check" aria-hidden="true"></i> Assignment](assignment.qmd){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** bigger programs need a plan and a structure. A **flow chart** or **pseudocode** shows the steps before any code is written. A **skeleton** gives the structure with gaps to fill. And a **function** wraps a job in a name, so it can be used again and again: `time_it(1_000_000)`.
+- **Students will:** read a flow chart of the best-of-five reaction test and match it to code; write pseudocode; read and trace functions with parameters and return values; see that a variable inside a function is separate from one outside; complete a skeleton; find two function mistakes.
+- **Students make:** `benchmark.py` version 2: the Lesson 3 suite wrapped in functions, which goes into the toolkit. They start the assignment's flow chart for homework.
+- **Prepare:** print or display the flow chart below. Have flow-chart paper or a drawing tool ready (draw.io, Google Drawings, or paper). Open the slides a few minutes before class.
+- **After class:** [Lesson 8 practice](practice.qmd#after-lesson-8-plan-it-then-wrap-it). Introduce the [assignment](assignment.qmd) at the end of the lesson.
+- **Where it fits:** students have *called* functions since Module 1 (`print()`, `platform.machine()`, `random.randint()`); now they read and write their own. The assignment is built from a skeleton of functions, and `benchmark.py` is imported in Module 4.
+
+## Learning Goals
+
+- Represent a program's steps with a flow chart and pseudocode.
+- Read, trace, and write functions that take parameters and return a value.
+- Explain the difference between a local and a global variable.
+- Complete a program from a skeleton.
+
+## Success Criteria
+
+Students can say:
+
+- I can draw a flow chart for a program with a loop and a decision.
+- I can write a function that takes values in and gives a value back.
+- I can fill in a skeleton without breaking the parts that were already there.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Last lesson: what does `counts[2] += 1` do?
+2. Lesson 6: in the best-of-five test, which variable was an accumulator, and which was the best so far?
+3. Name four functions from Python you've used this year.
+
+Then pose the problem: "Our benchmark suite is three copies of the same pattern: start the stopwatch, do a job, stop the stopwatch. Copying works, but every fix has to be made three times. And before we build the typing test, we need a plan."
+
+## Teach: Plan It (15 min)
+
+Show the flow chart. Students match each shape to lines in the best-of-five code from Lesson 6.
+
+```{mermaid}
+flowchart TD
+  A([Start]) --> B["best = 10, total = 0, round = 1"]
+  B --> C{"round <= 5?"}
+  C -- Yes --> D[/"Wait a random time, show GO!"/]
+  D --> E[/"User presses Enter"/]
+  E --> F["reaction = time since GO!"]
+  F --> G{"reaction < best?"}
+  G -- Yes --> H["best = reaction"]
+  G -- No --> I["total += reaction, round += 1"]
+  H --> I
+  I --> C
+  C -- No --> J[/"Show best and average"/]
+  J --> K([End])
+```
+
+::: {.callout-tip title="Teacher prompt: flow charts (first use)"}
+- "A **flow chart** shows the steps of a program and the order they happen in. Rounded boxes are **start** and **end**. Rectangles are **steps**. Slanted boxes are **input and output**. Diamonds are **decisions**: a question with Yes and No arrows."
+- "A loop is an arrow that goes **back up** to a decision."
+- "Flow charts are one of the standard tools programmers use to plan, along with pseudocode and structure charts."
+:::
+
+The same plan in pseudocode:
+
+```text
+SET best TO 10, total TO 0
+REPEAT 5 TIMES
+    WAIT a random time, then SHOW "GO!"
+    reaction ← time until the user presses Enter
+    ADD reaction TO total
+    IF reaction < best THEN best ← reaction
+SHOW best and total ÷ 5
+```
+
+::: {.callout-tip title="Teacher prompt: pseudocode (first use)"}
+"**Pseudocode** is the program in plain, careful English, with the structure of code but none of the punctuation. It doesn't run. It's for thinking, and for explaining your plan to another person."
+:::
+
+In pairs, students write pseudocode for Lesson 5's *ask until valid* program, then compare with another pair.
+
+## Predict, Then Step: Functions (15 min)
+
+Read this **without running it**, then answer in tracing notebooks:
+
+1. Which lines run first: 1–2, or 5?
+2. When line 5 runs, what are `name` and `seconds`?
+3. Write the exact output.
+
+{{< stepper file="examples/l08_def_basic.py" >}}
+
+::: {.callout-tip title="Teacher prompt: def and parameters (first use)"}
+- "`def` **defines** a function: it teaches Python a new command. Defining doesn't run it. The lines inside run only when the function is **called**, on lines 5 and 6."
+- "`name` and `seconds` are **parameters**: names for the values handed in. Each call can hand in different values."
+:::
+
+Now a function that gives a value back. Predict, then step.
+
+{{< stepper file="examples/l08_return.py" >}}
+
+::: {.callout-tip title="Teacher prompt: return (first use)"}
+"`return` sends a value back to wherever the function was called, and ends the function. `mb_to_gb(64000)` *becomes* 64.0, just like `random.randint(1, 6)` becomes a number."
+:::
+
+## Investigate (15 min)
+
+### Inside and outside (5 min)
+
+Predict, then step.
+
+{{< stepper file="examples/l08_scope.py" >}}
+
+1. Why does the last line print 100, when the function set `total` to 56.5?
+2. Where can the `total` inside the function be used?
+
+::: {.callout-tip title="Teacher prompt: local and global (first use)"}
+"A variable created **inside** a function is **local**: it exists only while the function runs, and it's separate from any variable with the same name **outside**, which is called **global**. Pass values in with parameters, and get them out with `return`. That keeps functions independent and testable."
+:::
+
+### Spot the problem (5 min)
+
+Predict, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l08_mistake_no_return.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l08_mistake_order.py" >}}
+
+1. Program A: why is the result `None`? Fix it.
+2. Program B: why doesn't Python know `gb_to_mb`? Fix it by moving lines.
+
+### The benchmark, wrapped (5 min)
+
+Read it. Which function does the job? Which one times it? Run it here and on the classroom computer.
+
+```{pyodide}
+import time
+
+
+def count_to(n):
+    for i in range(n):
+        pass
+
+
+def time_it(n):
+    start = time.perf_counter()
+    count_to(n)
+    return time.perf_counter() - start
+
+
+for n in [100_000, 1_000_000, 10_000_000]:
+    print(f"{n:>12,}: {time_it(n):.3f} s")
+```
+
+## Make: Benchmark, Version 2 (10 min, then homework)
+
+Students save `benchmark.py` in `ics3u/module-03/lesson-08/`, rebuilding the Lesson 3 suite as functions:
+
+1. Three job functions: `count_test(n)`, `string_test(n)`, and `prime_test(limit)`.
+2. One timing function for each job (or, for strong students, one `time_it` that takes the job's name with an `if`/`elif`).
+3. A `median_of_three(...)` function that runs a test three times and returns the median.
+4. A short main program that prints a lined-up results table.
+
+When it works, students copy it into `ics3u/toolkit/`. Module 4 imports it.
+
+A skeleton to practise with first, if students need it: `l08_reaction_skeleton.py` (in **Code for This Lesson**) has three TODOs to fill in.
+
+For homework, students read the [assignment](assignment.qmd) and draw a first flow chart for one round of the typing test.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+def area(w, h):
+    return w * h
+
+
+a = area(3, 4)
+print(a)
+print(area(2, 5) + a)
+```
+
+## After the Lesson
+
+- Students do the [Lesson 8 practice](practice.qmd#after-lesson-8-plan-it-then-wrap-it).
+- Read the exit tickets. Students who wrote `area(2, 5) + a` or `10 + a` are not yet treating a call as the value it returns.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Flow chart tools.** Paper is fine. draw.io (diagrams.net) and Google Drawings have flow-chart shapes. The standard shapes matter more than neatness.
+- **Docstrings.** The skeletons use a docstring (the text in triple quotes under `def`) to say what each function does. Encourage students to write one for every function.
+- **Global variables.** Students *can* read a global inside a function, but changing one needs `global`, which we avoid. If a student reaches for it, the answer is almost always a parameter and a `return`.
+- **Pacing.** This is a big lesson. If time is short, move the scope investigation to the start of Lesson 9.
+- **B2.4** (represent a program with industry-standard programming tools, such as flow charts and pseudocode) is the first half; **B2.1** (design from a skeleton) is the reaction skeleton and the assignment; **A3.2** (write subprograms with parameters and appropriate scope) is the functions and `benchmark.py`.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 7](lesson-07-is-shuffle-really-random.qmd) · [Lesson 8 slides](lesson-08-plan-it-then-wrap-it-slides.qmd) · [Module 3 overview](index.qmd) · [Practice →](practice.qmd#after-lesson-8-plan-it-then-wrap-it) · [Lesson 9 →](lesson-09-debugging-a-loop.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

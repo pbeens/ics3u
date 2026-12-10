@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://peter.beens.ca/ics3u/scope-and-sequence.html</loc>
-    <lastmod>2026-12-10T17:11:46.771Z</lastmod>
+    <lastmod>2026-12-10T17:36:14.392Z</lastmod>
   </url>
   <url>
     <loc>https://peter.beens.ca/ics3u/modules/module-06-data-detective/index.html</loc>
@@ -11,6 +11,54 @@
   <url>
     <loc>https://peter.beens.ca/ics3u/modules/module-04-passwords-and-secret-messages/index.html</loc>
     <lastmod>2026-11-19T15:13:32.587Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/quick-build-download-time-table.html</loc>
+    <lastmod>2026-12-10T17:34:32.902Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-10-review-and-work-period.html</loc>
+    <lastmod>2026-12-10T17:32:59.031Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-09-debugging-a-loop.html</loc>
+    <lastmod>2026-12-10T17:38:02.363Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-08-plan-it-then-wrap-it.html</loc>
+    <lastmod>2026-12-10T17:48:35.702Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-07-is-shuffle-really-random.html</loc>
+    <lastmod>2026-12-10T17:28:53.829Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-06-reaction-timer.html</loc>
+    <lastmod>2026-12-10T17:28:02.803Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-05-keep-going-until.html</loc>
+    <lastmod>2026-12-10T17:27:14.537Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-04-run-it-everywhere.html</loc>
+    <lastmod>2026-12-10T17:26:25.623Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-03-a-fair-benchmark-suite.html</loc>
+    <lastmod>2026-12-10T17:25:34.321Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-02-counting-and-adding.html</loc>
+    <lastmod>2026-12-10T17:24:44.564Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-01-how-fast-is-this-computer.html</loc>
+    <lastmod>2026-12-10T17:23:56.164Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/index.html</loc>
+    <lastmod>2026-12-10T17:35:58.513Z</lastmod>
   </url>
   <url>
     <loc>https://peter.beens.ca/ics3u/modules/module-02-spec-checker/quick-build-storage-unit-converter.html</loc>
@@ -142,11 +190,11 @@
   </url>
   <url>
     <loc>https://peter.beens.ca/ics3u/expectation-coverage.html</loc>
-    <lastmod>2026-12-10T17:08:25.887Z</lastmod>
+    <lastmod>2026-12-10T17:43:15.438Z</lastmod>
   </url>
   <url>
     <loc>https://peter.beens.ca/ics3u/index.html</loc>
-    <lastmod>2026-12-10T17:01:14.089Z</lastmod>
+    <lastmod>2026-12-10T17:36:27.121Z</lastmod>
   </url>
   <url>
     <loc>https://peter.beens.ca/ics3u/modules/module-01-about-this-computer/assignment.html</loc>
@@ -257,8 +305,56 @@
     <lastmod>2026-12-10T16:59:29.444Z</lastmod>
   </url>
   <url>
-    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/index.html</loc>
-    <lastmod>2026-11-19T15:13:32.587Z</lastmod>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/assignment.html</loc>
+    <lastmod>2026-12-10T17:35:27.030Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-01-how-fast-is-this-computer-slides.html</loc>
+    <lastmod>2026-12-10T17:23:56.180Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-02-counting-and-adding-slides.html</loc>
+    <lastmod>2026-12-10T17:24:44.574Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-03-a-fair-benchmark-suite-slides.html</loc>
+    <lastmod>2026-12-10T17:25:34.345Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-04-run-it-everywhere-slides.html</loc>
+    <lastmod>2026-12-10T17:26:25.638Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-05-keep-going-until-slides.html</loc>
+    <lastmod>2026-12-10T17:27:14.558Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-06-reaction-timer-slides.html</loc>
+    <lastmod>2026-12-10T17:28:02.828Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-07-is-shuffle-really-random-slides.html</loc>
+    <lastmod>2026-12-10T17:28:53.840Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-08-plan-it-then-wrap-it-slides.html</loc>
+    <lastmod>2026-12-10T17:30:05.053Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-09-debugging-a-loop-slides.html</loc>
+    <lastmod>2026-12-10T17:38:02.366Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/lesson-10-review-and-work-period-slides.html</loc>
+    <lastmod>2026-12-10T17:32:59.100Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/practice.html</loc>
+    <lastmod>2026-12-10T17:46:47.754Z</lastmod>
+  </url>
+  <url>
+    <loc>https://peter.beens.ca/ics3u/modules/module-03-benchmark-lab/quick-build-study-timer.html</loc>
+    <lastmod>2026-12-10T17:34:32.904Z</lastmod>
   </url>
   <url>
     <loc>https://peter.beens.ca/ics3u/modules/module-05-on-the-network/index.html</loc>

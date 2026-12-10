@@ -1,0 +1,199 @@
+---
+title: "Lesson 2: Counting and Adding"
+subtitle: "Module 3 — Benchmark Lab"
+format: live-html
+engine: markdown
+expectations: [A2.2, B3.2, C1.4]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A2.2, B3.2, C1.4 · [Module 3 overview](index.qmd) · **Previous:** [Lesson 1](lesson-01-how-fast-is-this-computer.qmd) · **Next:** [Lesson 3](lesson-03-a-fair-benchmark-suite.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-02-counting-and-adding-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-2-counting-and-adding){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** two patterns appear in almost every loop. A **counter** counts how many times something happens; an **accumulator** adds up a running total. And sometimes a formula beats a loop completely: adding 1 to a million takes a loop a few hundredths of a second, and the formula *n*(*n*+1)/2 almost no time at all.
+- **Students will:** trace a counter and an accumulator in a table; use `+=` and its cousins; race a loop against a formula; find two classic accumulator bugs.
+- **Students make:** a program that adds 1 to *n* both ways, for *n* of a thousand, a million, and ten million, and reports which is faster.
+- **Prepare:** run `l02_loop_vs_formula.py` on the classroom computer. Open the slides a few minutes before class.
+- **After class:** [Lesson 2 practice](practice.qmd#after-lesson-2-counting-and-adding).
+- **Where it fits:** counters and accumulators come back in every later lesson: counting primes (Lesson 3), counting shuffles (Lesson 7), totals for averages (Lessons 6 and 9).
+
+## Learning Goals
+
+- Use a counter and an accumulator in a loop, starting each at the right value before the loop.
+- Trace a loop in a table, one row per pass.
+- Compare a loop with a formula for the same result, for correctness and for speed.
+
+## Success Criteria
+
+Students can say:
+
+- I can count things and add things up with a loop.
+- I can trace a loop in a table.
+- I can explain why a formula can be faster than a loop.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Last lesson: what does `range(3, 7)` give?
+2. Last lesson: what does `time.perf_counter()` give you on its own, and why do we subtract?
+3. Module 2: what is `20 % 3`?
+
+Then pose the problem: "There's a story that a young Carl Friedrich Gauss was told to add 1 to 100 to keep him busy, and had the answer in seconds. A computer can do it with a loop. Can we beat the computer?"
+
+## Teach: Counters and Accumulators (15 min)
+
+Predict, then step.
+
+{{< stepper file="examples/l02_counter.py" >}}
+
+::: {.callout-tip title="Teacher prompt: counters (first use)"}
+"`count` starts at 0 **before** the loop. Each time the `if` is true, `count = count + 1` adds one. After the loop, `count` holds the answer. That's a **counter**."
+:::
+
+Now the accumulator. Students draw a trace table with columns `n`, `total`, and Output, then predict before stepping.
+
+{{< stepper file="examples/l02_accumulator.py" >}}
+
+::: {.callout-tip title="Teacher prompt: accumulators (first use)"}
+- "An **accumulator** adds each value to a running total. It also starts before the loop, at 0."
+- "Where does this happen inside the computer? `total` is stored in **RAM**. Each `total + n` is worked out by the **CPU**, and the answer goes back into RAM, replacing the old total. A million passes means a million trips between the two."
+:::
+
+## Predict, Then Step: Shortcuts (5 min)
+
+Read this **without running it**, then write the output.
+
+{{< stepper file="examples/l02_shortcuts.py" >}}
+
+::: {.callout-tip title="Teacher prompt: += (first use)"}
+"`score += 5` is short for `score = score + 5`. There's also `-=`, `*=`, and `/=`. They save typing, and they say clearly: *change this variable*."
+:::
+
+## Investigate (25 min)
+
+### Loop against formula (10 min)
+
+Gauss's formula: 1 + 2 + … + *n* = *n*(*n*+1)/2. Check it on the board for *n* = 4 (10) before trusting it.
+
+Read the program first. Which part is the loop? Which is the formula? Predict which is faster, then run it here and on the classroom computer.
+
+```{pyodide}
+import time
+
+n = 1_000_000
+
+start = time.perf_counter()
+total = 0
+for number in range(1, n + 1):
+    total = total + number
+loop_seconds = time.perf_counter() - start
+
+start = time.perf_counter()
+formula_total = n * (n + 1) // 2
+formula_seconds = time.perf_counter() - start
+
+print(f"Loop:    {total} in {loop_seconds:.4f} s")
+print(f"Formula: {formula_total} in {formula_seconds:.6f} s")
+print("Same answer:", total == formula_total)
+```
+
+1. Why `range(1, n + 1)` and not `range(n)`?
+2. Why `//` in the formula, not `/`? (Try `/` and compare.)
+3. The loop does a million additions. How many does the formula do?
+
+::: {.callout-tip title="Teacher prompt"}
+"The loop's time grows with *n*: ten times the numbers, about ten times the time. The formula does the same three operations whatever *n* is. Finding a better method beats buying a faster computer. That idea runs through all of computer science."
+:::
+
+In the browser, the formula's time often shows as `0.000000`: the browser's stopwatch isn't fine enough to see something that fast.
+
+### Spot the problem (10 min)
+
+Predict what will happen, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l02_mistake_reset.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l02_mistake_undefined.py" >}}
+
+1. Program A: the answer should be 15. Why is it 5? Fix it by moving one line.
+2. Program B: what does the `NameError` mean here? What's missing?
+3. Both bugs are about **where** the accumulator starts. Where should it start, and why?
+
+### Count and add together (5 min)
+
+In pairs, without running anything: write a loop that counts the even numbers from 1 to 100 **and** adds them up. What should each answer be? (50 and 2550.) Then type it into the Modify box to check.
+
+## Modify (10 min)
+
+Predict each change, then run it.
+
+1. Change the loop so it adds only the odd numbers from 1 to 9 (`range(1, 10, 2)`).
+2. Add a counter that counts how many numbers were added.
+3. After the loop, print the average (total ÷ count).
+
+```{pyodide}
+total = 0
+for n in range(1, 6):
+    total += n
+print("Total:", total)
+```
+
+## Make: Loop or Formula? (5 min, then homework)
+
+Students save `loop_vs_formula.py` in `ics3u/module-03/lesson-02/`. It times both methods for *n* = 1,000, 1,000,000, and 10,000,000, and prints a small table of results. A comment at the bottom answers: "How does the loop's time change as *n* grows? And the formula's?"
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+count = 0
+total = 0
+for n in range(4, 10, 2):
+    count += 1
+    total += n
+print(count, total)
+```
+
+## After the Lesson
+
+- Students do the [Lesson 2 practice](practice.qmd#after-lesson-2-counting-and-adding).
+- Read the exit tickets. Students who wrote `3 27` included 9 (or 10); revisit `range()` with a step.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Trace tables** are the core skill this week. Insist on one row per pass, with the value *after* the line runs. Lesson 9 relies on it.
+- **The Gauss story** is probably embellished; tell it as a story.
+- **B3.2** names "calculation of hypotenuse, determination of primes" as examples of applying formulas in algorithms. The sum formula here, and primes in Lesson 3, both count.
+- **C1.4** (components involved in executing operations) is the RAM and CPU teacher prompt; Lesson 4 returns to it.
+- **`sum()`** would add a list in one line. Mention it only if asked; the point today is the pattern.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 1](lesson-01-how-fast-is-this-computer.qmd) · [Lesson 2 slides](lesson-02-counting-and-adding-slides.qmd) · [Module 3 overview](index.qmd) · [Practice →](practice.qmd#after-lesson-2-counting-and-adding) · [Lesson 3 →](lesson-03-a-fair-benchmark-suite.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

@@ -7,6 +7,8 @@
 
 **Sources:** Quarto source under `site/` and teacher-only files under `answer-keys/module-01-about-this-computer/`. This is a materials review, not a live-site crawl.
 
+**Later addition (same date):** Module 2 has since been written. A full source review of that module is appended as [Module 2 supplement](#module-2-supplement). The original verdict and Module 1 sections below are unchanged.
+
 ---
 
 ## Verdict
@@ -309,4 +311,229 @@ These are course-quality items, not Module 2 blockers:
 Reviewed in source: Home, About, Before You Begin, How a Lesson Works, Set Up Your Course Folder, Scope and Sequence, Expectation Coverage, Module 1 overview, Lessons 1–11 plans, all 11 slide decks' structure and Lesson 1–2 notes, Practice, both Quick Builds, Assignment and starter file, Module 1 test and the presence of matching answer keys, teaching approach, and overviews for Modules 3–7 and Computer Science in the World.
 
 Not reviewed: Module 2 lesson files and examples; live rendering, steppers in Chromium, or dark-mode behaviour (those were checked in earlier site audits and in `tasks.md` for the recent visual pass).
+
+---
+
+# Module 2 supplement
+
+**Date:** 10 December 2026 (same day as the original audit; Module 2 had shipped by this pass)  
+**Auditor:** Grok, same dual lens (pedagogy + first-time teacher)  
+**Scope:** Module 2 lesson plans 1–11, slide-deck structure, Practice (Lessons 1–10 sections), both Quick Builds, assignment and starter file, Module 2 test and the presence of matching answer keys, Module 2 overview, home-page Module 2 panel, Scope and Sequence Module 2 summary, and the Module 2 column of Expectation Coverage.  
+**Still out of scope:** Module 3 lesson details; a live-site crawl of Module 2 (Chromium stepper checks are recorded in `tasks.md`).
+
+This section adds Module 2 to the audit above. It does not revise the original verdict or the Module 1 write-up.
+
+---
+
+## Verdict (Module 2)
+
+Module 2 is a finished, teachable unit at the same standard as Module 1. A first-time teacher can walk into Lesson 1 of Spec Checker with the same 75-minute script, slides, step-through boxes, practice that starts with reading, two graded Quick Builds, a four-part assignment with a starter file, a work period, and a 60-mark test that is half code-reading.
+
+The spiral holds. Students who spent Module 1 *reading* `input()` and `if` now *write* both, plus arithmetic that explains a real drive, a test plan with expected-before-actual, and a program that answers “will this game run on this computer?” The browser-versus-classroom contrast from Module 1 is reused on purpose: Pyodide reports 1 core and a pretend 4.096 GB drive, half full.
+
+The year around it is still a plan. Skill Builders, quizzes, and the World lesson *Who Builds Computers?* remain promised. A Sunday-night teacher can now teach Modules 1 and 2 in sequence. They still cannot see the rest of the semester as a stack of ready periods.
+
+---
+
+## What a first-time teacher actually does
+
+### Home and overview
+
+The home page Module 2 panel is **Ready**, with 11 lesson rows, Quick Build buttons on Lessons 2 and 5, and an assignment row. It starts **closed** (Module 1 stays open). A visitor who only scans the open panel still sees one finished module. Opening Module 2 shows the same lesson-row pattern as Module 1, including a test row that names the `answer-keys` folder in plain text.
+
+The Module 2 overview matches Module 1’s architecture: big idea, why students care, 17 tagged expectations, lesson rows, anchor programs, assignment, practising, teacher notes, Before / Next / Then. Two notes a first-timer needs are already on the page: the browser is a different computer, and loops in Lesson 9 are a preview. The Skill Builder is still labelled **planned**, with the same “use Practice and exit tickets until then” sentence as Module 1.
+
+Navbar label “2. Spec Checker” no longer says planned. The sidebar copies Module 1’s For teachers / For the class / For students split.
+
+### Lesson 1 — How Many Cores?
+
+Same PRIMM skeleton as Module 1. Students meet `os.cpu_count()`, treat the result as an `int` they can calculate with, and add cores to last module’s report card.
+
+**Pedagogy:** the 1-core browser answer is the teaching point, not a bug. Task Manager / Activity Monitor is ready in Prepare. Who-needs-how-many-cores keeps C1.1 in the room.
+
+**First-timer snag:** Make assumes `report_card.py` is already in `toolkit/` from the Module 1 assignment. Absentees and students who never copied it need a fallback file. At a Glance says “Module 1 used only `platform`.” Module 1 later used `sys`, `os`, and `dis`; the sentence is a teaching simplification.
+
+Clock: Review 5 + Teach 15 + Predict 10 + Investigate 20 + Modify 10 + Make 10 + Check 5 = 75.
+
+### Lesson 2 — Bytes to Gigabytes
+
+The 1 TB box versus 931 GB on the computer is the right deep start for arithmetic. `//`, `%`, and `**` land here because Lesson 3 needs them. The `^` logic-error example is the kind of mistake students will actually make.
+
+**First-timer snag:** the Storage Unit Converter Quick Build is a heavy homework after one lesson. Level 3 requires constants for 1000 and 1024 units, both directions, labelled output, and `//` and `%` at least once, with variables only (`input()` is optional). Ten minutes of class Make, then finish at home. Bring a drive box and a screenshot, as Prepare says.
+
+### Lesson 3 — How Full Is My Drive?
+
+`shutil.disk_usage()` one lesson after `os`, matching the overview’s pacing note. Students start `drive_check.py`, the toolkit file later modules reuse. OS tabs give USB paths. Browser pretend-drive numbers stay the contrast.
+
+**First-timer snag:** Make needs a USB key and a working path. Have a shared key, and a fallback of checking `/` only if keys are scarce. `FileNotFoundError` is in the lesson for a reason.
+
+### Lesson 4 — Asking the User
+
+IPO is named and drawn. `input()` plus `int()`/`float()` is now written, after Module 1’s read. TypeError versus ValueError is taught from the last line of the traceback. The last five minutes of Investigate are an IPO chart for the battery estimator students will write tomorrow. That hand-off is excellent sequencing.
+
+Clock adds to 75.
+
+### Lesson 5 — Making Decisions
+
+Students write `if`/`else` after reading it in Module 1 Lesson 9. Two step-throughs of the same room program (50 free and 120 free) make both branches visible. Make is the Battery Life Estimator Quick Build: capacity and draw in, hours and minutes out, friendly message for a draw of 0 or less, school-day suggestion.
+
+**Pedagogy:** Level 3 stays inside `if`/`else` (two separate decisions). Level 4 “also checks the battery capacity” is reachable with another `if`/`else`; it does not require `elif`, which arrives in Lesson 6. The original plan-watch about `elif` in this Quick Build is milder in the shipped pages than it looked from the overview sentence.
+
+### Lesson 6 — More Than Two Choices
+
+`elif` plus `and`/`or`/`not`, with the `or "yes"` bug and wrong-order `elif` as Investigate/Teach material. Make is `drive_check.py` version 2: three warning levels. Boundaries 75 and 90 are in Prepare.
+
+### Lesson 7 — When Users Type Nonsense
+
+`try`/`except` for `ValueError` and `ZeroDivisionError`; `if` for values that convert but make no sense. Friendly-messages table (what went wrong, what to type instead). Make: unbreakable movie counter. Asking again waits until Module 3; the plan says so.
+
+### Lesson 8 — Testing with a Test Plan
+
+This is the module’s B4.4 / A4.5 lesson, and it is the best new pedagogical piece in Module 2. Students meet a drive rater that “works” on 95 and 50 and fails at 90 (`>` instead of `>=`). Expected is written before Actual. Tests 5 and 8 fail on purpose. Regression testing is named after the fix. Investigate repeats the idea on a battery program whose comment says “0 or less” while the code checks `< 0`.
+
+Make: at least eight rows on the student’s own `drive_check.py`, after changing it to accept typed percents so every boundary can be hit.
+
+**First-timer snag:** the labelled stages add to **70 minutes** (Review 5, Teach 15, Predict 10, Investigate 15, Modify 10, Make 10, Check 5). Steal five from Investigate or fold Check into Make. The assignment later asks for **at least ten** tests; eight here is the rehearsal, ten is the graded bar.
+
+### Lesson 9 — Will This Game Run?
+
+The assignment rehearsed. Constants for requirements, Python can find cores and free space, the user supplies RAM and graphics, `.strip().lower()` for yes/no. First `for` loop over a list: read and modify only; Make allows separate `if`s. OS tabs for finding RAM and the graphics card. Assignment introduced in the last five minutes of Make.
+
+Clock: Review 5 + Teach 15 + Predict 10 + Investigate 15 + Modify 10 + Make 15 + Check 5 = 75. Investigate is short for a first loop; Make is long because it is the assignment draft. That split is honest.
+
+### Lesson 10 — Peripherals and People
+
+C1.3 at last, with ppi from the Pythagorean theorem (B3.2) and a 3-4-5 check of the formula before students trust it. Order of operations from Lesson 2 comes back inside a real formula. Make: two real monitors, recommendations for a gamer, a coder, and a grandparent. Assignment Part D uses today’s vocabulary.
+
+Clock: Review 5 + Teach 15 + Predict 15 + Investigate 15 + Modify 10 + Make 10 + Check 5 = 75.
+
+### Lesson 11 — Review and work period
+
+Predict-Off: six steppers plus a spoken lightning round, then a test check-in table, then 40 minutes of conferencing on Will It Run?. Same pattern as Module 1 Lesson 11.
+
+Hand-in checklist asks for `will_it_run.py` in the assignment folder **and** a copy of `drive_check.py` in `toolkit/`. Those are two products. Scope and Sequence’s toolkit thread is `drive_check.py`; the graded assignment file is `will_it_run.py`. Say both names aloud when you set the due date. Module 3 reuses the toolkit copy.
+
+### Practice, Quick Builds, assignment, test
+
+**Practice** is one long page with After Lesson 1–10 sections. Each section opens with Read and predict, then Spot the mistake. The student banner repeats the 1-core / 4 GB pretend-drive contrast. Same LMS-link clumsiness as Module 1’s single practice page.
+
+**Storage Unit Converter** and **Battery Life Estimator** use Growing Success application / thinking / communication rows. Both start in a 10-minute Make and finish for next class.
+
+**Will It Run?** is four parts, like Module 1: read a short checker, write against a real store page, test plan, recommendation paragraph. Staged dates: Part A after Lesson 7, Part B after Lesson 9, Part C after Lesson 8 once Part B runs, Part D after Lesson 10, finish in Lesson 11. Those dates live on the assignment page. Put them on the Module 2 overview as well (the Module 1 audit asked for the same).
+
+Part C’s ten tests (three normal, three boundary, three invalid, plus extras) is a jump from Lesson 8’s eight. The format is identical, so the jump is quantity, not genre. Tip on the page: change the constant to test cores and free space, because Python cannot fake the hardware.
+
+**Test:** 75 minutes, 60 marks, teacher-only in `answer-keys/module-02-spec-checker/`. Part 1 tracing 30, Part 2 specs/peripherals/testing 16, Part 3 write 14. Half the marks are reading. No lesson quizzes exist; same Scope and Sequence overclaim as Module 1.
+
+Answer keys are complete: Lessons 1–11, practice, both Quick Build marking notes, assignment marking notes, test and answers. Off the site.
+
+---
+
+## Alignment with the course’s own rules
+
+| Rule | Module 2 status |
+|---|---|
+| Read before write | Held in every lesson, practice section, assignment Part A, and test Part 1. |
+| Start deep | Held. First program counts this computer’s cores; first arithmetic explains a 1 TB box. |
+| One new idea at a time | Held inside each lesson. `os` then `shutil`; `if`/`else` then `elif`; `try`/`except` then test plans. |
+| Spiral, not silos | Held. Loop is read/modify in Lesson 9; writing loops is Module 3. `input()` and `if` move from M (Module 1) to W. |
+| Practical first | Held. Drive gauge, movie counter, will-this-game-run, monitor for a grandparent. |
+| Teacher prompts at first use | Held: `os.cpu_count()`, `shutil.disk_usage()`, `//` `%` `**`, IPO charts, `if`/`else`, `elif`, `and`/`or`/`not`, `try`/`except`, test cases, constants, `.strip()`/`.lower()`, first loop, peripherals, checking a formula. |
+| PRIMM + Review + Check | Held. Lesson 8’s labelled stages add to 70; every other lesson checked adds to 75. |
+| Skill Builder per module | **Not built.** Overview tells teachers to use Practice and exit tickets. Same gap as Module 1, now through two modules. |
+| Two Quick Builds | Built. |
+| Work period before the test | Built (Lesson 11). |
+| Spaced review from two or more lessons back | Held (spot-checked Reviews in Lessons 4, 7, 10; Lesson 11 rounds mix the module). |
+| Toolkit thread | `drive_check.py` built in Lessons 3, 6, and 8; copied in Lesson 11. Assignment product is a second file, `will_it_run.py`. |
+| Expectation tags on lessons | Present on every lesson. Overview’s 17 codes match lesson tags (`tasks.md`: coverage script reports no mismatches; 26 of 57 taught). |
+| Canadian spelling | Held. |
+| No answer keys on the site | Held. |
+
+**Spiral table versus what students actually write in Module 2**
+
+| Idea | Table says (M2) | What happens |
+|---|---|---|
+| Input and type conversion | W | Accurate: written from Lesson 4, required in both Quick Builds and the assignment. |
+| Arithmetic expressions | W | Accurate: `//` `%` `**` written in Lesson 2 and the Storage Unit Converter. |
+| Decisions | W | Accurate: `if`/`else` written in Lesson 5, `elif` in Lesson 6. |
+| Loops | M | Accurate: read and modify in Lesson 9; Make allows separate `if`s. |
+| Test plans | W | Accurate: first full B4.4 in Lesson 8; assignment Part C. |
+| Errors | W | Accurate: `try`/`except` written in Lesson 7; logic errors taught at boundaries in Lessons 5–8. |
+
+---
+
+## Expectation tagging (Module 2)
+
+The overview lists A1.1, A1.3, A1.4, A2.1, A2.2, A4.1, A4.3, A4.5, B1.1, B1.3, B2.5, B3.2, B3.3, B4.4, C1.1, C1.2, C1.3. Coverage confirms those land on lessons. Three codes the work actually does are missing from the Module 2 column:
+
+- **A3.1** (use existing library functions). Students call `os.cpu_count()`, `shutil.disk_usage()`, and (in Lesson 10) `math.sqrt`. Coverage still shows A3.1 as Module 1 only, with Module 3 planned. The work is here.
+- **A4.2** (professional conventions). Constants, comments, IPO charts in comments, and lined-up output are required in both Quick Builds and the assignment. Coverage leaves A4.2 on Module 1 (and Module 7 planned).
+- **A4.4** (trace programs). Every Predict stage, the practice page, assignment Part A, and test Part 1 are tracing. Coverage leaves A4.4 on Module 1 (and later modules planned).
+
+The coverage chart is only as trustworthy as the tags. Module 1’s audit said the same about A2.1/A2.2. Here the under-tagging is the reverse problem: the lessons do the work, the chart is silent.
+
+---
+
+## Pedagogy (what to keep)
+
+The computer-in-front-of-you theme survives the jump from “what is this machine?” to “does it meet a need?” Cores, drive fullness, and a real game’s minimums are authentic problems. Spec sheets in the room are in the teacher notes for a reason.
+
+Logic errors are taught as *the program ran and lied*: `^` versus `**`, `or "yes"`, `>` versus `>=` at 90, a comment that says “0 or less” while the code checks `< 0`. That is how A4.1 becomes more than syntax.
+
+IPO charts before code, and expected results before runs, make B1.3 and B4.4 visible thinking rather than a worksheet afterthought.
+
+The Lesson 9 loop preview is disciplined. Students see why a list of checks is shorter than six more `if`s; they are allowed to write separate `if`s in Make. Module 3 inherits a reason to care about loops.
+
+Lesson 10’s 3-4-5 check of the hypotenuse formula is the right way to introduce B3.2: trust the formula only after a triangle you can count on your fingers.
+
+---
+
+## First-time teacher risks (Module 2, priority order)
+
+1. **Lesson 1 Make depends on the Module 1 toolkit file.** Have a spare `report_card.py` for anyone who missed the copy.
+2. **Lesson 3 USB paths.** One shared key and the OS tabs; `/` is the fallback.
+3. **Lesson 2 Quick Build load.** Variables-only converter in both unit systems, both directions, with `//` and `%`, after one arithmetic lesson. Budget the homework conversation.
+4. **Lesson 8 is five minutes short** on the labelled clock. Ten tests on the assignment versus eight in Make: say the extra two are the “plus extras” once Part B exists.
+5. **Two files at hand-in.** `will_it_run.py` is the assignment; `drive_check.py` is the toolkit copy Module 3 will open. Put both on the overview’s assignment blurb.
+6. **Home panel starts closed.** Fine if you want Module 1 as the front door; open Module 2 too if you are mid-course.
+7. **Skill Builder and quizzes still vapour**, now through two Ready modules. Scope and Sequence still talks as if each module has them.
+8. **World *Who Builds Computers?*** is still a planned row. A teacher who finishes Lesson 11 on Friday has nowhere to go on Monday for D3.1/D3.5 except the overview table.
+9. **L1 “only `platform`” line** and the missing A3.1/A4.2/A4.4 tags are trust nits, same family as Module 1’s About “one library” sentence.
+10. **Author review.** `tasks.md` still marks the whole of Module 2 as awaiting author review. This supplement is not a substitute for that pass.
+
+---
+
+## What is already excellent in Module 2 (do not dilute)
+
+- The 1 TB / 931 GB story as the reason to learn `//`, `%`, and `**`.
+- Test plans that fail on purpose at the boundary the teacher “tried” and missed.
+- IPO named, drawn, then used as the plan for the next day’s Quick Build.
+- Browser 1-core / half-full pretend drive treated as data, the same way Module 1 treated `platform`.
+- Assignment that checks a real publisher’s requirements against *this* computer, with a recommendation to a person.
+- Loop preview that stays a preview.
+- Complete teacher-only keys for every lesson, practice, both Quick Builds, the assignment, and the test.
+
+---
+
+## How this updates the original later-module remarks
+
+The original audit’s Module 2 paragraph (plan only) named the right theme, hours, libraries, Quick Builds, assignment, and toolkit file. Those all shipped.
+
+Confirmed from source, and left as notes rather than rewritten above:
+
+- Skill Builder still planned (the original “watch” still applies, now through two modules).
+- Lesson 9 loop is modify-only; Make may use separate `if`s.
+- Assignment Part C really does ask for at least ten tests.
+- Battery Life Estimator Level 3 stays in `if`/`else`; Level 4’s extra capacity check does not require `elif`.
+- When Module 2 became Ready, its lessons moved into the home panel, as `tasks.md` said they should. The panel starts closed.
+
+Suggested next writes in the original audit (Skill Builder, quizzes, About “one library”, staged assignment dates on the overview, split Practice) remain the right course-quality list. Add: retag A3.1, A4.2, and A4.4 onto the Module 2 lessons that already do that work; put both hand-in filenames on the Module 2 overview; fix Lesson 8’s five-minute gap.
+
+---
+
+## Method notes (this supplement)
+
+Reviewed in source: Module 2 overview; Lessons 1–11 plans (At a Glance through After / Teacher Notes); slide-deck headings for the same lessons; Practice headings and Lesson 1 section; both Quick Builds; assignment and `examples/m02_will_it_run_starter.py`; Module 2 test (all three parts) and the file list under `answer-keys/module-02-spec-checker/`; home-page Module 2 panel; Scope and Sequence Module 2 block; Expectation Coverage rows for A1–A4, B1–B4, and C1.
+
+Not reviewed in this pass: live rendering of Module 2 steppers (see `tasks.md`: 106 steppers run in Chromium); Module 3 lesson files; World lesson pages beyond the planned table.
 )

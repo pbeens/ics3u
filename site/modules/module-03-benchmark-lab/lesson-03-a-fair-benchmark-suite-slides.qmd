@@ -1,0 +1,160 @@
+---
+title: "A Fair Benchmark Suite"
+subtitle: "Module 3, Lesson 3"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 3 plan](lesson-03-a-fair-benchmark-suite.html) · [Module 3](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. What's the difference between a counter and an accumulator?
+2. Why must `total = 0` come before the loop?
+3. What does `n % d == 0` tell you?
+
+## How do we test fairly?
+
+Car magazines measure top speed, braking, cornering, and fuel use.
+
+A computer quick at one job can be slow at another.
+
+## Loops inside loops
+
+{{< stepper file="examples/l03_nested_table.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (nested loops, first use): "The inner loop runs all the way through for each pass of the outer loop. Line 3 runs 3 × 3 = 9 times. end="\t" keeps the next print on the same line. The empty print() ends the row: inside the outer loop, not the inner one."
+:::
+
+## Is 21 prime?
+
+{{< stepper file="examples/l03_is_prime.py" >}}
+
+::: {.notes}
+"A prime has no divisors except 1 and itself. To check 21, try dividing by every number from 2 to 20."
+
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (a flag): "is_prime starts True: we assume it's prime until we find a divisor. One divisor makes it False, and nothing turns it back. That's a flag."
+:::
+
+## All the primes to 20
+
+{{< stepper file="examples/l03_primes_up_to.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Ask first: which loop is outer? Why must is_prime = True be inside the outer loop?
+:::
+
+## The suite
+
+```{pyodide}
+import time
+
+# Test 1: counting
+start = time.perf_counter()
+for i in range(1_000_000):
+    pass
+count_time = time.perf_counter() - start
+
+# Test 2: building a long string
+start = time.perf_counter()
+text = ""
+for i in range(100_000):
+    text += "x"
+string_time = time.perf_counter() - start
+
+# Test 3: finding the primes below 5000
+start = time.perf_counter()
+primes = 0
+for n in range(2, 5000):
+    is_prime = True
+    for d in range(2, n):
+        if n % d == 0:
+            is_prime = False
+            break
+    if is_prime:
+        primes += 1
+prime_time = time.perf_counter() - start
+
+print(f"{'Counting':<10}{count_time:>8.3f} s")
+print(f"{'Strings':<10}{string_time:>8.3f} s")
+print(f"{'Primes':<10}{prime_time:>8.3f} s  ({primes} found)")
+```
+
+::: {.notes}
+Name the three tests; predict the slowest; run here and on the classroom computer, three times.
+
+TEACHER PROMPT (break, first use): "break leaves the loop immediately. One divisor is enough, so there's no point checking the rest." Try removing it.
+:::
+
+## Fair tests: the median
+
+{{< stepper file="examples/l03_median.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (fair tests, first use): "A fair benchmark runs each test several times. The median is the middle value once sorted. One slow run drags the mean up but barely moves the median. Fair also means: close other programs, same test on every computer, change one thing at a time."
+:::
+
+## Spot the problem
+
+{{< stepper file="examples/l03_mistake_nested.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+A logic error: print() should be indented inside the outer loop. Now it runs once; it should run 3 times.
+:::
+
+## Modify
+
+1. Go up to 5 × 5
+2. Print only the even products
+3. Line up the columns with `:>4`
+
+```{pyodide}
+for row in range(1, 4):
+    for col in range(1, 4):
+        print(row * col, end="\t")
+    print()
+```
+
+## Make: Download Time Table
+
+Start the [Quick Build](quick-build-download-time-table.qmd): `download_table.py` in `ics3u/module-03/lesson-03/`.
+
+- In class: the nested loops and the calculation
+- Homework: headings, alignment, units
+
+## Exit ticket
+
+What does this print? How many times does line 4 run?
+
+```python
+count = 0
+for a in range(3):
+    for b in range(4):
+        count += 1
+print(count)
+```
+
+## After class
+
+- Do the [Lesson 3 practice](practice.qmd#after-lesson-3-a-fair-benchmark-suite) and finish the [Download Time Table](quick-build-download-time-table.qmd)
+- Run the suite three times on the classroom computer and record the medians: you'll need them next lesson

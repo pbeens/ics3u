@@ -1,0 +1,206 @@
+---
+title: "Lesson 7: Is Shuffle Really Random?"
+subtitle: "Module 3 — Benchmark Lab"
+format: live-html
+engine: markdown
+expectations: [A2.3, A3.1]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A2.3, A3.1 · [Module 3 overview](index.qmd) · **Previous:** [Lesson 6](lesson-06-reaction-timer.qmd) · **Next:** [Lesson 8](lesson-08-plan-it-then-wrap-it.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-07-is-shuffle-really-random-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-7-is-shuffle-really-random){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** "My music app keeps playing the same songs first!" Is shuffle broken, or is that just how randomness feels? A computer can answer by **simulation**: shuffle a playlist a thousand times, count how often each song comes first, and draw a text bar chart. With 20 shuffles the bars are uneven; with 1000 they even out.
+- **Students will:** shuffle a list; keep a **list of counts**, one counter per song; draw bars with `"#" * count`; compare small and large simulations; see why two dice don't give an even chart; find an index error.
+- **Students make:** a shuffle-fairness simulator that reports counts, percentages, and bars, and a one-sentence verdict.
+- **Prepare:** run `l07_first_song.py` a few times so you've seen the spread. Open the slides a few minutes before class.
+- **After class:** [Lesson 7 practice](practice.qmd#after-lesson-7-is-shuffle-really-random).
+- **Where it fits:** lists were read in Modules 1 and 2; this is the first time students change items in a list. Module 6 (Data Detective) builds on counting and charts.
+
+## Learning Goals
+
+- Use `random.shuffle()` and list indexes to run a simulation.
+- Keep a list of counters and update one item with `counts[i] += 1`.
+- Explain why bigger simulations give more reliable answers.
+
+## Success Criteria
+
+Students can say:
+
+- I can count results in a list, one counter per item.
+- I can draw a simple text bar chart from a list of counts.
+- I can explain why 1000 shuffles tell us more than 20.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Last lesson: what can `random.randint(1, 3)` give? Can it give 0? 3?
+2. Last lesson: what does `random.seed()` do, and why would a tester use it?
+3. Module 1: what does `"#" * 4` give?
+
+Then pose the problem: take a vote: "Who thinks their music app's shuffle isn't really random?" Then: "How could we find out? We can't look inside the app, but we can test the idea."
+
+## Teach: Shuffle and Indexes (15 min)
+
+Predict, then step. (The seed makes the box give everyone the same shuffles.)
+
+{{< stepper file="examples/l07_shuffle.py" >}}
+
+::: {.callout-tip title="Teacher prompt: random.shuffle (first use)"}
+"`random.shuffle(playlist)` mixes up the list **in place**: it changes the list itself, and gives nothing back. Each shuffle starts from the list as the last shuffle left it."
+:::
+
+Now counting with a list. Predict, then step.
+
+{{< stepper file="examples/l07_counts_list.py" >}}
+
+::: {.callout-tip title="Teacher prompt: a list of counts (first use)"}
+- "Items in a list are numbered from **0**, like `range()`. `counts[2]` is the third item."
+- "`counts[p] += 1` adds one to just the item at position `p`. It's three counters in one variable."
+- "`max(counts)` finds the biggest count; `counts.index(...)` tells you where it is."
+:::
+
+## Predict, Then Step (10 min)
+
+Twenty shuffles of four songs. Read the program **without running it**, then answer in tracing notebooks:
+
+1. What does `names.index(playlist[0])` give when the first song is `"Cy"`?
+2. If shuffle is fair, about how many times should each song come first in 20 shuffles?
+3. Predict the bars before you step: will they be even?
+
+{{< stepper file="examples/l07_first_song_small.py" >}}
+
+"Dee came first 7 times and Ana only 3. Is shuffle broken?"
+
+## Investigate (25 min)
+
+### A thousand shuffles (10 min)
+
+Same program, 1000 shuffles, no seed. Predict, then run it three times.
+
+```{pyodide}
+import random
+
+names = ["Ana", "Ben", "Cy", "Dee"]
+counts = [0, 0, 0, 0]
+playlist = list(names)
+for turn in range(1000):
+    random.shuffle(playlist)
+    counts[names.index(playlist[0])] += 1
+for i in range(4):
+    bar = "#" * (counts[i] // 10)
+    print(f"{names[i]:<4}{counts[i]:>5} {bar}")
+```
+
+1. About how many should each song get? How close are the results?
+2. Why does each `#` stand for 10 here?
+3. Change 1000 to 100,000 (and the bar to `// 1000`). What happens to the differences, as percentages?
+
+::: {.callout-tip title="Teacher prompt: simulation (first use)"}
+- "A **simulation** answers a question by trying it many times instead of working it out with a formula."
+- "Small samples are lumpy. Twenty shuffles can easily give one song 7 firsts and another 3. With thousands, each song settles close to a quarter. People notice the lumps and decide shuffle is broken."
+- "Some music apps really did change their shuffle to be *less* random, so it would *feel* more random: they spread out songs by the same artist."
+:::
+
+### Two dice (8 min)
+
+Predict first: if you roll two dice and add them, is every total from 2 to 12 equally likely? Then run it.
+
+```{pyodide}
+import random
+
+counts = [0] * 13
+for roll in range(1000):
+    total = random.randint(1, 6) + random.randint(1, 6)
+    counts[total] += 1
+for total in range(2, 13):
+    print(f"{total:>2} {counts[total]:>4} " + "#" * (counts[total] // 5))
+```
+
+1. Which total comes up most? Why? (Count the ways to make 7, and the ways to make 2.)
+2. What does `[0] * 13` make? Why 13 and not 11?
+3. "Random" doesn't mean "even". When is it even?
+
+### Spot the problem (7 min)
+
+Predict, then step.
+
+{{< stepper file="examples/l07_mistake_index.py" >}}
+
+1. Which line stops it? What does `list index out of range` mean?
+2. The songs are numbered 1 to 4; the list is numbered 0 to 3. Fix it.
+
+## Modify (10 min)
+
+Predict each change, then run it.
+
+1. Add a fifth song.
+2. Print each song's percentage, to one decimal place.
+3. After the chart, print which song came first most often.
+
+```{pyodide}
+import random
+
+names = ["Ana", "Ben", "Cy", "Dee"]
+counts = [0, 0, 0, 0]
+playlist = list(names)
+for turn in range(1000):
+    random.shuffle(playlist)
+    counts[names.index(playlist[0])] += 1
+for i in range(4):
+    print(f"{names[i]:<4}{counts[i]:>5} " + "#" * (counts[i] // 10))
+```
+
+## Make: The Shuffle Test (5 min, then homework)
+
+Students save `shuffle_test.py` in `ics3u/module-03/lesson-07/`. It shuffles a playlist of five or more real song titles at least 10,000 times, then prints each song's count, percentage, and bar, lined up, and a one-sentence verdict based on the results (for example, whether every song is within 1% of the fair share). Students record the results of a run with 20 shuffles and a run with 10,000 in a comment, and explain the difference.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+counts = [0, 0, 0]
+for roll in [1, 2, 2, 0, 2]:
+    counts[roll] += 1
+for i in range(3):
+    print(i, "#" * counts[i])
+```
+
+## After the Lesson
+
+- Students do the [Lesson 7 practice](practice.qmd#after-lesson-7-is-shuffle-really-random).
+- Read the exit tickets. Students who wrote the counts in the wrong rows are mixing up the value (`roll`) and the position it updates.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **`list(names)`** makes a copy, so shuffling `playlist` doesn't scramble `names`, which the program uses to look up positions. If students shuffle `names` itself, `names.index()` still works but the chart rows come out in a different order each run. A good question for strong students.
+- **"Fair share" margin.** With 10,000 shuffles of five songs, each song should come first about 2,000 times (20%), usually within about 1%. Don't get into statistics; the idea is that bigger samples wobble less.
+- **The dice chart** is a nice link to math class: there are 6 ways to make 7 and 1 way to make 2 out of 36.
+- **A2.3** names "count elements" as an example of an algorithm with nested structures: here a decision (via the index) inside a loop, and a loop that draws each bar.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 6](lesson-06-reaction-timer.qmd) · [Lesson 7 slides](lesson-07-is-shuffle-really-random-slides.qmd) · [Module 3 overview](index.qmd) · [Practice →](practice.qmd#after-lesson-7-is-shuffle-really-random) · [Lesson 8 →](lesson-08-plan-it-then-wrap-it.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

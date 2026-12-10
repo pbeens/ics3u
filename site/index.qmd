@@ -617,12 +617,159 @@ Students decide whether a computer meets someone's needs. [Module overview →](
 
 ```{=html}
 <details class="mod-panel">
-<summary><span class="mod-badge">Planned</span><span class="mod-title">Module 3: Benchmark Lab</span><span class="mod-meta">about 14 hours · overview ready</span><i class="bi bi-chevron-down mod-chev" aria-hidden="true"></i></summary>
+<summary><span class="mod-badge mod-ready">Ready</span><span class="mod-title">Module 3: Benchmark Lab</span><span class="mod-meta">about 14 hours · 10 lessons · assignment</span><i class="bi bi-chevron-down mod-chev" aria-hidden="true"></i></summary>
 ```
 
 ::: {.mod-body}
 
-Students find out how fast the computer really is. Lessons are on the way. [Read the module overview →](modules/module-03-benchmark-lab/index.qmd)
+Students find out how fast the computer really is. [Module overview →](modules/module-03-benchmark-lab/index.qmd)
+
+::: {.lesson-list}
+
+::: {.lesson-row}
+[1]{.lesson-num}
+
+::: {.lesson-text}
+[How Fast Is This Computer?]{.lesson-title}
+[Time a loop that counts to a million: for, range(), and time.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-03-benchmark-lab/lesson-01-how-fast-is-this-computer.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-03-benchmark-lab/lesson-01-how-fast-is-this-computer-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-03-benchmark-lab/practice.qmd#after-lesson-1-how-fast-is-this-computer){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[2]{.lesson-num}
+
+::: {.lesson-text}
+[Counting and Adding]{.lesson-title}
+[Counters and accumulators; a loop against a formula.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-03-benchmark-lab/lesson-02-counting-and-adding.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-03-benchmark-lab/lesson-02-counting-and-adding-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-03-benchmark-lab/practice.qmd#after-lesson-2-counting-and-adding){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[3]{.lesson-num}
+
+::: {.lesson-text}
+[A Fair Benchmark Suite]{.lesson-title}
+[Nested loops, prime checking, and the median of three runs.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-03-benchmark-lab/lesson-03-a-fair-benchmark-suite.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-03-benchmark-lab/lesson-03-a-fair-benchmark-suite-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-03-benchmark-lab/practice.qmd#after-lesson-3-a-fair-benchmark-suite){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: Download Time Table](modules/module-03-benchmark-lab/quick-build-download-time-table.qmd){.btn .btn-sm .btn-soft}
+:::
+:::
+
+::: {.lesson-row}
+[4]{.lesson-num}
+
+::: {.lesson-text}
+[Run It Everywhere]{.lesson-title}
+[The same code in Thonny, the browser, and Colab: why the times differ.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-03-benchmark-lab/lesson-04-run-it-everywhere.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-03-benchmark-lab/lesson-04-run-it-everywhere-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-03-benchmark-lab/practice.qmd#after-lesson-4-run-it-everywhere){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[5]{.lesson-num}
+
+::: {.lesson-text}
+[Keep Going Until…]{.lesson-title}
+[while loops, loop conditions, and infinite loops.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-03-benchmark-lab/lesson-05-keep-going-until.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-03-benchmark-lab/lesson-05-keep-going-until-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-03-benchmark-lab/practice.qmd#after-lesson-5-keep-going-until){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: Study Timer](modules/module-03-benchmark-lab/quick-build-study-timer.qmd){.btn .btn-sm .btn-soft}
+:::
+:::
+
+::: {.lesson-row}
+[6]{.lesson-num}
+
+::: {.lesson-text}
+[Reaction Timer]{.lesson-title}
+[random, time, and input() together: are you faster than a computer?]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-03-benchmark-lab/lesson-06-reaction-timer.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-03-benchmark-lab/lesson-06-reaction-timer-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-03-benchmark-lab/practice.qmd#after-lesson-6-reaction-timer){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[7]{.lesson-num}
+
+::: {.lesson-text}
+[Is Shuffle Really Random?]{.lesson-title}
+[Shuffle a playlist 1000 times and count what plays first.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-03-benchmark-lab/lesson-07-is-shuffle-really-random.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-03-benchmark-lab/lesson-07-is-shuffle-really-random-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-03-benchmark-lab/practice.qmd#after-lesson-7-is-shuffle-really-random){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[8]{.lesson-num}
+
+::: {.lesson-text}
+[Plan It, Then Wrap It]{.lesson-title}
+[Flow charts, pseudocode, and your own functions with def.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-03-benchmark-lab/lesson-08-plan-it-then-wrap-it.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-03-benchmark-lab/lesson-08-plan-it-then-wrap-it-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-03-benchmark-lab/practice.qmd#after-lesson-8-plan-it-then-wrap-it){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[9]{.lesson-num}
+
+::: {.lesson-text}
+[Debugging a Loop]{.lesson-title}
+[Trace tables, debug prints, and off-by-one errors.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-03-benchmark-lab/lesson-09-debugging-a-loop.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-03-benchmark-lab/lesson-09-debugging-a-loop-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-03-benchmark-lab/practice.qmd#after-lesson-9-debugging-a-loop){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[10]{.lesson-num}
+
+::: {.lesson-text}
+[Review and Assignment Work Period]{.lesson-title}
+[A predict-off review game, then work time.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-03-benchmark-lab/lesson-10-review-and-work-period.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-03-benchmark-lab/lesson-10-review-and-work-period-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row .lesson-assignment}
+[<i class="bi bi-clipboard-check" aria-hidden="true"></i>]{.lesson-num}
+
+::: {.lesson-text}
+[Module assignment: Typing Speed Test]{.lesson-title}
+[Students hand it in after Lesson 10.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-clipboard-check" aria-hidden="true"></i> Assignment](modules/module-03-benchmark-lab/assignment.qmd){.btn .btn-sm .btn-primary}
+:::
+:::
+
+:::
 
 :::
 

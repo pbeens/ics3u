@@ -1,0 +1,211 @@
+---
+title: "Lesson 3: A Fair Benchmark Suite"
+subtitle: "Module 3 — Benchmark Lab"
+format: live-html
+engine: markdown
+expectations: [A2.3, B1.1, B3.2]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A2.3, B1.1, B3.2 · [Module 3 overview](index.qmd) · **Previous:** [Lesson 2](lesson-02-counting-and-adding.qmd) · **Next:** [Lesson 4](lesson-04-run-it-everywhere.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-03-a-fair-benchmark-suite-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-3-a-fair-benchmark-suite){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: Download Time Table](quick-build-download-time-table.qmd){.btn .btn-sm .btn-soft} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** one test can't tell you how fast a computer is. A **benchmark suite** runs several different jobs (counting, building a string, finding primes) and times each. To be fair, run each test more than once and take the **median**. Checking for primes needs a loop *inside* a loop: a **nested loop**.
+- **Students will:** trace a nested loop; check whether a number is prime; read and run a three-test suite; see why the median is fairer than the mean; find a nested-loop indentation bug.
+- **Students make:** the **Download Time Table** Quick Build (nested loops and aligned columns), started in class and finished for next class.
+- **Prepare:** run `l03_suite.py` on the classroom computer three times and note the times. Open the slides a few minutes before class.
+- **After class:** [Lesson 3 practice](practice.qmd#after-lesson-3-a-fair-benchmark-suite) and the [Download Time Table Quick Build](quick-build-download-time-table.qmd).
+- **Where it fits:** the suite becomes `benchmark.py` in Lesson 8 (wrapped in functions) and is run on several computers for the assignment's benchmark report.
+
+## Learning Goals
+
+- Write and trace nested loops, including a decision inside the inner loop.
+- Use a loop to decide whether a number is prime.
+- Design a fair test: several kinds of job, repeated runs, and the median.
+
+## Success Criteria
+
+Students can say:
+
+- I can predict how many times the inner line of a nested loop runs.
+- I can explain how a program checks whether a number is prime.
+- I can explain why a fair benchmark repeats each test and takes the median.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Last lesson: what's the difference between a counter and an accumulator?
+2. Last lesson: why must `total = 0` come before the loop?
+3. Module 2: what does `n % d == 0` tell you?
+
+Then pose the problem: "Car magazines don't just measure top speed. They measure braking, cornering, and fuel use too. A computer that's quick at one job can be slow at another. How do we test fairly?"
+
+## Teach: Loops Inside Loops (15 min)
+
+Predict, then step. Students write the output as a grid.
+
+{{< stepper file="examples/l03_nested_table.py" >}}
+
+::: {.callout-tip title="Teacher prompt: nested loops (first use)"}
+- "The inner loop runs **all the way through** for **each** pass of the outer loop. Three rows, three columns: line 3 runs 3 × 3 = 9 times."
+- "`end="\t"` keeps the next print on the same line, separated by a tab (Module 1). The empty `print()` on line 4 ends the row. Look at its indentation: it's inside the outer loop but not the inner one."
+:::
+
+Now a prime check. "A prime has no divisors except 1 and itself. To check 21, try dividing by every number from 2 to 20."
+
+{{< stepper file="examples/l03_is_prime.py" >}}
+
+::: {.callout-tip title="Teacher prompt: a flag"}
+"`is_prime` starts `True`: we assume it's prime until we find a divisor. One divisor is enough to make it `False`, and nothing turns it back. A variable used like this is called a **flag**."
+:::
+
+## Predict, Then Step (10 min)
+
+Put the prime check inside another loop. Read this **without running it**, then answer in tracing notebooks:
+
+1. Which loop is the outer one? What does it go through?
+2. Why must `is_prime = True` be inside the outer loop, not above it?
+3. Write the exact output.
+
+{{< stepper file="examples/l03_primes_up_to.py" >}}
+
+## Investigate (25 min)
+
+### The suite (10 min)
+
+Read the suite. Name the three tests. Which do you predict is slowest? Run it here, then on the classroom computer.
+
+```{pyodide}
+import time
+
+# Test 1: counting
+start = time.perf_counter()
+for i in range(1_000_000):
+    pass
+count_time = time.perf_counter() - start
+
+# Test 2: building a long string
+start = time.perf_counter()
+text = ""
+for i in range(100_000):
+    text += "x"
+string_time = time.perf_counter() - start
+
+# Test 3: finding the primes below 5000
+start = time.perf_counter()
+primes = 0
+for n in range(2, 5000):
+    is_prime = True
+    for d in range(2, n):
+        if n % d == 0:
+            is_prime = False
+            break
+    if is_prime:
+        primes += 1
+prime_time = time.perf_counter() - start
+
+print(f"{'Counting':<10}{count_time:>8.3f} s")
+print(f"{'Strings':<10}{string_time:>8.3f} s")
+print(f"{'Primes':<10}{prime_time:>8.3f} s  ({primes} found)")
+```
+
+1. The string test does a tenth as many passes as counting. Why might it still be slower?
+2. What does `break` do? What would happen to the primes time without it? (Try it.)
+3. Run it three times. Do the times change? Which test changes most?
+
+::: {.callout-tip title="Teacher prompt: break (first use)"}
+"`break` leaves the loop immediately. Once we've found one divisor, the number isn't prime, so there's no point checking the rest. A smarter algorithm, again, beats a faster computer."
+:::
+
+### Fair tests: the median (7 min)
+
+Predict, then step.
+
+{{< stepper file="examples/l03_median.py" >}}
+
+::: {.callout-tip title="Teacher prompt: fair tests (first use)"}
+- "A fair benchmark runs each test **several times**: background programs, the operating system, even the temperature of the chip change the time."
+- "The **median** is the middle value once the times are sorted. One slow run (0.081, when an update started in the background) drags the mean up, but barely moves the median."
+- "Fair also means: close other programs, use the same test on every computer, and change only one thing at a time. That's good science."
+:::
+
+### Spot the problem (8 min)
+
+Predict, then step.
+
+{{< stepper file="examples/l03_mistake_nested.py" >}}
+
+1. The program should print a 3-by-3 grid. What does it print instead?
+2. Which line is in the wrong place? Fix it.
+3. How many times does line 4 run now? How many should it run?
+
+## Modify (10 min)
+
+Predict each change, then run it.
+
+1. Make the table go up to 5 × 5.
+2. Print only the products that are even.
+3. Line the columns up with an f-string (`:>4`) instead of a tab.
+
+```{pyodide}
+for row in range(1, 4):
+    for col in range(1, 4):
+        print(row * col, end="\t")
+    print()
+```
+
+## Make: The Download Time Table (10 min, then homework)
+
+Students start the [Download Time Table Quick Build](quick-build-download-time-table.qmd), saved as `download_table.py` in `ics3u/module-03/lesson-03/`. In class: the nested loops and the calculation. The headings, alignment, and units are homework.
+
+## Check: Exit Ticket (5 min)
+
+What does this print? How many times does line 4 run?
+
+```python
+count = 0
+for a in range(3):
+    for b in range(4):
+        count += 1
+print(count)
+```
+
+## After the Lesson
+
+- Students do the [Lesson 3 practice](practice.qmd#after-lesson-3-a-fair-benchmark-suite).
+- Read the exit tickets. `7` means the student added the loop counts instead of multiplying them.
+- Students copy `l03_suite.py` into `ics3u/module-03/lesson-03/` and run it three times, recording the medians: they'll need them in Lesson 4.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Primes, faster.** You only need to test divisors up to √*n*. Strong students can make the change (`range(2, int(n ** 0.5) + 1)`) and time the difference; it's a good extension, not a requirement.
+- **Why string building is slow.** Each `text += "x"` may make a new, longer string in memory. Lists and `"".join()` come later; for now, it's a real example of a job a computer finds harder than it looks.
+- **Median of three** is enough for class. Professional benchmarks run each test many times and report the spread too.
+- **A2.3** (nested structures) is the nested loops and the decision inside them. **B1.1** (problem-solving strategies, including examples and extreme cases) is fair-test design. **B3.2** names "determination of primes" directly.
+- **Quick Build hand-in:** `download_table.py`. Marking notes are in the answer keys.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 2](lesson-02-counting-and-adding.qmd) · [Lesson 3 slides](lesson-03-a-fair-benchmark-suite-slides.qmd) · [Module 3 overview](index.qmd) · [Practice →](practice.qmd#after-lesson-3-a-fair-benchmark-suite) · [Lesson 4 →](lesson-04-run-it-everywhere.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

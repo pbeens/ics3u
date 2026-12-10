@@ -1,0 +1,206 @@
+---
+title: "Lesson 6: Reaction Timer"
+subtitle: "Module 3 — Benchmark Lab"
+format: live-html
+engine: markdown
+expectations: [A2.2, A3.1]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A2.2, A3.1 · [Module 3 overview](index.qmd) · **Previous:** [Lesson 5](lesson-05-keep-going-until.qmd) · **Next:** [Lesson 7](lesson-07-is-shuffle-really-random.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-06-reaction-timer-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-6-reaction-timer){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** now we benchmark *people*. A reaction timer waits a random time, shows **GO!**, and measures how fast you press Enter. It needs three of Python's modules working together: `random` for the wait, `time` for the stopwatch and the pause, and `input()` to catch the key press.
+- **Students will:** meet `random.randint()`, `random.uniform()`, `random.choice()`, and `random.seed()`; run a reaction timer on the classroom computer; read a best-of-five version that tracks the lowest time; find two `random` mistakes.
+- **Students make:** a best-of-five reaction test that reports the best and the average.
+- **Prepare:** run `l06_reaction.py` yourself and note your time: students love to beat the teacher. Open the slides a few minutes before class.
+- **After class:** [Lesson 6 practice](practice.qmd#after-lesson-6-reaction-timer).
+- **Where it fits:** the typing test in the assignment uses the same pattern: start the stopwatch, `input()`, stop the stopwatch. Lesson 7 uses `random` to test whether shuffle is fair.
+
+## Learning Goals
+
+- Use functions from the `random` module to choose numbers and items.
+- Combine `random`, `time`, and `input()` to time a person's reaction.
+- Find the lowest value in a set of results with a loop.
+
+## Success Criteria
+
+Students can say:
+
+- I can pick random whole numbers, decimals, and items from a list.
+- I can explain how the reaction timer measures my reaction.
+- I can find the best (lowest) time with a loop.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Last lesson: when does a `while` loop check its condition?
+2. Last lesson: what causes an infinite loop? How do you stop one?
+3. Lesson 1: what does `time.perf_counter()` measure, and why do we subtract?
+
+Then pose the problem: "The computer counts to a million in a hundredth of a second. How fast are *you*? Let's build a test."
+
+## Teach: The random Module (15 min)
+
+Predict as much as you can, then step.
+
+{{< stepper file="examples/l06_random_tools.py" >}}
+
+::: {.callout-tip title="Teacher prompt: random (first use)"}
+- "`random.randint(1, 6)` gives a whole number from 1 to 6, **including** 6, unlike `range()`. `random.uniform(1, 3)` gives a decimal between 1 and 3. `random.choice(list)` picks one item."
+- "Computers can't really be random: they follow instructions. These numbers come from a formula that *looks* random. `random.seed(3)` sets where the formula starts, so you get the same 'random' numbers every time. That's useful for testing, and it's why this box gives everyone the same answers."
+:::
+
+Then show the reaction timer. Read it aloud, line by line, before anyone runs it:
+
+```python
+import random
+import time
+
+print("Press Enter as soon as you see GO!")
+input("Ready? Press Enter to start.")
+wait = random.uniform(2, 5)
+time.sleep(wait)
+start = time.perf_counter()
+input("GO!")
+reaction = time.perf_counter() - start
+print(f"Your reaction time: {reaction * 1000:.0f} ms")
+```
+
+::: {.callout-tip title="Teacher prompt: time.sleep (first use)"}
+"`time.sleep(wait)` pauses the program for that many seconds. The wait is random so you can't predict GO!. The stopwatch starts the moment GO! appears, and `input()` stops it when you press Enter."
+:::
+
+Students run `l06_reaction.py` on the classroom computer (download it from **Code for This Lesson**) three times and record their times in milliseconds. (It needs a real keyboard, so it doesn't run in the browser.)
+
+## Predict, Then Step (10 min)
+
+Here are five reaction times. Read the program **without running it**, then answer in tracing notebooks:
+
+1. What does `best` start as? Why that value?
+2. Trace `best` through the loop. When does it change?
+3. Write the exact output.
+
+{{< stepper file="examples/l06_best_score.py" >}}
+
+::: {.callout-tip title="Teacher prompt: finding the lowest"}
+"Start with the first value as the best so far. Compare every value with it; if one is lower, it becomes the new best. After the loop, `best` is the lowest. Python has `min()` for this, but the pattern works for anything you can compare."
+:::
+
+## Investigate (20 min)
+
+### Best of five (8 min)
+
+Read the best-of-five version. Which lines repeat? Which variables are a counter, an accumulator, or the best so far? Then run `l06_best_of_five.py` on the classroom computer.
+
+```python
+import random
+import time
+
+best = 10.0
+total = 0
+for round_number in range(1, 6):
+    input(f"Round {round_number}: press Enter, then wait for GO!")
+    time.sleep(random.uniform(1, 4))
+    start = time.perf_counter()
+    input("GO!")
+    reaction = time.perf_counter() - start
+    print(f"  {reaction * 1000:.0f} ms")
+    total += reaction
+    if reaction < best:
+        best = reaction
+print(f"Best: {best * 1000:.0f} ms   Average: {total / 5 * 1000:.0f} ms")
+```
+
+1. Why does `best` start at 10.0 here, when the previous program started with the first value?
+2. What happens if someone presses Enter *before* GO!? (Try it.) How could the program catch that?
+3. Collect the class's best times on the board. What's the median?
+
+### Spot the problem (12 min)
+
+Predict, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l06_mistake_seed.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l06_mistake_args.py" >}}
+
+1. Program A: five rolls, all the same. Why? Fix it by moving one line.
+2. Program B: what is the error telling you? Fix it so it rolls a 6-sided die.
+3. Which one is a logic error?
+
+## Modify (10 min)
+
+Predict each change, then run it.
+
+1. Roll a 20-sided die instead.
+2. Roll it 10 times and count how many rolls are 15 or higher.
+3. Pick a random game from a list of four, and print it.
+
+```{pyodide}
+import random
+
+for roll in range(5):
+    print(random.randint(1, 6), end=" ")
+print()
+```
+
+## Make: Best of Five (10 min)
+
+On the classroom computer, students save `reaction_test.py` in `ics3u/module-03/lesson-06/`. Starting from `l06_reaction.py`, it runs five rounds, prints each time in milliseconds, and finishes with the best and the average. Early finishers catch a too-early press: if the reaction is under 100 ms, print `Too soon!` and don't count that round.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output. (The roll is random, but the output isn't.)
+
+```python
+import random
+
+low = 1
+high = 6
+roll = random.randint(low, high)
+print(roll >= low and roll <= high)
+print(type(roll))
+print(type(random.uniform(low, high)))
+```
+
+## After the Lesson
+
+- Students do the [Lesson 6 practice](practice.qmd#after-lesson-6-reaction-timer).
+- Read the exit tickets. Students who wrote `False` think `randint` excludes the top value, like `range()`.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab. The reaction timers need a real keyboard, so run them on the classroom computer.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Human reaction times** to a visual signal are typically 200–300 ms. Below about 100 ms almost always means the person pressed early.
+- **Keyboard and screen delays** add a few milliseconds; mention it as another reason to compare medians from the same computer.
+- **Seeds.** Every step-through box in this module that uses `random` sets a seed, so the answer keys have exact outputs. Without a seed, results change on every run, which is what students should see in their own programs.
+- **A3.1** (use existing subprograms, with "random number generator" as the Ministry's example) is this lesson.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 5](lesson-05-keep-going-until.qmd) · [Lesson 6 slides](lesson-06-reaction-timer-slides.qmd) · [Module 3 overview](index.qmd) · [Practice →](practice.qmd#after-lesson-6-reaction-timer) · [Lesson 7 →](lesson-07-is-shuffle-really-random.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

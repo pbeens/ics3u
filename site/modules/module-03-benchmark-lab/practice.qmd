@@ -1,0 +1,465 @@
+---
+title: "Module 3 Practice"
+subtitle: "Module 3 — Benchmark Lab · For students"
+format: live-html
+engine: markdown
+expectations: [A2.2, A2.3, A3.1, A3.2, A4.1, A4.4, B3.2, B4.5, C1.4]
+---
+
+::: {.callout-note appearance="simple"}
+**For students.** Do each lesson's practice after that lesson. Read first: predict before you run anything. Write your answers in your **tracing notebook** (paper). The prediction box beside the code isn't saved. If your teacher asks you to hand something in, put your written answers in a comment at the top of your `.py` file. · [Module 3 overview](index.qmd)
+
+Save every file in your [course folder](../../course-folder.qmd), in the folder for that lesson (`ics3u/module-03/lesson-01/`, and so on).
+
+Timings in the browser are slower and jumpier than on your classroom computer. Run every timing program in both places and compare.
+:::
+
+## After Lesson 1: How Fast Is This Computer?
+
+### Read and predict
+
+Read this program **without running it**. Write the exact output in your tracing notebook, then type your prediction in the box and press **Step**.
+
+1. What numbers does `range(1, total_laps + 1)` give?
+2. How many lines does the program print altogether?
+3. Why is `Race over` printed only once?
+
+{{< stepper file="examples/l01_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. The box types `3`. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. What type is `laps` after line 1?
+2. What error happens on line 2, and why?
+3. Fix it with five characters.
+
+{{< stepper file="examples/l01_practice_mistake.py" input="3" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Change the loop so it counts to two million. Does the time double?
+2. Print the time in milliseconds instead of seconds (multiply by 1000).
+3. Run it three times. Write down all three times. Are they the same?
+
+```{pyodide}
+import time
+
+start = time.perf_counter()
+for i in range(1_000_000):
+    pass
+end = time.perf_counter()
+print(f"Counted to a million in {end - start:.3f} s")
+```
+
+### Make
+
+On your classroom computer, write `countdown_laps.py`. It asks how many laps, then counts **down**: for 3 laps it prints `Laps left: 3`, `Laps left: 2`, `Laps left: 1`, then `Finished!`. Use `range()` with three arguments.
+
+### Code files
+
+Lesson 1's programs, including the ones above. Download a `.py` file for Thonny, IDLE, or VS Code, or open the notebook in Callysto or Colab.
+
+{{< lesson-code lesson="01" hide="exit_ticket" >}}
+
+## After Lesson 2: Counting and Adding
+
+### Read and predict
+
+Read this program **without running it**. Write the exact output in your tracing notebook, then press **Step**.
+
+1. Which variable is a counter, and which is an accumulator?
+2. Trace `total` and `big` in a table, one row per pass.
+3. Write the exact output.
+
+{{< stepper file="examples/l02_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. What is `count` when the loop finishes? Why?
+2. What error happens on the last line?
+3. Fix it with one line.
+
+{{< stepper file="examples/l02_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Add a counter that counts the games over 100 minutes.
+2. Print the average game length, rounded to one decimal place.
+3. Add a variable `longest` and use an `if` to keep track of the longest game.
+
+```{pyodide}
+games_min = [45, 120, 30, 95, 150]
+total = 0
+for g in games_min:
+    total += g
+print("Total minutes:", total)
+```
+
+### Make
+
+Write `steps_week.py`. It has a list of seven daily step counts. It prints the total, the average, and how many days reached 10,000 steps.
+
+### Code files
+
+Lesson 2's programs, including the ones above.
+
+{{< lesson-code lesson="02" hide="exit_ticket" >}}
+
+## After Lesson 3: A Fair Benchmark Suite
+
+### Read and predict
+
+Read this program **without running it**. Write the exact output in your tracing notebook, then press **Step**.
+
+1. How many times does the inner loop's body run altogether?
+2. Why multiply by 8000? (1 GB is 1000 MB, and a byte is 8 bits.)
+3. Write the first two lines of output exactly.
+
+{{< stepper file="examples/l03_practice_read.py" >}}
+
+### Spot the mistake
+
+This program runs, but the answer is wrong. Predict what it prints, then press **Step**.
+
+1. 9 isn't prime (9 = 3 × 3). Why does the program say it is?
+2. Trace `is_prime` for `d` = 2, 3, 4, ..., 8.
+3. Move one line to fix it. Test with 9, 7, and 15.
+
+{{< stepper file="examples/l03_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Print a fourth row for 6.
+2. Make the table go up to `× 6` across.
+3. Print only the even answers (use `%`), with a `.` for the odd ones.
+
+```{pyodide}
+for row in range(1, 4):
+    for col in range(1, 4):
+        print(row * col, end="\t")
+    print()
+```
+
+### Make
+
+Write `fair_test.py`: time counting to a million three times, store the three times in a list, and print the median. Run it on your classroom computer and in the browser.
+
+### Code files
+
+Lesson 3's programs, including the ones above.
+
+{{< lesson-code lesson="03" hide="exit_ticket" >}}
+
+## After Lesson 4: Run It Everywhere
+
+### Read and predict
+
+Read this program **without running it**. Write the exact output in your tracing notebook, then press **Step**.
+
+1. What does `sum(laptop) / len(laptop)` work out?
+2. Which line answers "how many times as fast"?
+3. Write the exact output.
+
+{{< stepper file="examples/l04_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. What is `start` after line 3? (It isn't a number.)
+2. What error happens on the last line?
+3. Fix it with two characters.
+
+{{< stepper file="examples/l04_practice_mistake.py" >}}
+
+### Modify
+
+Run this here, then in Thonny and on Google Colab. Fill in the table in your notebook: place, machine, cores, time.
+
+1. Which place was fastest? By how many times?
+2. Why does the browser report `wasm32` and 1 core?
+3. Add a line that prints the Python version (`platform.python_version()`).
+
+```{pyodide}
+import os
+import platform
+import time
+
+print("Machine:", platform.machine())
+print("Cores:", os.cpu_count())
+start = time.perf_counter()
+for i in range(1_000_000):
+    pass
+print(f"Time: {time.perf_counter() - start:.3f} s")
+```
+
+### Make
+
+Ask someone at home to run your `benchmark.py` on their computer or phone (Colab works on a phone). Add their result to your `results.txt`, with one sentence explaining the difference.
+
+### Code files
+
+Lesson 4's programs, including the ones above.
+
+{{< lesson-code lesson="04" hide="exit_ticket" >}}
+
+## After Lesson 5: Keep Going Until…
+
+### Read and predict
+
+Read this program **without running it**. Trace `balance` and `weeks` in a table, then press **Step**.
+
+1. How many times does the loop run?
+2. If the goal were $210 instead, what would the program print?
+3. Write the exact output.
+
+{{< stepper file="examples/l05_practice_read.py" >}}
+
+### Spot the mistake
+
+This program never stops. The box stops itself after 2,000 steps. Predict first, then press **Step**.
+
+1. Trace `count`: 0, 3, ... Does it ever equal 10?
+2. Change one character in the condition so it stops.
+3. What does it print once fixed?
+
+{{< stepper file="examples/l05_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Make the battery drain 15% each hour instead of 10%.
+2. Stop at 20% instead of 0%, and print a warning.
+3. Print how many hours the battery lasted.
+
+```{pyodide}
+battery = 100
+hour = 0
+while battery > 0:
+    hour += 1
+    battery -= 10
+    print(f"Hour {hour}: {battery}%")
+```
+
+### Make
+
+Write `guess_the_number.py`: the computer picks a number from 1 to 20 (pick it yourself for now, such as `secret = 13`), and the user guesses until they get it right. Count the guesses.
+
+### Code files
+
+Lesson 5's programs, including the ones above.
+
+{{< lesson-code lesson="05" hide="exit_ticket" >}}
+
+## After Lesson 6: Reaction Timer
+
+### Read and predict
+
+Read this program **without running it**, then press **Step**.
+
+1. What does `random.seed(10)` do?
+2. What values can `random.randint(0, 1)` give?
+3. Change the seed to 11 in your head. Can you predict the output now? Why not?
+
+{{< stepper file="examples/l06_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. The box types `2`. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. What type is `wait`?
+2. What error happens, and on which line? Why can't Python add them?
+3. Fix it. What does the `while` loop do once it's fixed?
+
+{{< stepper file="examples/l06_practice_mistake.py" input="2" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Roll two dice each time and print the total.
+2. Roll until you get a total of 12. How many rolls did it take?
+3. Remove `random.seed(4)` and run it a few times. What changes?
+
+```{pyodide}
+import random
+
+random.seed(4)
+for roll in range(5):
+    print(random.randint(1, 6))
+```
+
+### Make
+
+On your classroom computer, add a "too soon!" check to your `reaction_test.py`: if the reaction time is under 100 ms, print `Too soon! Did you press early?` instead of the time.
+
+### Code files
+
+Lesson 6's programs, including the ones above.
+
+{{< lesson-code lesson="06" hide="exit_ticket" >}}
+
+## After Lesson 7: Is Shuffle Really Random?
+
+### Read and predict
+
+Read this program **without running it**, then press **Step**.
+
+1. What does `random.random()` give?
+2. About how many of the 20 games would you expect to win? Why?
+3. What does the program actually print?
+
+{{< stepper file="examples/l07_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. What does `random.shuffle()` return?
+2. What error happens on the last line?
+3. Fix it.
+
+{{< stepper file="examples/l07_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Roll 600 times instead of 60. Are the counts closer together?
+2. Print a bar of `#` characters for each count, one `#` for every 10 rolls.
+3. Count the rolls of 6 only, and print the percentage.
+
+```{pyodide}
+import random
+
+counts = [0, 0, 0, 0, 0, 0]
+for roll in range(60):
+    face = random.randint(1, 6)
+    counts[face - 1] += 1
+for i in range(6):
+    print(i + 1, counts[i])
+```
+
+### Make
+
+Write `coin_streak.py`: flip a coin 100 times and find the longest streak of heads in a row. Most people guess 3 or 4. What does your program say?
+
+### Code files
+
+Lesson 7's programs, including the ones above.
+
+{{< lesson-code lesson="07" hide="exit_ticket" >}}
+
+## After Lesson 8: Plan It, Then Wrap It
+
+### Read and predict
+
+Read this program **without running it**, then press **Step**.
+
+1. Which are the parameters, and what does the function return?
+2. What is `wpm(45, 30)` before rounding?
+3. Write the exact output.
+
+{{< stepper file="examples/l08_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. How many arguments does `speed()` need? How many does it get?
+2. Why is `Working it out...` printed before the error?
+3. Fix it so it prints the speed for 500 MB in 4 seconds.
+
+{{< stepper file="examples/l08_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Add a function `gb_to_mb(gb)` and use it to print 2 GB in MB.
+2. Add a function `download_seconds(mb, mbps)` that returns `mb * 8 / mbps`.
+3. Print how long a 2 GB game takes to download at 100 Mbps, using both functions.
+
+```{pyodide}
+def mb_to_gb(mb):
+    return mb / 1000
+
+
+print(mb_to_gb(2500), "GB")
+```
+
+### Make
+
+Draw a flow chart for a program that asks for test marks until the user types `done`, then prints the average. Then write the pseudocode beside it.
+
+### Code files
+
+Lesson 8's programs, including the ones above.
+
+{{< lesson-code lesson="08" hide="exit_ticket" >}}
+
+## After Lesson 9: Debugging a Loop
+
+### Read and predict
+
+Trace `n` and `count` in a table **before** you step.
+
+1. How many rows does your table have?
+2. What is `50 // 2`? What is `3 // 2`?
+3. Write the exact output.
+
+{{< stepper file="examples/l09_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. What numbers does `range(len(speeds) + 1)` give?
+2. Which index doesn't exist?
+3. Fix it two ways: with `range()`, and with a `for` loop over the list itself.
+
+{{< stepper file="examples/l09_practice_mistake.py" >}}
+
+### Modify
+
+This program should print the average of the scores, 80. Add a debug print to find the bug, fix it, then remove the debug print.
+
+```{pyodide}
+scores = [70, 80, 90]
+total = 0
+for i in range(1, len(scores)):
+    total += scores[i]
+print("Average:", total / len(scores))
+```
+
+### Make
+
+Swap programs with a partner. Each of you puts one off-by-one bug into a program from this module and gives it back. Find and fix your partner's bug, and write one line: *method, bug, fix.*
+
+### Code files
+
+Lesson 9's programs, including the ones above.
+
+{{< lesson-code lesson="09" hide="exit_ticket" >}}
+
+## Next
+
+After Lesson 3, finish the [Download Time Table](quick-build-download-time-table.qmd); after Lesson 5, the [Study Timer](quick-build-study-timer.qmd). After Lesson 8, start the [Module 3 Assignment](assignment.qmd).
+
+## Previous and Next {.unlisted}
+
+[← Module 3 overview](index.qmd) · [Assignment: Typing Speed Test →](assignment.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

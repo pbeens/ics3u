@@ -1,0 +1,73 @@
+---
+title: "Quick Build: Study Timer"
+subtitle: "Module 3 — Benchmark Lab · For students"
+expectations: [A2.2]
+---
+
+::: {.callout-note appearance="simple"}
+**For students.** After [Lesson 5](lesson-05-keep-going-until-slides.qmd). Start in class, finish for next class. Work on your classroom computer (Thonny, IDLE, or VS Code). **Hand in:** `study_timer.py`, saved in `ics3u/module-03/lesson-05/` in your [course folder](../../course-folder.qmd). · [Module 3 overview](index.qmd)
+:::
+
+## The Job
+
+A popular way to study is to work for 25 minutes, take a 5-minute break, and repeat. Write a timer that runs as many study sessions as the user asks for, counts down the work time, gives a break between sessions, and keeps count.
+
+Nobody wants to wait 25 minutes to test a program, so use a constant for how long a "minute" lasts. Set it to a tiny number while you test, and to 60 when you use it for real.
+
+Here's one example, with 2 sessions. Your layout and messages can be different.
+
+```text
+How many study sessions? 2
+--- Session 1 of 2: work ---
+25 min of work left
+20 min of work left
+15 min of work left
+10 min of work left
+5 min of work left
+Break! 5 minutes
+--- Session 2 of 2: work ---
+25 min of work left
+20 min of work left
+15 min of work left
+10 min of work left
+5 min of work left
+Done: 2 sessions, 50 minutes of study.
+```
+
+## Your Program Must
+
+1. Start with a comment giving your name, the date, and what the program does.
+2. Use **constants** for the work time, the break time, and the length of a minute in seconds (for example `SECONDS_PER_MIN = 0.01` for testing).
+3. Ask how many sessions, and use a **`while` loop** to run them, with a session counter.
+4. Use a second `while` loop to count down the minutes, with `time.sleep()` for each minute.
+5. Print a message at least every 5 minutes of work, and a break message between sessions, but not after the last one.
+6. Finish with the number of sessions and the total minutes of study.
+
+## Plan It First
+
+In your tracing notebook, write the output you expect for **1** session and for **3** sessions. How many break messages does each one print? Then decide where your session counter goes up: before or after the break check? Getting this right is what stops an extra break at the end.
+
+## Check Before You Hand In
+
+- [ ] It runs on the classroom computer with no errors.
+- [ ] 1 session gives no break; 3 sessions give exactly 2 breaks.
+- [ ] Constants for the work time, the break time, and the length of a minute.
+- [ ] `while` loops for the sessions and the countdown; no loop that never ends.
+- [ ] A final message with the session count and total minutes.
+- [ ] Header comment at the top; output (from a test run) pasted as a comment at the bottom.
+
+## Success Criteria
+
+| | Level 1–2 | Level 3 | Level 4 |
+|---|---|---|---|
+| **Application** | Runs, but the countdown or session count is wrong | Correct countdown, breaks between sessions only, and a correct total, with `while` loops and constants | Also something extra that's useful, such as a longer break after every fourth session, or checking that the number of sessions is sensible |
+| **Thinking** | Tested only with the default number of sessions | Tested with 1 and 3 sessions, using a tiny test minute | Explains in a comment how the test constant made testing possible |
+| **Communication** | Missing header comment or unclear messages | Header comment; clear messages and names | Clear, consistent names, messages, and comments throughout |
+
+## Previous and Next {.unlisted}
+
+[← Lesson 5 practice](practice.qmd#after-lesson-5-keep-going-until) · [Module 3 overview](index.qmd) · [Lesson 6 →](lesson-06-reaction-timer.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

@@ -50,7 +50,7 @@ website:
           - href: modules/module-02-spec-checker/index.qmd
             text: "2. Spec Checker"
           - href: modules/module-03-benchmark-lab/index.qmd
-            text: "3. Benchmark Lab (planned)"
+            text: "3. Benchmark Lab"
           - href: modules/module-04-passwords-and-secret-messages/index.qmd
             text: "4. Passwords and Secret Messages (planned)"
           - href: modules/module-05-on-the-network/index.qmd
@@ -202,6 +202,69 @@ website:
               text: "Quick Build: Battery Life Estimator"
             - href: modules/module-02-spec-checker/assignment.qmd
               text: "Assignment: Will It Run?"
+    - id: module-03
+      title: "Module 3: Benchmark Lab"
+      style: floating
+      collapse-level: 2
+      contents:
+        - href: modules/module-03-benchmark-lab/index.qmd
+          text: "Module 3 overview"
+        - section: "For teachers"
+          contents:
+            - href: modules/module-03-benchmark-lab/lesson-01-how-fast-is-this-computer.qmd
+              text: "Lesson 1 plan"
+            - href: modules/module-03-benchmark-lab/lesson-02-counting-and-adding.qmd
+              text: "Lesson 2 plan"
+            - href: modules/module-03-benchmark-lab/lesson-03-a-fair-benchmark-suite.qmd
+              text: "Lesson 3 plan"
+            - href: modules/module-03-benchmark-lab/lesson-04-run-it-everywhere.qmd
+              text: "Lesson 4 plan"
+            - href: modules/module-03-benchmark-lab/lesson-05-keep-going-until.qmd
+              text: "Lesson 5 plan"
+            - href: modules/module-03-benchmark-lab/lesson-06-reaction-timer.qmd
+              text: "Lesson 6 plan"
+            - href: modules/module-03-benchmark-lab/lesson-07-is-shuffle-really-random.qmd
+              text: "Lesson 7 plan"
+            - href: modules/module-03-benchmark-lab/lesson-08-plan-it-then-wrap-it.qmd
+              text: "Lesson 8 plan"
+            - href: modules/module-03-benchmark-lab/lesson-09-debugging-a-loop.qmd
+              text: "Lesson 9 plan"
+            - href: modules/module-03-benchmark-lab/lesson-10-review-and-work-period.qmd
+              text: "Lesson 10 plan"
+        - section: "For the class"
+          contents:
+            - href: modules/module-03-benchmark-lab/lesson-01-how-fast-is-this-computer-slides.qmd
+              text: "Lesson 1 slides"
+            - href: modules/module-03-benchmark-lab/lesson-02-counting-and-adding-slides.qmd
+              text: "Lesson 2 slides"
+            - href: modules/module-03-benchmark-lab/lesson-03-a-fair-benchmark-suite-slides.qmd
+              text: "Lesson 3 slides"
+            - href: modules/module-03-benchmark-lab/lesson-04-run-it-everywhere-slides.qmd
+              text: "Lesson 4 slides"
+            - href: modules/module-03-benchmark-lab/lesson-05-keep-going-until-slides.qmd
+              text: "Lesson 5 slides"
+            - href: modules/module-03-benchmark-lab/lesson-06-reaction-timer-slides.qmd
+              text: "Lesson 6 slides"
+            - href: modules/module-03-benchmark-lab/lesson-07-is-shuffle-really-random-slides.qmd
+              text: "Lesson 7 slides"
+            - href: modules/module-03-benchmark-lab/lesson-08-plan-it-then-wrap-it-slides.qmd
+              text: "Lesson 8 slides"
+            - href: modules/module-03-benchmark-lab/lesson-09-debugging-a-loop-slides.qmd
+              text: "Lesson 9 slides"
+            - href: modules/module-03-benchmark-lab/lesson-10-review-and-work-period-slides.qmd
+              text: "Lesson 10 slides"
+        - section: "For students"
+          contents:
+            - href: course-folder.qmd
+              text: "Set Up Your Course Folder"
+            - href: modules/module-03-benchmark-lab/practice.qmd
+              text: "Practice"
+            - href: modules/module-03-benchmark-lab/quick-build-download-time-table.qmd
+              text: "Quick Build: Download Time Table"
+            - href: modules/module-03-benchmark-lab/quick-build-study-timer.qmd
+              text: "Quick Build: Study Timer"
+            - href: modules/module-03-benchmark-lab/assignment.qmd
+              text: "Assignment: Typing Speed Test"
   page-footer:
     center: "ICS3U · Ontario Curriculum (2008) · [MIT License](https://github.com/pbeens/ics3u/blob/main/LICENSE)"
 

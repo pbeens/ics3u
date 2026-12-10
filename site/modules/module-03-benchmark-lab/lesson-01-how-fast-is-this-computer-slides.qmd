@@ -1,0 +1,133 @@
+---
+title: "How Fast Is This Computer?"
+subtitle: "Module 3, Lesson 1"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 1 plan](lesson-01-how-fast-is-this-computer.html) · [Module 3](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. What does `os.cpu_count()` tell you?
+2. What does `if cores >= 8:` do when `cores` is 4?
+3. In Module 1's `for fact in facts:`, how many times did the loop run?
+
+## Which is fastest?
+
+Phones, laptops, gaming PCs.
+
+How would you **measure** it?
+
+## A benchmark
+
+```{pyodide}
+import time
+
+start = time.perf_counter()
+for number in range(1_000_000):
+    pass
+end = time.perf_counter()
+seconds = end - start
+print(f"Counted to a million in {seconds:.3f} seconds")
+```
+
+::: {.notes}
+Read it aloud first, then run it here and on the classroom computer. Write both times on the board.
+
+TEACHER PROMPT (for and range, first use): "A for loop repeats the indented lines once for each value. range(1_000_000) gives 0, 1, 2, … up to 999,999: a million numbers. pass means do nothing; the counting is the job. The underscores just help us read the number."
+
+TEACHER PROMPT (time.perf_counter, first use): "perf_counter is a stopwatch that's always running. Its number on its own means nothing; what matters is the difference between two readings. Read it before, read it after, subtract."
+
+"Run it again. Is it exactly the same? Why not?"
+:::
+
+## A small loop
+
+{{< stepper file="examples/l01_range.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (range stops early): "range(5) gives five numbers, starting at 0: 0 to 4. It stops before the number you give it. This one rule causes more bugs than any other."
+:::
+
+## Start, stop, and step
+
+{{< stepper file="examples/l01_range_start_stop.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Then: write a range() that gives 10, 20, 30, 40, 50. (range(10, 60, 10))
+:::
+
+## Spot the problem: A
+
+{{< stepper file="examples/l01_mistake_indent.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+"Indentation is how Python knows which lines belong to the loop."
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l01_mistake_range.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+A logic error: the comment says 1 to 5. Fix: range(1, 6).
+:::
+
+## Modify
+
+1. Count to 5 million; change the message
+2. Print the time in milliseconds
+3. Print numbers counted per second (`:,.0f`)
+
+```{pyodide}
+import time
+
+start = time.perf_counter()
+for number in range(1_000_000):
+    pass
+seconds = time.perf_counter() - start
+print(f"Counted to a million in {seconds:.3f} seconds")
+```
+
+## Make: benchmark, version 1
+
+Save `benchmark.py` in `ics3u/module-03/lesson-01/`.
+
+- Time counting to **one million**, then **ten million**
+- Run it three times
+- Record the results in a comment at the bottom
+
+Does ten times the work take ten times as long?
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+for n in range(2, 8, 2):
+    print(n)
+print("n is now", n)
+```
+
+## After class
+
+- Do the [Lesson 1 practice](practice.qmd#after-lesson-1-how-fast-is-this-computer): read and predict first, then run
+- Today's programs are on the practice page: download the `.py` files, or open them as notebooks in Callysto or Colab

@@ -1,0 +1,136 @@
+---
+title: "Debugging a Loop"
+subtitle: "Module 3, Lesson 9"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 9 plan](lesson-09-debugging-a-loop.html) · [Module 3](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. What does `return` do?
+2. What numbers does `range(1, 10)` give? How many?
+3. Name the three kinds of error. Which gives no error message?
+
+## No error, wrong answer
+
+A friend's benchmark says there are **5** primes up to 13.
+
+It runs perfectly: no error, no traceback.
+
+How would you find out what's wrong?
+
+## Nearly right
+
+{{< stepper file="examples/l09_off_by_one.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+"45, not 55. No error. Where's the bug?" Don't take guesses yet: next slide.
+:::
+
+## A debug print
+
+{{< stepper file="examples/l09_print_debug.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (debug prints, first use): "A debug print is a temporary line that shows the variables on every pass. Label it, and delete it when the bug is fixed. n never reaches 10."
+
+TEACHER PROMPT (off by one, first use): "An off-by-one error is a loop that runs one time too many or too few: range() stopping early, < instead of <=, counting from 1 when the list counts from 0. When the answer is nearly right, suspect off by one."
+:::
+
+## A trace table
+
+Draw columns `i` and `x`, one row per pass, **before** stepping.
+
+{{< stepper file="examples/l09_trace_table.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (tracing): "Tracing means being the computer: one line at a time, writing down every change. It's slow, and that's the point."
+:::
+
+## Three broken benchmarks
+
+For each one, in pairs:
+
+1. Predict, then step
+2. Find the bug and fix it
+3. Write one line: *method, bug, fix*
+
+Try a different method each time: a trace table, a debug print, checking against the comment.
+
+## Broken 1: the median
+
+{{< stepper file="examples/l09_broken_1.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Fix: runs.sort() first. If anyone hard-codes runs[2], test with [0.03, 0.01, 0.02].
+:::
+
+## Broken 2: the prime count
+
+{{< stepper file="examples/l09_broken_2.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Off by one at the top: range(2, 14).
+:::
+
+## Broken 3: the average lap
+
+{{< stepper file="examples/l09_broken_3.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+The box stops itself after 2,000 steps. A debug print shows i stuck at 0. Fix: i += 1. Then try while i <= len(laps): an IndexError, off by one the other way. A for loop over the list can't go wrong this way.
+:::
+
+## Modify
+
+Should print 2, 4, 6, 8, 10. Predict, run, then fix it **two** ways.
+
+```{pyodide}
+for n in range(2, 10, 2):
+    print(n)
+```
+
+## Make: debugging notes
+
+In `ics3u/module-03/lesson-09/`:
+
+- Your three fixed programs, each with *method, bug, fix* at the top
+- Add a debug print to your `benchmark.py`'s `median_of_three`, check it, then remove it
+
+## Exit ticket
+
+What does it print? Fix it.
+
+```python
+# Print the even numbers from 2 to 10
+for n in range(2, 10, 2):
+    print(n)
+```
+
+## After class
+
+- Do the [Lesson 9 practice](practice.qmd#after-lesson-9-debugging-a-loop)
+- Keep working on the [assignment](assignment.qmd)
