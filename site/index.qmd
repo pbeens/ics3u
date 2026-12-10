@@ -149,32 +149,41 @@ The first program asks the computer what processor it has, not "Hello, World". L
 
 The whole course is free, with no ads and no sign-up. If it saves you time, a [coffee now and then](https://buymeacoffee.com/pbeens) is always appreciated.
 
-::: {.grid}
+::: {.grid .start-grid}
 
 ::: {.g-col-12 .g-col-md-4}
-::: {.card .h-100 .p-3}
-### 1. Set up
+::: {.card .h-100 .start-card}
+```{=html}
+<div class="start-top"><span class="start-icon"><i class="bi bi-tools" aria-hidden="true"></i></span><div><p class="start-step">Step 1</p><h3>Set up</h3></div></div>
+```
+
 Modules 1–4 run on any computer with Python and files that stay saved. The whole course needs open computers students fully control; refurbished computers are ideal.
 
-[Before You Begin →](before-you-begin.qmd)
+[Before You Begin](before-you-begin.qmd){.btn .btn-outline-primary .start-btn}
 :::
 :::
 
 ::: {.g-col-12 .g-col-md-4}
-::: {.card .h-100 .p-3}
-### 2. Learn the routine
+::: {.card .h-100 .start-card}
+```{=html}
+<div class="start-top"><span class="start-icon"><i class="bi bi-calendar-week" aria-hidden="true"></i></span><div><p class="start-step">Step 2</p><h3>Learn the routine</h3></div></div>
+```
+
 What's for you, what's for students, and what happens before, during, and after class. On day one, students [set up their course folder](course-folder.qmd).
 
-[How a Lesson Works →](how-a-lesson-works.qmd)
+[How a Lesson Works](how-a-lesson-works.qmd){.btn .btn-outline-primary .start-btn}
 :::
 :::
 
 ::: {.g-col-12 .g-col-md-4}
-::: {.card .h-100 .p-3}
-### 3. Teach
+::: {.card .h-100 .start-card}
+```{=html}
+<div class="start-top"><span class="start-icon"><i class="bi bi-play-circle" aria-hidden="true"></i></span><div><p class="start-step">Step 3</p><h3>Teach</h3></div></div>
+```
+
 Students ask the computer about itself, using one line of Python.
 
-[Start Lesson 1 →](modules/module-01-about-this-computer/lesson-01-ask-the-computer.qmd)
+[Start Lesson 1 <i class="bi bi-arrow-right" aria-hidden="true"></i>](modules/module-01-about-this-computer/lesson-01-ask-the-computer.qmd){.btn .btn-primary .start-btn}
 :::
 :::
 
@@ -182,23 +191,271 @@ Students ask the computer about itself, using one line of Python.
 
 ## Lessons {.mt-5}
 
-**[Module 1: About This Computer](modules/module-01-about-this-computer/index.qmd)**
+```{=html}
+<details class="mod-panel" open>
+<summary><span class="mod-badge mod-ready">Ready</span><span class="mod-title">Module 1: About This Computer</span><span class="mod-meta">about 15 hours · 11 lessons · assignment</span><i class="bi bi-chevron-down mod-chev" aria-hidden="true"></i></summary>
+```
 
-| Lesson | For teachers | For the class | For students |
-|---|---|---|---|
-| 1. Ask the Computer About Itself | [Lesson plan](modules/module-01-about-this-computer/lesson-01-ask-the-computer.qmd) | [Slides](modules/module-01-about-this-computer/lesson-01-ask-the-computer-slides.qmd) | [Practice](modules/module-01-about-this-computer/practice.qmd#after-lesson-1-ask-the-computer-about-itself) |
-| 2. Exploring the platform Library | [Lesson plan](modules/module-01-about-this-computer/lesson-02-exploring-platform.qmd) | [Slides](modules/module-01-about-this-computer/lesson-02-exploring-platform-slides.qmd) | [Practice](modules/module-01-about-this-computer/practice.qmd#after-lesson-2-exploring-the-platform-library) |
-| 3. Getting Output Right | [Lesson plan](modules/module-01-about-this-computer/lesson-03-getting-output-right.qmd) | [Slides](modules/module-01-about-this-computer/lesson-03-getting-output-right-slides.qmd) | [Practice](modules/module-01-about-this-computer/practice.qmd#after-lesson-3-getting-output-right) · [Quick Build: System Banner](modules/module-01-about-this-computer/quick-build-system-banner.qmd) |
-| 4. Better Reports with f-strings | [Lesson plan](modules/module-01-about-this-computer/lesson-04-better-reports-with-f-strings.qmd) | [Slides](modules/module-01-about-this-computer/lesson-04-better-reports-with-f-strings-slides.qmd) | [Practice](modules/module-01-about-this-computer/practice.qmd#after-lesson-4-better-reports-with-f-strings) |
-| 5. Values and Types | [Lesson plan](modules/module-01-about-this-computer/lesson-05-values-and-types.qmd) | [Slides](modules/module-01-about-this-computer/lesson-05-values-and-types-slides.qmd) | [Practice](modules/module-01-about-this-computer/practice.qmd#after-lesson-5-values-and-types) · [Quick Build: Parts Receipt](modules/module-01-about-this-computer/quick-build-parts-receipt.qmd) |
-| 6. Where Do My Programs Live? | [Lesson plan](modules/module-01-about-this-computer/lesson-06-where-do-my-programs-live.qmd) | [Slides](modules/module-01-about-this-computer/lesson-06-where-do-my-programs-live-slides.qmd) | [Practice](modules/module-01-about-this-computer/practice.qmd#after-lesson-6-where-do-my-programs-live) |
-| 7. What Python Actually Runs | [Lesson plan](modules/module-01-about-this-computer/lesson-07-what-python-actually-runs.qmd) | [Slides](modules/module-01-about-this-computer/lesson-07-what-python-actually-runs-slides.qmd) | [Practice](modules/module-01-about-this-computer/practice.qmd#after-lesson-7-what-python-actually-runs) |
-| 8. Inside the Computer: RAM and CPU | [Lesson plan](modules/module-01-about-this-computer/lesson-08-inside-the-computer.qmd) | [Slides](modules/module-01-about-this-computer/lesson-08-inside-the-computer-slides.qmd) | [Practice](modules/module-01-about-this-computer/practice.qmd#after-lesson-8-inside-the-computer-ram-and-cpu) |
-| 9. Talking Back, and a First Look Ahead | [Lesson plan](modules/module-01-about-this-computer/lesson-09-talking-back.qmd) | [Slides](modules/module-01-about-this-computer/lesson-09-talking-back-slides.qmd) | [Practice](modules/module-01-about-this-computer/practice.qmd#after-lesson-9-talking-back-and-a-first-look-ahead) |
-| 10. Error Clinic | [Lesson plan](modules/module-01-about-this-computer/lesson-10-error-clinic.qmd) | [Slides](modules/module-01-about-this-computer/lesson-10-error-clinic-slides.qmd) | [Practice](modules/module-01-about-this-computer/practice.qmd#after-lesson-10-error-clinic) |
-| 11. Review and Assignment Work Period | [Lesson plan](modules/module-01-about-this-computer/lesson-11-review-and-work-period.qmd) | [Slides](modules/module-01-about-this-computer/lesson-11-review-and-work-period-slides.qmd) | |
-| Module assignment | | | [Computer Report Card](modules/module-01-about-this-computer/assignment.qmd) |
+::: {.mod-body}
 
-More modules are on the way. See the [Scope and Sequence](scope-and-sequence.qmd) for the full plan of seven modules; each planned module already has an overview page under **Modules**.
+Students ask the computer about itself. [Module overview →](modules/module-01-about-this-computer/index.qmd)
+
+::: {.lesson-list}
+
+::: {.lesson-row}
+[1]{.lesson-num}
+
+::: {.lesson-text}
+[Ask the Computer About Itself]{.lesson-title}
+[One line of Python asks the computer what it is.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-01-about-this-computer/lesson-01-ask-the-computer.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-01-about-this-computer/lesson-01-ask-the-computer-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-01-about-this-computer/practice.qmd#after-lesson-1-ask-the-computer-about-itself){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[2]{.lesson-num}
+
+::: {.lesson-text}
+[Exploring the platform Library]{.lesson-title}
+[Explore a library with dir() and the docs; meet variables.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-01-about-this-computer/lesson-02-exploring-platform.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-01-about-this-computer/lesson-02-exploring-platform-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-01-about-this-computer/practice.qmd#after-lesson-2-exploring-the-platform-library){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[3]{.lesson-num}
+
+::: {.lesson-text}
+[Getting Output Right]{.lesson-title}
+[Make output look like a real system tool.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-01-about-this-computer/lesson-03-getting-output-right.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-01-about-this-computer/lesson-03-getting-output-right-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-01-about-this-computer/practice.qmd#after-lesson-3-getting-output-right){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: System Banner](modules/module-01-about-this-computer/quick-build-system-banner.qmd){.btn .btn-sm .btn-soft}
+:::
+:::
+
+::: {.lesson-row}
+[4]{.lesson-num}
+
+::: {.lesson-text}
+[Better Reports with f-strings]{.lesson-title}
+[Line facts up inside a box with f-strings.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-01-about-this-computer/lesson-04-better-reports-with-f-strings.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-01-about-this-computer/lesson-04-better-reports-with-f-strings-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-01-about-this-computer/practice.qmd#after-lesson-4-better-reports-with-f-strings){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[5]{.lesson-num}
+
+::: {.lesson-text}
+[Values and Types]{.lesson-title}
+[str, int, float, bool, and why 0.1 + 0.2 isn't 0.3.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-01-about-this-computer/lesson-05-values-and-types.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-01-about-this-computer/lesson-05-values-and-types-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-01-about-this-computer/practice.qmd#after-lesson-5-values-and-types){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: Parts Receipt](modules/module-01-about-this-computer/quick-build-parts-receipt.qmd){.btn .btn-sm .btn-soft}
+:::
+:::
+
+::: {.lesson-row}
+[6]{.lesson-num}
+
+::: {.lesson-text}
+[Where Do My Programs Live?]{.lesson-title}
+[Paths, the working folder, and a first run in the terminal.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-01-about-this-computer/lesson-06-where-do-my-programs-live.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-01-about-this-computer/lesson-06-where-do-my-programs-live-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-01-about-this-computer/practice.qmd#after-lesson-6-where-do-my-programs-live){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[7]{.lesson-num}
+
+::: {.lesson-text}
+[What Python Actually Runs]{.lesson-title}
+[Source code, bytecode, compilers, and interpreters.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-01-about-this-computer/lesson-07-what-python-actually-runs.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-01-about-this-computer/lesson-07-what-python-actually-runs-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-01-about-this-computer/practice.qmd#after-lesson-7-what-python-actually-runs){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[8]{.lesson-num}
+
+::: {.lesson-text}
+[Inside the Computer: RAM and CPU]{.lesson-title}
+[A program's journey from drive to RAM to CPU.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-01-about-this-computer/lesson-08-inside-the-computer.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-01-about-this-computer/lesson-08-inside-the-computer-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-01-about-this-computer/practice.qmd#after-lesson-8-inside-the-computer-ram-and-cpu){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[9]{.lesson-num}
+
+::: {.lesson-text}
+[Talking Back, and a First Look Ahead]{.lesson-title}
+[input() lets programs talk back; a first look at if and for.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-01-about-this-computer/lesson-09-talking-back.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-01-about-this-computer/lesson-09-talking-back-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-01-about-this-computer/practice.qmd#after-lesson-9-talking-back-and-a-first-look-ahead){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[10]{.lesson-num}
+
+::: {.lesson-text}
+[Error Clinic]{.lesson-title}
+[Read a traceback bottom up and treat five buggy patients.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-01-about-this-computer/lesson-10-error-clinic.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-01-about-this-computer/lesson-10-error-clinic-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-01-about-this-computer/practice.qmd#after-lesson-10-error-clinic){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[11]{.lesson-num}
+
+::: {.lesson-text}
+[Review and Assignment Work Period]{.lesson-title}
+[A predict-off review game, then work time.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-01-about-this-computer/lesson-11-review-and-work-period.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-01-about-this-computer/lesson-11-review-and-work-period-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row .lesson-assignment}
+[<i class="bi bi-clipboard-check" aria-hidden="true"></i>]{.lesson-num}
+
+::: {.lesson-text}
+[Module assignment: Computer Report Card]{.lesson-title}
+[Students hand it in after Lesson 11.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-clipboard-check" aria-hidden="true"></i> Assignment](modules/module-01-about-this-computer/assignment.qmd){.btn .btn-sm .btn-primary}
+:::
+:::
+
+:::
+
+:::
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="mod-panel">
+<summary><span class="mod-badge">Planned</span><span class="mod-title">Module 2: Spec Checker</span><span class="mod-meta">about 15 hours · overview ready</span><i class="bi bi-chevron-down mod-chev" aria-hidden="true"></i></summary>
+```
+
+::: {.mod-body}
+
+Students decide whether a computer meets someone's needs. Lessons are on the way. [Read the module overview →](modules/module-02-spec-checker/index.qmd)
+
+:::
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="mod-panel">
+<summary><span class="mod-badge">Planned</span><span class="mod-title">Module 3: Benchmark Lab</span><span class="mod-meta">about 14 hours · overview ready</span><i class="bi bi-chevron-down mod-chev" aria-hidden="true"></i></summary>
+```
+
+::: {.mod-body}
+
+Students find out how fast the computer really is. Lessons are on the way. [Read the module overview →](modules/module-03-benchmark-lab/index.qmd)
+
+:::
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="mod-panel">
+<summary><span class="mod-badge">Planned</span><span class="mod-title">Module 4: Passwords and Secret Messages</span><span class="mod-meta">about 15 hours · overview ready</span><i class="bi bi-chevron-down mod-chev" aria-hidden="true"></i></summary>
+```
+
+::: {.mod-body}
+
+Students learn how computers store text, and how to keep it safe. Lessons are on the way. [Read the module overview →](modules/module-04-passwords-and-secret-messages/index.qmd)
+
+:::
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="mod-panel">
+<summary><span class="mod-badge">Planned</span><span class="mod-title">Module 5: On the Network</span><span class="mod-meta">about 14 hours · overview ready</span><i class="bi bi-chevron-down mod-chev" aria-hidden="true"></i></summary>
+```
+
+::: {.mod-body}
+
+Students find out how their computer talks to the rest of the world. Lessons are on the way. [Read the module overview →](modules/module-05-on-the-network/index.qmd)
+
+:::
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="mod-panel">
+<summary><span class="mod-badge">Planned</span><span class="mod-title">Module 6: Data Detective</span><span class="mod-meta">about 15 hours · overview ready</span><i class="bi bi-chevron-down mod-chev" aria-hidden="true"></i></summary>
+```
+
+::: {.mod-body}
+
+Students investigate data about their own computer use. Lessons are on the way. [Read the module overview →](modules/module-06-data-detective/index.qmd)
+
+:::
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="mod-panel">
+<summary><span class="mod-badge">Planned</span><span class="mod-title">Module 7: Software Development Project</span><span class="mod-meta">about 16 hours · overview ready</span><i class="bi bi-chevron-down mod-chev" aria-hidden="true"></i></summary>
+```
+
+::: {.mod-body}
+
+Students plan, build, test, and present a useful program for a real person. Lessons are on the way. [Read the module overview →](modules/module-07-software-project/index.qmd)
+
+:::
+
+```{=html}
+</details>
+```
+
+See the [Scope and Sequence](scope-and-sequence.qmd) for the full plan of all seven modules.
 
 :::

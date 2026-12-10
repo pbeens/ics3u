@@ -4,6 +4,50 @@ Program-related prompts for this project, newest first. Paraphrased, not verbati
 
 ---
 
+## User Prompt 108
+
+- **Timestamp:** 2026-12-10T03:35
+- **Goal:** Build the module-panel lesson list; spell out "Lesson plan".
+- **Summary:** Choose option D (compact lesson rows inside collapsible module panels) for the home page, but always label the link "Lesson plan", never just "Plan". Add a task to review the icons later.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** `<details>` panel per module (Module 1 open, Modules 2–7 planned with overview links); buttons for lesson plan, slides, practice, Quick Build; assignment row. New icons provisional pending review.
+
+---
+
+## User Prompt 107
+
+- **Timestamp:** 2026-12-10T03:25
+- **Goal:** Mock up options for the home page lesson table.
+- **Summary:** Ask for mock-ups of the next visual design item (#5): replacing the lesson table of underlined links with cards or a compact grid.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Standalone HTML mock-up outside the repo, using the real Module 1 lessons: current table, table with labelled buttons, lesson cards, compact rows, and collapsible module panels.
+
+---
+
+## User Prompt 106
+
+- **Timestamp:** 2026-12-10T03:13
+- **Goal:** Build the chosen getting-started card design.
+- **Summary:** After reviewing the mock-ups again, choose option D (icon tiles with step labels) for the home page getting-started cards.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Icon, STEP label, and heading on each card; full-width buttons (solid for Start Lesson 1); hover lift; new icons `bi-tools`, `bi-calendar-week`, `bi-play-circle` added to the README icon set.
+
+---
+
+## User Prompt 105
+
+- **Timestamp:** 2026-12-08T12:00
+- **Goal:** Mock up options for the home page getting-started cards.
+- **Summary:** Ask for the next item in the visual design list (#4, livelier getting-started cards), then request several mock-ups to choose from.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Standalone HTML mock-up outside the repo comparing the current cards with four options: badge and top edge, connected steps, terminal windows, icon tiles.
+
+---
+
 ## User Prompt 104
 
 - **Timestamp:** 2026-12-08T11:25
