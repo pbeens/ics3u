@@ -11,7 +11,11 @@ expectations: [A1.1, A2.1, A4.3, A4.4]
 :::
 
 ::: {.callout-note appearance="simple"}
-**Time:** 75 minutes · **Expectations:** A1.1, A2.1, A4.3, A4.4 · **Slides:** [Lesson 5 slides](lesson-05-values-and-types-slides.qmd) (press **S** for speaker notes) · [Module 1 overview](index.qmd) · **Previous:** [Lesson 4](lesson-04-better-reports-with-f-strings.qmd) · **Next:** [Lesson 6](lesson-06-where-do-my-programs-live.qmd)
+**Time:** 75 minutes · **Expectations:** A1.1, A2.1, A4.3, A4.4 · [Module 1 overview](index.qmd) · **Previous:** [Lesson 4](lesson-04-better-reports-with-f-strings.qmd) · **Next:** [Lesson 6](lesson-06-where-do-my-programs-live.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-05-values-and-types-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-5-values-and-types){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: Parts Receipt](quick-build-parts-receipt.qmd){.btn .btn-sm .btn-soft} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
 :::
 
 ## At a Glance

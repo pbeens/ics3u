@@ -9,20 +9,174 @@ subtitle: "About 15 hours · For teachers"
 
 ## Lessons
 
-| Lesson | For teachers | For the class | For students |
-|---|---|---|---|
-| 1. Ask the Computer About Itself | [Lesson plan](lesson-01-ask-the-computer.qmd) | [Slides](lesson-01-ask-the-computer-slides.qmd) | [Practice](practice.qmd#after-lesson-1-ask-the-computer-about-itself) |
-| 2. Exploring the platform Library | [Lesson plan](lesson-02-exploring-platform.qmd) | [Slides](lesson-02-exploring-platform-slides.qmd) | [Practice](practice.qmd#after-lesson-2-exploring-the-platform-library) |
-| 3. Getting Output Right | [Lesson plan](lesson-03-getting-output-right.qmd) | [Slides](lesson-03-getting-output-right-slides.qmd) | [Practice](practice.qmd#after-lesson-3-getting-output-right) · [Quick Build: System Banner](quick-build-system-banner.qmd) |
-| 4. Better Reports with f-strings | [Lesson plan](lesson-04-better-reports-with-f-strings.qmd) | [Slides](lesson-04-better-reports-with-f-strings-slides.qmd) | [Practice](practice.qmd#after-lesson-4-better-reports-with-f-strings) |
-| 5. Values and Types | [Lesson plan](lesson-05-values-and-types.qmd) | [Slides](lesson-05-values-and-types-slides.qmd) | [Practice](practice.qmd#after-lesson-5-values-and-types) · [Quick Build: Parts Receipt](quick-build-parts-receipt.qmd) |
-| 6. Where Do My Programs Live? | [Lesson plan](lesson-06-where-do-my-programs-live.qmd) | [Slides](lesson-06-where-do-my-programs-live-slides.qmd) | [Practice](practice.qmd#after-lesson-6-where-do-my-programs-live) |
-| 7. What Python Actually Runs | [Lesson plan](lesson-07-what-python-actually-runs.qmd) | [Slides](lesson-07-what-python-actually-runs-slides.qmd) | [Practice](practice.qmd#after-lesson-7-what-python-actually-runs) |
-| 8. Inside the Computer: RAM and CPU | [Lesson plan](lesson-08-inside-the-computer.qmd) | [Slides](lesson-08-inside-the-computer-slides.qmd) | [Practice](practice.qmd#after-lesson-8-inside-the-computer-ram-and-cpu) |
-| 9. Talking Back, and a First Look Ahead | [Lesson plan](lesson-09-talking-back.qmd) | [Slides](lesson-09-talking-back-slides.qmd) | [Practice](practice.qmd#after-lesson-9-talking-back-and-a-first-look-ahead) |
-| 10. Error Clinic | [Lesson plan](lesson-10-error-clinic.qmd) | [Slides](lesson-10-error-clinic-slides.qmd) | [Practice](practice.qmd#after-lesson-10-error-clinic) |
-| 11. Review and Assignment Work Period | [Lesson plan](lesson-11-review-and-work-period.qmd) | [Slides](lesson-11-review-and-work-period-slides.qmd) | [Assignment](assignment.qmd) |
-| 12. Module 1 test | In the `answer-keys` folder of the course's GitHub repository (not on this site) | | |
+::: {.lesson-list}
+
+::: {.lesson-row}
+[1]{.lesson-num}
+
+::: {.lesson-text}
+[Ask the Computer About Itself]{.lesson-title}
+[One line of Python asks the computer what it is.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-01-ask-the-computer.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-01-ask-the-computer-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-1-ask-the-computer-about-itself){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[2]{.lesson-num}
+
+::: {.lesson-text}
+[Exploring the platform Library]{.lesson-title}
+[Explore a library with dir() and the docs; meet variables.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-02-exploring-platform.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-02-exploring-platform-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-2-exploring-the-platform-library){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[3]{.lesson-num}
+
+::: {.lesson-text}
+[Getting Output Right]{.lesson-title}
+[Make output look like a real system tool.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-03-getting-output-right.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-03-getting-output-right-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-3-getting-output-right){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: System Banner](quick-build-system-banner.qmd){.btn .btn-sm .btn-soft}
+:::
+:::
+
+::: {.lesson-row}
+[4]{.lesson-num}
+
+::: {.lesson-text}
+[Better Reports with f-strings]{.lesson-title}
+[Line facts up inside a box with f-strings.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-04-better-reports-with-f-strings.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-04-better-reports-with-f-strings-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-4-better-reports-with-f-strings){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[5]{.lesson-num}
+
+::: {.lesson-text}
+[Values and Types]{.lesson-title}
+[str, int, float, bool, and why 0.1 + 0.2 isn't 0.3.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-05-values-and-types.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-05-values-and-types-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-5-values-and-types){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: Parts Receipt](quick-build-parts-receipt.qmd){.btn .btn-sm .btn-soft}
+:::
+:::
+
+::: {.lesson-row}
+[6]{.lesson-num}
+
+::: {.lesson-text}
+[Where Do My Programs Live?]{.lesson-title}
+[Paths, the working folder, and a first run in the terminal.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-06-where-do-my-programs-live.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-06-where-do-my-programs-live-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-6-where-do-my-programs-live){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[7]{.lesson-num}
+
+::: {.lesson-text}
+[What Python Actually Runs]{.lesson-title}
+[Source code, bytecode, compilers, and interpreters.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-07-what-python-actually-runs.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-07-what-python-actually-runs-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-7-what-python-actually-runs){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[8]{.lesson-num}
+
+::: {.lesson-text}
+[Inside the Computer: RAM and CPU]{.lesson-title}
+[A program's journey from drive to RAM to CPU.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-08-inside-the-computer.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-08-inside-the-computer-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-8-inside-the-computer-ram-and-cpu){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[9]{.lesson-num}
+
+::: {.lesson-text}
+[Talking Back, and a First Look Ahead]{.lesson-title}
+[input() lets programs talk back; a first look at if and for.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-09-talking-back.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-09-talking-back-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-9-talking-back-and-a-first-look-ahead){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[10]{.lesson-num}
+
+::: {.lesson-text}
+[Error Clinic]{.lesson-title}
+[Read a traceback bottom up and treat five buggy patients.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-10-error-clinic.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-10-error-clinic-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-10-error-clinic){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[11]{.lesson-num}
+
+::: {.lesson-text}
+[Review and Assignment Work Period]{.lesson-title}
+[A predict-off review game, then work time.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-11-review-and-work-period.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-11-review-and-work-period-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row .lesson-assignment}
+[<i class="bi bi-clipboard-check" aria-hidden="true"></i>]{.lesson-num}
+
+::: {.lesson-text}
+[Module assignment: Computer Report Card]{.lesson-title}
+[Students hand it in after Lesson 11.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-clipboard-check" aria-hidden="true"></i> Assignment](assignment.qmd){.btn .btn-sm .btn-primary}
+:::
+:::
+
+::: {.lesson-row}
+[12]{.lesson-num}
+
+::: {.lesson-text}
+[Module 1 test]{.lesson-title}
+[In the `answer-keys` folder of the course's GitHub repository (not on this site).]{.lesson-hook}
+:::
+:::
+
+:::
 
 Each lesson plan's **Code for This Lesson** section has the `.py` files and notebooks. Students find the same files at the end of each lesson's section on the Practice page.
 

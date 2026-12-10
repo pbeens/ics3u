@@ -4,6 +4,17 @@ Program-related prompts for this project, newest first. Paraphrased, not verbati
 
 ---
 
+## User Prompt 111
+
+- **Timestamp:** 2026-12-10T04:30
+- **Goal:** Apply the new home page styles across the whole site.
+- **Summary:** Apply the cosmetic styles just added to the home page (icon step cards, lesson rows with audience-icon buttons, pill tabs) everywhere on the site they are relevant. Make all the changes now, and add any pages that need the author's verification to the task list.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Shared styles moved to site-wide classes in `site/styles.css`; pages verified by render, link check, and Chromium screenshots.
+
+---
+
 ## User Prompt 110
 
 - **Timestamp:** 2026-12-10T04:05

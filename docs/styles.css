@@ -531,8 +531,9 @@ body.quarto-dark .nm-no .nm-mark { color: #f97066; }
   border-radius: 4px;
 }
 
-/* Home page getting-started cards: icon tile, step label, full-width button. */
-.start-card {
+/* Icon cards (home page getting started, How a Lesson Works): icon tile, small
+   label (STEP 1, FOR TEACHERS), heading, and an optional full-width button. */
+.icon-card {
   display: flex;
   flex-direction: column;
   border: 1px solid rgba(127, 127, 127, 0.25);
@@ -541,28 +542,28 @@ body.quarto-dark .nm-no .nm-mark { color: #f97066; }
   transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
 }
 
-.start-card:hover {
+.icon-card:has(.card-btn):hover {
   transform: translateY(-3px);
   box-shadow: 0 0.5rem 1.2rem rgba(0, 0, 0, 0.08);
   border-color: rgba(var(--bs-primary-rgb), 0.4);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .start-card,
-  .start-card:hover {
+  .icon-card,
+  .icon-card:has(.card-btn):hover {
     transition: none;
     transform: none;
   }
 }
 
-.start-top {
+.icon-card-top {
   display: flex;
   align-items: center;
   gap: 0.8rem;
   margin-bottom: 0.8rem;
 }
 
-.start-icon {
+.icon-tile {
   flex: none;
   width: 3rem;
   height: 3rem;
@@ -575,7 +576,7 @@ body.quarto-dark .nm-no .nm-mark { color: #f97066; }
   background: rgba(var(--bs-primary-rgb), 0.1);
 }
 
-.start-card .start-step {
+.icon-card .card-label {
   margin: 0;
   font-size: 0.72rem;
   font-weight: 700;
@@ -584,26 +585,27 @@ body.quarto-dark .nm-no .nm-mark { color: #f97066; }
   color: var(--bs-primary);
 }
 
-.start-card h3 {
+.icon-card h3 {
   font-size: 1.15rem;
   font-weight: 700;
   margin: 0;
   border: none;
 }
 
-.start-card p {
+.icon-card p {
   font-size: 0.95rem;
 }
 
-.start-card > p:last-child {
+.icon-card > p:last-child:has(.card-btn) {
   margin: auto 0 0;
 }
 
-.start-card .start-btn {
+.icon-card .card-btn {
   width: 100%;
 }
 
-/* Home page lesson list: one collapsible panel per module, compact lesson rows. */
+/* Lesson lists (home page module panels, module overviews): compact lesson
+   rows with audience-icon buttons; .mod-panel wraps one module. */
 .mod-panel {
   border: 1px solid rgba(127, 127, 127, 0.25);
   border-radius: 10px;
@@ -678,11 +680,16 @@ body.quarto-dark .nm-no .nm-mark { color: #f97066; }
   font-size: 0.95rem;
 }
 
+.mod-panel .lesson-list {
+  margin-bottom: 0;
+}
+
 .mod-body > p {
   color: var(--bs-secondary-color);
 }
 
 .lesson-list {
+  margin-bottom: 1rem;
   border: 1px solid rgba(127, 127, 127, 0.25);
   border-radius: 8px;
   overflow: hidden;
@@ -795,18 +802,19 @@ body.quarto-dark .nm-no .nm-mark { color: #f97066; }
   }
 }
 
-/* Home page "What a lesson looks like" tour: pill tabs, screenshot beside text. */
+/* Tabs everywhere (OS tabs, the home page tour): pill buttons. The tour adds
+   a screenshot beside text. */
 .tour-heading {
   margin-top: 2.5rem;
 }
 
-.lesson-tour > .nav-tabs {
+.panel-tabset > .nav-tabs {
   border-bottom: none;
   gap: 0.4rem;
   margin-bottom: 1rem;
 }
 
-.lesson-tour > .nav-tabs .nav-link {
+.panel-tabset > .nav-tabs .nav-link {
   border: 1px solid rgba(var(--bs-primary-rgb), 0.4);
   border-radius: 99px;
   padding: 0.3rem 0.95rem;
@@ -814,11 +822,11 @@ body.quarto-dark .nm-no .nm-mark { color: #f97066; }
   font-size: 0.95rem;
 }
 
-.lesson-tour > .nav-tabs .nav-link:hover {
+.panel-tabset > .nav-tabs .nav-link:hover {
   background: rgba(var(--bs-primary-rgb), 0.08);
 }
 
-.lesson-tour > .nav-tabs .nav-link.active {
+.panel-tabset > .nav-tabs .nav-link.active {
   background: var(--bs-primary);
   border-color: var(--bs-primary);
   color: var(--bs-body-bg);
@@ -877,4 +885,63 @@ body.quarto-dark .nm-no .nm-mark { color: #f97066; }
 
 .tour-text p:has(> .tour-aud) {
   margin-bottom: 0.1rem;
+}
+
+/* Other tabsets keep a light box around the open tab's content. */
+.panel-tabset:not(.lesson-tour) > .tab-content {
+  border: 1px solid rgba(127, 127, 127, 0.25);
+  border-radius: 10px;
+  padding: 1rem 1.25rem 0.25rem;
+}
+
+/* Previous and Next links at the foot of every page, as small buttons. */
+section#previous-and-next > p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0;  /* hides the " · " separators between the links */
+}
+
+section#previous-and-next > p > a {
+  font-size: 0.9rem;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid rgba(var(--bs-primary-rgb), 0.4);
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+section#previous-and-next > p > a:hover,
+section#previous-and-next > p > a:focus-visible {
+  background: var(--bs-primary);
+  border-color: var(--bs-primary);
+  color: var(--bs-body-bg);
+}
+
+/* Lesson plan info box: a row of audience-icon buttons under the details. */
+.info-buttons p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.5rem 0 0;
+}
+
+.info-buttons .btn {
+  font-size: 0.8rem;
+  padding: 0.15rem 0.55rem;
+}
+
+.info-buttons .btn-hint {
+  font-size: 0.8rem;
+  color: var(--bs-secondary-color);
+  margin-left: 0.3rem;
+}
+
+/* Icon cards without a button: smaller body text, no gap at the bottom. */
+.icon-card > p:last-child:not(:has(.card-btn)) {
+  margin-bottom: 0;
+}
+
+.icon-card-grid {
+  margin-bottom: 1.5rem;
 }

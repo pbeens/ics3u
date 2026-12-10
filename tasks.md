@@ -28,6 +28,17 @@ Home page candidates, in suggested order:
 - [ ] Later: three slide step-through boxes already run past the footer once Output and Variables fill (Lesson 4 "Padding inside a box", Lesson 5 slides 1–2). Not caused by the prediction box; trim code or split the slide.
 - [x] Shared slide theme (2026-12-08): `site/slides.css` and the logo on all 11 Module 1 decks; step-through boxes in teal. Optional tweaks offered: grey table-header rule, no inline-code tint.
 
+- [x] Home page styles applied site-wide (2026-12-10; author asked for it without mock-ups, to check afterwards). Pill tabs on every tabset; Previous and Next links as buttons on every page; Module 1 overview lesson table replaced by lesson rows (same as the home page, plus the test row); every lesson plan's info box now has Slides / Practice / Quick Build / Assignment buttons (the "Slides:" text link moved there); How a Lesson Works "Who Each Piece Is For" table replaced by six audience cards; About links to the home page tour. Shared classes documented in `site/README.md`. Render clean, no broken links site-wide, coverage unchanged, no sideways scrolling; checked at 1280 and 390 px, light and dark.
+  - [ ] **Author to check** (changes from 2026-12-10, nothing committed yet):
+    - [ ] [Module 1 overview](site/modules/module-01-about-this-computer/index.qmd): the lesson table is now lesson rows like the home page. Check the one-line hooks (my drafts, same as the home page), the assignment row, and the new "12 · Module 1 test" row, which has no button because the test isn't on the site.
+    - [ ] [How a Lesson Works](site/how-a-lesson-works.qmd): the "Who Each Piece Is For" table is now six cards. The "When" column became each card's text, `.py` files and notebooks is now titled "Python files and notebooks", and answer keys use a new icon, `bi-key` (provisional).
+    - [ ] Lesson plans 1–11, the blue info box at the top: the "Slides: Lesson N slides (press S…)" text link is gone, replaced by a row of buttons (Slides, Practice, Quick Build on Lessons 3 and 5, Assignment on Lesson 11) and the note "Press S in the slides for speaker notes." Time, Expectations, overview, and Previous/Next links are unchanged.
+    - [ ] Tabs now show as round pill buttons, with the open tab in a light box: the OS tabs on [Set Up Your Course Folder](site/course-folder.qmd) and Lessons 3 and 6, and the home page tour (no box there).
+    - [ ] Previous and Next, at the foot of every page: the links now show as small outlined buttons; the " · " separators are hidden.
+    - [ ] [About](site/about.qmd), "What a Lesson Looks Like": a new first sentence linking to the home page tour.
+    - [ ] Home page tour: screenshots retaken, so the lesson plan tab now shows the new info box.
+  - [ ] Not changed, possible next steps: At a Glance redesign on lesson plans; the red "For teachers" banner (still the callout's red); Before You Begin's three numbered computer options and checklist; Scope and Sequence module headings (Ready/Planned badges); planned module overviews (their planned-lesson tables feed `build_coverage.py`, so keep them as tables or update the script).
+
 After the home page: apply what works to module overviews and lesson plans (At a Glance).
 
 ### Module 1, Lesson 3: Getting Output Right (built 2026-11-21; awaiting author review)

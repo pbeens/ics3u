@@ -5,14 +5,69 @@ subtitle: "What each piece is for, and what you do before, during, and after cla
 
 ## Who Each Piece Is For
 
-| Piece | Who uses it | When |
-|---|---|---|
-| **Lesson plan** | You, the teacher | Before class to prepare; during class as your script |
-| **Slides** | The whole class, projected | During class |
-| **`.py` files and notebooks** | Students, on their own computers | During class, and for practice |
-| **Practice** | Students | After each lesson (homework or the next class's start) |
-| **Assignment** | Students | Near the end of each module |
-| **Answer keys and marking notes** | You only | Not on this site; in the `answer-keys` folder of the course's GitHub repository |
+::: {.grid .icon-card-grid}
+
+::: {.g-col-12 .g-col-md-6 .g-col-lg-4}
+::: {.card .h-100 .icon-card}
+```{=html}
+<div class="icon-card-top"><span class="icon-tile"><i class="bi bi-journal-text" aria-hidden="true"></i></span><div><p class="card-label">For teachers</p><h3>Lesson plan</h3></div></div>
+```
+
+Before class to prepare, and during class as your script.
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6 .g-col-lg-4}
+::: {.card .h-100 .icon-card}
+```{=html}
+<div class="icon-card-top"><span class="icon-tile"><i class="bi bi-easel" aria-hidden="true"></i></span><div><p class="card-label">For the class</p><h3>Slides</h3></div></div>
+```
+
+Projected for the whole class during the lesson.
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6 .g-col-lg-4}
+::: {.card .h-100 .icon-card}
+```{=html}
+<div class="icon-card-top"><span class="icon-tile"><i class="bi bi-filetype-py" aria-hidden="true"></i></span><div><p class="card-label">For students</p><h3>Python files and notebooks</h3></div></div>
+```
+
+On students' own computers, during class and for practice.
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6 .g-col-lg-4}
+::: {.card .h-100 .icon-card}
+```{=html}
+<div class="icon-card-top"><span class="icon-tile"><i class="bi bi-pencil-square" aria-hidden="true"></i></span><div><p class="card-label">For students</p><h3>Practice</h3></div></div>
+```
+
+After each lesson, as homework or to start the next class.
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6 .g-col-lg-4}
+::: {.card .h-100 .icon-card}
+```{=html}
+<div class="icon-card-top"><span class="icon-tile"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span><div><p class="card-label">For students</p><h3>Assignment</h3></div></div>
+```
+
+Near the end of each module.
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6 .g-col-lg-4}
+::: {.card .h-100 .icon-card}
+```{=html}
+<div class="icon-card-top"><span class="icon-tile"><i class="bi bi-key" aria-hidden="true"></i></span><div><p class="card-label">For teachers only</p><h3>Answer keys and marking notes</h3></div></div>
+```
+
+Not on this site: in the <code>answer-keys</code> folder of the course's GitHub repository.
+:::
+:::
+
+:::
 
 The lesson plans look interactive because they contain the same step-through boxes and runnable code that appear on the slides. That lets you try every activity yourself before class. **The lesson plan is for you, not for students.** Students work from the slides, the code files, and the practice pages.
 

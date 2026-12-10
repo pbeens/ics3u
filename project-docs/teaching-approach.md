@@ -111,7 +111,8 @@ expectations: [A2.1, A2.3]
 ---
 
 (callout) For teachers banner: students use the slides, code files, and practice page
-(callout) Time · Expectations · Slides · Previous/Next
+(callout) Time · Expectations · Module overview · Previous/Next, then an .info-buttons row:
+          Slides · Practice · Quick Build (if any) · "Press S in the slides for speaker notes."
 ## At a Glance             (big idea, students will, students make, prepare, after class, where it fits)
 ## Learning Goals
 ## Success Criteria

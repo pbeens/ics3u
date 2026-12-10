@@ -35,6 +35,8 @@ Lessons use explicit, direct instruction. The teacher models a worked example, t
 
 ## What a Lesson Looks Like
 
+To see the real materials, take the [tour of Lesson 1](index.qmd#what-a-lesson-looks-like) on the home page. Every lesson moves through the same stages:
+
 | Stage | What happens |
 |---|---|
 | Review | Short retrieval questions, often reading or tracing code |

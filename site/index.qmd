@@ -223,41 +223,41 @@ Read and predict, then modify, then make: the same order as the lesson. Every pr
 
 The whole course is free, with no ads and no sign-up. If it saves you time, a [coffee now and then](https://buymeacoffee.com/pbeens) is always appreciated.
 
-::: {.grid .start-grid}
+::: {.grid .icon-card-grid}
 
 ::: {.g-col-12 .g-col-md-4}
-::: {.card .h-100 .start-card}
+::: {.card .h-100 .icon-card}
 ```{=html}
-<div class="start-top"><span class="start-icon"><i class="bi bi-tools" aria-hidden="true"></i></span><div><p class="start-step">Step 1</p><h3>Set up</h3></div></div>
+<div class="icon-card-top"><span class="icon-tile"><i class="bi bi-tools" aria-hidden="true"></i></span><div><p class="card-label">Step 1</p><h3>Set up</h3></div></div>
 ```
 
 Modules 1–4 run on any computer with Python and files that stay saved. The whole course needs open computers students fully control; refurbished computers are ideal.
 
-[Before You Begin](before-you-begin.qmd){.btn .btn-outline-primary .start-btn}
+[Before You Begin](before-you-begin.qmd){.btn .btn-outline-primary .card-btn}
 :::
 :::
 
 ::: {.g-col-12 .g-col-md-4}
-::: {.card .h-100 .start-card}
+::: {.card .h-100 .icon-card}
 ```{=html}
-<div class="start-top"><span class="start-icon"><i class="bi bi-calendar-week" aria-hidden="true"></i></span><div><p class="start-step">Step 2</p><h3>Learn the routine</h3></div></div>
+<div class="icon-card-top"><span class="icon-tile"><i class="bi bi-calendar-week" aria-hidden="true"></i></span><div><p class="card-label">Step 2</p><h3>Learn the routine</h3></div></div>
 ```
 
 What's for you, what's for students, and what happens before, during, and after class. On day one, students [set up their course folder](course-folder.qmd).
 
-[How a Lesson Works](how-a-lesson-works.qmd){.btn .btn-outline-primary .start-btn}
+[How a Lesson Works](how-a-lesson-works.qmd){.btn .btn-outline-primary .card-btn}
 :::
 :::
 
 ::: {.g-col-12 .g-col-md-4}
-::: {.card .h-100 .start-card}
+::: {.card .h-100 .icon-card}
 ```{=html}
-<div class="start-top"><span class="start-icon"><i class="bi bi-play-circle" aria-hidden="true"></i></span><div><p class="start-step">Step 3</p><h3>Teach</h3></div></div>
+<div class="icon-card-top"><span class="icon-tile"><i class="bi bi-play-circle" aria-hidden="true"></i></span><div><p class="card-label">Step 3</p><h3>Teach</h3></div></div>
 ```
 
 Students ask the computer about itself, using one line of Python.
 
-[Start Lesson 1 <i class="bi bi-arrow-right" aria-hidden="true"></i>](modules/module-01-about-this-computer/lesson-01-ask-the-computer.qmd){.btn .btn-primary .start-btn}
+[Start Lesson 1 <i class="bi bi-arrow-right" aria-hidden="true"></i>](modules/module-01-about-this-computer/lesson-01-ask-the-computer.qmd){.btn .btn-primary .card-btn}
 :::
 :::
 
