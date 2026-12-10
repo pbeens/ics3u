@@ -147,6 +147,80 @@ The first program asks the computer what processor it has, not "Hello, World". L
 
 [More about the course design →](about.qmd)
 
+## What a lesson looks like {.tour-heading}
+
+Every lesson comes with a lesson plan, slides, and a practice page, and the step-through box runs through all three. **Click each tab below to see how it works**, using Lesson 1.
+
+::: {.panel-tabset .lesson-tour}
+
+### <i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan
+
+::: {.tour-panel}
+![](images/lesson-tour/lesson-plan.jpg){.tour-shot fig-alt="The Lesson 1 plan: the title, a For teachers banner, a box with the time, expectations, and slide link, and the start of At a Glance."}
+
+::: {.tour-text}
+[For teachers]{.tour-aud}
+
+[A plan you can teach from]{.tour-title}
+
+Every lesson plan opens with At a Glance: the big idea, what students do and make, and what to prepare. Each part of the lesson is timed, and the first time students meet a new tool there is a prompt for what to say aloud.
+
+[Open the lesson plan for Lesson 1](modules/module-01-about-this-computer/lesson-01-ask-the-computer.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+### <i class="bi bi-easel" aria-hidden="true"></i> Slides
+
+::: {.tour-panel}
+![](images/lesson-tour/slide.jpg){.tour-shot fig-alt="A Lesson 1 slide titled Predict, then run. A step-through box shows the program, a locked-in prediction, and the first two lines of output."}
+
+::: {.tour-text}
+[For the class]{.tour-aud}
+
+[Slides that run the code]{.tour-title}
+
+The step-through boxes work right on the slide, so the whole class predicts and then watches the real program run. Press **S** in any deck for speaker notes with the teacher prompts.
+
+[Open the Lesson 1 slides](modules/module-01-about-this-computer/lesson-01-ask-the-computer-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+### <i class="bi bi-book" aria-hidden="true"></i> Step-through box
+
+::: {.tour-panel}
+![](images/lesson-tour/step-through.jpg){.tour-shot fig-alt="A step-through box. Line 4 is highlighted green as the line that just ran and line 5 yellow as the next line. The locked-in prediction says Windows; the output says Emscripten."}
+
+::: {.tour-text}
+[Read first]{.tour-aud}
+
+[Predict, lock it in, then step]{.tour-title}
+
+Students type what they think the program will print and lock it in. Each **Step** runs one line: green just ran, yellow runs next. At the end, their prediction is compared line by line with the real output.
+
+Here the prediction said Windows, but the browser reports Emscripten. That surprise is the point of Lesson 1.
+
+[Try it in Lesson 1](modules/module-01-about-this-computer/lesson-01-ask-the-computer.qmd#predict-then-run-15-min){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+### <i class="bi bi-pencil-square" aria-hidden="true"></i> Practice
+
+::: {.tour-panel}
+![](images/lesson-tour/practice.jpg){.tour-shot fig-alt="The Lesson 1 practice page: Read and predict questions above a short program in a step-through box."}
+
+::: {.tour-text}
+[For students]{.tour-aud}
+
+[Practice after every lesson]{.tour-title}
+
+Read and predict, then modify, then make: the same order as the lesson. Every program runs in the page, so students can work in class or at home.
+
+[Open Lesson 1 practice](modules/module-01-about-this-computer/practice.qmd#after-lesson-1-ask-the-computer-about-itself){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+:::
+
 The whole course is free, with no ads and no sign-up. If it saves you time, a [coffee now and then](https://buymeacoffee.com/pbeens) is always appreciated.
 
 ::: {.grid .start-grid}

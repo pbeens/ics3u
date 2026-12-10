@@ -4,6 +4,28 @@ Program-related prompts for this project, newest first. Paraphrased, not verbati
 
 ---
 
+## User Prompt 110
+
+- **Timestamp:** 2026-12-10T04:05
+- **Goal:** Build the tabbed lesson tour on the home page.
+- **Summary:** Choose option B (tabbed tour: lesson plan, slides, step-through box, practice) for "What a lesson looks like", and add an instruction telling visitors to click each tab to see how it works.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Quarto panel-tabset; screenshots of Lesson 1 made by a new script from the built site, saved in `site/images/`.
+
+---
+
+## User Prompt 109
+
+- **Timestamp:** 2026-12-10T03:50
+- **Goal:** Mock up the "What a lesson looks like" home page strip.
+- **Summary:** Ask for mock-ups of visual design item #7: screenshots of a slide, a step-through box, and a practice page so visiting teachers see the materials before clicking.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Screenshots captured with Playwright from the built site; standalone HTML mock-up outside the repo comparing layouts.
+
+---
+
 ## User Prompt 108
 
 - **Timestamp:** 2026-12-10T03:35

@@ -794,3 +794,87 @@ body.quarto-dark .nm-no .nm-mark { color: #f97066; }
     margin-left: auto;
   }
 }
+
+/* Home page "What a lesson looks like" tour: pill tabs, screenshot beside text. */
+.tour-heading {
+  margin-top: 2.5rem;
+}
+
+.lesson-tour > .nav-tabs {
+  border-bottom: none;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.lesson-tour > .nav-tabs .nav-link {
+  border: 1px solid rgba(var(--bs-primary-rgb), 0.4);
+  border-radius: 99px;
+  padding: 0.3rem 0.95rem;
+  color: var(--bs-primary);
+  font-size: 0.95rem;
+}
+
+.lesson-tour > .nav-tabs .nav-link:hover {
+  background: rgba(var(--bs-primary-rgb), 0.08);
+}
+
+.lesson-tour > .nav-tabs .nav-link.active {
+  background: var(--bs-primary);
+  border-color: var(--bs-primary);
+  color: var(--bs-body-bg);
+}
+
+.lesson-tour > .tab-content {
+  border: none;
+  padding: 0;
+}
+
+.tour-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 767.98px) {
+  .tour-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.tour-panel p:has(> .tour-shot),
+.tour-panel .quarto-figure {
+  margin: 0;
+}
+
+.tour-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(127, 127, 127, 0.3);
+  border-radius: 8px;
+  box-shadow: 0 0.4rem 1rem rgba(0, 0, 0, 0.08);
+}
+
+.tour-text p {
+  font-size: 0.95rem;
+}
+
+.tour-aud {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bs-primary);
+}
+
+.tour-title {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.tour-text p:has(> .tour-aud) {
+  margin-bottom: 0.1rem;
+}

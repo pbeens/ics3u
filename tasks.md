@@ -17,7 +17,7 @@ Home page candidates, in suggested order:
    - [ ] Later: review the icons as a set (`bi-journal-text`, `bi-easel`, `bi-pencil-square`, `bi-hammer`, `bi-clipboard-check`, and the getting-started icons); they are in the README set as provisional.
    - [ ] When a module is built, move its lessons into its panel (and give it the Ready badge). #6 (course map) may be covered by these panels; decide with the author.
 6. [ ] **Course map graphic.** The seven modules as a visual roadmap (or a spiral) with each module's theme and status (built / planned), linking to the overview pages and the Scope and Sequence.
-7. [ ] **"What a lesson looks like" strip.** Screenshots of a slide, a step-through box, and a practice page, so a visiting teacher sees what they get before clicking.
+7. [x] **"What a lesson looks like" tour.** (Built 2026-12-10; awaiting author review.) Author chose the tabbed tour from four mock-ups and asked for a line telling visitors to click each tab. Four pill tabs (Lesson plan, Slides, Step-through box, Practice), each a Lesson 1 screenshot beside a short explanation and a link. Screenshots come from `scripts/make_lesson_tour.py` (run after the pages change, then re-render); they stay light in dark mode. Checked at 1280 and 390 px, light and dark; all links resolve.
 
 - [x] Module sidebars switched from `docked` to `floating` (2026-12-08) so module pages centre on wide screens like the main pages. Long inline code now wraps on phones.
 
