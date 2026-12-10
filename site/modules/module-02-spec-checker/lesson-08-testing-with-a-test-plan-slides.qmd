@@ -1,0 +1,136 @@
+---
+title: "Testing with a Test Plan"
+subtitle: "Module 2, Lesson 8"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 8 plan](lesson-08-testing-with-a-test-plan.html) · [Module 2](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. A `try` block starts with `int("eight")`; `print("Done")` comes after it, outside the `try`. What's the output?
+2. What's the difference between `>` and `>=`?
+3. Name two kinds of error. Which ones does Python find before running?
+
+## It works when I try it
+
+{{< stepper file="examples/l08_rate_drive_buggy.py" input="90" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+"The rule says 90 or more is CRITICAL. The program says LOW. I'd tried 95 and 50 before I gave it to you, and both were right. Why didn't I catch it?"
+:::
+
+## Three kinds of test case
+
+- **Normal:** everyday values (50, 95)
+- **Boundary:** right on the edges of each rule (75, 90, 0, 100), and just either side
+- **Invalid:** what users shouldn't type, but will (`full`, 120, −5)
+
+Write the **expected** result **before** you run it.
+
+::: {.notes}
+TEACHER PROMPT (test cases, first use): "A test case is one input you choose on purpose, plus the result you expect, written down before you run it. Writing it first stops you from fooling yourself. Most bugs live at boundaries, because that's where > and >= differ. After running, write the actual result and mark pass or fail. A failed test isn't bad news: it's a bug you found before your users did."
+:::
+
+## Test plan: rate the drive
+
+| # | Type | Input | Expected | Actual | Pass/Fail |
+|---|---|---|---|---|---|
+| 1 | Normal | 50 | OK | | |
+| 2 | Normal | 95 | CRITICAL | | |
+| 3 | Boundary | 74.9 | OK | | |
+| 4 | Boundary | 75 | LOW | | |
+| 5 | Boundary | 90 | CRITICAL | | |
+| 6 | Boundary | 100 | CRITICAL | | |
+| 7 | Invalid | `full` | Please type a number. | | |
+| 8 | Invalid | 120 | Impossible: a drive is 0 to 100% used. | | |
+
+::: {.notes}
+Students copy the table, run the buggy program for each row, and fill in Actual and Pass/Fail. Tests 5 and 8 fail.
+:::
+
+## The fix
+
+{{< stepper file="examples/l08_rate_drive_fixed.py" input="90" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+What changed on line 7? Which line fixes test 8? Trace -5.
+
+TEACHER PROMPT (test again): "After a fix, run every test again, not just the one that failed. A fix in one place can break another. Programmers call this regression testing."
+:::
+
+## Find the boundary bug
+
+{{< stepper file="examples/l08_battery_buggy.py" input="50|0" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+"The comment says 0 or less is impossible, but the code checks < 0. When the code and the rule disagree, the boundary test is the one that notices. Always test the exact value in the rule."
+:::
+
+## Your turn, in pairs
+
+1. Why does it still crash?
+2. Fix line 6 so a draw of 0 gets the friendly message
+3. Write a test plan with at least six rows: two normal, two boundary, two invalid
+4. Run it and mark each row
+
+## Modify
+
+1. Run tests 3 to 6 by changing `percent_used`
+2. New level: 50% or more is `FINE`, less is `PLENTY`; add two boundary tests
+3. What should `0` print? Add it as a test
+
+```{pyodide}
+percent_used = 90
+if percent_used < 0 or percent_used > 100:
+    print("Impossible: a drive is 0 to 100% used.")
+elif percent_used >= 90:
+    print("CRITICAL")
+elif percent_used >= 75:
+    print("LOW")
+else:
+    print("OK")
+```
+
+## Make: test your drive check
+
+- Open Lesson 6's `drive_check.py`; save a copy in `ics3u/module-02/lesson-08/`
+- Ask for the percent used with `input()` so you can test any value
+- Test plan: at least eight rows (normal, every boundary plus 0 and 100, invalid)
+- Run every test, fix any failures, then run every test again
+
+## Exit ticket
+
+```python
+age = int(input("Computer's age in years? "))
+if age >= 5:
+    print("Time to replace")
+elif age >= 3:
+    print("Check its health")
+else:
+    print("Still new")
+```
+
+1. List the boundary values you'd test, and what each should print
+2. Write one invalid test and what happens
+
+## After class
+
+- Do the [Lesson 8 practice](practice.qmd#after-lesson-8-testing-with-a-test-plan): read and predict first, then run
+- Today's programs are on the practice page: download the `.py` files, or open them as notebooks in Callysto or Colab

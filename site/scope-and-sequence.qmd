@@ -108,9 +108,9 @@ Each module's overview page has its planned lessons, anchor programs, and assign
 
 **Anchor programs:** a core counter (`os.cpu_count()`); a storage calculator (why "1 TB" shows as 931 GB); a drive gauge (`shutil.disk_usage()`); "Will this game run?"; a monitor sharpness (pixels per inch) calculator.
 
-- **Taught explicitly:** input and type conversion; data types; arithmetic, integer division, remainder, order of operations; comparison and logical operators; `if`/`elif`/`else`; `try`/`except` for bad input; user-friendly prompts and messages; test plans with normal, boundary, and invalid cases
-- **Met through modifying:** a loop over a list of requirements; `.strip()` and `.lower()` for cleaning input
-- **Computer science:** internal components, specifications, and peripherals related to user needs; the input-process-output model
+- **Taught explicitly:** input and type conversion; data types; arithmetic, integer division, remainder, order of operations; rounding; comparison and logical operators; `if`/`elif`/`else`; `try`/`except` for bad input; user-friendly prompts and messages; test plans with normal, boundary, and invalid cases; constants; `.strip()` and `.lower()` for cleaning input; the hypotenuse formula (pixels per inch)
+- **Met through modifying:** a loop over a list of requirements
+- **Computer science:** internal components, specifications, and peripherals related to user needs; decimal and binary storage units; the input-process-output model; where code runs (the browser reports 1 core and a pretend drive)
 
 **Quick Builds:** Storage Unit Converter, Battery Life Estimator. **Assignment:** Will It Run? **Expectations:** A1.1, A1.3, A1.4, A2.1, A2.2, A4.1, A4.3, A4.5, B1.1, B1.3, B2.5, B3.2, B3.3, B4.4, C1.1, C1.2, C1.3
 

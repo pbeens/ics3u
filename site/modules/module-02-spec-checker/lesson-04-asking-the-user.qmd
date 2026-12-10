@@ -1,0 +1,194 @@
+---
+title: "Lesson 4: Asking the User"
+subtitle: "Module 2 — Spec Checker"
+format: live-html
+engine: markdown
+expectations: [A1.1, A2.1, B1.3]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A1.1, A2.1, B1.3 · [Module 2 overview](index.qmd) · **Previous:** [Lesson 3](lesson-03-how-full-is-my-drive.qmd) · **Next:** [Lesson 5](lesson-05-making-decisions.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-04-asking-the-user-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-4-asking-the-user){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** a useful program takes **input**, **processes** it, and gives **output**. `input()` always gives a string, so a program that calculates must convert what the user types with `int()` or `float()` first.
+- **Students will:** read programs that ask for sizes and speeds; label the input, process, and output parts; plan a program with an input-process-output (IPO) chart; choose `int()` or `float()`; fix a `TypeError` and a `ValueError`.
+- **Students make:** `movies_on_my_drive.py`: "How many movies of the size you type fit on this drive?", combining `input()` with Lesson 3's `shutil.disk_usage()`.
+- **Prepare:** run each `l04_` program on your computer and type a few answers of your own. Find your internet speed (a speed-test site, or ask IT) for the download timer. Open the slides a few minutes before class.
+- **After class:** [Lesson 4 practice](practice.qmd#after-lesson-4-asking-the-user).
+- **Where it fits:** students read `input()` in Module 1, Lesson 9, and used `int()` once in the Module 1 assignment. Now they write it with numbers. Lesson 7 handles what happens when the user types something that isn't a number.
+
+## Learning Goals
+
+- Use `input()` with `int()` and `float()` to get numbers from the user.
+- Choose `int` or `float` for a value, and explain the choice.
+- Describe a program with the input-process-output model, and plan one with an IPO chart.
+- Interpret the `TypeError` and `ValueError` that conversion mistakes cause.
+
+## Success Criteria
+
+Students can say:
+
+- I can write a program that asks for numbers and calculates with them.
+- I can say which parts of a program are input, process, and output.
+- I can explain why `input()` needs `int()` or `float()` before arithmetic.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Last lesson: what three numbers does `shutil.disk_usage()` give, and in what unit?
+2. Module 1, Lesson 9: what type does `input()` always give?
+3. Lesson 2: what is `126 // 4`? And `126 % 4`?
+
+Then pose the problem: "Your phone has 126 GB free. A movie is 4 GB. How many fit? Easy. But we've had to change the program every time the numbers change. Today the program asks."
+
+## Teach: Input, Process, Output (15 min)
+
+Read this program aloud before stepping. Point out the three comments.
+
+{{< stepper file="examples/l04_download_time.py" input="500|50" >}}
+
+::: {.callout-tip title="Teacher prompt: the input-process-output model (first use)"}
+- "Almost every useful program has three parts. **Input**: what it gets from the user or the computer. **Process**: the calculating. **Output**: what it shows."
+- "The comments here label the parts. Planning in this order, before you code, is how you'll design every program in this course."
+- "Internet speed is in mega*bits* per second. There are 8 bits in a byte, so the program multiplies the megabytes by 8."
+:::
+
+Then draw an **IPO chart** for the download timer on the board:
+
+| Input | Process | Output |
+|---|---|---|
+| download size (MB) | seconds = size × 8 ÷ speed | time in seconds and minutes |
+| internet speed (Mbps) | minutes = seconds ÷ 60 | |
+
+::: {.callout-tip title="Teacher prompt: int() or float()? (first use)"}
+"`input()` always gives a string, even if you type a number. Wrap it in `float()` if the answer might have a decimal point, like a size in GB. Use `int()` for things you count in whole numbers, like cores or programs. Choose wrong, and Python will tell you. We'll see how in a few minutes."
+:::
+
+## Predict, Then Step (10 min)
+
+The box types `126` and then `4` when the program asks. Read the program **without running it**, then answer in tracing notebooks:
+
+1. Which lines are input, which are process, and which is output?
+2. What are `movies` and `spare_gb` after lines 3 and 4? Why does line 3 need `int()`?
+3. Write the exact output, including the prompts and the typed answers.
+
+{{< stepper file="examples/l04_movies_fit.py" input="126|4" >}}
+
+::: {.callout-tip title="Teacher prompt"}
+"Notice the output: the prompt, then what was typed, then a new line. That's how it looks in the terminal too: whatever you type appears after the question." After line 3: "`free_gb // movie_gb` is `31.0`, a float, because the inputs were floats. `int()` turns it into `31`, which reads better."
+:::
+
+## Investigate (20 min)
+
+### Input from the user and the computer (7 min)
+
+The box types `3`.
+
+{{< stepper file="examples/l04_cores_per_program.py" input="3" >}}
+
+1. Which value comes from the user? Which comes from the computer?
+2. Why `int()` here and not `float()`?
+3. In the browser, line 5 says `1 cores`. Why? Run it on the classroom computer and compare.
+
+### Spot the problem (8 min)
+
+Predict what will happen, then step through each.
+
+**Program A** (the box types `120`)
+
+{{< stepper file="examples/l04_mistake_no_convert.py" input="120" >}}
+
+**Program B** (the box types `4.7`)
+
+{{< stepper file="examples/l04_mistake_int.py" input="4.7" >}}
+
+1. Program A: which line stops it? What does `unsupported operand type(s) for -: 'str' and 'int'` mean in plain English? Fix it.
+2. Program B: what does `invalid literal for int() with base 10: '4.7'` mean? Is the user wrong, or the program? Fix it.
+3. What would Program B do if the user typed `four`? (Lesson 7 handles that.)
+
+::: {.callout-tip title="Teacher prompt"}
+"A `TypeError` means the right operation on the wrong type: you can't subtract a number from text. A `ValueError` means the right type of thing, but a value it can't use: `int()` takes text, but only text that looks like a whole number. Read the last line of the message first. It names the error and quotes the bad value."
+:::
+
+### Plan before you code (5 min)
+
+In pairs, in tracing notebooks, draw an IPO chart for this program (don't write the code): *"Ask for a battery's capacity in watt-hours and a laptop's power use in watts, and say how many hours the battery lasts."* Share two charts with the class. Students write this program in Lesson 5's Quick Build.
+
+## Modify (10 min)
+
+Predict each change, then run it. The box can't ask questions, so the input lines are replaced with fixed values; change those values to test.
+
+1. Add a line that prints the download time in hours as well.
+2. Change the program so it also shows the size in GB.
+3. Change `size_mb` to `"500"`, with quotation marks. What happens, and why?
+
+```{pyodide}
+size_mb = 500      # was float(input("Download size in MB? "))
+speed_mbps = 50    # was float(input("Internet speed in Mbps? "))
+
+seconds = size_mb * 8 / speed_mbps
+minutes = seconds / 60
+print(f"About {seconds:.0f} seconds ({minutes:.1f} minutes)")
+```
+
+## Make: Movies on My Drive (10 min)
+
+On the classroom computer, students write `movies_on_my_drive.py` in `ics3u/module-02/lesson-04/`:
+
+1. Get the free space from `shutil.disk_usage("/")` (input from the computer).
+2. Ask the user the size of one movie in GB (input from the user).
+3. Print how many whole movies fit, and how much space is left over.
+4. Label the three parts with `# Input`, `# Process`, and `# Output` comments.
+
+Early finishers ask for a second size (songs in MB) and report both.
+
+## Check: Exit Ticket (5 min)
+
+The user types `6`, then `3`. Write the exact output, including the prompts:
+
+```python
+a = input("First number? ")
+b = input("Second number? ")
+print(a + b)
+print(int(a) + int(b))
+print(float(a) / int(b))
+```
+
+## After the Lesson
+
+- Students do the [Lesson 4 practice](practice.qmd#after-lesson-4-asking-the-user).
+- Read the exit tickets. `63` versus `9` is the heart of the lesson, and the prompts with no line break between them test whether students know how prompts look. If prompts are missing, that's fine; if `9` and `63` are swapped, revisit with two more "string or number?" predictions in Lesson 5's review.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **What the output looks like.** In the terminal, the user's answer appears after the prompt and the Enter key moves to a new line. The step-through box shows the typed answer the same way. When a program's *output* is captured without a keyboard (for example, in the answer keys, where answers were fed in automatically), the typed answers don't appear and the next prompt follows straight on. Accept either in predictions; what matters is the program's own text.
+- **The step-through box and `input()`.** The box types preset answers (shown under the code). The `{pyodide}` boxes can't ask questions, so Modify replaces `input()` with fixed values, as in the Module 1 assignment.
+- **Bits and bytes.** 500 MB at 50 Mbps: 500 × 8 = 4000 megabits, ÷ 50 = 80 seconds. Real downloads are slower (overhead, sharing), which is a good discussion point and comes back in Module 5.
+- **`int(float(...))`.** Students may discover `int(float("4.7"))` gives 4. Accept it; ask whether chopping off the decimal is what the user wanted.
+- **B1.3 and A2.1.** The IPO chart is B1.3; Lesson 8 and the assignment ask for one. The Make program is A2.1 in full: input from both the user and the computer, processing, and screen output.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 3](lesson-03-how-full-is-my-drive.qmd) · [Lesson 4 slides](lesson-04-asking-the-user-slides.qmd) · [Module 2 overview](index.qmd) · [Practice →](practice.qmd#after-lesson-4-asking-the-user) · [Lesson 5 →](lesson-05-making-decisions.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

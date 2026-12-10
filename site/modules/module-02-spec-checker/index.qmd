@@ -3,15 +3,184 @@ title: "Module 2: Spec Checker"
 subtitle: "About 15 hours · For teachers"
 ---
 
-::: {.callout-note appearance="simple"}
-**Planned module.** This page shows the direction for Module 2. Lessons, slides, and practice pages are not written yet.
-:::
-
 **The big idea:** students decide whether a computer meets someone's needs. They measure the classroom computer (cores, storage, free space), turn raw numbers into sizes people understand, and write programs that answer real questions: *Is there room for this download? Will this game run? Which laptop suits this person?*
 
 **Why students care:** every student has stood in a store, or on a website, wondering which computer to buy, or why their "1 TB" drive shows only 931 GB. This module answers those questions with code.
 
-**Expectations:** A1.1, A1.3, A1.4, A2.1, A2.2, A4.1, A4.3, A4.5, B1.1, B1.3, B2.5, B3.2, B3.3, B4.4, C1.1, C1.2, C1.3
+**Expectations:** A1.1, A1.3, A1.4, A2.1, A2.2, A4.1, A4.3, A4.5, B1.1, B1.3, B2.5, B3.2, B3.3, B4.4, C1.1, C1.2, C1.3 (across the whole module)
+
+## Lessons
+
+::: {.lesson-list}
+
+::: {.lesson-row}
+[1]{.lesson-num}
+
+::: {.lesson-text}
+[How Many Cores?]{.lesson-title}
+[Ask the computer how many cores it has, and what that means.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-01-how-many-cores.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-01-how-many-cores-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-1-how-many-cores){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[2]{.lesson-num}
+
+::: {.lesson-text}
+[Bytes to Gigabytes]{.lesson-title}
+[Why a "1 TB" drive shows 931 GB: arithmetic and order of operations.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-02-bytes-to-gigabytes.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-02-bytes-to-gigabytes-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-2-bytes-to-gigabytes){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: Storage Unit Converter](quick-build-storage-unit-converter.qmd){.btn .btn-sm .btn-soft}
+:::
+:::
+
+::: {.lesson-row}
+[3]{.lesson-num}
+
+::: {.lesson-text}
+[How Full Is My Drive?]{.lesson-title}
+[shutil.disk_usage() and a drive gauge with percentages.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-03-how-full-is-my-drive.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-03-how-full-is-my-drive-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-3-how-full-is-my-drive){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[4]{.lesson-num}
+
+::: {.lesson-text}
+[Asking the User]{.lesson-title}
+[input(), int(), and float(), planned with an IPO chart.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-04-asking-the-user.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-04-asking-the-user-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-4-asking-the-user){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[5]{.lesson-num}
+
+::: {.lesson-text}
+[Making Decisions]{.lesson-title}
+[Is there room for this download? if, else, and Booleans.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-05-making-decisions.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-05-making-decisions-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-5-making-decisions){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: Battery Life Estimator](quick-build-battery-life-estimator.qmd){.btn .btn-sm .btn-soft}
+:::
+:::
+
+::: {.lesson-row}
+[6]{.lesson-num}
+
+::: {.lesson-text}
+[More Than Two Choices]{.lesson-title}
+[Rate the drive with elif, and, or, and not.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-06-more-than-two-choices.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-06-more-than-two-choices-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-6-more-than-two-choices){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[7]{.lesson-num}
+
+::: {.lesson-text}
+[When Users Type Nonsense]{.lesson-title}
+[try and except, and friendly error messages.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-07-when-users-type-nonsense.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-07-when-users-type-nonsense-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-7-when-users-type-nonsense){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[8]{.lesson-num}
+
+::: {.lesson-text}
+[Testing with a Test Plan]{.lesson-title}
+[Normal, boundary, and invalid cases find the bug that "works".]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-08-testing-with-a-test-plan.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-08-testing-with-a-test-plan-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-8-testing-with-a-test-plan){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[9]{.lesson-num}
+
+::: {.lesson-text}
+[Will This Game Run?]{.lesson-title}
+[Check this computer against a real game's minimum requirements.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-09-will-this-game-run.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-09-will-this-game-run-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-9-will-this-game-run){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[10]{.lesson-num}
+
+::: {.lesson-text}
+[Peripherals and People]{.lesson-title}
+[Monitors, printers, and who needs what; pixels per inch.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-10-peripherals-and-people.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-10-peripherals-and-people-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-10-peripherals-and-people){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[11]{.lesson-num}
+
+::: {.lesson-text}
+[Review and Assignment Work Period]{.lesson-title}
+[A predict-off review game, then work time.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-11-review-and-work-period.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-11-review-and-work-period-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row .lesson-assignment}
+[<i class="bi bi-clipboard-check" aria-hidden="true"></i>]{.lesson-num}
+
+::: {.lesson-text}
+[Module assignment: Will It Run?]{.lesson-title}
+[Students hand it in after Lesson 11.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-clipboard-check" aria-hidden="true"></i> Assignment](assignment.qmd){.btn .btn-sm .btn-primary}
+:::
+:::
+
+::: {.lesson-row}
+[12]{.lesson-num}
+
+::: {.lesson-text}
+[Module 2 test]{.lesson-title}
+[In the `answer-keys` folder of the course's GitHub repository (not on this site).]{.lesson-hook}
+:::
+:::
+
+:::
+
+Each lesson plan's **Code for This Lesson** section has the `.py` files and notebooks. Students find the same files at the end of each lesson's section on the Practice page.
 
 ## Anchor Programs
 
@@ -21,47 +190,28 @@ subtitle: "About 15 hours · For teachers"
 - **Will This Game Run?** compares this computer to a game's published minimum requirements.
 - **Screen sharpness calculator:** pixels per inch from a monitor's resolution and size (the hypotenuse formula, B3.2).
 
-## Planned Lessons
+## Assignment
 
-| Lesson | Focus | Students read, then build |
-|---|---|---|
-| 1. How Many Cores? | `os.cpu_count()`; integers vs. strings; what a core is (C1.1) | Add cores to the Module 1 report card |
-| 2. Bytes to Gigabytes | Arithmetic, `//`, `%`, `**`, order of operations (A1.3, A1.4); reading a converter that explains why "1 TB" shows as 931 GB | Make: the **Storage Unit Converter** Quick Build |
-| 3. How Full Is My Drive? | `shutil.disk_usage()`; percentages; rounding in f-strings | A drive gauge for the classroom computer and a USB key |
-| 4. Asking the User | `input()`, `int()`, `float()`; the input-process-output model (A2.1, B1.3) | "How many 4 GB movies fit on this drive?" |
-| 5. Making Decisions | Comparison operators; `if`/`else`; Boolean values (A1.1, A1.4); modifying "Is there room for this download?" | Make: the **Battery Life Estimator** Quick Build |
-| 6. More Than Two Choices | `elif`; `and`, `or`, `not` | Rate the drive: plenty, getting full, or critical |
-| 7. When Users Type Nonsense | `try`/`except`; `ValueError`, `ZeroDivisionError`; friendly messages (B3.3, B2.5) | Make the storage calculator survive "lots" and "0" |
-| 8. Testing with a Test Plan | Normal, boundary, and invalid cases; expected vs. actual; pass or fail (B4.4, A4.5) | A test plan for the drive gauge |
-| 9. Will This Game Run? | Comparing specifications to requirements (C1.2); modifying a loop over a list of requirements; `.strip()`, `.lower()` | Check this computer against a real game's minimums |
-| 10. Peripherals and People | Monitors, printers, keyboards, storage devices and who needs what (C1.3); pixels per inch (B3.2) | Compare two monitors; recommend a set-up for a gamer, a coder, and a grandparent |
-| 11. Review and assignment work period | A short review of Lessons 1–10, then class time for the assignment | Finish Will It Run? |
-| 12. Module 2 test | Includes a code-reading and tracing section | |
+[**Will It Run?**](assignment.qmd). Students pick a real game or app with published minimum requirements. They read and trace a short requirements checker, then write a program that reads what it can from the computer (operating system, processor type, cores, free storage), asks the user for what Python can't find (RAM, graphics card), and reports **pass** or **fail** for each requirement, with a summary and friendly messages for bad input. They hand in a **test plan** (normal, boundary, and invalid cases) and a one-paragraph recommendation: should this person upgrade, and what? Started in Lesson 9, finished in the Lesson 11 work period.
 
-## Assignment (Planned): Will It Run?
+**Adds to the toolkit:** `drive_check.py`: storage checks with warning levels, built in Lessons 3, 6, and 8, and reused by later modules ([see the toolkit thread](../../scope-and-sequence.qmd#the-toolkit-thread)).
 
-Students pick a real game or app with published minimum requirements. Their program:
+## Practising the Basics
 
-1. Reads what it can from the computer (operating system, CPU type, cores, free storage).
-2. Asks the user for what Python can't find (RAM, graphics card).
-3. Reports each requirement as **pass** or **fail**, with a clear summary and friendly messages for bad input.
-
-They also hand in a **test plan** (normal, boundary, and invalid cases) and a one-paragraph recommendation: should this person upgrade, and what?
-
-**Adds to the toolkit:** `drive_check.py`: storage and core checks with warning levels, reused by later modules.
-
-## Practising the Basics (Planned)
-
-- **Skill Builder:** `input()` and type conversion, arithmetic operators and order of operations, comparisons, `if`/`elif`/`else`, and `try`/`except`. Includes Module 1 `print()` and f-string review.
+- **Skill Builder (planned):** `input()` and type conversion, arithmetic operators and order of operations, comparisons, `if`/`elif`/`else`, and `try`/`except`. Includes Module 1 `print()` and f-string review.
 - **Quick Builds** (small graded programs; each is the Make product of a lesson, so it needs no extra period):
-  - **Storage Unit Converter** (Lesson 2): bytes, KB, MB, GB, and TB in both directions.
-  - **Battery Life Estimator** (Lesson 5): battery capacity and power draw in, hours of use out, with a warning for impossible values.
-- **Warm-ups** in every lesson include a question from an earlier module.
+  - [**Storage Unit Converter**](quick-build-storage-unit-converter.qmd) (Lesson 2): bytes, KB, MB, GB, and TB in both directions, decimal and binary.
+  - [**Battery Life Estimator**](quick-build-battery-life-estimator.qmd) (Lesson 5): battery capacity and power draw in, hours of use out, with a warning for impossible values.
+- **Warm-ups** in every lesson include a question from an earlier lesson or module.
+
+Until the Skill Builder is ready, use the [Practice](practice.qmd) page and the exit tickets for retrieval practice.
 
 ## Notes for Teachers
 
 - **One new module at a time:** `os.cpu_count()` first, then `shutil.disk_usage()` a lesson later, following Module 1's pacing.
 - **RAM:** the standard library can't report total memory. Treat that as a teaching point: some answers must come from the user, the system settings, or the manual.
+- **The browser is a different computer:** step-through boxes and runnable cells report 1 core and a pretend drive of about 4 GB, half full. The lessons use this on purpose (as Module 1 did with `platform`): always run the same program on the classroom computer too, and ask why the answers differ.
+- **Loops are a preview:** Lesson 9 has students read and modify a `for` loop over a list of requirements; writing loops is Module 3's main event.
 - **Real numbers:** bring in actual spec sheets and game requirement pages. Students should see the vocabulary of C1.2 (processor type, storage capacity, memory) in the wild.
 
 ## How Module 2 Fits
@@ -72,7 +222,7 @@ They also hand in a **test plan** (normal, boundary, and invalid cases) and a on
 
 ## Previous and Next {.unlisted}
 
-[← Module 1](../module-01-about-this-computer/index.qmd) · [Scope and Sequence](../../scope-and-sequence.qmd) · [Module 3 →](../module-03-benchmark-lab/index.qmd)
+[← Module 1](../module-01-about-this-computer/index.qmd) · [Lesson 1 plan →](lesson-01-how-many-cores.qmd) · [Module 3 →](../module-03-benchmark-lab/index.qmd)
 
 ## Feedback {.unlisted}
 

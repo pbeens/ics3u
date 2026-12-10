@@ -1,0 +1,75 @@
+---
+title: "Quick Build: Battery Life Estimator"
+subtitle: "Module 2 — Spec Checker · For students"
+expectations: [A1.1, A2.1, A2.2, B1.3]
+---
+
+::: {.callout-note appearance="simple"}
+**For students.** After [Lesson 5](lesson-05-making-decisions-slides.qmd). Start in class, finish for next class. Work on your classroom computer (Thonny, IDLE, or VS Code). **Hand in:** `battery_life.py`, saved in `ics3u/module-02/lesson-05/` in your [course folder](../../course-folder.qmd). · [Module 2 overview](index.qmd)
+:::
+
+## The Job
+
+A laptop's battery is measured in **watt-hours** (Wh): how much energy it stores. The laptop uses power, measured in **watts** (W): more when gaming, less when reading. Divide one by the other and you get the hours the battery lasts.
+
+**hours = battery capacity (Wh) ÷ power draw (W)**
+
+Write a program that asks for both, and tells the user how long the battery will last, in hours and minutes. It must not crash, or give nonsense, when someone types a power draw of 0.
+
+Here's one example. Your wording and layout can be different.
+
+```text
+=== Battery Life Estimator ===
+Battery capacity in Wh? 56
+Power draw in W? 15
+
+About 3.7 hours (3 h 44 min) of use.
+Not enough for a 6.5-hour school day: plug in at lunch.
+```
+
+```text
+=== Battery Life Estimator ===
+Battery capacity in Wh? 56
+Power draw in W? 0
+
+A laptop always uses some power. Please enter a power draw above 0 W.
+```
+
+## Your Program Must
+
+1. Start with a comment giving your name, the date, and what the program does, and an **IPO chart** in comments (input, process, output).
+2. Ask for the battery capacity and the power draw with `input()`, and convert both with `float()`.
+3. Use `if`/`else` to check for a power draw of **0 or less**. If it is, print a friendly message instead of a calculation.
+4. Otherwise, print the battery life in hours with one decimal place, **and** in whole hours and minutes (use `//` and `%`, or `int()`).
+5. Use a second `if`/`else` to compare the result with a school day of 6.5 hours, and print a suggestion.
+
+## Plan It First
+
+Find a real battery capacity: on the laptop's label, in its manual, or in the system report. Many laptops are 40 to 100 Wh. Typical power draws: about 5–10 W reading, 15–25 W video, 40 W or more gaming.
+
+Work out two answers by hand before writing code, for example 56 Wh at 15 W, and 56 Wh at 7 W. Your program must match.
+
+## Check Before You Hand In
+
+- [ ] It runs on the classroom computer with no errors.
+- [ ] 56 Wh at 15 W gives about 3.7 hours, or 3 h 44 min.
+- [ ] A power draw of 0 gives a friendly message, not a crash.
+- [ ] A power draw of −5 gives a friendly message too.
+- [ ] Hours and minutes are both shown, and the minutes are less than 60.
+- [ ] Header comment and IPO chart at the top; output from three runs pasted as comments at the bottom.
+
+## Success Criteria
+
+| | Level 1–2 | Level 3 | Level 4 |
+|---|---|---|---|
+| **Application** | Runs, but crashes on 0, or the hours and minutes are wrong | Correct hours and minutes; friendly message for 0 or less; a school-day suggestion | Also checks the battery capacity, and gives suggestions that would help a real user |
+| **Thinking** | No IPO chart, or it doesn't match the program | IPO chart matches the program; answers checked by hand | Tested with typical values for reading, video, and gaming, with the results compared in a comment |
+| **Communication** | Missing header comment or unclear prompts | Header comment; clear prompts with units | Clear, friendly prompts and messages throughout |
+
+## Previous and Next {.unlisted}
+
+[← Lesson 5 practice](practice.qmd#after-lesson-5-making-decisions) · [Module 2 overview](index.qmd) · [Lesson 6 →](lesson-06-more-than-two-choices.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

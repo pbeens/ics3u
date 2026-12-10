@@ -48,7 +48,7 @@ website:
           - href: modules/module-01-about-this-computer/index.qmd
             text: "1. About This Computer"
           - href: modules/module-02-spec-checker/index.qmd
-            text: "2. Spec Checker (planned)"
+            text: "2. Spec Checker"
           - href: modules/module-03-benchmark-lab/index.qmd
             text: "3. Benchmark Lab (planned)"
           - href: modules/module-04-passwords-and-secret-messages/index.qmd
@@ -135,6 +135,73 @@ website:
               text: "Quick Build: Parts Receipt"
             - href: modules/module-01-about-this-computer/assignment.qmd
               text: "Assignment: Computer Report Card"
+    - id: module-02
+      title: "Module 2: Spec Checker"
+      style: floating
+      collapse-level: 2
+      contents:
+        - href: modules/module-02-spec-checker/index.qmd
+          text: "Module 2 overview"
+        - section: "For teachers"
+          contents:
+            - href: modules/module-02-spec-checker/lesson-01-how-many-cores.qmd
+              text: "Lesson 1 plan"
+            - href: modules/module-02-spec-checker/lesson-02-bytes-to-gigabytes.qmd
+              text: "Lesson 2 plan"
+            - href: modules/module-02-spec-checker/lesson-03-how-full-is-my-drive.qmd
+              text: "Lesson 3 plan"
+            - href: modules/module-02-spec-checker/lesson-04-asking-the-user.qmd
+              text: "Lesson 4 plan"
+            - href: modules/module-02-spec-checker/lesson-05-making-decisions.qmd
+              text: "Lesson 5 plan"
+            - href: modules/module-02-spec-checker/lesson-06-more-than-two-choices.qmd
+              text: "Lesson 6 plan"
+            - href: modules/module-02-spec-checker/lesson-07-when-users-type-nonsense.qmd
+              text: "Lesson 7 plan"
+            - href: modules/module-02-spec-checker/lesson-08-testing-with-a-test-plan.qmd
+              text: "Lesson 8 plan"
+            - href: modules/module-02-spec-checker/lesson-09-will-this-game-run.qmd
+              text: "Lesson 9 plan"
+            - href: modules/module-02-spec-checker/lesson-10-peripherals-and-people.qmd
+              text: "Lesson 10 plan"
+            - href: modules/module-02-spec-checker/lesson-11-review-and-work-period.qmd
+              text: "Lesson 11 plan"
+        - section: "For the class"
+          contents:
+            - href: modules/module-02-spec-checker/lesson-01-how-many-cores-slides.qmd
+              text: "Lesson 1 slides"
+            - href: modules/module-02-spec-checker/lesson-02-bytes-to-gigabytes-slides.qmd
+              text: "Lesson 2 slides"
+            - href: modules/module-02-spec-checker/lesson-03-how-full-is-my-drive-slides.qmd
+              text: "Lesson 3 slides"
+            - href: modules/module-02-spec-checker/lesson-04-asking-the-user-slides.qmd
+              text: "Lesson 4 slides"
+            - href: modules/module-02-spec-checker/lesson-05-making-decisions-slides.qmd
+              text: "Lesson 5 slides"
+            - href: modules/module-02-spec-checker/lesson-06-more-than-two-choices-slides.qmd
+              text: "Lesson 6 slides"
+            - href: modules/module-02-spec-checker/lesson-07-when-users-type-nonsense-slides.qmd
+              text: "Lesson 7 slides"
+            - href: modules/module-02-spec-checker/lesson-08-testing-with-a-test-plan-slides.qmd
+              text: "Lesson 8 slides"
+            - href: modules/module-02-spec-checker/lesson-09-will-this-game-run-slides.qmd
+              text: "Lesson 9 slides"
+            - href: modules/module-02-spec-checker/lesson-10-peripherals-and-people-slides.qmd
+              text: "Lesson 10 slides"
+            - href: modules/module-02-spec-checker/lesson-11-review-and-work-period-slides.qmd
+              text: "Lesson 11 slides"
+        - section: "For students"
+          contents:
+            - href: course-folder.qmd
+              text: "Set Up Your Course Folder"
+            - href: modules/module-02-spec-checker/practice.qmd
+              text: "Practice"
+            - href: modules/module-02-spec-checker/quick-build-storage-unit-converter.qmd
+              text: "Quick Build: Storage Unit Converter"
+            - href: modules/module-02-spec-checker/quick-build-battery-life-estimator.qmd
+              text: "Quick Build: Battery Life Estimator"
+            - href: modules/module-02-spec-checker/assignment.qmd
+              text: "Assignment: Will It Run?"
   page-footer:
     center: "ICS3U · Ontario Curriculum (2008) · [MIT License](https://github.com/pbeens/ics3u/blob/main/LICENSE)"
 

@@ -1,0 +1,197 @@
+---
+title: "Lesson 5: Making Decisions"
+subtitle: "Module 2 — Spec Checker"
+format: live-html
+engine: markdown
+expectations: [A1.1, A1.4, A2.2, A4.1]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A1.1, A1.4, A2.2, A4.1 · [Module 2 overview](index.qmd) · **Previous:** [Lesson 4](lesson-04-asking-the-user.qmd) · **Next:** [Lesson 6](lesson-06-more-than-two-choices.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-05-making-decisions-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-5-making-decisions){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: Battery Life Estimator](quick-build-battery-life-estimator.qmd){.btn .btn-sm .btn-soft} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** a program decides with `if` and `else`. A comparison like `download_gb <= free_gb` gives a Boolean, `True` or `False`, and the program runs one block of indented lines or the other.
+- **Students will:** predict six comparisons; step through "Is there room for this download?" twice, once for each branch; store a decision in a Boolean variable; fix `=` that should be `==`, and a line that should have been indented.
+- **Students make:** the **Battery Life Estimator** Quick Build: battery capacity and power draw in, hours of use out, with a warning for impossible values (started in class, finished for next class).
+- **Prepare:** run each `l05_` program. Look up your own laptop's battery capacity in watt-hours (on the battery label, in the manual, or the system report) for the Quick Build demo. Open the slides a few minutes before class.
+- **After class:** [Lesson 5 practice](practice.qmd#after-lesson-5-making-decisions) and the [Battery Life Estimator Quick Build](quick-build-battery-life-estimator.qmd).
+- **Where it fits:** students read an `if` in Module 1, Lesson 9, and saw `True`/`False` from `>=` in Lesson 1. Today they write decisions. Lesson 6 adds `elif` and `and`/`or`/`not`.
+
+## Learning Goals
+
+- Use the six comparison operators: `==`, `!=`, `<`, `>`, `<=`, `>=`.
+- Write an `if`/`else` decision, with the colon and indented blocks.
+- Store the result of a comparison in a Boolean variable.
+- Find and fix syntax and logic errors in a decision.
+
+## Success Criteria
+
+Students can say:
+
+- I can predict whether a comparison is `True` or `False`.
+- I can trace which lines of an `if`/`else` run for a given input.
+- I can write a program that decides something useful and tells the user.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Last lesson: the user types `7`. What does `input("Cores? ") * 2` give? And `int(input("Cores? ")) * 2`?
+2. Lesson 1: `cores = 6`. What does `print(cores >= 8)` print?
+3. From Module 1, Lesson 9: what did the `if` in the operating-system program do?
+
+Then pose the problem: "A game is 70 GB. Every program so far just reports numbers. Today the program *decides*: is there room for the download, yes or no, and what should you do about it?"
+
+## Teach: Comparing (15 min)
+
+{{< stepper file="examples/l05_compare.py" >}}
+
+::: {.callout-tip title="Teacher prompt: comparison operators (first use)"}
+- "Six ways to compare two values: greater than, less than, greater than *or equal to*, less than *or equal to*, equal, and not equal. Each answer is a Boolean: `True` or `False`."
+- "Equal is **two** equals signs. One equals sign stores a value in a variable; two equals signs asks a question. `x = 5` means *make x 5*. `x == 5` means *is x 5?*"
+- "`!=` means *not equal*: think of the `!` as a line through the equals sign."
+:::
+
+Then read the decision aloud before stepping:
+
+```python
+if download_gb <= free_gb:
+    print("There's room. Go ahead.")
+else:
+    print("Not enough space.")
+```
+
+::: {.callout-tip title="Teacher prompt: if and else (first use)"}
+- "`if` asks a question. If the answer is `True`, Python runs the indented lines under it. If it's `False`, Python skips them and runs the indented lines under `else` instead. Never both."
+- "The colon at the end of the line says *a block starts here*. The indentation, four spaces, shows which lines are in the block. The first line that isn't indented is back in the main program, and always runs."
+:::
+
+## Predict, Then Step (10 min)
+
+The box types `50` (free space), then `70` (the download). Read the program **without running it**, then answer in tracing notebooks:
+
+1. Is `download_gb <= free_gb` `True` or `False`? Which lines will run?
+2. Write the exact output.
+3. Which line runs no matter what?
+
+{{< stepper file="examples/l05_room.py" input="50|70" >}}
+
+Now the same program with `120` free. Predict which lines run this time, then step.
+
+{{< stepper file="examples/l05_room.py" input="120|70" >}}
+
+::: {.callout-tip title="Teacher prompt"}
+"Watch the arrow. With 50 GB free, it jumps over lines 4 and 5 straight to `else`. With 120, it runs lines 4 and 5 and jumps over the `else` block. Line 9 runs both times: it isn't indented."
+:::
+
+## Investigate (20 min)
+
+### A decision about this computer (7 min)
+
+{{< stepper file="examples/l05_room_this_computer.py" >}}
+
+1. What type is `has_room`? What value does it have in the browser?
+2. Line 9 says `if has_room:`, with no comparison. Why does that work?
+3. Run it on the classroom computer. Is there room for a 70 GB game?
+
+### Spot the problem (8 min)
+
+Predict what will happen, then step through each.
+
+**Program A** (the box would type `0`)
+
+{{< stepper file="examples/l05_mistake_equals.py" input="0" >}}
+
+**Program B**
+
+{{< stepper file="examples/l05_mistake_indent.py" >}}
+
+1. Program A: why doesn't it even ask for input? Read Python's suggestion in the error. Fix it.
+2. Program B: there's room, but it says "Delete some files first." Which kind of error is this? Fix it.
+3. Explain to a partner why Program A's error is found before the program runs, and Program B's isn't found at all.
+
+::: {.callout-tip title="Teacher prompt"}
+"Program A is a **syntax error**: Python checks the whole program before running it, sees `=` where it expected a question, and stops. It even suggests the fix. Program B is a **logic error**: it runs, but the last line isn't indented, so it isn't part of the `else` block. Python can't know what you meant. Only testing with input where there *is* room catches it."
+:::
+
+### Plan the Quick Build (5 min)
+
+Revisit Lesson 4's IPO chart for the battery program. Add the decision: "What should the program do if someone types a power draw of 0 or less?" Write it in plain English under the chart.
+
+## Modify (10 min)
+
+Predict each change, then run it.
+
+1. Change the download to 120 GB. Which branch runs?
+2. Change `<=` to `<`. Is there any download size where the answer changes? Which one?
+3. Add a line inside the `if` block that prints the percentage of the free space the download will use.
+
+```{pyodide}
+free_gb = 100      # was float(input("Free space in GB? "))
+download_gb = 70   # was float(input("Download size in GB? "))
+if download_gb <= free_gb:
+    print("There's room. Go ahead.")
+    print(f"You'll have {free_gb - download_gb:.1f} GB left.")
+else:
+    print("Not enough space.")
+    print(f"Free up {download_gb - free_gb:.1f} GB first.")
+print("Check complete.")
+```
+
+## Make: The Battery Life Estimator (10 min, then homework)
+
+Students start the [Battery Life Estimator Quick Build](quick-build-battery-life-estimator.qmd), saved as `battery_life.py` in `ics3u/module-02/lesson-05/`. In class: the inputs, the calculation, and the `if`/`else` that warns about a power draw of 0 or less. The output's wording and the extra checks are homework.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+battery = 15
+print(battery < 20)
+if battery < 20:
+    print("Plug in soon")
+else:
+    print("Battery OK")
+print("Done")
+```
+
+## After the Lesson
+
+- Students do the [Lesson 5 practice](practice.qmd#after-lesson-5-making-decisions), then finish the [Battery Life Estimator](quick-build-battery-life-estimator.qmd).
+- **Hand-in:** `battery_life.py`, Module 2's second Quick Build. It's graded; marking notes are in the answer keys.
+- Read the exit tickets. Students who wrote both `Plug in soon` and `Battery OK` don't yet see that only one branch runs; step through `l05_room.py` again with them in Lesson 6's review.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Indentation.** Python uses indentation to group lines; most editors (Thonny, IDLE, VS Code) indent automatically after a colon. Insist on four spaces. Mixing tabs and spaces causes a `TabError` in some editors.
+- **`=` vs. `==`.** The single most common slip. Python 3.10 and later suggest the fix in the error message: "Maybe you meant '==' or ':=' instead of '='?" (`:=` is the "walrus" operator; students won't need it).
+- **Comparing floats.** `0.1 + 0.2 == 0.3` is `False` (Module 1, Lesson 5's floating-point error). Use `<`, `>`, `<=`, `>=` with measured values, as these programs do. A good extension question.
+- **`if has_room:`** works because `has_room` is already `True` or `False`. Writing `if has_room == True:` also works but is unnecessary.
+- **A1.4** comparison operators; **A2.2** selection (sequence and repetition already met); **A4.1** a syntax error and a logic error in the same lesson.
+- **Battery capacity** is in watt-hours (Wh); many laptops are 40–100 Wh. Phones list milliamp-hours (mAh), which needs a voltage to convert; the Quick Build keeps to Wh and W.
+- Answers and the Quick Build marking notes are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 4](lesson-04-asking-the-user.qmd) · [Lesson 5 slides](lesson-05-making-decisions-slides.qmd) · [Module 2 overview](index.qmd) · [Practice →](practice.qmd#after-lesson-5-making-decisions) · [Lesson 6 →](lesson-06-more-than-two-choices.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

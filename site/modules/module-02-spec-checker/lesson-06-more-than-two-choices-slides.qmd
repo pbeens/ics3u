@@ -1,0 +1,136 @@
+---
+title: "More Than Two Choices"
+subtitle: "Module 2, Lesson 6"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 6 plan](lesson-06-more-than-two-choices.html) · [Module 2](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. What's the difference between `=` and `==`?
+2. `free = 30`. What does this print?
+
+```python
+if free >= 50:
+    print("A")
+else:
+    print("B")
+```
+
+3. What is `2 + 3 * 4`?
+
+## Green, yellow, red
+
+- A drive that's 80% full isn't critical
+- But it isn't fine either
+
+Today our checker gets **more than two** answers.
+
+## elif
+
+{{< stepper file="examples/l06_rate_drive.py" input="80" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (elif, first use): "elif is short for else if. Python checks the conditions from the top. The first one that's True wins: Python runs its block and skips all the rest. If none is true, it runs else. So exactly one message prints."
+:::
+
+## Predict, then step: a different order
+
+{{< stepper file="examples/l06_wrong_order.py" input="95" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+"Every number that's 90 or more is also 75 or more, so the first condition catches it, and CRITICAL can never run. A logic error that hides well: test with 80 and it looks perfect. Rule: with >=, check the biggest threshold first."
+:::
+
+## and, or, not
+
+{{< stepper file="examples/l06_and_or_not.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (and, or, not, first use): "and is True only when both sides are true. or is True when at least one side is true. not flips True and False. Each side must be a whole comparison: cores >= 4 and cores <= 8."
+:::
+
+## Who is this computer for?
+
+{{< stepper file="examples/l06_suits_who.py" input="4|16" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Which part of the and fails? Would the or still pass with 2 cores and 16 GB? Then: three real people, which message would their computer get?
+:::
+
+## Spot the problem
+
+{{< stepper file="examples/l06_mistake_or.py" input="no" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+"Python reads this as (answer == "y") or ("yes"). The second part is just the text "yes", and any text that isn't empty counts as true. So it's always True. Each side needs its own comparison: answer == "y" or answer == "yes"."
+:::
+
+## Modify
+
+1. Add `Almost empty` below 25%
+2. 100% prints `FULL: nothing more will fit` first
+3. Over 75% **and** under 20 GB free: an extra warning
+
+```{pyodide}
+percent_used = 80   # was float(input("Percent of the drive used? "))
+free_gb = 15
+if percent_used >= 90:
+    print("CRITICAL: free up space now")
+elif percent_used >= 75:
+    print("Getting full")
+else:
+    print("Plenty of space")
+```
+
+## Make: drive check, version 2
+
+- Open Lesson 3's `drive_check.py`; save a copy in `ics3u/module-02/lesson-06/`
+- After the gauge, a rating with advice:
+  - `CRITICAL` at 90% used or more
+  - `LOW` at 75% or more
+  - otherwise `OK`
+- Test with 95, 80, and 30, then put the real percentage back
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+free_gb = 30
+total_gb = 250
+percent_free = free_gb / total_gb * 100
+if percent_free < 10:
+    print("Critical")
+elif percent_free < 25 and total_gb < 500:
+    print("Low")
+else:
+    print("OK")
+```
+
+## After class
+
+- Do the [Lesson 6 practice](practice.qmd#after-lesson-6-more-than-two-choices): read and predict first, then run
+- Keep `drive_check.py`: Lesson 8 tests it
+- Today's programs are on the practice page: download the `.py` files, or open them as notebooks in Callysto or Colab

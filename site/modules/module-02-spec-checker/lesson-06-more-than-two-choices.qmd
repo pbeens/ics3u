@@ -1,0 +1,185 @@
+---
+title: "Lesson 6: More Than Two Choices"
+subtitle: "Module 2 — Spec Checker"
+format: live-html
+engine: markdown
+expectations: [A1.4, A2.2, A4.1, C1.1]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A1.4, A2.2, A4.1, C1.1 · [Module 2 overview](index.qmd) · **Previous:** [Lesson 5](lesson-05-making-decisions.qmd) · **Next:** [Lesson 7](lesson-07-when-users-type-nonsense.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-06-more-than-two-choices-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-6-more-than-two-choices){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** real decisions have more than two answers. `elif` adds as many choices as you need, checked in order, and `and`, `or`, and `not` combine conditions, like "at least 8 cores **and** at least 16 GB of RAM".
+- **Students will:** rate a drive as plenty, getting full, or critical; see why the order of `elif`s matters; predict `and`, `or`, and `not`; decide what a computer suits from two specs; find the `or "yes"` bug.
+- **Students make:** `drive_check.py`, version 2: Lesson 3's gauge with three warning levels.
+- **Prepare:** run each `l06_` program with a few inputs of your own, including the boundaries (75 and 90). Open the slides a few minutes before class.
+- **After class:** [Lesson 6 practice](practice.qmd#after-lesson-6-more-than-two-choices).
+- **Where it fits:** Lesson 5 wrote two-way decisions. Lesson 7 adds `try`/`except` for bad input, and Lesson 8 tests these decisions at their boundaries.
+
+## Learning Goals
+
+- Write `if`/`elif`/`else` decisions with three or more choices.
+- Order conditions so that each choice can be reached.
+- Combine conditions with `and`, `or`, and `not`, and predict the result.
+- Relate a computer's specifications to what different users need.
+
+## Success Criteria
+
+Students can say:
+
+- I can trace an `if`/`elif`/`else` and say which one block runs.
+- I can explain why the order of the conditions matters.
+- I can predict `and`, `or`, and `not`, and write a condition that uses them.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Last lesson: what's the difference between `=` and `==`?
+2. Last lesson: `free = 30`. What does `if free >= 50: print("A") else: print("B")` print (written properly on four lines)?
+3. Lesson 2: what is `2 + 3 * 4`?
+
+Then pose the problem: "A drive that's 80% full isn't critical, but it isn't fine either. Your phone shows yellow before red. Today our checker gets more than two answers."
+
+## Teach: elif (15 min)
+
+The box types `80`.
+
+{{< stepper file="examples/l06_rate_drive.py" input="80" >}}
+
+::: {.callout-tip title="Teacher prompt: elif (first use)"}
+- "`elif` is short for *else if*. Python checks the conditions from the top. The **first** one that's `True` wins: Python runs its block and skips all the rest. If none is true, it runs `else`."
+- "So exactly one message prints, however many `elif`s there are."
+- "80 isn't 90 or more, so the first test fails. It is 75 or more, so the second wins, and the `else` is skipped."
+:::
+
+## Predict, Then Step (10 min)
+
+This version puts the conditions in a different order. The box types `95`. Read it **without running it**, then answer in tracing notebooks:
+
+1. Which condition is checked first? Is it `True` for 95?
+2. Write the exact output. Is it the right answer for a drive that's 95% full?
+3. Is there any input that would print `CRITICAL`?
+
+{{< stepper file="examples/l06_wrong_order.py" input="95" >}}
+
+::: {.callout-tip title="Teacher prompt"}
+"Every number that's 90 or more is also 75 or more, so the first condition catches it, and the `CRITICAL` branch can never run. That's a logic error, and it hides well: test with 80 and the program looks perfect. Rule: with `>=`, check the biggest threshold first."
+:::
+
+## Investigate (20 min)
+
+### and, or, not (8 min)
+
+{{< stepper file="examples/l06_and_or_not.py" >}}
+
+1. Predict each line before you step.
+2. When is an `and` `True`? When is an `or` `True`?
+3. What does `not` do to `True`?
+
+::: {.callout-tip title="Teacher prompt: and, or, not (first use)"}
+- "`and` is `True` only when **both** sides are true. `or` is `True` when **at least one** side is true. `not` flips `True` and `False`."
+- "Each side must be a whole comparison. You can't write `cores >= 4 and >= 8`; you write `cores >= 4 and cores <= 8`."
+:::
+
+### Who is this computer for? (7 min)
+
+The box types `4`, then `16`.
+
+{{< stepper file="examples/l06_suits_who.py" input="4|16" >}}
+
+1. Why doesn't the first condition pass? Which part of the `and` fails?
+2. Why does the second pass? Would it still pass with 2 cores and 16 GB?
+3. In tracing notebooks: pick three real people you know and say which message each one's computer would get, and whether that matches what they actually do with it.
+
+### Spot the problem (5 min)
+
+The box types `no`. Predict what will happen, then step.
+
+{{< stepper file="examples/l06_mistake_or.py" input="no" >}}
+
+1. The user said `no`, but the update starts. What is Python actually checking?
+2. Fix it.
+
+::: {.callout-tip title="Teacher prompt"}
+"Python reads this as `(answer == "y") or ("yes")`. The second part isn't a comparison, it's just the text `"yes"`, and any text that isn't empty counts as true. So the whole `or` is always `True`. Each side needs its own comparison: `answer == "y" or answer == "yes"`."
+:::
+
+## Modify (10 min)
+
+Predict each change, then run it.
+
+1. Add a fourth level: below 25% used prints `Almost empty`.
+2. Change the program so that 100% prints `FULL: nothing more will fit` before checking for critical.
+3. Add an `and` so that a drive over 75% used **and** with less than 20 GB free prints an extra warning.
+
+```{pyodide}
+percent_used = 80   # was float(input("Percent of the drive used? "))
+free_gb = 15
+if percent_used >= 90:
+    print("CRITICAL: free up space now")
+elif percent_used >= 75:
+    print("Getting full")
+else:
+    print("Plenty of space")
+```
+
+## Make: Drive Check, Version 2 (10 min)
+
+Students open `drive_check.py` from Lesson 3, save a copy in `ics3u/module-02/lesson-06/`, and add a rating after the gauge: `CRITICAL` at 90% used or more, `LOW` at 75% or more, otherwise `OK`, each with advice for the user. They test it by temporarily replacing the real percentage with 95, 80, and 30, and then put the real line back.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+free_gb = 30
+total_gb = 250
+percent_free = free_gb / total_gb * 100
+if percent_free < 10:
+    print("Critical")
+elif percent_free < 25 and total_gb < 500:
+    print("Low")
+else:
+    print("OK")
+```
+
+## After the Lesson
+
+- Students do the [Lesson 6 practice](practice.qmd#after-lesson-6-more-than-two-choices). `drive_check.py` comes back in Lesson 8.
+- Read the exit tickets. `percent_free` is 12.0, so the answer depends on both halves of the `and`. Students who wrote `OK` may have skipped the arithmetic; students who wrote `Critical` and `Low` think more than one branch runs.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Order of `and`, `or`, `not`.** Python does `not` first, then `and`, then `or`. Students rarely need to know; brackets make the meaning clear, and they should use them whenever they mix `and` with `or`.
+- **Truthiness.** Non-empty strings and non-zero numbers count as `True` in a condition; that's why `or "yes"` never fails. Students only need it to understand the bug.
+- **`in`.** `answer in ["y", "yes"]` is the tidy fix for the `or` bug; it uses a list, which comes in Module 5. Accept it from students who know it.
+- **Chained comparisons.** Python allows `75 <= percent < 90`. It's correct and readable, but most other languages don't allow it; it's fine as an extension.
+- **C1.1** comes back with the "who is this computer for?" program: cores and RAM against what people do.
+- **The thresholds** (75% and 90%) are a common rule of thumb; drives slow down and updates fail when they're nearly full. Lesson 8 makes students write them down as a specification and test them.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 5](lesson-05-making-decisions.qmd) · [Lesson 6 slides](lesson-06-more-than-two-choices-slides.qmd) · [Module 2 overview](index.qmd) · [Practice →](practice.qmd#after-lesson-6-more-than-two-choices) · [Lesson 7 →](lesson-07-when-users-type-nonsense.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

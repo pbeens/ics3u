@@ -1,0 +1,184 @@
+---
+title: "Lesson 8: Testing with a Test Plan"
+subtitle: "Module 2 — Spec Checker"
+format: live-html
+engine: markdown
+expectations: [A4.1, A4.5, B4.4]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A4.1, A4.5, B4.4 · [Module 2 overview](index.qmd) · **Previous:** [Lesson 7](lesson-07-when-users-type-nonsense.qmd) · **Next:** [Lesson 9](lesson-09-will-this-game-run.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-08-testing-with-a-test-plan-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-8-testing-with-a-test-plan){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** "it worked when I tried it" isn't testing. A **test plan** picks inputs on purpose (normal, boundary, and invalid), writes down the expected result *before* running, then records what actually happened. Boundaries are where bugs hide.
+- **Students will:** find a boundary bug in a drive rating program that "works"; write a test plan with normal, boundary, and invalid cases; run it and record pass or fail; fix what fails and test again.
+- **Students make:** a test plan for their own `drive_check.py` from Lesson 6.
+- **Prepare:** run `l08_rate_drive_buggy.py` with 89, 90, and 91 so you've seen the bug yourself. Print or share the blank test plan table below. Open the slides a few minutes before class.
+- **After class:** [Lesson 8 practice](practice.qmd#after-lesson-8-testing-with-a-test-plan).
+- **Where it fits:** Lesson 7 handled bad input; today checks that the handling (and everything else) really works. The assignment requires a test plan in this format, and Module 3 reuses it for loops.
+
+## Learning Goals
+
+- Choose normal, boundary, and invalid test cases for a program.
+- Write the expected result of each test before running it.
+- Record actual results, pass or fail, and fix the program when a test fails.
+- Explain why boundary values find bugs that normal values miss.
+
+## Success Criteria
+
+Students can say:
+
+- I can write a test plan with normal, boundary, and invalid cases.
+- I write the expected result before I run the test.
+- I can find and fix a bug at a boundary.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Lesson 7: write the output of a `try` block whose first line is `int("eight")`, followed by `print("Done")` outside the `try`.
+2. Lesson 6: what's the difference between `>` and `>=`?
+3. Module 1: name two kinds of error and say which ones Python finds before running.
+
+## Teach: It Works When I Try It (15 min)
+
+Show the rule in the comment, then step the program. The box types `90`. Predict first.
+
+{{< stepper file="examples/l08_rate_drive_buggy.py" input="90" >}}
+
+"The rule says 90 or more is CRITICAL. The program says LOW. I'd tried 95 and 50 before I gave it to you, and both were right. Why didn't I catch it?"
+
+::: {.callout-tip title="Teacher prompt: test cases (first use)"}
+- "A **test case** is one input you choose on purpose, plus the result you **expect**, written down **before** you run it. Writing it first stops you from fooling yourself."
+- "**Normal** cases are the everyday values: 50, 80, 95."
+- "**Boundary** cases sit right on the edges of each rule: 75, 90, 0, 100, and the values just either side. Most bugs live at boundaries, because that's where `>` and `>=` differ."
+- "**Invalid** cases are the things users shouldn't type but will: words, blanks, impossible numbers like 120% or −5."
+- "After running, write the **actual** result and mark the test **pass** or **fail**. A failed test isn't bad news: it's a bug you found before your users did."
+:::
+
+Build the test plan together on the board:
+
+| # | Type | Input | Expected | Actual | Pass/Fail |
+|---|---|---|---|---|---|
+| 1 | Normal | 50 | OK | | |
+| 2 | Normal | 95 | CRITICAL | | |
+| 3 | Boundary | 74.9 | OK | | |
+| 4 | Boundary | 75 | LOW | | |
+| 5 | Boundary | 90 | CRITICAL | | |
+| 6 | Boundary | 100 | CRITICAL | | |
+| 7 | Invalid | `full` | Please type a number. | | |
+| 8 | Invalid | 120 | Impossible: a drive is 0 to 100% used. | | |
+
+Students run the buggy program for each row and fill in Actual and Pass/Fail. Tests 5 and 8 fail.
+
+## Predict, Then Step (10 min)
+
+Here's the fixed version. The box types `90`. Read it **without running it**, then answer in tracing notebooks:
+
+1. What changed on line 7, and why does that fix test 5?
+2. Which line fixes test 8?
+3. Trace input `-5`: which lines run? Write the output.
+
+{{< stepper file="examples/l08_rate_drive_fixed.py" input="90" >}}
+
+::: {.callout-tip title="Teacher prompt: test again"}
+"After a fix, run **every** test again, not just the one that failed. A fix in one place can break another. Programmers call this **regression testing**."
+:::
+
+## Investigate: Find the Boundary Bug (15 min)
+
+The rule is in the comment at the top. The box types `50`, then `0`. Predict, then step.
+
+{{< stepper file="examples/l08_battery_buggy.py" input="50|0" >}}
+
+In pairs:
+
+1. The program has a `try` and a check for impossible values. Why does it still crash?
+2. Fix line 6 so a draw of 0 gets the friendly message.
+3. Write a test plan with at least six rows for the fixed program: two normal, two boundary, two invalid. Run it and mark each row.
+
+::: {.callout-tip title="Teacher prompt"}
+"The comment says '0 or less is impossible', but the code checks `< 0`. When the code and the rule disagree, the boundary test is the one that notices. Always test the exact value in the rule."
+:::
+
+## Modify (10 min)
+
+Predict each change, then run it. The box can't ask questions, so change `percent_used` to run each test.
+
+1. Run tests 3 to 6 from the board by changing `percent_used`.
+2. The school wants a new level: 50% or more is `FINE`, less is `PLENTY`. Change the program, then add two boundary tests for it to your plan.
+3. What should `percent_used = 0` print? Add it as a boundary test and run it.
+
+```{pyodide}
+percent_used = 90
+if percent_used < 0 or percent_used > 100:
+    print("Impossible: a drive is 0 to 100% used.")
+elif percent_used >= 90:
+    print("CRITICAL")
+elif percent_used >= 75:
+    print("LOW")
+else:
+    print("OK")
+```
+
+## Make: A Test Plan for Your Drive Check (10 min)
+
+Students open their `drive_check.py` from Lesson 6 and save a copy in `ics3u/module-02/lesson-08/`. They:
+
+1. Change it to ask for the percent used with `input()` (keep the `shutil` version too, as a comment), so it can be tested with any value.
+2. Write a test plan with at least eight rows: normal, boundary (every edge in their rules, plus 0 and 100), and invalid.
+3. Run every test, record Actual and Pass/Fail, fix any failures, and run every test again.
+
+This is the format the assignment's test plan uses.
+
+## Check: Exit Ticket (5 min)
+
+```python
+age = int(input("Computer's age in years? "))
+if age >= 5:
+    print("Time to replace")
+elif age >= 3:
+    print("Check its health")
+else:
+    print("Still new")
+```
+
+1. List the boundary values you would test, and what each should print.
+2. Write one invalid test and what happens.
+
+## After the Lesson
+
+- Students do the [Lesson 8 practice](practice.qmd#after-lesson-8-testing-with-a-test-plan).
+- Read the exit tickets. Students who list only 5 have the idea but not the habit: the boundaries of this program are 2/3 and 4/5 (and 0, since negative ages make no sense). Students who say an invalid input "prints an error" should be pushed to name it: `ValueError`, because there's no `try`.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Expected before actual.** The single most important habit. Students who fill in Expected after running copy the actual output and pass every test. Check that the Expected column is complete before anyone runs anything.
+- **Choosing boundaries.** For a rule like "75 or more", test 75 and a value just below (74.9 for decimals, 74 for whole numbers). For every rule, also test the smallest and largest sensible values.
+- **Testing with `shutil`.** A program that reads the real drive can only be tested with one value: whatever the drive is now. That's why the Make has students switch to `input()`. Point out that separating *where the number comes from* from *what the program does with it* is what makes code testable.
+- **B4.4** (use a test plan: scenarios, input data, expected and actual outcomes, pass or fail) and **A4.5** (validate a program using a full range of test cases) are assessed through the assignment's Part C. Keep a few strong test plans from today as exemplars.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 7](lesson-07-when-users-type-nonsense.qmd) · [Lesson 8 slides](lesson-08-testing-with-a-test-plan-slides.qmd) · [Module 2 overview](index.qmd) · [Practice →](practice.qmd#after-lesson-8-testing-with-a-test-plan) · [Lesson 9 →](lesson-09-will-this-game-run.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

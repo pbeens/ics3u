@@ -1,0 +1,69 @@
+---
+title: "Quick Build: Storage Unit Converter"
+subtitle: "Module 2 — Spec Checker · For students"
+expectations: [A1.3, A1.4, B1.1]
+---
+
+::: {.callout-note appearance="simple"}
+**For students.** After [Lesson 2](lesson-02-bytes-to-gigabytes-slides.qmd). Start in class, finish for next class. Work on your classroom computer (Thonny, IDLE, or VS Code). **Hand in:** `storage_converter.py`, saved in `ics3u/module-02/lesson-02/` in your [course folder](../../course-folder.qmd). · [Module 2 overview](index.qmd)
+:::
+
+## The Job
+
+A friend bought a "2 TB" drive and their computer says it holds 1.82 TB. Another friend wants to know how many bytes are in the 256 GB on their phone. Write a converter that answers both kinds of question, and shows the manufacturer's numbers (1000) next to the operating system's (1024).
+
+Here's one example. Your layout and numbers can be different.
+
+```text
+=== Storage Unit Converter ===
+
+2,000,000,000,000 bytes is:
+Unit    Decimal (1000)    Binary (1024)
+KB       2,000,000,000    1,953,125,000
+MB           2,000,000        1,907,349
+GB               2,000          1,862.6
+TB                 2.0              1.8
+
+256 GB is 256,000,000,000 bytes
+```
+
+## Your Program Must
+
+1. Start with a comment giving your name, the date, and what the program does.
+2. Use **constants** for the units: `KB = 1000`, `MB = 1000 ** 2`, `GB = 1000 ** 3`, `TB = 1000 ** 4`, and the binary versions with `1024`.
+3. Store a number of bytes in a variable and convert it into KB, MB, GB, and TB, both decimal and binary.
+4. Store a size in GB in another variable and convert it **the other way**, into bytes.
+5. Use `**` for the units, `/` for the conversions, and `//` and `%` at least once (for example: whole GB and the MB left over).
+6. Label every number, and round decimals with f-string formatting (`:.1f`, `:,`).
+
+Change the variables and run it again to test it with different sizes. (If you already know `input()` and `float()`, you may ask the user instead.)
+
+## Plan It First
+
+In your tracing notebook, work out by hand how many bytes are in 1 KB, 1 MB, and 1 GB, decimal and binary. Then convert 1,000,000,000,000 bytes to GB both ways, with a calculator. Your program must get the same answers. Check it with 1 TB before you trust it with anything else.
+
+## Check Before You Hand In
+
+- [ ] It runs on the classroom computer with no errors.
+- [ ] 1,000,000,000,000 bytes gives 1,000 GB decimal and about 931.3 GB binary.
+- [ ] Constants for every unit, written with `**`.
+- [ ] Converts in both directions.
+- [ ] `//` and `%` each used at least once.
+- [ ] Every number labelled and sensibly rounded.
+- [ ] Header comment at the top; output pasted as a comment at the bottom.
+
+## Success Criteria
+
+| | Level 1–2 | Level 3 | Level 4 |
+|---|---|---|---|
+| **Application** | Runs, but some conversions are wrong, or only one direction | Correct conversions in both directions, decimal and binary, with constants, `//`, and `%` | Also a clear, lined-up table that someone with no computer knowledge could read |
+| **Thinking** | Doesn't check its answers | Checked against a hand calculation | Explains in a comment why the two answers differ, with an example |
+| **Communication** | Missing header comment or unclear labels | Header comment; clear labels and names | Clear, consistent names, labels, and comments throughout |
+
+## Previous and Next {.unlisted}
+
+[← Lesson 2 practice](practice.qmd#after-lesson-2-bytes-to-gigabytes) · [Module 2 overview](index.qmd) · [Lesson 3 →](lesson-03-how-full-is-my-drive.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

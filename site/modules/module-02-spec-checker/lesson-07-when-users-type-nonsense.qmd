@@ -1,0 +1,199 @@
+---
+title: "Lesson 7: When Users Type Nonsense"
+subtitle: "Module 2 — Spec Checker"
+format: live-html
+engine: markdown
+expectations: [A4.1, A4.3, B2.5, B3.3]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A4.1, A4.3, B2.5, B3.3 · [Module 2 overview](index.qmd) · **Previous:** [Lesson 6](lesson-06-more-than-two-choices.qmd) · **Next:** [Lesson 8](lesson-08-testing-with-a-test-plan.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-07-when-users-type-nonsense-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-7-when-users-type-nonsense){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** users type things programs don't expect: words, blanks, zero. Instead of crashing with a traceback, a program can catch the error with `try`/`except` and tell the user, kindly and clearly, what to do instead.
+- **Students will:** crash a program on purpose; catch a `ValueError` and a `ZeroDivisionError`; see what happens when the `except` names the wrong error; check for impossible values with `if`; rewrite unfriendly messages.
+- **Students make:** a version of Lesson 4's movie counter that survives `lots`, `0`, and `-4`.
+- **Prepare:** run each `l07_` program on your computer and type the worst answers you can think of. Open the slides a few minutes before class.
+- **After class:** [Lesson 7 practice](practice.qmd#after-lesson-7-when-users-type-nonsense).
+- **Where it fits:** Lesson 4's conversions crash on bad input; today fixes that. Lesson 8 tests the fixes deliberately with a test plan, and the assignment requires friendly messages for bad input.
+
+## Learning Goals
+
+- Use `try` and `except` to handle a `ValueError` and a `ZeroDivisionError`.
+- Use `if` to reject values that convert but make no sense (negative sizes, zero).
+- Write error messages that say what went wrong and what to do instead.
+- Read a traceback to find which exception to catch.
+
+## Success Criteria
+
+Students can say:
+
+- I can make a program that keeps working when the user types something wrong.
+- I can tell the difference between an error to catch with `except` and a value to check with `if`.
+- I can write a friendly error message.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Lesson 4: what error does `int("4.7")` cause? What about `float("lots")`?
+2. Lesson 2: what does `120 // 0` do?
+3. Last lesson: when does an `if`/`elif`/`else` run its `else` block?
+
+Then pose the problem: "I'm going to hand my storage calculator to the class. Who can make it crash? You have one try each." Take three answers from the room and run them.
+
+## Teach: Catching the Error (15 min)
+
+The box types `lots`. Predict, then step.
+
+{{< stepper file="examples/l07_crash.py" input="lots" >}}
+
+"That's what the user sees: a traceback, in programmer language. Now the same program with a safety net." The box types `lots` again.
+
+{{< stepper file="examples/l07_try.py" input="lots" >}}
+
+::: {.callout-tip title="Teacher prompt: try and except (first use)"}
+- "`try` means *try to run these lines*. If one of them causes an error, Python stops that block right there, and instead of crashing, jumps to the `except` block that names that error."
+- "If nothing goes wrong, the `except` block is skipped, just like an `else`."
+- "Name the error you expect: `except ValueError:`. You find its name on the last line of the traceback when you crash it on purpose. That's why we crashed it first."
+- "Programmers call these errors **exceptions**, and catching them is **exception handling**."
+:::
+
+## Predict, Then Step (10 min)
+
+The box types `120`, then `0`. Read the program **without running it**, then answer in tracing notebooks:
+
+1. Which line causes an error with these answers? Which error?
+2. Which lines run, and which are skipped? Write the exact output.
+3. What would print for `lots` as the first answer?
+
+{{< stepper file="examples/l07_both.py" input="120|0" >}}
+
+::: {.callout-tip title="Teacher prompt"}
+"One `try` can have several `except` blocks, one for each kind of error. Python picks the one that matches. Line 10 is outside the `try`, so it runs whether or not something went wrong."
+:::
+
+## Investigate (20 min)
+
+### Zero (5 min)
+
+The box types `0`.
+
+{{< stepper file="examples/l07_zero.py" input="0" >}}
+
+1. Which line raises the error? Why does `120 // 0` cause one?
+2. Does line 5 ever run with this input?
+
+### When the except is wrong (5 min)
+
+The box types `lots`. Predict, then step.
+
+{{< stepper file="examples/l07_mistake_wrong_except.py" input="lots" >}}
+
+1. There's a `try`. Why does it still crash?
+2. Fix it so it handles both `lots` and `0`.
+
+### Values that convert but make no sense (5 min)
+
+The box types `-4`.
+
+{{< stepper file="examples/l07_negative.py" input="-4" >}}
+
+1. `float("-4")` works. Why doesn't the program use `except` for this?
+2. What would happen to the later calculations if the program allowed a negative size?
+
+::: {.callout-tip title="Teacher prompt: except or if?"}
+"`except` catches things Python **can't do**: convert `lots` to a number, divide by zero. `if` catches things Python **can** do but that make no sense: a movie of minus 4 gigabytes. A good program uses both."
+:::
+
+### Friendly messages (5 min)
+
+In tracing notebooks, rewrite each message so a grandparent would know what to do:
+
+| Unfriendly | Better |
+|---|---|
+| `ERROR` | |
+| `Invalid input` | |
+| `ValueError: could not convert string to float: 'lots'` | |
+| `You entered a bad number, idiot` | |
+
+::: {.callout-tip title="Teacher prompt: friendly messages (first use)"}
+"A good error message says three things: **what** went wrong, in the user's words; **what to do** instead, ideally with an example; and it never blames the user. *'Please type a number, like 4.7'* beats *'Invalid input'* every time."
+:::
+
+## Modify (10 min)
+
+Predict each change, then run it. The box can't ask questions, so change the fixed values to test.
+
+1. Try `movie_text = "lots"`, then `"0"`, then `"-4"`. Which messages appear?
+2. Add an `if` so that a movie bigger than the free space prints `That movie won't fit at all.`
+3. Rewrite both `except` messages to be friendlier.
+
+```{pyodide}
+free_gb = 120
+movie_text = "4"    # what the user typed
+try:
+    movie_gb = float(movie_text)
+    if movie_gb <= 0:
+        print("A movie's size must be more than 0 GB.")
+    else:
+        print(f"{int(free_gb // movie_gb)} movies fit.")
+except ValueError:
+    print("Bad input")
+```
+
+## Make: An Unbreakable Movie Counter (10 min)
+
+Students open `movies_on_my_drive.py` from Lesson 4, save a copy in `ics3u/module-02/lesson-07/`, and make it survive `lots`, an empty answer (just pressing Enter), `0`, and `-4`, each with a friendly message. They swap computers with a partner, who tries to crash it. The partner writes down any input that still causes a traceback.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+try:
+    cores = int("eight")
+    print("Cores:", cores)
+except ValueError:
+    print("Not a whole number")
+print("Finished")
+```
+
+## After the Lesson
+
+- Students do the [Lesson 7 practice](practice.qmd#after-lesson-7-when-users-type-nonsense).
+- Read the exit tickets. Students who wrote `Cores:` haven't yet seen that the error stops the `try` block immediately. Keep the "crash it in front of the class" opening for Lesson 8: testing is the same idea, done on purpose.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Don't use a bare `except:`.** Without a name it catches *everything*, including typos in the program itself (a `NameError`), which then hide behind a friendly message. Teach students to name the exception.
+- **Keep the `try` block short.** Put only the lines that might fail inside it. A long `try` makes it hard to tell which line caused the error.
+- **An empty answer** (just Enter) gives `float("")`, a `ValueError`, so the same `except` handles it.
+- **Asking again.** Real programs ask again until the answer is valid, which needs a `while` loop. Loops are Module 3's main event; for now, one try and a clear message is enough. Students who know `while` may use it.
+- **`ZeroDivisionError`** comes from `/`, `//`, and `%`. `float` division by zero also raises it in Python (some languages give infinity instead).
+- **B3.3** (detect, intercept, and handle exceptions) and **B2.5** (user-friendly prompts and messages) are both assessed in the Module 2 assignment, so it's worth spending the full five minutes on the friendly-message table.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 6](lesson-06-more-than-two-choices.qmd) · [Lesson 7 slides](lesson-07-when-users-type-nonsense-slides.qmd) · [Module 2 overview](index.qmd) · [Practice →](practice.qmd#after-lesson-7-when-users-type-nonsense) · [Lesson 8 →](lesson-08-testing-with-a-test-plan.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

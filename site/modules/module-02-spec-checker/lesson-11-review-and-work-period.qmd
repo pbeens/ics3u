@@ -1,0 +1,145 @@
+---
+title: "Lesson 11: Review and Assignment Work Period"
+subtitle: "Module 2 — Spec Checker"
+format: live-html
+engine: markdown
+expectations: [A1.3, A1.4, A2.2, A4.3, B3.3]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** reviews Module 2 · [Module 2 overview](index.qmd) · **Previous:** [Lesson 10](lesson-10-peripherals-and-people.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-11-review-and-work-period-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-clipboard-check" aria-hidden="true"></i> Assignment](assignment.qmd){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** retrieval, then application. A fast review game brings back every idea in Module 2; then students use the rest of the period to finish Will It Run?, with the teacher conferencing.
+- **Students will:** predict the output of six short programs in teams, check their own readiness for the test, and finish the assignment.
+- **Students make:** the finished [Will It Run?](assignment.qmd) assignment, handed in at the end of the period or by a date you set.
+- **Prepare:** know who is behind on the assignment (a quick hand-up: "Part B runs? Test plan started?"). Have a conferencing list. Open the slides a few minutes before class so Python finishes loading.
+- **After class:** review for the Module 2 test.
+- **Where it fits:** the second-last period of Module 2, in the same pattern as Module 1's Lesson 11.
+
+## Learning Goals
+
+- Recall and apply the ideas from Lessons 1–10 by predicting output.
+- Identify what to review before the test.
+- Finish and check the Module 2 assignment.
+
+## Success Criteria
+
+Students can say:
+
+- I can predict the output of a short program that mixes several ideas from this module.
+- I know which topics I need to review before the test.
+- My assignment meets every requirement in the checklist.
+
+## Review Game: Predict-Off (25 min)
+
+Teams of three or four, one whiteboard (or a sheet of paper) per team. For each program: 60 seconds to write the exact output, then step through it to reveal. A point for each exactly correct line; a bonus point for naming the kind of error correctly when there is one.
+
+::: {.callout-tip title="Teacher prompt"}
+"Exact means exact: spaces, capitals, and decimal points count. `5` and `5.0` are different answers." After each reveal, ask one team to explain the trickiest line *before* you do.
+:::
+
+**Round 1: arithmetic** (Lesson 2)
+
+{{< stepper file="examples/l11_review_1.py" >}}
+
+**Round 2: `elif`** (Lessons 5–6)
+
+{{< stepper file="examples/l11_review_2.py" >}}
+
+**Round 3: `and`, `or`, `not`** (Lesson 6)
+
+{{< stepper file="examples/l11_review_3.py" >}}
+
+**Round 4: `try`/`except`** (Lesson 7)
+
+{{< stepper file="examples/l11_review_4.py" >}}
+
+**Round 5: cleaning up answers** (Lesson 9)
+
+{{< stepper file="examples/l11_review_5.py" >}}
+
+**Round 6: errors** (Lessons 2 and 7)
+
+{{< stepper file="examples/l11_review_6.py" >}}
+
+**Lightning round** (spoken answers, one per team in turn):
+
+1. Why does a "1 TB" drive show about 931 GB?
+2. What do `//` and `%` give for 17 and 5?
+3. What does `shutil.disk_usage("/")` return?
+4. Why does `input()` usually need `int()` or `float()`? What error happens if the user types a word?
+5. Name the three kinds of test case. Which one finds the most bugs?
+6. Name two specifications Python can find, and two it has to ask about.
+7. What does pixels per inch measure, and which formula finds it?
+
+## Test Check-In (5 min)
+
+Show the test outline (below). Each student rates themselves 1–3 on each topic in their tracing notebook, and circles the two they'll review first.
+
+| Topic | Lessons |
+|---|---|
+| Arithmetic: `+ - * / // % **`, order of operations, unit conversions (1000 vs. 1024) | 2, 3, 10 |
+| `os.cpu_count()`, `shutil.disk_usage()`, percentages and rounding | 1, 3 |
+| `input()` with `int()` and `float()`; the input-process-output model | 4 |
+| Comparisons, `if`/`elif`/`else`, `and`/`or`/`not`; the order of `elif` tests | 5, 6 |
+| `try`/`except` with `ValueError` and `ZeroDivisionError`; friendly messages | 7 |
+| Test plans: normal, boundary, and invalid cases; expected and actual | 8 |
+| `.strip()`, `.lower()`, constants; reading a loop over a list | 9 |
+| Computer specifications and peripherals for different people; pixels per inch | 1, 9, 10 |
+| A short basics section: write a few lines of code | 4–7 |
+
+## Assignment Work Period (40 min)
+
+Students finish [Will It Run?](assignment.qmd). Circulate with your conferencing list: start with students whose Part B doesn't run yet, then students who haven't started the test plan.
+
+Before handing in, students check their work against this list:
+
+- [ ] Part A: all six answers in the starter file.
+- [ ] Part B: runs with no errors; requirements as constants, with the source link; reads the operating system, cores, and free space; asks for RAM and the graphics card; PASS or FAIL for each requirement and a summary; friendly messages for bad and impossible input; header comment.
+- [ ] Part C: a test plan with at least ten tests (normal, boundary, invalid), the expected column filled in before running, actual results, and pass or fail. Any fixes recorded and retested.
+- [ ] Part D: a recommendation paragraph that names specifications correctly.
+- [ ] The file is saved as `will_it_run.py` in `ics3u/module-02/assignment/`, and a copy of `drive_check.py` is in `ics3u/toolkit/`.
+
+## Check (5 min)
+
+No exit ticket today. Students write one sentence in their tracing notebooks: "The topic I'm least sure of is ___, and I'll review it by ___." Collect a few to adjust tomorrow's warm-up if your test isn't until later.
+
+## After the Lesson
+
+- Students review for the test, starting with the two topics they circled. The [practice page](practice.qmd) has every lesson's read-and-predict and spot-the-mistake questions.
+- The Module 2 test, with answers, is in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Code for This Lesson
+
+The review game's programs. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Keep the game moving.** Sixty seconds per program, reveal, one explanation, next. If a round reveals a widespread gap, note it and move on; it goes into the test review, not a reteach now.
+- **Round 1** is the "1 TB shows 931 GB" idea with a 512 GB drive: 476. Teams that write `476.0` lose the point: `//` with two integers gives an integer.
+- **Round 4** catches a common real-world mistake: in Python, decimals need a point, not a comma, even in places where a comma is the usual decimal separator.
+- **Round 6** prints one line, then crashes: there's no `try`. Teams that write `Estimating...` and then `ZeroDivisionError` on line 4 get full marks.
+- **Conferencing.** Two or three minutes per student: "Show me Part B running, then your test plan. What's left?" Students who finish early can add the checklist loop from Lesson 9, or a third kind of requirement such as the operating system.
+- **Late assignments.** Set a firm hand-in time. The toolkit copy matters: Module 3 times programs and reuses `drive_check.py`.
+- **Slides.** Open the slides on the projector and this plan on your own screen. Press **S** for speaker view.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 10](lesson-10-peripherals-and-people.qmd) · [Lesson 11 slides](lesson-11-review-and-work-period-slides.qmd) · [Module 2 overview](index.qmd) · [Assignment →](assignment.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

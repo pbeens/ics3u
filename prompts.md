@@ -4,6 +4,28 @@ Program-related prompts for this project, newest first. Paraphrased, not verbati
 
 ---
 
+## User Prompt 113
+
+- **Timestamp:** 2026-12-10T12:00
+- **Goal:** Build every lesson of Module 2, Spec Checker.
+- **Summary:** Write all of Module 2's lessons in one go, using the course's design choices: lesson plans, slides, example programs, practice, Quick Builds, the assignment, and answer keys, all styled like the redesigned Module 1 pages.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Module 2 example programs run on Python 3 locally and in the browser (Pyodide reports 1 core and a pretend 4.096 GB drive, half full); step-through boxes use preset `input=` answers.
+
+---
+
+## User Prompt 112
+
+- **Timestamp:** 2026-12-10T11:45
+- **Goal:** Audit introductory material and Module 1.
+- **Summary:** Review all introductory site pages and every Module 1 lesson, plus the plan for later modules, and write the findings to `audit.md` in the project root. Do not inspect Module 2 lesson details while that module is being written.
+- **Host:** m4-mini
+- **Agent:** Grok
+- **Technical context:** Dual-lens review (pedagogy and first-time teacher); Module 2 source left unread except as named in the Scope and Sequence.
+
+---
+
 ## User Prompt 111
 
 - **Timestamp:** 2026-12-10T04:30

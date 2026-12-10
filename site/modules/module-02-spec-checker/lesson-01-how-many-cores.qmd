@@ -1,0 +1,202 @@
+---
+title: "Lesson 1: How Many Cores?"
+subtitle: "Module 2 — Spec Checker"
+format: live-html
+engine: markdown
+expectations: [A1.1, A4.3, C1.1]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A1.1, A4.3, C1.1 · [Module 2 overview](index.qmd) · **Previous:** [Module 1, Lesson 11](../module-01-about-this-computer/lesson-11-review-and-work-period.qmd) · **Next:** [Lesson 2](lesson-02-bytes-to-gigabytes.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-01-how-many-cores-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-1-how-many-cores){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** a processor is several smaller processors, called **cores**, working side by side. Python can count them with `os.cpu_count()`, and the answer is a number we can calculate with, not text.
+- **Students will:** meet a second module, `os`; count this computer's cores; see that `os.cpu_count()` gives an `int` while `platform.machine()` gives a `str`; decide who needs how many cores; fix a `TypeError` and a `NameError`.
+- **Students make:** version 2 of their Module 1 report card, with the number of cores added and one calculation from it.
+- **Prepare:** run each `l01_` program on your computer and on a student computer, and note the number of cores each reports. Open the slides a few minutes before class so Python finishes loading. Have Task Manager (Windows), Activity Monitor (macOS), or System Monitor (Linux) ready to show.
+- **After class:** [Lesson 1 practice](practice.qmd#after-lesson-1-how-many-cores).
+- **Where it fits:** Module 1 used only `platform`, which answers in text. Module 2 measures the computer in numbers, so students can calculate and then decide. `shutil` joins in Lesson 3.
+
+## Learning Goals
+
+- Import a second module, `os`, and call `os.cpu_count()`.
+- Explain what a core is, and why more cores help some people more than others.
+- Tell an `int` from a `str` in a program's answers, and choose `str()` or an f-string to print a number with text.
+- Read a `NameError` and a `TypeError` and say what each means.
+
+## Success Criteria
+
+Students can say:
+
+- I can find out how many cores a computer has, with a program and without one.
+- I can explain why `os.cpu_count()` gives a number I can calculate with.
+- I can say whether a computer has enough cores for a particular person.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. What type is the value of `platform.machine()`? How do you know?
+2. A Module 1 question: what does `print("8" + "8")` print? And `print(8 + 8)`?
+
+Then pose the problem: "Your phone's box says *octa-core*. A laptop ad says *6-core processor*. What's a core, how many does this computer have, and does the number matter for you?"
+
+## Teach: Counting Cores (15 min)
+
+Open Task Manager (Performance tab), Activity Monitor (Window → CPU History), or System Monitor, and show one graph per core. "Each graph is a **core**: a complete processor that can run its own instructions. A 6-core processor is six processors in one chip."
+
+::: {.callout-tip title="Teacher prompt: cores (first use)"}
+- "A **core** follows one stream of instructions at a time, very fast. With more cores, the computer can do more things at the same moment: a game, a video call, and a download, each on its own core."
+- "More cores don't make one simple job faster. A spreadsheet that does one thing at a time uses one core. Video editing and games split their work up, so they use many."
+- "That's why the right number depends on the person. Email needs very little; a video editor wants eight or more."
+:::
+
+Then show the program that asks the computer:
+
+```python
+import os
+
+print(os.cpu_count())
+```
+
+::: {.callout-tip title="Teacher prompt: a second module, os (first use)"}
+- "`platform` told us about the computer in words. `os` is short for **operating system**: it's Python's way of asking the operating system things, and it has dozens of tools. Today we use one, `cpu_count()`."
+- "You can import as many modules as you like, one `import` line each, at the top of the program."
+:::
+
+## Predict, Then Step (10 min)
+
+Read this program **without running it**, then answer in tracing notebooks:
+
+1. How many cores do you predict this computer has? (A guess is fine; that's the point.)
+2. Line 7 prints two types. Which two?
+3. Why might the browser's answer be different from the classroom computer's?
+
+{{< stepper file="examples/l01_core_count.py" >}}
+
+::: {.callout-tip title="Teacher prompt"}
+After line 5 in the browser: "**One** core? The step-through box runs Python inside your browser tab, and the browser lends it one core. It's the same lesson as Module 1's Emscripten: the program reports on wherever it actually runs." Then run it on the classroom computer and compare. After line 7: "`machine()` gives a `str`, text. `cpu_count()` gives an `int`, a number. With a number, we can calculate."
+:::
+
+## Investigate (20 min)
+
+### Calculating with cores (8 min)
+
+{{< stepper file="examples/l01_cores_math.py" >}}
+
+1. Why does line 6 need `:.1f`? What would it print without it?
+2. Line 6 divides 100 by the number of cores. What does the answer mean?
+3. Run it on the classroom computer. Which lines change? Which can't change?
+
+### Who needs how many cores? (7 min)
+
+{{< stepper file="examples/l01_who_needs_cores.py" >}}
+
+1. Lines 5 to 7 print `True` or `False`. What type is that? What question is each line asking?
+2. Run it on the classroom computer. Who is this computer good enough for?
+3. In tracing notebooks, make a three-column table: a person (gamer, video editor, someone who only uses email), what they do, and how many cores you'd recommend. Discuss with a partner.
+
+::: {.callout-tip title="Teacher prompt"}
+"`>=` means 'greater than or equal to'. You saw it once in Module 1. Next week we'll use answers like these to make the program *decide* something. Today, notice that comparing two numbers gives a Boolean: `True` or `False`."
+:::
+
+### Spot the problem (5 min)
+
+Predict what will happen, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l01_mistake_join.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l01_mistake_import.py" >}}
+
+1. Program A: which line stops it? What is the `TypeError` telling you? Fix it two ways, with `str()` and with an f-string.
+2. Program B: what does `NameError: name 'os' is not defined` mean? Python knows `platform`; why doesn't it know `os`?
+3. Both are run-time errors. How can you tell from the output?
+
+::: {.callout-tip title="Teacher prompt"}
+"A `NameError` means Python met a name it has never been told about. Usually it's a typo, or a missing `import`. Each module needs its own `import` line."
+:::
+
+## Modify (10 min)
+
+Predict each change, then run it.
+
+1. Add a line that prints the number of cores with the label padded like the others.
+2. Add a line that prints how many cores the computer would have if it had twice as many.
+3. Change `cpu` so the report says `CPU type` in capitals with the value right-aligned in 10 spaces.
+
+```{pyodide}
+import os
+import platform
+
+cpu = platform.machine()
+system = platform.system()
+print(f"{'CPU:':<12}{cpu}")
+print(f"{'System:':<12}{system}")
+```
+
+## Make: Report Card, Version 2 (10 min)
+
+Students open `report_card.py` from their `toolkit` folder (the Module 1 assignment) and save a copy as `report_card_v2.py` in `ics3u/module-02/lesson-01/`. They add:
+
+1. `import os` at the top.
+2. A line that reports the number of cores, lined up with the other facts.
+3. One calculation from the number of cores, labelled clearly (for example, each core's share of the work, or the cores needed for two people's video editing).
+
+Students who finish early add a comment saying who this computer is good enough for, and why.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+import os
+
+cores = 4
+print("Cores: " + str(cores))
+print(f"Half the cores: {cores / 2}")
+print(type(os.cpu_count()))
+```
+
+## After the Lesson
+
+- Students do the [Lesson 1 practice](practice.qmd#after-lesson-1-how-many-cores).
+- Read the exit tickets. Line 5's `2.0` (not `2`) shows whether students remember that `/` always gives a `float`. If many wrote `2`, open Lesson 2 with it: Lesson 2 adds `//`, which keeps whole numbers whole.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Cores and threads.** Many processors run two **threads** per core (Intel calls it Hyper-Threading), so `os.cpu_count()` often reports *logical* processors: a 4-core chip with two threads per core reports 8. Task Manager shows both numbers ("Cores" and "Logical processors"). If a student's count is double what the spec sheet says, that's why. The `l01_practice_read.py` program uses "threads" this way.
+- **Apple silicon** mixes performance and efficiency cores (for example, 8 performance and 2 efficiency on an M-series chip); `os.cpu_count()` reports all of them.
+- **The browser reports 1 core.** Pyodide gives the browser tab's Python a single core. Colab usually reports 2. Raspberry Pi 4 and 5 report 4.
+- **`os.cpu_count()` can return `None`** on unusual systems where Python can't tell. It never happens on the computers this course uses; it's a good extension question ("What would happen if it did?").
+- **Booleans** appear today only as answers to comparisons. Lesson 5 turns them into decisions with `if`.
+- **C1.1** asks students to relate the specs of internal components to user requirements. Today's table (person, what they do, cores) is the first piece; Lessons 9 and 10 extend it to RAM, storage, and peripherals.
+- **The toolkit.** `report_card_v2.py` is a practice copy; students keep the original in `toolkit/`. The Module 2 assignment adds `drive_check.py` to the toolkit.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Module 1, Lesson 11](../module-01-about-this-computer/lesson-11-review-and-work-period.qmd) · [Lesson 1 slides](lesson-01-how-many-cores-slides.qmd) · [Module 2 overview](index.qmd) · [Practice →](practice.qmd#after-lesson-1-how-many-cores) · [Lesson 2 →](lesson-02-bytes-to-gigabytes.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

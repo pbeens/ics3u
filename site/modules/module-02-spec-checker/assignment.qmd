@@ -1,0 +1,123 @@
+---
+title: "Module 2 Assignment: Will It Run?"
+subtitle: "Module 2 — Spec Checker · For students"
+format: live-html
+engine: markdown
+expectations: [A1.1, A2.1, A2.2, A4.1, A4.5, B2.5, B3.3, B4.4, C1.1, C1.2]
+---
+
+::: {.callout-note appearance="simple"}
+**For students.** Covers all of Module 2 (Lessons 1–10). Work on your classroom computer (Thonny, IDLE, or VS Code). Download the [starter file](examples/m02_will_it_run_starter.py){download="will_it_run.py"}. Save it as `will_it_run.py` in `ics3u/module-02/assignment/` in your [course folder](../../course-folder.qmd), answer Part A in its comments, write your Part B program in it, and hand it in with your Part C test plan. When your `drive_check.py` from Lessons 6 and 8 works, copy it into `ics3u/toolkit/`. · [Module 2 overview](index.qmd)
+:::
+
+::: {.callout-tip appearance="simple"}
+**When to do each part.** Part A after Lesson 7. Part B after Lesson 9 (your Lesson 9 draft is the start). Part C after Lesson 8, once Part B runs. Part D after Lesson 10. Finish everything in the work period (Lesson 11).
+:::
+
+## Pick a Program
+
+Choose a real game or app that publishes its **minimum requirements**: a store page or the publisher's support site will list them. Write its name and the link in the header of your starter file. Check your choice with your teacher before you go far.
+
+## Part A: Read
+
+Read this program **without running it**, then answer the questions in **Part A of your starter file**. Use the line numbers shown.
+
+```{.python .number-lines}
+NEED_RAM_GB = 8
+NEED_FREE_GB = 40
+try:
+    ram_gb = int(input("RAM in GB? "))
+    free_gb = float(input("Free space in GB? "))
+    if ram_gb >= NEED_RAM_GB and free_gb >= NEED_FREE_GB:
+        print("Both requirements met")
+    elif ram_gb >= NEED_RAM_GB:
+        print(f"Free up {NEED_FREE_GB - free_gb:.1f} GB")
+    else:
+        print("Not enough RAM")
+except ValueError:
+    print("Numbers only")
+```
+
+1. The user types `16`, then `25.5`. Write the exact output.
+2. The user types `8`, then `40`. Write the exact output. Which kind of test case is this?
+3. The user types `4`, then `100`. Write the exact output.
+4. The user types `8 GB`. Which line causes an error, which error is it, and what does the program print? Does line 5 run?
+5. Why are lines 1 and 2 written in capitals?
+6. The user types `16`, then `-20`. What does the program print? Explain why that's a problem, and write the lines you would add to fix it.
+
+When you've written your answers, check them by stepping through. The box types `16`, then `25.5`; for the others, run the program on your classroom computer.
+
+{{< stepper file="examples/m02_assignment_read.py" input="16|25.5" >}}
+
+## Part B: Write
+
+In **Part B of `will_it_run.py`**, write a program that checks whether the computer it runs on meets your chosen program's minimum requirements.
+
+Your program must:
+
+1. Start with a comment giving your name, the date, what the program does, and the program you're checking, with the link to its requirements.
+2. Store each requirement as a **constant** (for example `NEED_CORES = 4`, `NEED_RAM_GB = 8`, `NEED_FREE_GB = 50`).
+3. **Read from the computer:** the operating system (`platform.system()`), the processor type (`platform.machine()` or `platform.processor()`), the number of cores (`os.cpu_count()`), and the free space in GB (`shutil.disk_usage()`).
+4. **Ask the user** for what Python can't find: the RAM in GB (a number) and whether the computer has a graphics card that meets the requirement (yes or no).
+5. Handle bad input: `try`/`except` for numbers, `.strip().lower()` for yes-or-no answers, and an `if` for impossible values (RAM of 0 or less, for example). Every message must be friendly: say what went wrong and what to type instead.
+6. Print **PASS** or **FAIL** for each requirement, showing what the computer has and what the program needs, lined up in columns.
+7. Finish with a summary: how many requirements were met, and a clear verdict, such as `Will it run? YES` or `Will it run? NO: 2 requirements not met`.
+8. Use comments to explain anything a reader might not understand at a glance.
+
+Example of the style (your requirements, wording, and layout will be different):
+
+```text
+=== Will It Run? Checking: Example Game ===
+Operating system:  Windows (need Windows)      PASS
+Processor:         AMD64
+Cores:             8 (need 4)                  PASS
+Free space:        35.2 GB (need 50 GB)        FAIL
+
+How much RAM does this computer have, in GB? 16
+RAM:               16 GB (need 8 GB)           PASS
+Does it have a graphics card with 2 GB or more? yes
+Graphics:          yes (need yes)              PASS
+
+4 of 5 requirements met.
+Will it run? NO: free up 14.8 GB first.
+```
+
+## Part C: Test Plan
+
+Write a test plan for your Part B program, as a table in a document or as comments at the bottom of your starter file. Use the format from Lesson 8:
+
+| # | Type | Input | Expected | Actual | Pass/Fail |
+|---|---|---|---|---|---|
+| 1 | Normal | RAM `16`, graphics `yes` | RAM: PASS, Graphics: PASS | | |
+
+Your test plan must:
+
+1. Have **at least ten tests**: at least three normal, three boundary, and three invalid.
+2. Include boundary tests **exactly at** each number requirement you ask about (for example, RAM equal to `NEED_RAM_GB`, and one less).
+3. Include invalid tests for words, an empty answer, an impossible number, and an unexpected yes-or-no answer (such as `maybe`).
+4. Have the **Expected** column filled in **before** you run anything.
+5. Record what actually happened, and pass or fail.
+6. If a test fails: fix the program, write one sentence about what you changed, and run **every** test again.
+
+Tip: Python can't change your computer's real core count or free space. To test those checks, change the constant instead: set `NEED_FREE_GB` to exactly your free space, then one more.
+
+## Part D: Recommendation
+
+Write one paragraph (five to seven sentences) in **Part D of your starter file**, to the person who owns the computer: should they upgrade to run this program, and what? Use the correct names for at least **three specifications** (for example: processor, cores, RAM, storage capacity, graphics card), and compare the computer to both the **minimum** and the **recommended** requirements.
+
+## Success Criteria
+
+| | Level 1–2 | Level 3 | Level 4 |
+|---|---|---|---|
+| **Knowledge** (Part A) | Some outputs correct | All outputs correct; errors and test types named | Correct, with clear explanations of why, and a working fix for question 6 |
+| **Application** (Part B) | Runs, but some requirements missing, or crashes on bad input | Reads and asks for every requirement; constants; PASS or FAIL for each; summary; friendly messages for bad and impossible input | Also lined up neatly, with messages and a verdict that would help a real user |
+| **Thinking** (Part C) | Few tests, or expected results missing | Ten or more tests of all three kinds, with boundaries exactly at the requirements; failures fixed and retested | Thorough: finds and fixes a real problem, and explains what each test checks |
+| **Communication** (Part D and code) | Few comments; specifications named vaguely | Header comment with source; clear names; recommendation names three specifications correctly | Clear, consistent comments and names; a recommendation that compares minimum and recommended requirements with evidence |
+
+## Previous and Next {.unlisted}
+
+[← Practice](practice.qmd) · [Module 2 overview](index.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

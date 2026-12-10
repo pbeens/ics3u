@@ -1,0 +1,204 @@
+---
+title: "Lesson 9: Will This Game Run?"
+subtitle: "Module 2 — Spec Checker"
+format: live-html
+engine: markdown
+expectations: [A2.2, C1.1, C1.2]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A2.2, C1.1, C1.2 · [Module 2 overview](index.qmd) · **Previous:** [Lesson 8](lesson-08-testing-with-a-test-plan.qmd) · **Next:** [Lesson 10](lesson-10-peripherals-and-people.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-09-will-this-game-run-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-9-will-this-game-run){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-clipboard-check" aria-hidden="true"></i> Assignment](assignment.qmd){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** every game and app publishes **minimum requirements**: processor, memory, storage, graphics, operating system. A program can check the parts it can measure, ask the user about the rest, and report pass or fail for each. This is the assignment, rehearsed.
+- **Students will:** read a real game's requirements and sort them into "Python can find this" and "we have to ask"; read a requirements checker that uses constants; clean up typed answers with `.strip()` and `.lower()`; read and modify their first loop over a list.
+- **Students make:** a checker for this computer against a real game's minimums. It becomes the start of the assignment.
+- **Prepare:** pick two or three real games or apps whose requirements pages you can show (a store page or the publisher's site). Check this computer's settings so you can show where RAM and the graphics card are listed. Open the slides a few minutes before class.
+- **After class:** [Lesson 9 practice](practice.qmd#after-lesson-9-will-this-game-run). Introduce the [assignment](assignment.qmd) at the end of the lesson.
+- **Where it fits:** this pulls together Lessons 1 to 8: `os`, `shutil`, conversions, `input()`, decisions, `try`/`except`, and testing. The loop is a preview; Module 3 teaches loops properly.
+
+## Learning Goals
+
+- Describe a computer's specifications (processor, cores, memory, storage, operating system) and compare them to software requirements.
+- Use constants to hold requirements, so they're easy to find and change.
+- Use `.strip()` and `.lower()` to accept answers like ` Yes`, `YES`, and `yes`.
+- Read and modify a `for` loop that checks a list of requirements.
+
+## Success Criteria
+
+Students can say:
+
+- I can read a game's minimum requirements and say which ones my computer meets.
+- I can tell which specifications Python can find and which I have to ask about.
+- I can make a program accept `Yes`, ` yes `, and `YES` as the same answer.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Lesson 1: what does `os.cpu_count()` return?
+2. Lesson 3: write the line that stores the free space on the drive, in gigabytes.
+3. Lesson 8: name the three kinds of test case.
+
+## Teach: Reading Requirements (15 min)
+
+Show a real requirements page. Students copy the minimum requirements into their notebooks in two columns: **Python can find this** and **We have to ask**.
+
+::: {.callout-tip title="Teacher prompt: specifications (first use)"}
+- "A computer's **specifications**, or specs, are its measurable facts: the **processor** (its brand, model, and number of cores), the **memory** or RAM (how much it can work on at once), the **storage** (how much it can keep), the **graphics card**, and the **operating system**."
+- "A game's **minimum requirements** are the weakest specs it will run on. **Recommended** requirements are what it needs to run *well*."
+- "Python's standard library can find the operating system, the processor type, the number of cores, and free storage. It can't find the total RAM or the graphics card, so our program has to ask. Real spec-checking tools have the same problem and use extra libraries."
+:::
+
+Show where to find RAM and the graphics card on each system:
+
+::: {.panel-tabset group="os"}
+
+## <i class="bi bi-windows"></i> Windows
+
+**Settings → System → About** shows the processor and installed RAM. The graphics card is under **Task Manager → Performance → GPU**.
+
+## <i class="bi bi-apple"></i> macOS
+
+**Apple menu → About This Mac** shows the chip and memory. On Apple silicon, the graphics are part of the chip.
+
+## <i class="bi bi-ubuntu"></i> Linux
+
+**Settings → About** (or **System → About**) shows the processor, memory, and graphics.
+
+:::
+
+Now read a checker. Predict, then step.
+
+{{< stepper file="examples/l09_requirements.py" >}}
+
+::: {.callout-tip title="Teacher prompt: constants (first use)"}
+"`NEED_CORES` and `NEED_FREE_GB` are **constants**: values that are set once and never change while the program runs. Python programmers write them in capitals so they stand out. When the game's requirements change, you change one line at the top instead of hunting through the program."
+:::
+
+Run it in the browser, then on the classroom computer: the browser reports 1 core and a pretend 4 GB drive, so it fails both checks.
+
+## Predict, Then Step: Cleaning Up Answers (10 min)
+
+The box types `Yes`. Predict, then step.
+
+{{< stepper file="examples/l09_mistake_case.py" input="Yes" >}}
+
+"Most of us would type `Yes` with a capital. The computer says FAIL. Here's how to fix that." Read this one **without running it**, then write the output of every line.
+
+{{< stepper file="examples/l09_clean_answer.py" >}}
+
+::: {.callout-tip title="Teacher prompt: strip and lower (first use)"}
+- "`.strip()` removes spaces from both ends of a string. `.lower()` changes every letter to lower case. Neither changes the original: each **returns a new string**, so you store it back with `answer = answer.strip()`."
+- "You can chain them: `answer.strip().lower()`. Python does them left to right."
+- "The square brackets in the f-string are just characters I printed so we can *see* the spaces."
+:::
+
+Then the box types `YES`:
+
+{{< stepper file="examples/l09_graphics_card.py" input="YES" >}}
+
+## Investigate: A Checklist Loop (15 min)
+
+Read this **without running it**, then answer in tracing notebooks:
+
+1. How many requirements are in the list? What are the three values in each one?
+2. Line 7 runs once for each requirement. What are `name`, `have`, and `need` the first time? The third time?
+3. Write the exact output. What is `passed` at the end?
+
+{{< stepper file="examples/l09_checklist.py" >}}
+
+::: {.callout-tip title="Teacher prompt: a first loop (first use)"}
+- "`checks` is a **list**: values in square brackets, separated by commas. Here, each value is itself a small list of three things."
+- "`for name, have, need in checks:` means *for each requirement in the list, unpack its three values into these names, then run the indented lines*. That's a **loop**: the same lines, run again for each item."
+- "We'll write loops of our own in Module 3. Today, read it, and notice how adding a requirement means adding one line to the list, not six more lines of `if`."
+:::
+
+## Modify (10 min)
+
+Predict each change, then run it.
+
+1. Add a fourth requirement to the list: `["Graphics memory in GB", 4, 2]`.
+2. Change the free space so every requirement passes.
+3. After the loop, print `Will it run? YES` if every requirement passed, and `Will it run? NO` otherwise. (Hint: compare `passed` with `len(checks)`.)
+
+```{pyodide}
+checks = [
+    ["Cores", 8, 4],
+    ["RAM in GB", 16, 8],
+    ["Free space in GB", 35, 50],
+]
+passed = 0
+for name, have, need in checks:
+    if have >= need:
+        print(f"{name:<18}{have:>4} /{need:>4}  PASS")
+        passed = passed + 1
+    else:
+        print(f"{name:<18}{have:>4} /{need:>4}  FAIL")
+print(f"{passed} of {len(checks)} requirements met")
+```
+
+## Make: Will This Computer Run It? (15 min)
+
+Each student picks a real game or app with published minimum requirements and saves `will_it_run_draft.py` in `ics3u/module-02/lesson-09/`. The program:
+
+1. Stores the requirements as constants, with a comment giving the source link.
+2. Checks cores and free space with `os` and `shutil`.
+3. Asks about RAM and the graphics card, using `try`/`except` for numbers and `.strip().lower()` for yes-or-no answers.
+4. Prints PASS or FAIL for each requirement.
+
+Students may use separate `if` statements or the checklist loop. In the last five minutes, introduce the [assignment](assignment.qmd): this draft is the start of Part B.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+answer = " No".strip().lower()
+need_gb = 8
+have_gb = 6
+print(answer)
+if have_gb >= need_gb and answer == "no":
+    print("PASS")
+else:
+    print("FAIL")
+```
+
+## After the Lesson
+
+- Students do the [Lesson 9 practice](practice.qmd#after-lesson-9-will-this-game-run).
+- Read the exit tickets. Students who printed ` No` haven't connected `.strip()` with the leading space. Students who printed `PASS` missed that `and` needs both sides: the answer matches, but 6 isn't at least 8.
+- Collect a list of the games and apps students chose, and check each has real published requirements before they go far into the assignment.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Choosing a game.** Store pages and publishers' support pages list minimum and recommended requirements. Apps work too: video editors, design tools, and programming environments all publish them. Avoid pages that only list "recommended".
+- **Matching processor names** ("Intel Core i5-8400 or AMD Ryzen 5 2600") is hard even for professionals. Students should compare cores (and, if they like, report `platform.processor()` or `platform.machine()`) and say in their recommendation whether the processor itself looks new enough. Don't ask them to code a processor ranking.
+- **Units.** Requirements pages use GB for both RAM and storage, and they mean decimal gigabytes for storage. Remind students to use `1000 ** 3`, as in Lesson 2.
+- **The loop** is reading only, in keeping with the spiral: students meet `for` here and write their own in Module 3. The unpacking `for name, have, need in checks` is the hardest part to read; trace it on the board with a three-row table of values.
+- **C1.2** (relate computer specifications, such as processor type, storage capacity, and amount of memory, to user requirements) is assessed through the assignment's requirement checks and recommendation.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 8](lesson-08-testing-with-a-test-plan.qmd) · [Lesson 9 slides](lesson-09-will-this-game-run-slides.qmd) · [Module 2 overview](index.qmd) · [Practice →](practice.qmd#after-lesson-9-will-this-game-run) · [Lesson 10 →](lesson-10-peripherals-and-people.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

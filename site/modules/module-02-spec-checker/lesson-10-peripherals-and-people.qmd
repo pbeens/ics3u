@@ -1,0 +1,181 @@
+---
+title: "Lesson 10: Peripherals and People"
+subtitle: "Module 2 — Spec Checker"
+format: live-html
+engine: markdown
+expectations: [B1.1, B3.2, C1.3]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** B1.1, B3.2, C1.3 · [Module 2 overview](index.qmd) · **Previous:** [Lesson 9](lesson-09-will-this-game-run.qmd) · **Next:** [Lesson 11](lesson-11-review-and-work-period.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-10-peripherals-and-people-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-10-peripherals-and-people){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** a computer is more than the box. **Peripherals** (monitors, keyboards, mice, printers, speakers, webcams, USB drives) have specifications too, and the right choice depends on who will use them. A monitor's sharpness is a calculation: pixels per inch, from the Pythagorean theorem.
+- **Students will:** work out a monitor's diagonal in pixels by hand, then read a program that does it; compare two monitors; spot an order-of-operations bug in a formula; read a program that recommends a set-up for different people.
+- **Students make:** a monitor comparison for two real monitors, and a recommendation for a gamer, a coder, and a grandparent.
+- **Prepare:** find two or three real monitor listings (size and resolution) and one printer listing (pages per minute). If you can, bring in a few peripherals to pass around: an old keyboard, a mouse, a webcam, a USB key. Open the slides a few minutes before class.
+- **After class:** [Lesson 10 practice](practice.qmd#after-lesson-10-peripherals-and-people).
+- **Where it fits:** Lesson 9 matched a computer to a game; today matches peripherals to people. The order-of-operations rules from Lesson 2 come back in a real formula. The assignment's recommendation paragraph uses today's vocabulary.
+
+## Learning Goals
+
+- Name common peripherals and the specifications that matter for each.
+- Relate a peripheral's specifications to a person's needs.
+- Use the Pythagorean theorem in a program to find a monitor's pixels per inch.
+- Check a formula with a simple example worked by hand.
+
+## Success Criteria
+
+Students can say:
+
+- I can recommend peripherals for different people and explain why.
+- I can calculate a monitor's pixels per inch, by hand and in Python.
+- I can check a formula with a 3-4-5 triangle before I trust it.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Lesson 2: what is `2 + 3 ** 2`? What is `(2 + 3) ** 2`?
+2. Lesson 9: what does `" Gamer ".strip().lower()` give?
+3. Lesson 9: name two specifications Python can't find on its own.
+
+## Teach: Peripherals and Their Specs (15 min)
+
+::: {.callout-tip title="Teacher prompt: peripherals (first use)"}
+- "A **peripheral** is a device outside the computer's main box that connects to it: input devices like keyboards, mice, webcams, and scanners; output devices like monitors, printers, and speakers; and storage devices like USB flash drives."
+- "Each one has specifications. For a **monitor**: size (measured diagonally, in inches), resolution (pixels across × pixels down), and refresh rate (how many times a second the picture updates, in hertz). For a **printer**: pages per minute, colour or black and white, and the cost of ink. For a **USB drive**: capacity and speed."
+- "Which specs matter depends on the person. A gamer cares about refresh rate. A grandparent cares about big text and a working webcam."
+:::
+
+In pairs, students fill in a table in their notebooks, then share:
+
+| Person | Needs | Peripherals and the specs that matter |
+|---|---|---|
+| A gamer | Fast reactions, voice chat | |
+| A coder | Lots of text on screen, typing all day | |
+| A grandparent | Video calls with family, reading the news | |
+
+## Predict, Then Step: Pixels per Inch (15 min)
+
+"Two monitors are both called 'full HD'. One is 24 inches, the other 32. Which looks sharper? We need a number: **pixels per inch**, or ppi."
+
+Work the 3-4-5 triangle on the board first: a screen 3 pixels across and 4 down has a diagonal of √(3² + 4²) = √25 = 5 pixels.
+
+::: {.callout-tip title="Teacher prompt: check a formula with an example (first use)"}
+"Before you trust a formula in code, try it on numbers you can do in your head. If the program gives 5 for a 3-by-4 screen, the formula is probably right. If it doesn't, you've found a bug before it mattered. That's a problem-solving strategy: **test with a simple example**."
+:::
+
+Now read this **without running it**. In tracing notebooks:
+
+1. Which line uses the Pythagorean theorem? What does `** 0.5` do?
+2. Why are there brackets around `width_px ** 2 + height_px ** 2`?
+3. Estimate: is the answer closer to 50, 100, or 200 ppi?
+
+{{< stepper file="examples/l10_ppi.py" >}}
+
+Then compare two monitors. Predict, then step.
+
+{{< stepper file="examples/l10_compare_monitors.py" >}}
+
+::: {.callout-tip title="Teacher prompt: math.sqrt"}
+"`** 0.5` and `math.sqrt()` both find a square root. `math` is another standard library module, like `os` and `shutil`; you `import` it first. Use whichever reads more clearly."
+:::
+
+## Investigate (15 min)
+
+### A missing pair of brackets (5 min)
+
+Predict, then step.
+
+{{< stepper file="examples/l10_mistake_order.py" >}}
+
+1. 154,412 pixels per inch isn't possible. Which line is wrong?
+2. In what order does Python do the operations on line 3? (Lesson 2: `**` first, and right to left.)
+3. Fix it, then check with a 3-by-4 screen.
+
+### Recommending a set-up (10 min)
+
+The box types `Coder`. Predict, then step.
+
+{{< stepper file="examples/l10_recommend.py" input="Coder" >}}
+
+1. What would `  GAMER` print? What about `teacher`?
+2. Add a fourth kind of person (a student, a photographer, or a streamer) with two recommendations.
+3. Which peripheral specs from the pairs table are missing from the program?
+
+## Modify (10 min)
+
+Predict each change, then run it.
+
+1. Find a real monitor's size and resolution and work out its ppi.
+2. A 4K TV is 3840 × 2160 at 55 inches. Is it sharper than a 24-inch full HD monitor? Explain why that's fine for a TV.
+3. Add a line that prints `Retina-class` if the ppi is 200 or more, and `Standard` otherwise.
+
+```{pyodide}
+width_px = 1920
+height_px = 1080
+diagonal_in = 24
+
+diagonal_px = (width_px ** 2 + height_px ** 2) ** 0.5
+ppi = diagonal_px / diagonal_in
+
+print(f"Diagonal: {diagonal_px:.0f} pixels")
+print(f"Sharpness: {ppi:.0f} pixels per inch")
+```
+
+## Make: Which Monitor? (10 min)
+
+Students save `monitor_compare.py` in `ics3u/module-02/lesson-10/`. It asks for the size and resolution of two monitors (with `try`/`except`, and a check that sizes are more than 0), prints each one's ppi, and says which is sharper and by how much. Students test it with a 3-by-4 "monitor" first, then with two real listings.
+
+In their notebooks, students then write a three-sentence recommendation for one of the three people in the pairs table, using at least three specifications by name.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output of the first two lines. For the third, say whether the answer is bigger or smaller than 25, and why.
+
+```python
+width = 3
+height = 4
+print(width ** 2 + height ** 2)
+print((width ** 2 + height ** 2) ** 0.5)
+print(width ** 2 + height ** 2 ** 0.5)
+```
+
+## After the Lesson
+
+- Students do the [Lesson 10 practice](practice.qmd#after-lesson-10-peripherals-and-people).
+- Read the exit tickets. The first two lines are `25` and `5.0`. The third is about 16.1: `2 ** 0.5` happens first, so `height` is raised to about 1.41, not squared. Students who wrote `5.0` for line 3 need Lesson 2's precedence table again before the test.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Inches.** Monitors and TVs are sold by their diagonal in inches, even in Canada. It's worth saying so out loud.
+- **Is more ppi always better?** No: viewing distance matters. A TV across the room needs far fewer pixels per inch than a phone held at arm's length. Phones are often 400 ppi or more; desktop monitors are commonly 90 to 160.
+- **Refresh rate** (60 Hz, 144 Hz, 240 Hz) matters most to gamers; mention it but don't calculate with it.
+- **Printers** connect to the practice page's reading program, which uses `math.ceil()` to round minutes up.
+- **B3.2** names "calculation of hypotenuse" as an example; this lesson is where it's met. **B1.1** (problem-solving strategies, including examples and extreme cases) is the 3-4-5 check. **C1.3** (relate the specifications of peripherals to user requirements) is the pairs table, the recommender, and the written recommendation.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 9](lesson-09-will-this-game-run.qmd) · [Lesson 10 slides](lesson-10-peripherals-and-people-slides.qmd) · [Module 2 overview](index.qmd) · [Practice →](practice.qmd#after-lesson-10-peripherals-and-people) · [Lesson 11 →](lesson-11-review-and-work-period.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

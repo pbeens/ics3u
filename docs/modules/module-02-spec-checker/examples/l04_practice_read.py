@@ -1,0 +1,6 @@
+name = input("Drive name? ")
+size = input("Size in GB? ")
+size_gb = float(size)
+print(name + " holds " + size + " GB")
+print(f"That is {size_gb * 1000:.0f} MB")
+print(f"Or {size_gb / 1000} TB")

@@ -24,6 +24,22 @@ Answer keys and teacher-only material. This folder is in the public GitHub repos
 - [module-01-about-this-computer/assignment-marking.md](module-01-about-this-computer/assignment-marking.md) — marking notes for the Module 1 assignment.
 - [module-01-about-this-computer/quick-build-system-banner-marking.md](module-01-about-this-computer/quick-build-system-banner-marking.md) — marking notes and a sample solution for the System Banner Quick Build.
 - [module-01-about-this-computer/quick-build-parts-receipt-marking.md](module-01-about-this-computer/quick-build-parts-receipt-marking.md) — marking notes and a sample solution for the Parts Receipt Quick Build.
+- [module-02-spec-checker/lesson-01-answers.md](module-02-spec-checker/lesson-01-answers.md) — answers for Module 2, Lesson 1.
+- [module-02-spec-checker/lesson-02-answers.md](module-02-spec-checker/lesson-02-answers.md) — answers for Module 2, Lesson 2.
+- [module-02-spec-checker/lesson-03-answers.md](module-02-spec-checker/lesson-03-answers.md) — answers for Module 2, Lesson 3.
+- [module-02-spec-checker/lesson-04-answers.md](module-02-spec-checker/lesson-04-answers.md) — answers for Module 2, Lesson 4.
+- [module-02-spec-checker/lesson-05-answers.md](module-02-spec-checker/lesson-05-answers.md) — answers for Module 2, Lesson 5.
+- [module-02-spec-checker/lesson-06-answers.md](module-02-spec-checker/lesson-06-answers.md) — answers for Module 2, Lesson 6.
+- [module-02-spec-checker/lesson-07-answers.md](module-02-spec-checker/lesson-07-answers.md) — answers for Module 2, Lesson 7.
+- [module-02-spec-checker/lesson-08-answers.md](module-02-spec-checker/lesson-08-answers.md) — answers for Module 2, Lesson 8.
+- [module-02-spec-checker/lesson-09-answers.md](module-02-spec-checker/lesson-09-answers.md) — answers for Module 2, Lesson 9.
+- [module-02-spec-checker/lesson-10-answers.md](module-02-spec-checker/lesson-10-answers.md) — answers for Module 2, Lesson 10.
+- [module-02-spec-checker/lesson-11-answers.md](module-02-spec-checker/lesson-11-answers.md) — answers for the Lesson 11 review game.
+- [module-02-spec-checker/module-02-test.md](module-02-spec-checker/module-02-test.md) and [module-02-test-answers.md](module-02-spec-checker/module-02-test-answers.md) — the Module 2 test (60 marks) and its answers and marking.
+- [module-02-spec-checker/practice-answers.md](module-02-spec-checker/practice-answers.md) — answers for the Module 2 practice.
+- [module-02-spec-checker/assignment-marking.md](module-02-spec-checker/assignment-marking.md) — marking notes and a sample solution for the Module 2 assignment.
+- [module-02-spec-checker/quick-build-storage-unit-converter-marking.md](module-02-spec-checker/quick-build-storage-unit-converter-marking.md) — marking notes and a sample solution for the Storage Unit Converter Quick Build.
+- [module-02-spec-checker/quick-build-battery-life-estimator-marking.md](module-02-spec-checker/quick-build-battery-life-estimator-marking.md) — marking notes and a sample solution for the Battery Life Estimator Quick Build.
 
 Organize by module, matching the folder names in `site/modules/`.
 

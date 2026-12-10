@@ -1,0 +1,164 @@
+---
+title: "Making Decisions"
+subtitle: "Module 2, Lesson 5"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 5 plan](lesson-05-making-decisions.html) · [Module 2](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. The user types `7`. What does `input("Cores? ") * 2` give? And `int(input("Cores? ")) * 2`?
+2. `cores = 6`. What does `print(cores >= 8)` print?
+3. What did the `if` in Module 1's operating-system program do?
+
+## Is there room?
+
+A game is **70 GB**.
+
+So far, our programs only report numbers.
+
+Today the program **decides**.
+
+## Comparing
+
+{{< stepper file="examples/l05_compare.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (comparison operators, first use): "Six ways to compare: greater, less, greater or equal, less or equal, equal, not equal. Each answer is a Boolean. Equal is two equals signs: one stores a value, two asks a question. != means not equal: the ! is a line through the equals sign."
+:::
+
+## Six comparisons
+
+| Operator | Means |
+|---|---|
+| `==` | equal to |
+| `!=` | not equal to |
+| `<` `>` | less than, greater than |
+| `<=` `>=` | less than or equal to, greater than or equal to |
+
+## if and else
+
+```python
+if download_gb <= free_gb:
+    print("There's room. Go ahead.")
+else:
+    print("Not enough space.")
+```
+
+::: {.notes}
+TEACHER PROMPT (if and else, first use): "if asks a question. If True, Python runs the indented lines under it. If False, it skips them and runs the lines under else instead. Never both. The colon says a block starts here; the indentation, four spaces, shows which lines are in it. The first line that isn't indented always runs."
+:::
+
+## Predict, then step: 50 GB free
+
+{{< stepper file="examples/l05_room.py" input="50|70" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+"Watch the arrow: it jumps over lines 4 and 5 straight to else. Line 9 always runs."
+:::
+
+## Now 120 GB free
+
+{{< stepper file="examples/l05_room.py" input="120|70" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+"This time it runs lines 4 and 5 and jumps over the else block."
+:::
+
+## A decision about this computer
+
+{{< stepper file="examples/l05_room_this_computer.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+has_room is a bool. "if has_room:" works because it's already True or False. Run it on the classroom computer: is there room for a 70 GB game?
+:::
+
+## Spot the problem: A
+
+{{< stepper file="examples/l05_mistake_equals.py" input="0" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+Syntax error: Python checks the whole program first, so it never asks for input. It even suggests ==.
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l05_mistake_indent.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Logic error: the last line isn't indented, so it isn't part of the else block. "Python can't know what you meant. Only testing with input where there is room catches it."
+:::
+
+## Modify
+
+1. Change the download to 120 GB
+2. Change `<=` to `<`. When does the answer change?
+3. Inside the `if`: the percentage of free space the download uses
+
+```{pyodide}
+free_gb = 100      # was float(input("Free space in GB? "))
+download_gb = 70   # was float(input("Download size in GB? "))
+if download_gb <= free_gb:
+    print("There's room. Go ahead.")
+    print(f"You'll have {free_gb - download_gb:.1f} GB left.")
+else:
+    print("Not enough space.")
+    print(f"Free up {download_gb - free_gb:.1f} GB first.")
+print("Check complete.")
+```
+
+## Make: the Battery Life Estimator
+
+- Ask for the battery's capacity (Wh) and the power draw (W)
+- Hours = capacity ÷ draw
+- Warn if the draw is 0 or less, instead of dividing
+- Save it as `battery_life.py` in `ics3u/module-02/lesson-05/`
+
+[Battery Life Estimator Quick Build](quick-build-battery-life-estimator.qmd)
+
+::: {.notes}
+About 10 minutes in class: inputs, calculation, and the if/else warning. Wording and extra checks are homework. Module 2's second graded Quick Build.
+:::
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+battery = 15
+print(battery < 20)
+if battery < 20:
+    print("Plug in soon")
+else:
+    print("Battery OK")
+print("Done")
+```
+
+## After class
+
+- Do the [Lesson 5 practice](practice.qmd#after-lesson-5-making-decisions): read and predict first, then run
+- Finish the [Battery Life Estimator](quick-build-battery-life-estimator.qmd) for next class
+- Today's programs are on the practice page: download the `.py` files, or open them as notebooks in Callysto or Colab

@@ -1,0 +1,150 @@
+---
+title: "Bytes to Gigabytes"
+subtitle: "Module 2, Lesson 2"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 2 plan](lesson-02-bytes-to-gigabytes.html) · [Module 2](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. What type does `os.cpu_count()` give? What would `os.cpu_count() / 2` give on a 4-core computer?
+2. What does `print(10 / 4)` print?
+
+## Where did 69 GB go?
+
+- The box says **1 TB**
+- The computer says **931 GB**
+
+Did the store cheat you?
+
+::: {.notes}
+Hold up the box or show the store page, then the drive's properties. Take a vote before explaining.
+:::
+
+## Two ways to count
+
+| Unit | The box (and macOS) | Windows |
+|---|---|---|
+| kilobyte | 1000 bytes | 1024 bytes |
+| megabyte | 1000 KB | 1024 KB |
+| gigabyte | 1000 MB | 1024 MB |
+| terabyte | 1000 GB | 1024 GB |
+
+::: {.notes}
+TEACHER PROMPT (1000 or 1024?, first use): "Drive makers count in thousands, like the metric system. Computers are built on powers of 2, and 2 to the 10th is 1024, close to 1000. So Windows counts a gigabyte as 1024 × 1024 × 1024 bytes. Same drive, bigger unit, smaller number. Officially the 1024 units are kibibytes, mebibytes, gibibytes. macOS uses the 1000 units, like the box."
+:::
+
+## The converter
+
+{{< stepper file="examples/l02_terabyte.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (**, first use): "Two stars is exponent: 1000 ** 3 is 1000 × 1000 × 1000, one billion. Python doesn't use ^ for powers; we'll see what ^ does in a few minutes."
+:::
+
+## Predict, then step
+
+{{< stepper file="examples/l02_operators.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (// and %, first use): "// is floor division: divide, then throw away the part after the decimal point. 200 seconds is 3 whole minutes. % is the remainder (programmers say modulo or mod): what's left over. 3 minutes is 180 seconds, so 20 are left. Together they split an amount into whole parts and the rest."
+:::
+
+## How many movies fit?
+
+{{< stepper file="examples/l02_movies_fit.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Ask: why does movies * movie_gb + spare_gb always give back free_gb? What would lines 5 and 6 print with free_gb = 100?
+:::
+
+## Order of operations
+
+{{< stepper file="examples/l02_order.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT: "Python follows the same rules as math class: brackets, then exponents, then multiplying and dividing (including // and %), then adding and subtracting. When in doubt, add brackets."
+:::
+
+## Python's order
+
+1. `( )` brackets
+2. `**` exponent
+3. `*` `/` `//` `%`
+4. `+` `-`
+
+Left to right within a level. When in doubt, add brackets.
+
+## Spot the problem
+
+{{< stepper file="examples/l02_mistake_caret.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (logic errors): "A logic error runs without complaint and gives the wrong answer. Python can't catch it, because the code is legal: ^ compares bits, which you'll meet in Module 4. Only checking the answer catches a logic error. 2 to the 10th should be 1024." Fix: 2 ** 10.
+:::
+
+## Modify
+
+1. Change the drive to 2 TB
+2. Add its size in TB the Windows way, to two decimal places
+3. Add how many GB "go missing"
+
+```{pyodide}
+drive_bytes = 1000 ** 4
+box_gb = drive_bytes / 1000 ** 3
+windows_gb = drive_bytes / 1024 ** 3
+print(f"The box says {box_gb:.0f} GB")
+print(f"Windows says {windows_gb:.0f} GB")
+```
+
+## Make: the Storage Unit Converter
+
+- Constants for each unit: `KB = 1000`, `MB = 1000 ** 2`, ...
+- One number of bytes, shown in every unit
+- Then the other way: a number of GB, shown in bytes
+- Save it as `storage_converter.py` in `ics3u/module-02/lesson-02/`
+
+[Storage Unit Converter Quick Build](quick-build-storage-unit-converter.qmd)
+
+::: {.notes}
+About 10 minutes in class: constants and one direction. The other direction and the layout are homework. It's Module 2's first graded Quick Build.
+:::
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+files = 23
+per_folder = 5
+print(files // per_folder)
+print(files % per_folder)
+print(10 - 4 / 2 ** 2)
+```
+
+## After class
+
+- Do the [Lesson 2 practice](practice.qmd#after-lesson-2-bytes-to-gigabytes): read and predict first, then run
+- Finish the [Storage Unit Converter](quick-build-storage-unit-converter.qmd) for next class
+- Today's programs are on the practice page: download the `.py` files, or open them as notebooks in Callysto or Colab

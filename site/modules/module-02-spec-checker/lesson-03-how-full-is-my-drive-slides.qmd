@@ -1,0 +1,143 @@
+---
+title: "How Full Is My Drive?"
+subtitle: "Module 2, Lesson 3"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 3 plan](lesson-03-how-full-is-my-drive.html) · [Module 2](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. What do `200 // 60` and `200 % 60` give?
+2. Write `1000 ** 3` as a number. What unit is it?
+3. What does a **path** tell the computer?
+
+## "Storage almost full"
+
+How full is *almost*?
+
+A program can tell us exactly, and warn us before it's a problem.
+
+::: {.notes}
+Show the drive's properties: File Explorer → This PC, Finder → Get Info, or the Disks app.
+:::
+
+## Ask the drive
+
+{{< stepper file="examples/l03_disk_usage.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (shutil.disk_usage(), first use): "shutil is short for shell utilities: tools for files and drives. disk_usage() asks the operating system about the drive that holds a path. "/" means the top of the main drive on any system. It gives back three numbers at once, all in bytes: total, used, and free. You get each with a dot: usage.total. In the browser, the drive is pretend: 4.096 GB, half full."
+:::
+
+## Predict, then step
+
+{{< stepper file="examples/l03_drive_gauge.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+":8.1f means: a float with 1 decimal place, in a space 8 characters wide, right-aligned." Then run it on the classroom computer: "Is your drive more or less full than mine?"
+:::
+
+## Rounding three ways
+
+{{< stepper file="examples/l03_rounding.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (round() and int()): "round(x) rounds to the nearest whole number; round(x, 1) to one decimal place. int(x) chops off the decimal part. An f-string format like :.1f changes only what's shown; the variable keeps every digit. For reports, use the f-string."
+:::
+
+## A gauge you can see
+
+{{< stepper file="examples/l03_bar.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Ask: what does "#" * filled make? Why // 5? How wide is the bar? What would 100% look like?
+:::
+
+## Spot the problem: A
+
+{{< stepper file="examples/l03_mistake_attribute.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+AttributeError: usage has no part called size. Its three parts are total, used, and free.
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l03_mistake_path.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+FileNotFoundError: no such drive. A correct program still gets this if the USB key is unplugged.
+:::
+
+## Modify
+
+1. Show the free space in MB, as a whole number
+2. Add the percentage **free**
+3. Add the total in Windows-style GB (`1024 ** 3`)
+
+```{pyodide}
+import shutil
+
+GB = 1000 ** 3
+usage = shutil.disk_usage("/")
+print(f"Total: {usage.total / GB:.1f} GB")
+print(f"Free:  {usage.free / GB:.1f} GB")
+print(f"Used:  {usage.used / usage.total * 100:.0f}%")
+```
+
+## Make: drive check, version 1
+
+- `drive_check.py` in `ics3u/module-02/lesson-03/`
+- Total, used, and free in GB; percentage used; a 20-character bar
+- Lined-up columns
+- Then plug in a USB key, change the path, and run it again
+
+| Windows | macOS | Linux or Raspberry Pi |
+|---|---|---|
+| `"E:\\"` | `"/Volumes/KINGSTON"` | `"/media/pi/KINGSTON"` |
+
+::: {.notes}
+Students find the key's drive letter or name in File Explorer, Finder, or the Files app. No USB key: use the browser's pretend drive as the second run, and explain in a comment why it's different. drive_check.py comes back in Lessons 6 and 8.
+:::
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+total = 500
+used = 125
+percent = used / total * 100
+print(f"{percent:.1f}%")
+print(round(percent))
+print("#" * int(percent // 10))
+```
+
+## After class
+
+- Do the [Lesson 3 practice](practice.qmd#after-lesson-3-how-full-is-my-drive): read and predict first, then run
+- Keep `drive_check.py`: it comes back in Lessons 6 and 8
+- Today's programs are on the practice page: download the `.py` files, or open them as notebooks in Callysto or Colab

@@ -1,0 +1,213 @@
+---
+title: "Lesson 3: How Full Is My Drive?"
+subtitle: "Module 2 — Spec Checker"
+format: live-html
+engine: markdown
+expectations: [A1.3, A4.3, C1.2]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A1.3, A4.3, C1.2 · [Module 2 overview](index.qmd) · **Previous:** [Lesson 2](lesson-02-bytes-to-gigabytes.qmd) · **Next:** [Lesson 4](lesson-04-asking-the-user.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-03-how-full-is-my-drive-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-3-how-full-is-my-drive){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** `shutil.disk_usage()` asks the operating system how big a drive is and how much is used and free, in bytes. Lesson 2's arithmetic turns those bytes into gigabytes, a percentage, and a picture.
+- **Students will:** read the three numbers `disk_usage()` gives; build a drive gauge with lined-up columns; compare `round()`, `int()`, and `:.1f`; draw a text bar with `//` and string repetition; read an `AttributeError` and a `FileNotFoundError`.
+- **Students make:** `drive_check.py`, a drive gauge for the classroom computer and a USB key, the start of this module's toolkit program.
+- **Prepare:** run each `l03_` program on your computer and note how full your drive is. Bring a USB key, and check its path on your system (see the tabs under Make). Open the slides a few minutes before class.
+- **After class:** [Lesson 3 practice](practice.qmd#after-lesson-3-how-full-is-my-drive).
+- **Where it fits:** the second module of Module 2, one lesson after `os`. Lesson 6 gives the gauge warning levels, and Lesson 8 tests it.
+
+## Learning Goals
+
+- Import `shutil` and read `total`, `used`, and `free` from `shutil.disk_usage()`.
+- Convert bytes to gigabytes and calculate the percentage used, in assignment statements.
+- Choose between `round()`, `int()`, and format specifiers like `:.1f` to show a number.
+- Interpret an `AttributeError` and a `FileNotFoundError`.
+
+## Success Criteria
+
+Students can say:
+
+- I can report how big a drive is and how full it is, in gigabytes and as a percentage.
+- I can explain the difference between rounding a number and only showing it rounded.
+- I can find a USB key's path on my computer and check it with my program.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Last lesson: what do `200 // 60` and `200 % 60` give?
+2. Last lesson: write `1000 ** 3` as a number. What unit is it?
+3. From Module 1, Lesson 6: what does a **path** tell the computer?
+
+Then pose the problem: "Your computer says 'Storage almost full'. How full is *almost*? A program can tell us exactly, and warn us before it's a problem."
+
+## Teach: Asking for the Drive's Numbers (15 min)
+
+Show the drive's properties (File Explorer → This PC, or Finder → Get Info, or the Disks app), then the program:
+
+{{< stepper file="examples/l03_disk_usage.py" >}}
+
+::: {.callout-tip title="Teacher prompt: shutil.disk_usage() (first use)"}
+- "`shutil` is short for **sh**ell **util**ities: tools for files and drives. `disk_usage()` asks the operating system about the drive that holds a path. `"/"` means the top of the main drive on any system."
+- "It gives back three numbers at once, all in **bytes**: `total`, `used`, and `free`. You get each one with a dot, the same way you get `machine()` from `platform`: `usage.total`."
+- "In the browser, the drive is pretend: exactly 4.096 GB, half full. On the classroom computer, it's real."
+:::
+
+## Predict, Then Step (10 min)
+
+Read this program **without running it**, then answer in tracing notebooks:
+
+1. Which lines do arithmetic? Which operators do they use?
+2. What does `:8.1f` do? (Two things.)
+3. Predict the four lines for the browser's pretend drive: 4,096,000,000 bytes, half used.
+
+{{< stepper file="examples/l03_drive_gauge.py" >}}
+
+::: {.callout-tip title="Teacher prompt"}
+"`:8.1f` means: show this as a float with **1** decimal place, in a space **8** characters wide, right-aligned. The width lines the numbers up, like Module 1's receipts." Then run it on the classroom computer: "Is your drive more or less full than mine?"
+:::
+
+## Investigate (20 min)
+
+### Rounding three ways (7 min)
+
+{{< stepper file="examples/l03_rounding.py" >}}
+
+1. What does each of lines 3 to 7 print?
+2. Which lines change the number stored, and which only change how it looks?
+3. Line 7: `int()` doesn't round. What does it do?
+
+::: {.callout-tip title="Teacher prompt: round() and int()"}
+"`round(x)` rounds to the nearest whole number; `round(x, 1)` to one decimal place. `int(x)` just chops off the decimal part, so `int(72.9)` is 72. An f-string format like `:.1f` changes only what's *shown*; the variable keeps every digit. For reports, use the f-string. Use `round()` when you need the rounded number for more arithmetic."
+:::
+
+### A gauge you can see (8 min)
+
+{{< stepper file="examples/l03_bar.py" >}}
+
+1. What are `filled` and `empty` after lines 2 and 3?
+2. What does `"#" * filled` make? (Module 1, Lesson 5: `*` on a string.)
+3. Why `// 5`? How many characters wide is the bar? What would 100% look like?
+
+### Spot the problem (5 min)
+
+Predict what will happen, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l03_mistake_attribute.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l03_mistake_path.py" >}}
+
+1. Program A: what is `AttributeError: 'usage' object has no attribute 'size'` telling you? What are the three names it *does* have?
+2. Program B: what is `FileNotFoundError` telling you? When might a correct program still get this error? (Hint: unplug the USB key.)
+3. Both are run-time errors. Which line printed before each one stopped?
+
+## Modify (10 min)
+
+Predict each change, then run it.
+
+1. Show the free space in MB instead of GB, as a whole number.
+2. Add a line for the percentage **free**.
+3. Add Lesson 2's 1024 version: the total in Windows-style GB.
+
+```{pyodide}
+import shutil
+
+GB = 1000 ** 3
+usage = shutil.disk_usage("/")
+print(f"Total: {usage.total / GB:.1f} GB")
+print(f"Free:  {usage.free / GB:.1f} GB")
+print(f"Used:  {usage.used / usage.total * 100:.0f}%")
+```
+
+## Make: Drive Check, Version 1 (10 min)
+
+Students write `drive_check.py` in `ics3u/module-02/lesson-03/` on the classroom computer. It reports the main drive's total, used, and free space in GB, the percentage used, and a 20-character bar, in lined-up columns. Then they plug in a USB key, change the path, and run it again. Where to find the path:
+
+::: {.panel-tabset group="os"}
+
+## <i class="bi bi-windows" aria-hidden="true"></i> Windows
+
+USB keys get a drive letter. Open **File Explorer → This PC** and look under *Devices and drives*. If the key is `E:`, use:
+
+```python
+usage = shutil.disk_usage("E:\\")
+```
+
+The backslash is doubled because `\` starts an escape character in a string (Module 1, Lesson 3).
+
+## <i class="bi bi-apple" aria-hidden="true"></i> macOS
+
+USB keys appear in `/Volumes`, under their own name. If the key is called `KINGSTON`, use:
+
+```python
+usage = shutil.disk_usage("/Volumes/KINGSTON")
+```
+
+## <i class="bi bi-ubuntu" aria-hidden="true"></i> Linux or Raspberry Pi
+
+USB keys usually appear in `/media/` followed by your user name. If your user name is `pi` and the key is called `KINGSTON`, use:
+
+```python
+usage = shutil.disk_usage("/media/pi/KINGSTON")
+```
+
+:::
+
+Students without a USB key use the browser's pretend drive as their second run, and explain in a comment why it's different.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+total = 500
+used = 125
+percent = used / total * 100
+print(f"{percent:.1f}%")
+print(round(percent))
+print("#" * int(percent // 10))
+```
+
+## After the Lesson
+
+- Students do the [Lesson 3 practice](practice.qmd#after-lesson-3-how-full-is-my-drive). `drive_check.py` comes back in Lessons 6 and 8; students keep it.
+- Read the exit tickets. The last line (`##`) combines `//`, `int()`, and string repetition; students who wrote `##.5` or `25` need a minute on it in Lesson 4's review.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **What `"/"` means.** On macOS and Linux, `/` is the top of the main drive. On Windows, `/` means the top of the *current* drive, normally `C:\`. `shutil.disk_usage("C:\\")` also works on Windows.
+- **Used + free isn't always total.** Operating systems keep some space for themselves (Linux reserves about 5% on many drives, and macOS has "purgeable" space), so `used + free` can be less than `total`. If a student notices, praise it: that's careful reading of real data.
+- **Named tuples.** `disk_usage()` returns a *named tuple*; students don't need the term. `usage.total` reads like `platform.machine()`: "the `total` part of `usage`". `usage[0]` also works but is harder to read.
+- **USB keys.** A freshly formatted 32 GB key reports a little less than 32,000,000,000 bytes: the file system's own records take some space. Some school computers block USB keys; the browser's pretend drive is the fallback.
+- **The browser** reports `usage(total=4096000000, used=2048000000, free=2048000000)` every time: a made-up 4.096 GB drive inside the browser tab.
+- **C1.2** (specifications in correct terminology): use the words *storage capacity*, *used*, and *free* deliberately, and contrast storage with memory (RAM) when students mix them up. They will.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 2](lesson-02-bytes-to-gigabytes.qmd) · [Lesson 3 slides](lesson-03-how-full-is-my-drive-slides.qmd) · [Module 2 overview](index.qmd) · [Practice →](practice.qmd#after-lesson-3-how-full-is-my-drive) · [Lesson 4 →](lesson-04-asking-the-user.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

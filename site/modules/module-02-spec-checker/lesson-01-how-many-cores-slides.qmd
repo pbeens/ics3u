@@ -1,0 +1,154 @@
+---
+title: "How Many Cores?"
+subtitle: "Module 2, Lesson 1"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 1 plan](lesson-01-how-many-cores.html) · [Module 2](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. What type is the value of `platform.machine()`? How do you know?
+2. What does `print("8" + "8")` print? And `print(8 + 8)`?
+
+## Octa-core? 6-core?
+
+- Your phone's box says **octa-core**
+- A laptop ad says **6-core processor**
+
+What's a core? How many does this computer have? Does it matter for **you**?
+
+::: {.notes}
+Pose the problem, take a few guesses, then open Task Manager (Performance tab), Activity Monitor (Window → CPU History), or System Monitor and show one graph per core.
+
+TEACHER PROMPT (cores, first use): "A core follows one stream of instructions at a time, very fast. With more cores, the computer can do more things at the same moment: a game, a video call, and a download, each on its own core. More cores don't make one simple job faster. Video editing and games split their work up, so they use many. That's why the right number depends on the person."
+:::
+
+## Ask the operating system
+
+```python
+import os
+
+print(os.cpu_count())
+```
+
+- `os` = **o**perating **s**ystem
+- One `import` line for each module
+
+::: {.notes}
+TEACHER PROMPT (a second module, os, first use): "platform told us about the computer in words. os is short for operating system: it's Python's way of asking the operating system things, and it has dozens of tools. Today we use one, cpu_count(). You can import as many modules as you like, one import line each, at the top of the program."
+:::
+
+## Predict, then step
+
+{{< stepper file="examples/l01_core_count.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+After line 5: "One core? The browser lends Python one core. Same lesson as Module 1's Emscripten: the program reports on wherever it actually runs." Then run it on the classroom computer and compare. After line 7: "machine() gives a str, text. cpu_count() gives an int, a number. With a number, we can calculate."
+:::
+
+## Calculating with cores
+
+{{< stepper file="examples/l01_cores_math.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Ask: why does line 6 need :.1f? What does 100 / cores mean? Run it on the classroom computer: which lines change?
+:::
+
+## Who needs how many cores?
+
+{{< stepper file="examples/l01_who_needs_cores.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+"Comparing two numbers gives a Boolean: True or False. Next week we'll use answers like these to make the program decide." Then the table: person, what they do, cores you'd recommend.
+:::
+
+## Who needs what?
+
+In your tracing notebook:
+
+| Person | What they do | Cores you'd recommend |
+|---|---|---|
+| | Email and browsing | |
+| | Gaming | |
+| | Video editing | |
+
+Is the classroom computer good enough for each?
+
+## Spot the problem: A
+
+{{< stepper file="examples/l01_mistake_join.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+Run-time error: "Counting cores..." printed first. TypeError: + can't join a string and an int. Fix with str(cores) or an f-string.
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l01_mistake_import.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+"A NameError means Python met a name it has never been told about. Usually a typo, or a missing import. Each module needs its own import line."
+:::
+
+## Modify
+
+1. Add the number of cores, lined up like the others
+2. Add the cores with twice as many
+3. Right-align the CPU type in 10 spaces
+
+```{pyodide}
+import os
+import platform
+
+cpu = platform.machine()
+system = platform.system()
+print(f"{'CPU:':<12}{cpu}")
+print(f"{'System:':<12}{system}")
+```
+
+## Make: report card, version 2
+
+- Open `report_card.py` from your `toolkit` folder
+- Save a copy as `report_card_v2.py` in `ics3u/module-02/lesson-01/`
+- Add `import os` and a lined-up line for the number of cores
+- Add one calculation from the cores, clearly labelled
+- Early finishers: a comment saying who this computer is good enough for
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+import os
+
+cores = 4
+print("Cores: " + str(cores))
+print(f"Half the cores: {cores / 2}")
+print(type(os.cpu_count()))
+```
+
+## After class
+
+- Do the [Lesson 1 practice](practice.qmd#after-lesson-1-how-many-cores): read and predict first, then run
+- Today's programs are on the practice page: download the `.py` files, or open them as notebooks in Callysto or Colab

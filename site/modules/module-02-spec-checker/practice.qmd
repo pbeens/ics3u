@@ -1,0 +1,514 @@
+---
+title: "Module 2 Practice"
+subtitle: "Module 2 — Spec Checker · For students"
+format: live-html
+engine: markdown
+expectations: [A1.3, A1.4, A2.1, A2.2, A4.1, A4.3, A4.5, B3.3, C1.2]
+---
+
+::: {.callout-note appearance="simple"}
+**For students.** Do each lesson's practice after that lesson. Read first: predict before you run anything. Write your answers in your **tracing notebook** (paper). The prediction box beside the code isn't saved. If your teacher asks you to hand something in, put your written answers in a comment at the top of your `.py` file. · [Module 2 overview](index.qmd)
+
+Save every file in your [course folder](../../course-folder.qmd), in the folder for that lesson (`ics3u/module-02/lesson-01/`, and so on).
+
+The step-through boxes run in your browser, which reports **1 core** and a pretend drive of about **4 GB**, half full. Your classroom computer will give different numbers. That's the point: run each program in both places.
+:::
+
+## After Lesson 1: How Many Cores?
+
+### Read and predict
+
+Read this program **without running it**. Write your answers in your tracing notebook, then type your prediction in the box and press **Step**.
+
+1. In the browser, `os.cpu_count()` gives `1`. Write the exact output.
+2. What error would line 7 cause without `str()`? Why?
+3. What does the last line print, and why?
+
+{{< stepper file="examples/l01_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. What does line 4 print? Why does it look so strange?
+2. What type of error happens on line 5?
+3. Fix it with two characters.
+
+{{< stepper file="examples/l01_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Change `threads_each` to `1`. What changes?
+2. Add a line that prints `Cores for each of 3 programs:` and the answer, using `//`.
+3. Add a line that prints how many cores a lab of 30 computers like this has altogether.
+
+```{pyodide}
+import os
+
+cores = os.cpu_count()
+threads_each = 2
+print("Cores:", cores)
+print("Threads:", cores * threads_each)
+```
+
+### Make
+
+On your classroom computer, write `core_report.py`. It prints the number of cores, then one sentence about what that many cores is good for. Run it, and copy the output under your code as a comment.
+
+### Code files
+
+Lesson 1's programs, including the ones above. Download a `.py` file for Thonny, IDLE, or VS Code, or open the notebook in Callysto or Colab.
+
+{{< lesson-code lesson="01" hide="exit_ticket" >}}
+
+## After Lesson 2: Bytes to Gigabytes
+
+### Read and predict
+
+Read this program **without running it**. Write the exact output in your tracing notebook, then type your prediction and press **Step**.
+
+1. What is `card_mb` after line 3?
+2. What do `//` and `%` give on lines 4 and 6?
+3. On line 7, which operation happens first?
+
+{{< stepper file="examples/l02_practice_read.py" >}}
+
+### Spot the mistake
+
+This program runs, but the answer is wrong. Predict what it prints, then press **Step**.
+
+1. A drive can't be 476% free. Which operation does Python do first on line 3?
+2. Add brackets so it prints the right answer: `76.0%`.
+
+{{< stepper file="examples/l02_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Change the photos to 5 MB each.
+2. Use binary units instead: `card_mb = card_gb * 1024`. How many more photos fit?
+3. Add a line that prints the card size in kilobytes (decimal).
+
+```{pyodide}
+photo_mb = 3
+card_gb = 64
+card_mb = card_gb * 1000
+photos = card_mb // photo_mb
+print("Photos:", photos)
+print("MB left:", card_mb % photo_mb)
+```
+
+### Make
+
+Write `phone_storage.py`. Store your phone's (or a family member's) storage size in GB. Print it in MB and in bytes, then print how many 8 GB apps would fit and how much space would be left over.
+
+### Code files
+
+Lesson 2's programs, including the ones above. Download a `.py` file, or open the notebook in Callysto or Colab.
+
+{{< lesson-code lesson="02" hide="exit_ticket" >}}
+
+## After Lesson 3: How Full Is My Drive?
+
+### Read and predict
+
+Read this program **without running it**. In the browser, the drive is 4,096,000,000 bytes, with 2,048,000,000 free and 2,048,000,000 used.
+
+1. What is `free_mb`?
+2. How many songs fit?
+3. What does line 8 print?
+
+{{< stepper file="examples/l03_practice_read.py" >}}
+
+### Spot the mistake
+
+This program runs, but the percentage is wrong. Predict what it prints, then press **Step**.
+
+1. Why does it print `0.5%` for a drive that's half free?
+2. Fix line 4.
+
+{{< stepper file="examples/l03_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Show the free space in GB, with two decimal places.
+2. Change the song size to 4 MB.
+3. Add a line that prints the used space in GB, with one decimal place.
+
+```{pyodide}
+import shutil
+
+MB = 1000 ** 2
+usage = shutil.disk_usage("/")
+free_mb = usage.free // MB
+print("Free MB:", free_mb)
+print("Songs that fit (5 MB each):", free_mb // 5)
+print(f"Used: {usage.used / usage.total * 100:.0f}%")
+```
+
+### Make
+
+On your classroom computer, run your `drive_check.py` from Lesson 3 on the main drive and on a USB key (see Lesson 3 for the path on your operating system). Copy both outputs into the file as comments, and write one sentence comparing them.
+
+### Code files
+
+Lesson 3's programs, including the ones above. Download a `.py` file, or open the notebook in Callysto or Colab.
+
+{{< lesson-code lesson="03" hide="exit_ticket" >}}
+
+## After Lesson 4: Asking the User
+
+### Read and predict
+
+The box types `USB key`, then `64`. Read the program **without running it**, then write the exact output.
+
+1. Which variable holds text, and which holds a number?
+2. Why does line 4 use `size` and not `size_gb`?
+3. What does line 6 print? (It has no rounding.)
+
+{{< stepper file="examples/l04_practice_read.py" input="USB key|64" >}}
+
+### Spot the mistake
+
+The box types `12`. This program runs, but the answer is wrong. Predict what it prints, then press **Step**.
+
+1. Why does it print `12121212`?
+2. Fix it so it prints `Total MB: 48`.
+
+{{< stepper file="examples/l04_practice_mistake.py" input="12" >}}
+
+### Modify
+
+The box can't ask questions, so the answers are fixed values. Change them to test.
+
+1. Change `size` to `"256"`.
+2. Change `size` to `"1.5"`. Does it still work? Would it work with `int()`?
+3. Add an IPO comment above the code: Input, Process, Output.
+
+```{pyodide}
+name = "USB key"    # what the user typed
+size = "64"         # what the user typed
+size_gb = float(size)
+print(name + " holds " + size + " GB")
+print(f"That is {size_gb * 1000:.0f} MB")
+```
+
+### Make
+
+Write `download_time.py`. It asks for a file size in GB and a download speed in megabits per second, and prints the download time in minutes. (Hint: 1 GB is 8000 megabits.) Write its IPO chart in a comment first.
+
+### Code files
+
+Lesson 4's programs, including the ones above. Download a `.py` file, or open the notebook in Callysto or Colab.
+
+{{< lesson-code lesson="04" hide="exit_ticket" >}}
+
+## After Lesson 5: Making Decisions
+
+### Read and predict
+
+The box types `8`. Read the program **without running it**, then write the exact output.
+
+1. What does line 3 print?
+2. Which block runs, `if` or `else`?
+3. Does line 8 run? Why?
+
+{{< stepper file="examples/l05_practice_read.py" input="8" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict the error message, then press **Step**.
+
+1. What type of error is it? Does any line print first?
+2. Which line does Python point to? What does it suggest?
+3. Fix it.
+
+{{< stepper file="examples/l05_practice_mistake.py" >}}
+
+### Modify
+
+Predict each change, then run it.
+
+1. Change `ram_gb` to `16`. To `32`.
+2. Change the test to `>`. Which value of `ram_gb` now gives a different answer?
+3. In the `else` block, add a second line: `Most new games need 16 GB.`
+
+```{pyodide}
+ram_gb = 8          # what the user typed
+needed_gb = 16
+print(ram_gb >= needed_gb)
+if ram_gb >= needed_gb:
+    print("Enough memory")
+else:
+    print(f"Add {needed_gb - ram_gb} GB")
+print("Memory check done")
+```
+
+### Make
+
+Write `room_for_update.py`. It asks for the size of a system update in GB, checks the computer's free space with `shutil`, and prints either `Room for the update` or how many more GB need to be freed.
+
+### Code files
+
+Lesson 5's programs, including the ones above. Download a `.py` file, or open the notebook in Callysto or Colab.
+
+{{< lesson-code lesson="05" hide="exit_ticket" >}}
+
+## After Lesson 6: More Than Two Choices
+
+### Read and predict
+
+The box types `25`, then `n`. Read the program **without running it**, then write the exact output.
+
+1. What is `plugged_in` after line 2: a string or a Boolean? What value?
+2. Test each condition in order. Which is the first one that's `True`?
+3. What would `100` and `y` print?
+
+{{< stepper file="examples/l06_practice_read.py" input="25|n" >}}
+
+### Spot the mistake
+
+This program runs, but at 95 degrees it prints the wrong message. Predict what it prints at 85, then press **Step**.
+
+1. Change `temperature` to `95` in your head. Which line prints? Why is that a problem?
+2. Fix it by changing the order of the tests.
+
+{{< stepper file="examples/l06_practice_mistake.py" >}}
+
+### Modify
+
+Predict each change, then run it.
+
+1. Try `battery = 5` with `plugged_in = False`, then with `True`.
+2. Add a level: `Battery full` when plugged in and at 100.
+3. Rewrite line 5 using `plugged_in == False` instead of `not plugged_in`. Does the output change? Which version reads more clearly?
+
+```{pyodide}
+battery = 25        # what the user typed
+plugged_in = False  # what the user typed
+if plugged_in and battery < 100:
+    print("Charging")
+elif not plugged_in and battery <= 10:
+    print("Plug in now")
+elif battery <= 30:
+    print("Low battery")
+else:
+    print("Battery fine")
+```
+
+### Make
+
+Add a fourth warning level to your `drive_check.py`. Choose the boundary yourself, and write a comment explaining why you chose it.
+
+### Code files
+
+Lesson 6's programs, including the ones above. Download a `.py` file, or open the notebook in Callysto or Colab.
+
+{{< lesson-code lesson="06" hide="exit_ticket" >}}
+
+## After Lesson 7: When Users Type Nonsense
+
+### Read and predict
+
+The box types `0`. Read the program **without running it**, then write the exact output.
+
+1. Which lines in the `try` block run before the error?
+2. Which error happens, and on which line?
+3. What would `lots` print? What would `20` print?
+
+{{< stepper file="examples/l07_practice_read.py" input="0" >}}
+
+### Spot the mistake
+
+The box types `eight`. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. The `ValueError` is caught. Why does the program still crash?
+2. Which line causes the second error? What type is it?
+3. Fix it. (Hint: move line 5 so it only runs when the conversion worked.)
+
+{{< stepper file="examples/l07_practice_mistake.py" input="eight" >}}
+
+### Modify
+
+Predict each change, then run it.
+
+1. Try `songs_text = "lots"`, `"0"`, `"20"`, and `"-3"`.
+2. Add an `if` so a negative number prints `Songs can't be negative.`
+3. Make both `except` messages friendlier.
+
+```{pyodide}
+songs_text = "0"    # what the user typed
+try:
+    songs = int(songs_text)
+    minutes = songs * 3.5
+    print(f"About {minutes / 60:.1f} hours of music")
+    print(f"{minutes / songs:.1f} minutes per song")
+except ValueError:
+    print("Type a whole number of songs.")
+except ZeroDivisionError:
+    print("No songs, no music.")
+```
+
+### Make
+
+Make your `download_time.py` from Lesson 4 unbreakable: words, blanks, a speed of 0, and negative numbers all get a friendly message. Ask someone at home to try to break it.
+
+### Code files
+
+Lesson 7's programs, including the ones above. Download a `.py` file, or open the notebook in Callysto or Colab.
+
+{{< lesson-code lesson="07" hide="exit_ticket" >}}
+
+## After Lesson 8: Testing with a Test Plan
+
+### Read and test
+
+The rule is in the comment at the top. The box types `correcthorse` (12 characters).
+
+1. Before you step: what **should** the program print, according to the rule?
+2. Step it. What does it actually print?
+3. Write a test plan for this program with six tests: two normal, three boundary (11, 12, and 13 characters), and one invalid (an empty password). Fill in the Expected column first.
+4. Fix the bug, then run all six tests again.
+
+{{< stepper file="examples/l08_practice_read.py" input="correcthorse" >}}
+
+### Modify
+
+Change `password` to run each test from your plan.
+
+```{pyodide}
+# Rule: a password needs 12 or more characters.
+password = "correcthorse"   # what the user typed
+if len(password) > 12:
+    print("Long enough")
+else:
+    print("Too short")
+```
+
+### Make
+
+Write a test plan for your `room_for_update.py` from Lesson 5 (or any program from this module), with at least eight tests. Run it and record pass or fail. Fix anything that fails, and run every test again.
+
+### Code files
+
+Lesson 8's programs, including the one above. Download a `.py` file, or open the notebook in Callysto or Colab.
+
+{{< lesson-code lesson="08" hide="exit_ticket" >}}
+
+## After Lesson 9: Will This Game Run?
+
+### Read and predict
+
+Read this program **without running it**, then write the exact output.
+
+1. How many times does the loop run?
+2. What are `name`, `have`, and `need` each time?
+3. What is `passed` at the end?
+
+{{< stepper file="examples/l09_practice_read.py" >}}
+
+### Spot the mistake
+
+The box types `windows`. This program runs, but it gives the wrong answer for every input. Predict what it prints, then press **Step**.
+
+1. What does `"windows".lower()` give? What is it compared with?
+2. Can the test on line 2 ever be `True`?
+3. Fix it.
+
+{{< stepper file="examples/l09_practice_mistake.py" input="windows" >}}
+
+### Modify
+
+Predict each change, then run it.
+
+1. Add `["Free space in GB", 120, 60]` to the list.
+2. Change the computer so it has 4 cores. What's the new count?
+3. After the loop, print `Will it run? YES` or `Will it run? NO`.
+
+```{pyodide}
+checks = [
+    ["Cores", 2, 4],
+    ["RAM in GB", 8, 8],
+]
+passed = 0
+for name, have, need in checks:
+    if have >= need:
+        print(name, "PASS")
+        passed = passed + 1
+    else:
+        print(name, "FAIL")
+print(passed, "passed")
+```
+
+### Make
+
+Keep working on your assignment draft, `will_it_run_draft.py`. Add a yes-or-no question that accepts `Y`, ` yes`, and `YES`.
+
+### Code files
+
+Lesson 9's programs, including the ones above. Download a `.py` file, or open the notebook in Callysto or Colab.
+
+{{< lesson-code lesson="09" hide="exit_ticket" >}}
+
+## After Lesson 10: Peripherals and People
+
+### Read and predict
+
+The box types `130`. Read the program **without running it**, then write the exact output.
+
+1. What is `130 / 20`? What does `math.ceil()` do to it?
+2. Why would a printer program round minutes **up**, not to the nearest?
+3. Does line 8 print?
+
+{{< stepper file="examples/l10_practice_read.py" input="130" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict the error message, then press **Step**.
+
+1. What type of error is it, and on which line?
+2. Fix it with an f-string, rounding to a whole number.
+
+{{< stepper file="examples/l10_practice_mistake.py" >}}
+
+### Modify
+
+Predict each change, then run it.
+
+1. Find a real laptop screen's size and resolution, and work out its ppi.
+2. Change the program so it also prints the screen's width in inches. (Hint: width in pixels divided by ppi.)
+
+```{pyodide}
+width_px = 2560
+height_px = 1440
+diagonal_in = 27
+ppi = (width_px ** 2 + height_px ** 2) ** 0.5 / diagonal_in
+print(f"Sharpness: {ppi:.0f} ppi")
+```
+
+### Make
+
+Interview someone at home about how they use their computer. Write a short recommendation (four or five sentences) for the peripherals they should buy, naming at least three specifications. If you like, add them to `l10_recommend.py` as a new kind of person.
+
+### Code files
+
+Lesson 10's programs, including the ones above. Download a `.py` file, or open the notebook in Callysto or Colab.
+
+{{< lesson-code lesson="10" hide="exit_ticket" >}}
+
+## Next
+
+After Lesson 2, finish the [Storage Unit Converter](quick-build-storage-unit-converter.qmd); after Lesson 5, the [Battery Life Estimator](quick-build-battery-life-estimator.qmd). After Lesson 9, start the [Module 2 Assignment](assignment.qmd).
+
+## Previous and Next {.unlisted}
+
+[← Module 2 overview](index.qmd) · [Assignment: Will It Run? →](assignment.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

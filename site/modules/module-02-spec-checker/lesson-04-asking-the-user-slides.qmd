@@ -1,0 +1,142 @@
+---
+title: "Asking the User"
+subtitle: "Module 2, Lesson 4"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 4 plan](lesson-04-asking-the-user.html) · [Module 2](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. What three numbers does `shutil.disk_usage()` give, and in what unit?
+2. What type does `input()` always give?
+3. What is `126 // 4`? And `126 % 4`?
+
+## Let the program ask
+
+126 GB free. A movie is 4 GB. How many fit?
+
+Easy. But we keep changing the program when the numbers change.
+
+**Today, the program asks.**
+
+## Input, process, output
+
+{{< stepper file="examples/l04_download_time.py" input="500|50" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (the input-process-output model, first use): "Almost every useful program has three parts. Input: what it gets from the user or the computer. Process: the calculating. Output: what it shows. Planning in this order is how you'll design every program in this course. Internet speed is in megabits per second, and there are 8 bits in a byte."
+:::
+
+## An IPO chart
+
+| Input | Process | Output |
+|---|---|---|
+| download size (MB) | seconds = size × 8 ÷ speed | time in seconds and minutes |
+| internet speed (Mbps) | minutes = seconds ÷ 60 | |
+
+::: {.notes}
+TEACHER PROMPT (int() or float()?, first use): "input() always gives a string, even if you type a number. Wrap it in float() if the answer might have a decimal point. Use int() for things you count in whole numbers, like cores. Choose wrong, and Python will tell you."
+:::
+
+## Predict, then step
+
+{{< stepper file="examples/l04_movies_fit.py" input="126|4" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Ask: which lines are input, process, output? Why int() on line 3? "The prompt, then what was typed, then a new line: that's how it looks in the terminal too."
+:::
+
+## From the user and the computer
+
+{{< stepper file="examples/l04_cores_per_program.py" input="3" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Which value comes from the user, which from the computer? Why int()? In the browser it says "1 cores": run it on the classroom computer and compare.
+:::
+
+## Spot the problem: A
+
+{{< stepper file="examples/l04_mistake_no_convert.py" input="120" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+TypeError: can't subtract a number from text. Fix: float(input(...)).
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l04_mistake_int.py" input="4.7" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+"A ValueError means the right type of thing, but a value it can't use: int() only takes text that looks like a whole number. Read the last line first: it names the error and quotes the bad value." Fix: float(). What if the user typed "four"? Lesson 7.
+:::
+
+## Plan before you code
+
+In pairs, in your tracing notebook, draw an IPO chart (no code):
+
+> Ask for a battery's capacity in watt-hours and a laptop's power use in watts, and say how many hours the battery lasts.
+
+::: {.notes}
+Share two charts. Students write this program in Lesson 5's Quick Build.
+:::
+
+## Modify
+
+1. Add the time in hours
+2. Also show the size in GB
+3. Put quotation marks around `500`. What happens?
+
+```{pyodide}
+size_mb = 500      # was float(input("Download size in MB? "))
+speed_mbps = 50    # was float(input("Internet speed in Mbps? "))
+
+seconds = size_mb * 8 / speed_mbps
+minutes = seconds / 60
+print(f"About {seconds:.0f} seconds ({minutes:.1f} minutes)")
+```
+
+## Make: movies on my drive
+
+- `movies_on_my_drive.py` in `ics3u/module-02/lesson-04/`
+- Free space from `shutil.disk_usage("/")`
+- Ask the size of one movie in GB
+- Print how many fit, and the space left over
+- Label the parts: `# Input`, `# Process`, `# Output`
+
+## Exit ticket
+
+The user types `6`, then `3`. Write the exact output:
+
+```python
+a = input("First number? ")
+b = input("Second number? ")
+print(a + b)
+print(int(a) + int(b))
+print(float(a) / int(b))
+```
+
+## After class
+
+- Do the [Lesson 4 practice](practice.qmd#after-lesson-4-asking-the-user): read and predict first, then run
+- Today's programs are on the practice page: download the `.py` files, or open them as notebooks in Callysto or Colab

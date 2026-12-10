@@ -442,12 +442,172 @@ Students ask the computer about itself. [Module overview →](modules/module-01-
 
 ```{=html}
 <details class="mod-panel">
-<summary><span class="mod-badge">Planned</span><span class="mod-title">Module 2: Spec Checker</span><span class="mod-meta">about 15 hours · overview ready</span><i class="bi bi-chevron-down mod-chev" aria-hidden="true"></i></summary>
+<summary><span class="mod-badge mod-ready">Ready</span><span class="mod-title">Module 2: Spec Checker</span><span class="mod-meta">about 15 hours · 11 lessons · assignment</span><i class="bi bi-chevron-down mod-chev" aria-hidden="true"></i></summary>
 ```
 
 ::: {.mod-body}
 
-Students decide whether a computer meets someone's needs. Lessons are on the way. [Read the module overview →](modules/module-02-spec-checker/index.qmd)
+Students decide whether a computer meets someone's needs. [Module overview →](modules/module-02-spec-checker/index.qmd)
+
+::: {.lesson-list}
+
+::: {.lesson-row}
+[1]{.lesson-num}
+
+::: {.lesson-text}
+[How Many Cores?]{.lesson-title}
+[Ask the computer how many cores it has, and what that means.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-02-spec-checker/lesson-01-how-many-cores.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-02-spec-checker/lesson-01-how-many-cores-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-02-spec-checker/practice.qmd#after-lesson-1-how-many-cores){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[2]{.lesson-num}
+
+::: {.lesson-text}
+[Bytes to Gigabytes]{.lesson-title}
+[Why a "1 TB" drive shows 931 GB: arithmetic and order of operations.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-02-spec-checker/lesson-02-bytes-to-gigabytes.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-02-spec-checker/lesson-02-bytes-to-gigabytes-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-02-spec-checker/practice.qmd#after-lesson-2-bytes-to-gigabytes){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: Storage Unit Converter](modules/module-02-spec-checker/quick-build-storage-unit-converter.qmd){.btn .btn-sm .btn-soft}
+:::
+:::
+
+::: {.lesson-row}
+[3]{.lesson-num}
+
+::: {.lesson-text}
+[How Full Is My Drive?]{.lesson-title}
+[shutil.disk_usage() and a drive gauge with percentages.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-02-spec-checker/lesson-03-how-full-is-my-drive.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-02-spec-checker/lesson-03-how-full-is-my-drive-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-02-spec-checker/practice.qmd#after-lesson-3-how-full-is-my-drive){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[4]{.lesson-num}
+
+::: {.lesson-text}
+[Asking the User]{.lesson-title}
+[input(), int(), and float(), planned with an IPO chart.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-02-spec-checker/lesson-04-asking-the-user.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-02-spec-checker/lesson-04-asking-the-user-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-02-spec-checker/practice.qmd#after-lesson-4-asking-the-user){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[5]{.lesson-num}
+
+::: {.lesson-text}
+[Making Decisions]{.lesson-title}
+[Is there room for this download? if, else, and Booleans.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-02-spec-checker/lesson-05-making-decisions.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-02-spec-checker/lesson-05-making-decisions-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-02-spec-checker/practice.qmd#after-lesson-5-making-decisions){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: Battery Life Estimator](modules/module-02-spec-checker/quick-build-battery-life-estimator.qmd){.btn .btn-sm .btn-soft}
+:::
+:::
+
+::: {.lesson-row}
+[6]{.lesson-num}
+
+::: {.lesson-text}
+[More Than Two Choices]{.lesson-title}
+[Rate the drive with elif, and, or, and not.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-02-spec-checker/lesson-06-more-than-two-choices.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-02-spec-checker/lesson-06-more-than-two-choices-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-02-spec-checker/practice.qmd#after-lesson-6-more-than-two-choices){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[7]{.lesson-num}
+
+::: {.lesson-text}
+[When Users Type Nonsense]{.lesson-title}
+[try and except, and friendly error messages.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-02-spec-checker/lesson-07-when-users-type-nonsense.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-02-spec-checker/lesson-07-when-users-type-nonsense-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-02-spec-checker/practice.qmd#after-lesson-7-when-users-type-nonsense){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[8]{.lesson-num}
+
+::: {.lesson-text}
+[Testing with a Test Plan]{.lesson-title}
+[Normal, boundary, and invalid cases find the bug that "works".]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-02-spec-checker/lesson-08-testing-with-a-test-plan.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-02-spec-checker/lesson-08-testing-with-a-test-plan-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-02-spec-checker/practice.qmd#after-lesson-8-testing-with-a-test-plan){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[9]{.lesson-num}
+
+::: {.lesson-text}
+[Will This Game Run?]{.lesson-title}
+[Check this computer against a real game's minimum requirements.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-02-spec-checker/lesson-09-will-this-game-run.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-02-spec-checker/lesson-09-will-this-game-run-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-02-spec-checker/practice.qmd#after-lesson-9-will-this-game-run){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[10]{.lesson-num}
+
+::: {.lesson-text}
+[Peripherals and People]{.lesson-title}
+[Monitors, printers, and who needs what; pixels per inch.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-02-spec-checker/lesson-10-peripherals-and-people.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-02-spec-checker/lesson-10-peripherals-and-people-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-02-spec-checker/practice.qmd#after-lesson-10-peripherals-and-people){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[11]{.lesson-num}
+
+::: {.lesson-text}
+[Review and Assignment Work Period]{.lesson-title}
+[A predict-off review game, then work time.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-02-spec-checker/lesson-11-review-and-work-period.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-02-spec-checker/lesson-11-review-and-work-period-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row .lesson-assignment}
+[<i class="bi bi-clipboard-check" aria-hidden="true"></i>]{.lesson-num}
+
+::: {.lesson-text}
+[Module assignment: Will It Run?]{.lesson-title}
+[Students hand it in after Lesson 11.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-clipboard-check" aria-hidden="true"></i> Assignment](modules/module-02-spec-checker/assignment.qmd){.btn .btn-sm .btn-primary}
+:::
+:::
+
+:::
 
 :::
 

@@ -1,0 +1,154 @@
+---
+title: "When Users Type Nonsense"
+subtitle: "Module 2, Lesson 7"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 7 plan](lesson-07-when-users-type-nonsense.html) · [Module 2](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. What error does `int("4.7")` cause? What about `float("lots")`?
+2. What does `120 // 0` do?
+3. When does an `if`/`elif`/`else` run its `else` block?
+
+## Crash it
+
+Here's my storage calculator.
+
+Who can make it crash?
+
+One try each.
+
+::: {.notes}
+Take three answers from the room and run them in l07_crash.py on the classroom computer.
+:::
+
+## What the user sees
+
+{{< stepper file="examples/l07_crash.py" input="lots" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+"That's what the user sees: a traceback, in programmer language. Now the same program with a safety net."
+:::
+
+## A safety net
+
+{{< stepper file="examples/l07_try.py" input="lots" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (try and except, first use): "try means try to run these lines. If one causes an error, Python stops that block right there, and instead of crashing, jumps to the except block that names that error. If nothing goes wrong, except is skipped. Name the error you expect: you find its name on the last line of the traceback when you crash it on purpose. Programmers call these errors exceptions."
+:::
+
+## Predict, then step
+
+{{< stepper file="examples/l07_both.py" input="120|0" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+"One try can have several except blocks, one for each kind of error. Line 10 is outside the try, so it runs either way." What would print for "lots"?
+:::
+
+## Zero
+
+{{< stepper file="examples/l07_zero.py" input="0" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Which line raises the error? Does line 5 ever run with this input?
+:::
+
+## When the except is wrong
+
+{{< stepper file="examples/l07_mistake_wrong_except.py" input="lots" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+The except names ZeroDivisionError, but the error is a ValueError, so nothing catches it. Fix: add except ValueError.
+:::
+
+## Values that make no sense
+
+{{< stepper file="examples/l07_negative.py" input="-4" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (except or if?): "except catches things Python can't do: convert lots, divide by zero. if catches things Python can do but that make no sense: a movie of minus 4 gigabytes. A good program uses both."
+:::
+
+## Friendly messages
+
+In your tracing notebook, rewrite each so a grandparent would know what to do:
+
+| Unfriendly | Better |
+|---|---|
+| `ERROR` | |
+| `Invalid input` | |
+| `ValueError: could not convert string to float: 'lots'` | |
+| `You entered a bad number, idiot` | |
+
+::: {.notes}
+TEACHER PROMPT (friendly messages, first use): "A good error message says what went wrong, in the user's words; what to do instead, ideally with an example; and it never blames the user. 'Please type a number, like 4.7' beats 'Invalid input' every time."
+:::
+
+## Modify
+
+1. Try `"lots"`, `"0"`, and `"-4"`
+2. Bigger than the free space: `That movie won't fit at all.`
+3. Make the `except` message friendlier
+
+```{pyodide}
+free_gb = 120
+movie_text = "4"    # what the user typed
+try:
+    movie_gb = float(movie_text)
+    if movie_gb <= 0:
+        print("A movie's size must be more than 0 GB.")
+    else:
+        print(f"{int(free_gb // movie_gb)} movies fit.")
+except ValueError:
+    print("Bad input")
+```
+
+## Make: an unbreakable movie counter
+
+- Open Lesson 4's `movies_on_my_drive.py`; save a copy in `ics3u/module-02/lesson-07/`
+- Survive `lots`, an empty answer, `0`, and `-4`, each with a friendly message
+- Swap with a partner: try to crash theirs
+- Write down any input that still causes a traceback
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+try:
+    cores = int("eight")
+    print("Cores:", cores)
+except ValueError:
+    print("Not a whole number")
+print("Finished")
+```
+
+## After class
+
+- Do the [Lesson 7 practice](practice.qmd#after-lesson-7-when-users-type-nonsense): read and predict first, then run
+- Today's programs are on the practice page: download the `.py` files, or open them as notebooks in Callysto or Colab

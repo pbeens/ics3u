@@ -1,0 +1,144 @@
+---
+title: "Peripherals and People"
+subtitle: "Module 2, Lesson 10"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 10 plan](lesson-10-peripherals-and-people.html) · [Module 2](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. What is `2 + 3 ** 2`? What is `(2 + 3) ** 2`?
+2. What does `" Gamer ".strip().lower()` give?
+3. Name two specifications Python can't find on its own.
+
+## Peripherals
+
+- **Input:** keyboard, mouse, webcam, scanner
+- **Output:** monitor, printer, speakers
+- **Storage:** USB flash drive
+
+Each one has specifications.
+
+::: {.notes}
+TEACHER PROMPT (peripherals, first use): "A peripheral is a device outside the computer's main box that connects to it. Each one has specifications. For a monitor: size (measured diagonally, in inches), resolution (pixels across × pixels down), and refresh rate (updates per second, in hertz). For a printer: pages per minute, colour or black and white, cost of ink. For a USB drive: capacity and speed. Which specs matter depends on the person."
+:::
+
+## Who needs what?
+
+| Person | Needs | Peripherals and the specs that matter |
+|---|---|---|
+| A gamer | Fast reactions, voice chat | |
+| A coder | Lots of text on screen, typing all day | |
+| A grandparent | Video calls with family, reading the news | |
+
+::: {.notes}
+Pairs fill this in, then share. Keep the best answers on the board for the Make.
+:::
+
+## Which is sharper?
+
+Two "full HD" monitors (1920 × 1080): one is 24 inches, one is 32.
+
+Check the formula first: a screen 3 pixels across and 4 down.
+
+√(3² + 4²) = √25 = 5
+
+::: {.notes}
+TEACHER PROMPT (check a formula with an example, first use): "Before you trust a formula in code, try it on numbers you can do in your head. If the program gives 5 for a 3-by-4 screen, the formula is probably right. That's a problem-solving strategy: test with a simple example."
+:::
+
+## Pixels per inch
+
+{{< stepper file="examples/l10_ppi.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Ask first: which line uses the Pythagorean theorem? What does ** 0.5 do? Why the brackets? Estimate: closer to 50, 100, or 200 ppi?
+:::
+
+## Compare two monitors
+
+{{< stepper file="examples/l10_compare_monitors.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (math.sqrt): "** 0.5 and math.sqrt() both find a square root. math is another standard library module, like os and shutil; you import it first."
+:::
+
+## A missing pair of brackets
+
+{{< stepper file="examples/l10_mistake_order.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+No error message: this is a logic error. 154,412 ppi isn't possible. ** happens first, right to left, so 2 ** 0.5 is worked out before anything else. Fix with brackets, then check with a 3-by-4 screen.
+:::
+
+## Recommending a set-up
+
+{{< stepper file="examples/l10_recommend.py" input="Coder" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+What would "  GAMER" print? "teacher"? Add a fourth kind of person. Which specs from the pairs table are missing?
+:::
+
+## Modify
+
+1. Work out a real monitor's ppi
+2. 4K TV: 3840 × 2160 at 55 inches. Sharper than the 24-inch monitor? Why is that fine?
+3. Print `Retina-class` for 200 ppi or more, `Standard` otherwise
+
+```{pyodide}
+width_px = 1920
+height_px = 1080
+diagonal_in = 24
+
+diagonal_px = (width_px ** 2 + height_px ** 2) ** 0.5
+ppi = diagonal_px / diagonal_in
+
+print(f"Diagonal: {diagonal_px:.0f} pixels")
+print(f"Sharpness: {ppi:.0f} pixels per inch")
+```
+
+## Make: which monitor?
+
+Save `monitor_compare.py` in `ics3u/module-02/lesson-10/`.
+
+- Ask for two monitors' size and resolution (`try`/`except`; sizes more than 0)
+- Print each ppi, and which is sharper by how much
+- Test with a 3-by-4 "monitor" first, then two real listings
+
+Then write a three-sentence recommendation for one person from the table, naming at least three specs.
+
+## Exit ticket
+
+Write the output of the first two lines. Is the third bigger or smaller than 25? Why?
+
+```python
+width = 3
+height = 4
+print(width ** 2 + height ** 2)
+print((width ** 2 + height ** 2) ** 0.5)
+print(width ** 2 + height ** 2 ** 0.5)
+```
+
+## After class
+
+- Do the [Lesson 10 practice](practice.qmd#after-lesson-10-peripherals-and-people): read and predict first, then run
+- Today's programs are on the practice page: download the `.py` files, or open them as notebooks in Callysto or Colab
