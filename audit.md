@@ -7,7 +7,7 @@
 
 **Sources:** Quarto source under `site/` and teacher-only files under `answer-keys/module-01-about-this-computer/`. This is a materials review, not a live-site crawl.
 
-**Later additions (same date):** Modules 2–5 have since been written. Their source reviews are in [Module 2](#module-2), [Module 3](#module-3), [Module 4](#module-4), and [Module 5](#module-5). The original verdict and Module 1 sections below are unchanged.
+**Later additions:** Modules 2–5 (10 December 2026) and the Module 6 Lesson 1 experiment (11 December 2026). Their source reviews are in [Module 2](#module-2), [Module 3](#module-3), [Module 4](#module-4), [Module 5](#module-5), and [Module 6](#module-6). The original verdict and Module 1 sections below are unchanged.
 
 ---
 
@@ -1106,5 +1106,154 @@ Open computers are no longer a red box the teacher can postpone: Module 5 is the
 
 Reviewed in source: Module 5 overview; Lessons 1–10 plans (At a Glance through clocks and teacher notes); both Quick Builds; assignment and `examples/m05_network_check_skeleton.py`; Module 5 test header; answer-key file list including `solutions/`; home-page Module 5 panel; Scope and Sequence Module 5 block; Expectation Coverage rows that list Module 5 lessons.
 
-Not reviewed in this pass: live rendering of Module 5 steppers (see `tasks.md`: 73 steppers run in Chromium); Module 6 lesson files; World lesson pages beyond the planned table.
+Not reviewed in this pass: live rendering of Module 5 steppers (see `tasks.md`: 73 steppers run in Chromium); Module 6 lesson files (reviewed separately below); World lesson pages beyond the planned table.
+
+# Module 6
+
+**Date:** 11 December 2026  
+**Auditor:** Grok, same dual lens  
+**Scope:** The uncommitted Module 6 experiment: overview switched to the 2026-12-10 in-progress pattern, Lesson 1 (*What's in This Folder?*) as a full 75-minute period (plan, slides, ten example programs, After Lesson 1 practice, answer keys and Make solution), home panel, navbar, Module 6 sidebar, Expectation Coverage rows, and the `tasks.md` author-review checklist.  
+**Out of scope:** Lessons 2–12, Quick Builds, the assignment, the test, and the Skill Builder (none of these exist yet). This is not a live-site crawl. Programs and Chromium steppers were not re-run in this pass; the author’s run log is taken as given.
+
+This section adds the Module 6 Lesson 1 experiment to the audit. It does not revise the original verdict or the Module 1–5 write-ups.
+
+This slice was generated with a cheaper Claude Code model as a quota experiment. The question for this pass is whether Lesson 1 meets the Module 1–5 bar, not whether Module 6 is finished.
+
+---
+
+## Verdict (Module 6, Lesson 1 only)
+
+The cheaper model matched the Module 5 Lesson 1 bar. A Sunday-night teacher can walk into this period with a 75-minute script, slides with speaker notes, classroom-only programs that read a real folder, browser step-throughs copied from that folder, honest notes about Pyodide, a Make that starts from `l01_file_details.py`, practice that opens with reading, and complete teacher-only keys. That is the course’s own Lesson 1 package.
+
+The rest of the module is still a plan: Lessons 2–12, both Quick Builds, Folder Detective, the test, and the Skill Builder are unwritten. The in-progress navigation is honest about that. Coverage stays 37 of 57 taught, because C2.1 was already taught in Module 1 Lesson 6.
+
+Continue to Lesson 2 (the Extension Report Quick Build) on this model. The quality drop that would have stopped the experiment is not here.
+
+---
+
+## What a first-time teacher actually does
+
+### Home, navbar, overview, sidebar
+
+The home Module 6 panel is **In progress**, “1 of 11 lessons”, one lesson row, starts **closed**. The badge uses the same neutral class as Planned, which is the 2026-12-10 decision, not a slip. Navbar: “6. Data Detective (in progress)”. Sidebar lists only written pages: overview, Lesson 1 plan, Lesson 1 slides, course folder, practice. “Lesson 1 plan” matches Modules 1–5.
+
+Overview: In progress callout, Lessons Written So Far (Lesson 1 row with plan / slides / practice), Planned Lessons from 2–12, Assignment and Practising still marked planned, with a line pointing teachers at the Lesson 1 practice. Last written lesson names Lesson 2 in plain text, with no link.
+
+“1 of 11 lessons” counts L1–L11. Planned Lesson 12 is the test, so the home count matches how Modules 1–5 count periods.
+
+### Lesson 1 — What's in This Folder?
+
+Clocks: Review 5, Teach 15, Predict 10, Investigate 25, Modify 5, Make 10, Check 5. They add to 75.
+
+Students rebuild `sample-folder` with `--reset` and seed 2026 (156 files, 6.9 MB), read how the 300-line tool decides what it may delete (the `.sample-folder` marker), then list it with `os.scandir()`. Hidden files, sizes in KB (1 KB = 1000), timestamps as seconds since 1970, ages by subtraction, a paper tidy-up with no moves, a units bug that looks believable, and a relative-path crash.
+
+Real-folder programs (`l01_scan_folder.py`, `l01_file_details.py`) are code blocks with output pasted from a real run. Step-throughs use names, sizes, and timestamps copied from that listing. The browser cell lists `/home/pyodide` with `.matplotlib` and `.ipython`, then `Sample folder? False`. Dates are not converted in the browser (UTC); ages are `(now - stamp) // (60 * 60 * 24)`. Program B’s `FileNotFoundError` is on line 5 in both places; the path and errno differ (`[Errno 44]` vs `[Errno 2]`), and the plan says so, as Module 1 Lesson 6 did.
+
+Make: `list_folder.py` from `l01_file_details.py`; one `part =` line; files with one-decimal KB and date; folders as `[folder]`; names appended; count after the loop; never mutates. Run on `downloads` (13 files), `music` (9), `projects` (13 files plus `report-card`). Extension: dry-run `Would archive` over 400 KB.
+
+Teacher prompts at first use: the sample-folder tool in Module 6, `expanduser("~")`, `os.scandir()`, sizes and timestamps, read-only programs and dry runs. Prepare names security software, persistence, and IT before the unit, not on the day. Teacher notes cover OneDrive changing dates, listing order, folder `st_size` not meaning contents, USB path, and `os.walk()` as an early-finisher extension.
+
+Slides follow the plan: OS build command on the slide (Windows in parentheses), speaker notes with the prompts and the tool-reading answers, the same four steppers, the Modify cell, Make checklist, exit ticket.
+
+### Practice, keys, coverage
+
+**Practice** After Lesson 1 only: Read and predict, Spot the mistake, Code files. No Modify and no extra Make. Module 5 Lesson 1’s practice had both; this lesson already ran Modify in class. The spot-the-mistake is three names against two sizes (`IndexError` on line 5), and the last question asks why that cannot happen when both lists are built in one `os.scandir()` loop.
+
+**Keys** off the site, listed in `answer-keys/README.md`. Sample output is from Python 3.11 on seed 2026. Order is not marked. Practice answers include the IndexError and the parallel-list reason.
+
+**Coverage:** 37 of 57 taught, 57 of 57 planned, no mismatches. Lesson 1 tags A1.6, A3.1, A4.1, A4.4, C2.1. Overview Expectations gained A3.1 and A4.1 (same pattern as Module 5). Planned Lesson 4 gained A3.2 so the coverage script would not flag an overview code with no lesson. Scope and Sequence’s Module 6 list still omits A3.1 and A4.1.
+
+Practice YAML tags A1.6, A4.1, A4.4 only. That under-tagging of worksheets is the same AGENTS.md gap as earlier modules.
+
+---
+
+## Alignment with the course’s own rules
+
+| Rule | Module 6 Lesson 1 status |
+|---|---|
+| Read before write | Held. Tool first, then `scandir`, then copied listings, then Make. |
+| Start deep | Held. A 156-file messy folder and a real “where did the space go?” question. |
+| One new idea at a time | Held for a first period: list a folder; counting and top-ten wait for Lessons 2–3. |
+| Spiral, not silos | Held. Module 1 paths and the sample folder; Module 5 lists, `"w"`/`"a"`, and `strftime`; C2.1 returns. |
+| Practical first | Held. A listing tool, then a paper plan, then a dry-run extension. |
+| Teacher prompts at first use | Held. |
+| PRIMM + Review + Check | Held; clocks add to 75. |
+| Skill Builder per module | **Not built.** Still vapour through five Ready modules plus this start. |
+| Two Quick Builds | Planned (Lesson 2 and Lesson 5). |
+| Work period before the test | Planned (Lesson 11). |
+| Toolkit thread | Planned (`folder_detective.py`, `backup.py`). Lesson 1’s `list_folder.py` is the first piece. |
+| Open-computers constraint | Named: files must persist; security software may flag a 156-file walk. |
+| Canadian spelling | Held. |
+| No answer keys on the site | Held. Lesson names the folder in plain text. |
+| Partly-written module pattern | Held (decision 2026-12-10). |
+
+`--download` is still unbuilt. This lesson does not mention it, which is the right choice until the flag exists.
+
+---
+
+## Pedagogy (what to keep)
+
+The marker file as the only `[file]` at the top of `sample-folder`: the program sees what the file browser hides.
+
+A date as evidence, not proof: `apply_dates()` runs after writing because writing changes the date.
+
+`// 1000` hiding 165 bytes as `0 KB`, then Modify restoring the decimal and labelling true empties.
+
+The hours-instead-of-days bug: 33,666 days is obvious; 50 days on a log is the dangerous one.
+
+Relative `sample-folder` versus `expanduser("~")`: Module 1 Lesson 6’s current-folder lesson paid off.
+
+Read-only as a first-use prompt, with a dry run as the safe habit, before any later lesson copies or archives.
+
+Seed 2026 for the whole class today; per-student seeds left for the assignment.
+
+---
+
+## First-time teacher risks (Module 6 Lesson 1, priority order)
+
+1. **Teach is 15 minutes for a terminal rebuild, a 300-line tool, and `scandir`.** Students who already built the folder in Module 1 Lesson 6 still `--reset`. Budget the tool-reading questions; do not wait for everyone to finish the 300 lines.
+2. **Make is 10 minutes for three folders.** Starting from `l01_file_details.py` is the scaffold that makes it possible. Have the three expected counts ready (13 / 9 / 13 plus one folder).
+3. **USB and OneDrive paths.** Classroom programs build from `os.path.expanduser("~")` and assume `ics3u` is in the home folder. Teacher notes say USB students change the one `folder =` line; the Make’s “one line” is `part = "downloads"`, which still joins onto home. USB and network-drive students need the *home / join* lines changed, not only `part`.
+4. **Security software may quarantine the generator or the scan.** Take the requirements table to IT before the unit. Do not ask students to turn protection off.
+5. **Do not mark listing order.** Windows often looks alphabetical; macOS and Linux often do not.
+6. **Practice has no Modify.** Fine if class Modify was the retrieval; say so, or add a short one when Lesson 2’s practice is written.
+7. **Scope and Sequence still omits A3.1 and A4.1** that the overview now lists. Align them when convenient, as with Module 5.
+8. **How Module 6 Fits** says Next is Module 7, then the World lesson *Where Next?* before Module 7. A first-timer has to pause. The World overview already places *Where Next?* after Module 6.
+9. **Skill Builder, quizzes, and `--download` remain vapour.** Unrelated to this experiment, still true of the year.
+10. **Author review** in `tasks.md` is still open, including the published home panel after a push.
+
+---
+
+## What is already excellent in this experiment (do not dilute)
+
+- In-progress navigation that matches the recorded decision, including Next as plain text.
+- Classroom-only real-folder programs versus copied listings in the browser, with the empty-home assumption corrected.
+- Ages by timestamp subtraction so the stepper is timezone-safe.
+- Sample output pasted from a real seed-2026 run.
+- Keys that refuse to mark order.
+- The believable-wrong-answer beat on Program A.
+- Coverage patched so A3.2 is planned on Lesson 4 instead of left as a silent overview code.
+- No `--download` mention while the flag does not exist.
+
+---
+
+## How this updates the original later-module remarks
+
+The original audit treated Module 6 as a plan: folder detective, top ten, backup with hashes, Module 5 log, lab power bill. That plan is still the plan. Lesson 1 is the first period of it, and it opens on the sample folder Module 1 Lesson 6 already built.
+
+The original watch on open computers now has a file-persistence and antivirus version, which is the right constraint for this unit.
+
+---
+
+## Experiment note (cheaper model)
+
+On this slice the cheaper Claude Code model produced the same kind of work as Modules 1–5: PRIMM clocks that add to 75, first-use prompts, browser honesty, real sample output, keys off the site, in-progress navigation, coverage with no mismatches. The nits above are the same class of nits as Module 5 Lesson 1 (tight Teach, thinner practice, Scope and Sequence lagging the overview tags). They are not a quality drop that would justify going back to the more expensive model for Lesson 2.
+
+---
+
+## Method notes (Module 6)
+
+Reviewed in source: Module 6 overview; Lesson 1 plan (At a Glance through clocks and teacher notes); Lesson 1 slides (structure and speaker notes); After Lesson 1 practice; all ten `examples/l01_*.py` files and `answer-keys/.../solutions/list_folder.py`; lesson and practice answer keys; home-page Module 6 panel and badge CSS; navbar and Module 6 sidebar in `_quarto.yml`; Expectation Coverage rows for A1.6, A3.1, A4.1, A4.4, C2.1; `tasks.md` Module 6 Lesson 1 checklist; `decisions.md` partly-written-module pattern.
+
+Not reviewed in this pass: re-running the ten programs or the Chromium steppers (author’s 2026-12-11 log: all ten ran on Python 3.11.4 against a default-seed folder; 8 steppers match CPython exactly; 2 show the intended path/errno browser difference; render clean; 146-page link check with 0 problems and 0 links to answer keys); Lessons 2–12; Quick Builds; assignment; test; World lesson pages.
 )

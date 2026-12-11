@@ -4,6 +4,83 @@ Program-related prompts for this project, newest first. Paraphrased, not verbati
 
 ---
 
+## User Prompt 126
+
+- **Timestamp:** 2026-12-11T13:15
+- **Goal:** Decide whether Claude should act on the full Grok audit before more Module 6 lessons.
+- **Summary:** Ask whether it would be better to have Claude work through the Module 1–6 audit findings first, since none of that review has been given to Claude yet.
+- **Host:** m4-mini
+- **Agent:** Grok
+- **Technical context:** Author-review checklists in `tasks.md` are still open for Modules 1–6; Skill Builders and quizzes remain unwritten.
+
+---
+
+## User Prompt 125
+
+- **Timestamp:** 2026-12-11T13:00
+- **Goal:** Choose the next Claude Code step for Module 6.
+- **Summary:** Ask whether Claude should read Grok’s Module 6 Lesson 1 audit now, or go on and write the rest of the module’s lessons.
+- **Host:** m4-mini
+- **Agent:** Grok
+- **Technical context:** Lesson 1 is uncommitted and already at the Module 5 Lesson 1 bar; author review is still open for Modules 1–5 as well.
+
+---
+
+## User Prompt 124
+
+- **Timestamp:** 2026-12-11T12:45
+- **Goal:** Decide whether Sonnet 5.5 Medium is acceptable for further ICS3U lesson writing.
+- **Summary:** Ask for a bottom-line verdict on the cheaper Claude Code model used for the Module 6 Lesson 1 experiment, compared with the model that wrote Modules 1–5.
+- **Host:** m4-mini
+- **Agent:** Grok
+- **Technical context:** Follow-up to the Module 6 Lesson 1 source audit.
+
+---
+
+## User Prompt 123
+
+- **Timestamp:** 2026-12-11T12:30
+- **Goal:** Audit the uncommitted Module 6 Lesson 1 cheaper-model experiment against Modules 1–5.
+- **Summary:** Review the in-progress Module 6 overview, Lesson 1 package (plan, slides, examples, practice, keys), navigation, coverage, and the author’s run notes; append a Module 6 section to `audit.md` without rewriting Modules 1–5; give a verdict on whether the cheaper Claude Code model matched prior quality and whether to continue to Lesson 2.
+- **Host:** m4-mini
+- **Agent:** Grok
+- **Technical context:** Source review only; programs and Chromium steppers not re-run; nothing committed.
+
+---
+
+## User Prompt 122
+
+- **Timestamp:** 2026-12-11T08:16
+- **Goal:** Build the start of Module 6 (Data Detective) as an in-progress module: overview and Lesson 1 only.
+- **Summary:** Write Lesson 1, What's in This Folder?, as a complete 75-minute period matching Module 5 Lesson 1 (lesson plan, slides with speaker notes, example programs, Lesson 1 practice, answer keys), and switch the overview, home panel, navbar, and sidebar to the "In progress" pattern. Students rebuild the sample folder, read how the tool works, and list its files with `os.scandir()`, sizes, and dates; programs stay read-only, and browser step-throughs use listings copied from the real folder. Do not write Lessons 2–11, Quick Builds, the assignment, or the test.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Quality experiment against Modules 1–5; run every program on Python 3.11, rebuild notebooks and coverage, render, link-check, and run every stepper in Chromium; add an author-review checklist to `tasks.md`.
+
+---
+
+## User Prompt 121
+
+- **Timestamp:** 2026-12-11T09:20
+- **Goal:** Draft a Claude Code prompt for a Module 6 Lesson 1 experiment.
+- **Summary:** Write a paste-ready prompt so Claude Code (cheaper model) can build only the Module 6 overview and first lesson, in the partly-written-module pattern, for Grok to audit against Modules 1–5.
+- **Host:** m4-mini
+- **Agent:** Grok
+- **Technical context:** Copy Module 5 Lesson 1 and the 2026-12-10 “in progress” decision; do not write Lessons 2–11, Quick Builds, assignment, or the test.
+
+---
+
+## User Prompt 120
+
+- **Timestamp:** 2026-12-11T09:00
+- **Goal:** Advise on testing a cheaper Claude Code model on Module 6 Lesson 1.
+- **Summary:** Ask whether generating only the Module 6 overview and first lesson with a cheaper model, then having Grok review that slice against earlier modules, is a sound way to stretch quota.
+- **Host:** m4-mini
+- **Agent:** Grok
+- **Technical context:** Modules 1–5 are built; Module 6 is still a planned overview. Review would be source-based, dual-lens, same bar as the existing audit.
+
+---
+
 ## User Prompt 119
 
 - **Timestamp:** 2026-12-10T19:10

@@ -86,6 +86,9 @@ Answer keys and teacher-only material. This folder is in the public GitHub repos
 - [module-05-on-the-network/assignment-marking.md](module-05-on-the-network/assignment-marking.md) — marking notes for the Module 5 assignment (sample solution in `solutions/`).
 - [module-05-on-the-network/quick-build-speed-log-summary-marking.md](module-05-on-the-network/quick-build-speed-log-summary-marking.md) — marking notes for the Speed Log Summary Quick Build.
 - [module-05-on-the-network/quick-build-web-address-splitter-marking.md](module-05-on-the-network/quick-build-web-address-splitter-marking.md) — marking notes for the Web Address Splitter Quick Build.
+- [module-06-data-detective/lesson-01-answers.md](module-06-data-detective/lesson-01-answers.md) — answers for Module 6, Lesson 1.
+- [module-06-data-detective/practice-answers.md](module-06-data-detective/practice-answers.md) — answers for the Module 6 practice (Lesson 1 so far).
+- [module-06-data-detective/solutions/list_folder.py](module-06-data-detective/solutions/list_folder.py) — sample solution for the Module 6, Lesson 1 Make.
 
 Organize by module, matching the folder names in `site/modules/`.
 

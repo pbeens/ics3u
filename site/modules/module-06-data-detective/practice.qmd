@@ -1,0 +1,55 @@
+---
+title: "Module 6 Practice"
+subtitle: "Module 6 — Data Detective · For students"
+format: live-html
+engine: markdown
+expectations: [A1.6, A4.1, A4.4]
+---
+
+::: {.callout-note appearance="simple"}
+**For students.** Do each lesson's practice after that lesson. Read first: predict before you run anything. Write your answers in your **tracing notebook** (paper). The prediction box beside the code isn't saved. If your teacher asks you to hand something in, put your written answers in a comment at the top of your `.py` file. · [Module 6 overview](index.qmd)
+
+Save every file in your [course folder](../../course-folder.qmd), in the folder for that lesson (`ics3u/module-06/lesson-01/`, and so on).
+
+The programs on this page run in your browser, which can't see your sample folder, so they use lists copied from a real listing of it. The programs that read the real folder run in Thonny, IDLE, or VS Code.
+:::
+
+## After Lesson 1: What's in This Folder?
+
+### Read and predict
+
+These names and sizes were copied from `sample-folder/data`. Read the program **without running it**. Write the exact output in your tracing notebook, then type your prediction in the box and press **Step**.
+
+1. How many bytes are in 1 KB in this course?
+2. Which files pass the test on line 6?
+3. What is in `big` after the loop? Write the exact output.
+
+{{< stepper file="examples/l01_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. How long is each list?
+2. What error happens, on which line, and when `i` is what?
+3. Fix it by adding `track-03.wav`'s size, `125814`. Why can't this mistake happen in a program that builds both lists in the same `os.scandir()` loop?
+
+{{< stepper file="examples/l01_practice_mistake.py" >}}
+
+### Code files
+
+Lesson 1's programs, including the ones above. `l01_scan_folder.py` and `l01_file_details.py` need the sample folder on your own computer.
+
+{{< lesson-code lesson="01" hide="exit_ticket" >}}
+
+## Next
+
+Practice for the later lessons in this module will appear here as they're added.
+
+## Previous and Next {.unlisted}
+
+[← Module 6 overview](index.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

@@ -57,7 +57,7 @@ website:
           - href: modules/module-05-on-the-network/index.qmd
             text: "5. On the Network"
           - href: modules/module-06-data-detective/index.qmd
-            text: "6. Data Detective (planned)"
+            text: "6. Data Detective (in progress)"
           - href: modules/module-07-software-project/index.qmd
             text: "7. Software Development Project (planned)"
           - text: "---"
@@ -396,6 +396,27 @@ website:
               text: "Quick Build: Web Address Splitter"
             - href: modules/module-05-on-the-network/assignment.qmd
               text: "Assignment: Is It Me or the Wi-Fi?"
+    - id: module-06
+      title: "Module 6: Data Detective"
+      style: floating
+      collapse-level: 2
+      contents:
+        - href: modules/module-06-data-detective/index.qmd
+          text: "Module 6 overview"
+        - section: "For teachers"
+          contents:
+            - href: modules/module-06-data-detective/lesson-01-whats-in-this-folder.qmd
+              text: "Lesson 1 plan"
+        - section: "For the class"
+          contents:
+            - href: modules/module-06-data-detective/lesson-01-whats-in-this-folder-slides.qmd
+              text: "Lesson 1 slides"
+        - section: "For students"
+          contents:
+            - href: course-folder.qmd
+              text: "Set Up Your Course Folder"
+            - href: modules/module-06-data-detective/practice.qmd
+              text: "Practice"
   page-footer:
     center: "ICS3U · Ontario Curriculum (2008) · [MIT License](https://github.com/pbeens/ics3u/blob/main/LICENSE)"
 

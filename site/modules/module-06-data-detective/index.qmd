@@ -4,14 +4,35 @@ subtitle: "About 15 hours · For teachers"
 ---
 
 ::: {.callout-note appearance="simple"}
-**Planned module.** This page shows the direction for Module 6. Lessons, slides, and practice pages are not written yet.
+**In progress.** Lesson 1 is written, with slides and practice. The rest of the module is planned below.
 :::
 
 **The big idea:** students investigate data about their own computer use. They scan a messy folder to find out what's taking up space, keep a sorted top-ten list of the biggest files, write a backup script that proves its copies are perfect, analyze the network log they collected in Module 5, and use data on power use and e-waste to work out what the computer lab costs to run. Lists and list algorithms (search, highest and lowest, sorted insert and delete) are the core, with functions and structure charts to organize bigger programs.
 
 **Why students care:** "My computer is full" and "Where did that file go?" are everyday problems. So is losing work with no backup. Students leave with tools they can use on their own computers.
 
-**Expectations:** A1.5, A1.6, A2.3, A3.2, A4.4, A4.5, B2.2, B2.3, B2.4, B3.1, C2.1, C2.3, D1.1, D1.2, D1.3, D1.4
+**Expectations:** A1.5, A1.6, A2.3, A3.1, A3.2, A4.1, A4.4, A4.5, B2.2, B2.3, B2.4, B3.1, C2.1, C2.3, D1.1, D1.2, D1.3, D1.4
+
+## Lessons Written So Far
+
+::: {.lesson-list}
+
+::: {.lesson-row}
+[1]{.lesson-num}
+
+::: {.lesson-text}
+[What's in This Folder?]{.lesson-title}
+[Build the messy sample folder, then list it: names, sizes, dates, and a hidden file.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-01-whats-in-this-folder.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-01-whats-in-this-folder-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-1-whats-in-this-folder){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+:::
+
+Each lesson plan's **Code for This Lesson** section has the `.py` files and notebooks.
 
 ## Anchor Programs
 
@@ -25,10 +46,9 @@ subtitle: "About 15 hours · For teachers"
 
 | Lesson | Focus | Students read, then build |
 |---|---|---|
-| 1. What's in This Folder? | Building the sample folder with `make_sample_folder.py` (and reading how it works); `os.scandir()`; paths; file names, sizes, and dates; organizing files (C2.1) | List the files in the sample folder |
 | 2. Counting and Comparing | Parallel lists; linear search; counting; total, highest, lowest (A1.6, A2.3); reading a program that finds the biggest and oldest files | Make: the **Extension Report** Quick Build |
 | 3. Top Ten | Inserting into a sorted list; deleting from the middle; bounds (A1.5, B3.1) | A top-ten list of the biggest files |
-| 4. Breaking It into Functions | Structure charts (B2.4); modularity (B2.3); describing two designs (B2.2) | Reorganize the folder detective into functions |
+| 4. Breaking It into Functions | Writing functions with parameters and return values (A3.2); structure charts (B2.4); modularity (B2.3); describing two designs (B2.2) | Reorganize the folder detective into functions |
 | 5. Back It Up, and Prove It | `shutil.make_archive()`; dated file names; the 3-2-1 backup rule; archiving (C2.3); checking copies with `hashlib`; finding duplicates; modifying a backup program that verifies every file and writes a log | Make: the **Duplicate Finder** Quick Build |
 | 6. Reading Your Own Data | The `csv` module; lists from a file; the students' Module 5 network log | When was the network slowest? |
 | 7. What Does the Lab Cost to Run? | Watts, hours, kilowatt-hours, and electricity rates; sleep settings (D1.1, D1.2) | The yearly power bill for the lab, and the savings from sleep mode |
@@ -52,6 +72,8 @@ Students run their folder detective on a sample folder generated with their own 
   - **Duplicate Finder** (Lesson 5): lists every set of identical files in the sample folder, using hashes.
 - **Warm-ups** in every lesson include a question from an earlier module.
 
+Until the rest of the module is built, use the [Lesson 1 practice](practice.qmd#after-lesson-1-whats-in-this-folder) after Lesson 1.
+
 ## Notes for Teachers
 
 - **Open computers needed.** On a managed computer, this module's problem is files: the course folder and sample folder must stay put between classes (no reset on log-off), and security software may flag a program that reads, hashes, and copies hundreds of files. Check the [requirements table](../../before-you-begin.qmd#what-students-programs-need) with IT before the module starts.
@@ -68,7 +90,7 @@ Students run their folder detective on a sample folder generated with their own 
 
 ## Previous and Next {.unlisted}
 
-[← Module 5](../module-05-on-the-network/index.qmd) · [Scope and Sequence](../../scope-and-sequence.qmd) · [Module 7 →](../module-07-software-project/index.qmd)
+[← Module 5](../module-05-on-the-network/index.qmd) · [Lesson 1 plan →](lesson-01-whats-in-this-folder.qmd) · [Module 7 →](../module-07-software-project/index.qmd)
 
 ## Feedback {.unlisted}
 

@@ -1,0 +1,339 @@
+---
+title: "Lesson 1: What's in This Folder?"
+subtitle: "Module 6 — Data Detective"
+format: live-html
+engine: markdown
+expectations: [A1.6, A3.1, A4.1, A4.4, C2.1]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A1.6, A3.1, A4.1, A4.4, C2.1 · [Module 6 overview](index.qmd) · **Previous:** [Module 5, Lesson 10](../module-05-on-the-network/lesson-10-review-and-work-period.qmd) · **Next:** Lesson 2, *Counting and Comparing* (not yet written)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-01-whats-in-this-folder-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-1-whats-in-this-folder){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** a program can look inside a folder the way the file browser does, and see more: every name (hidden files too), whether each entry is a file or a folder, its size in bytes, and when it was last changed, as a number of seconds. That's the start of every "where did my space go?" tool.
+- **Students will:** build (or rebuild) the course's sample folder and read how the tool works; run a program that lists the folder with `os.scandir()`; find out why the browser can't see the folder; trace listings, sizes, and ages copied from the real folder; organize the folder on paper with the file browser open; find a units mistake and a missing-folder crash.
+- **Students make:** `list_folder.py`, which lists the files in one folder of the sample folder with their sizes and dates, and keeps the names in a list.
+- **Prepare:**
+  - Build the sample folder on a student computer, from the student's `ics3u` folder, and run `l01_scan_folder.py` and `l01_file_details.py` (in [Code for This Lesson](#code-for-this-lesson)). If either fails, check the [requirements table](../../before-you-begin.qmd#what-students-programs-need) with IT: the files must still be there next class, and **security software may flag or block a program that builds or walks through a folder of 156 files.** Ask IT to allow Python before the module starts, not on the day.
+  - Students who built the folder in Module 1 Lesson 6 can rebuild it; anyone whose computer was reset builds it fresh. Have [`make_sample_folder.py`](../../tools/make_sample_folder.py){download="make_sample_folder.py"} ready to download.
+  - Open the slides a few minutes before class so Python finishes loading.
+- **After class:** [Lesson 1 practice](practice.qmd#after-lesson-1-whats-in-this-folder).
+- **Where it fits:** Module 1 Lesson 6 built the sample folder and taught paths and the current folder; Module 5 built lists and kept a log. Today a program reads a real folder into lists. Lesson 2 counts, totals, and finds the biggest and oldest files.
+
+## Learning Goals
+
+- Use `os.scandir()` to list a folder's entries, and tell files from folders.
+- Read a file's size (bytes) and modified time (a timestamp) and turn them into KB and a date or an age.
+- Organize files logically, and explain why this module's programs only read files.
+
+## Success Criteria
+
+Students can say:
+
+- I can build the sample folder, and explain what the tool will and won't delete.
+- I can write a program that lists the files in a folder with their sizes and dates.
+- I can explain why my program can't see the sample folder in the browser, or from the wrong current folder.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Module 5: `sizes = [452161, 0, 855922]`. What are `sizes[1]` and `len(sizes)`? What does `sizes[3]` do?
+2. Module 5: a log file is opened with `"w"` instead of `"a"`. What happens to last week's lines?
+3. Module 1: what does `os.path.join("sample-folder", "music")` give on a Mac? On Windows?
+
+Then pose the problem: "Your computer says the drive is full. Where did the space go? You could open every folder and sort by size, one at a time. Or a program could look for you. Before a program can find the biggest file, it has to see what's in a folder."
+
+## Teach: Build the Folder, Then Look Inside (15 min)
+
+### Build or rebuild the sample folder (8 min)
+
+::: {.callout-tip title="Teacher prompt: the sample folder tool (first use in Module 6)"}
+- "All module long we'll investigate a folder full of files. Not *your* files: a fake, messy folder that a course tool builds, the same for everyone. If a program goes wrong, nothing real is lost: run the tool again."
+- "This tool *can* delete: `--reset` throws the old sample folder away and rebuilds it. Before you trust a tool that deletes, read how it decides what to delete."
+:::
+
+1. Save [`make_sample_folder.py`](../../tools/make_sample_folder.py){download="make_sample_folder.py"} directly in your `ics3u` folder, if it isn't there from Module 1.
+2. Open a terminal, go to the course folder, and build it. If you already have a `sample-folder`, add `--reset` to rebuild it clean.
+
+::: {.panel-tabset group="os"}
+
+## <i class="bi bi-windows" aria-hidden="true"></i> Windows
+
+```text
+cd ~\ics3u
+py make_sample_folder.py --reset
+```
+
+## <i class="bi bi-apple" aria-hidden="true"></i> macOS
+
+```text
+cd ~/ics3u
+python3 make_sample_folder.py --reset
+```
+
+## <i class="bi bi-ubuntu" aria-hidden="true"></i> Linux or Raspberry Pi
+
+```text
+cd ~/ics3u
+python3 make_sample_folder.py --reset
+```
+
+:::
+
+It should say `Made 156 files (6.9 MB)` and `Seed: 2026`. Everyone uses the default seed today, so the whole class sees the same files.
+
+3. Read the tool **without running anything else**. It's 300 lines; nobody reads all of it. Answer in tracing notebooks:
+   - The comment at the top: what kinds of files does it make? What will it never delete?
+   - Find `def build(`. Skim the comments that start with `#`. Which folders will be inside `sample-folder`?
+   - Find `def prepare(`. Before it deletes a folder, what does it check for? (`MARKER`: the file `.sample-folder`.)
+   - Find `def apply_dates(`. It sets every file's date *at the end*, after writing. Why not as it goes? (Writing to a file changes its date.)
+
+"So a file's date is something a program can set. When we play detective, a date is evidence, not proof."
+
+### Look inside with a program (7 min)
+
+On the classroom computer, open `l01_scan_folder.py`. Read it with the class first: which line says *where* to look? Which line asks *what kind* of entry it is? How many `[file]` lines will there be?
+
+```python
+# Runs on your own computer only: the browser can't see your sample folder.
+import os
+
+home = os.path.expanduser("~")
+folder = os.path.join(home, "ics3u", "sample-folder")
+print("Looking in", folder)
+
+with os.scandir(folder) as entries:
+    for entry in entries:
+        if entry.is_dir():
+            print("[folder]", entry.name)
+        else:
+            print("[file]  ", entry.name)
+```
+
+Sample output (macOS; your path and the order will be different):
+
+```text
+Looking in /Users/sam/ics3u/sample-folder
+[folder] music
+[folder] empty-folder
+[file]   .sample-folder
+[folder] projects
+[folder] logs
+[folder] old-stuff
+[folder] documents
+[folder] photos
+[folder] data
+[folder] downloads
+```
+
+::: {.callout-tip title="Teacher prompt: paths from the home folder (first use)"}
+"In Module 1, a program that said just `sample-folder` only worked if you started it in the right place. `os.path.expanduser("~")` asks the operating system for *your* home folder, the one your `ics3u` folder lives in. Joined with `ics3u` and `sample-folder`, it's a full path, so the program works no matter where you start it."
+:::
+
+::: {.callout-tip title="Teacher prompt: os.scandir() (first use)"}
+- "`os.scandir()` opens a folder and hands back one **entry** for each thing inside it. We loop through them, like a list."
+- "Each entry knows its `.name`, and can answer `.is_dir()` (is it a folder?) and `.is_file()`. In a moment, it will tell us its size and date too."
+- "`with` works like `with open()` in Module 5: when the block ends, Python closes the folder for us."
+- "Only one `[file]`, and it's the marker the tool checks for. The file browser hides names that start with a dot. The program doesn't."
+- "The order is whatever the operating system hands back: not alphabetical, and different on Windows and Mac. If we need an order, we'll sort it ourselves."
+:::
+
+## Predict, Then Step: A Listing in the Browser (10 min)
+
+First, run the same kind of program on this page.
+
+```{pyodide}
+import os
+
+home = os.path.expanduser("~")
+print("Home folder:", home)
+print("What's in it:", os.listdir(home))
+print("Sample folder?", os.path.isdir(os.path.join(home, "ics3u", "sample-folder")))
+```
+
+"The browser is a different computer. Its home folder is `/home/pyodide`, and all it holds is two hidden setup folders (`.matplotlib`, `.ipython`) that the browser's Python made for itself: dot names again, like `.sample-folder`. It can't see your drive at all, which is good, or any website could read your files. Remember Module 1, *where does my code run?*, and Module 5's `emscripten`. Real folder programs run on your computer. On this page, we read listings *copied* from the real folder."
+
+Read this **without running it**, then answer in tracing notebooks:
+
+1. The four files came from `sample-folder/downloads`. Which is biggest?
+2. What does `//` do to `165`? To `0`?
+3. Write the exact output.
+
+{{< stepper file="examples/l01_listing.py" >}}
+
+"Two files both say `0 KB`. Which one is really empty? (`photos-backup.zip`: 0 bytes. The text file has 165 bytes, but `//` rounds down.) A report that hides the difference is a bad report; we'll fix it in Modify."
+
+## Investigate (25 min)
+
+### Sizes and dates on the real computer (10 min)
+
+On the classroom computer, run `l01_file_details.py`. Read it first: which line gets the size? Which turns a number into a date?
+
+```python
+# Runs on your own computer only: the browser can't see your sample folder.
+import datetime
+import os
+
+home = os.path.expanduser("~")
+folder = os.path.join(home, "ics3u", "sample-folder", "downloads")
+
+with os.scandir(folder) as entries:
+    for entry in entries:
+        if entry.is_file():
+            info = entry.stat()
+            kb = info.st_size / 1000
+            date = datetime.datetime.fromtimestamp(info.st_mtime)
+            print(f"{entry.name:<22}{kb:>9.1f} KB   {date.strftime('%Y-%m-%d')}")
+```
+
+Sample output (macOS; the order on your computer may differ, but every size and date matches):
+
+```text
+download (7).txt            0.2 KB   2026-03-24
+game-patch.bin           1583.3 KB   2026-08-10
+download (6).txt            0.4 KB   2026-06-01
+driver-update.bin         855.9 KB   2025-08-22
+download (1).txt            0.2 KB   2025-12-14
+download (0).txt            0.4 KB   2026-07-25
+download (3).txt            0.3 KB   2026-01-26
+photos-backup.zip           0.0 KB   2026-07-24
+setup-installer.bin       452.2 KB   2025-12-28
+download (2).txt            0.2 KB   2026-07-17
+download (5).txt            0.3 KB   2026-07-30
+download (4).txt            0.4 KB   2026-07-06
+download (8).txt            0.3 KB   2025-11-16
+```
+
+::: {.callout-tip title="Teacher prompt: sizes and timestamps (first use)"}
+"`entry.stat()` asks the operating system for the facts it keeps about a file. `st_size` is the size in bytes. `st_mtime` is the *modified time*: not a date, but a **timestamp**, the number of seconds since January 1, 1970. Every operating system counts time that way. `fromtimestamp` turns the seconds into a date we can read, with the `strftime` pattern from Module 5's log."
+:::
+
+Now step through the same idea with numbers copied from the real folder. Predict first: the seconds in a day are `60 * 60 * 24`. How many days old is each file?
+
+{{< stepper file="examples/l01_file_age.py" >}}
+
+1. Why subtract `stamps[i]` from `now`, and not the other way around?
+2. `old-notes-9.txt` is 2947 days old. About how many years is that?
+3. Which file would you look at first if the drive were full? Why is age alone not enough to decide?
+
+### Organize the folder, on paper (7 min)
+
+Open `sample-folder` in the file browser (File Explorer, Finder, or Files) beside the program's output.
+
+1. Sort `downloads` by size, then by date. Do the top files match the program's output?
+2. Show hidden files (Windows: **View › Show › Hidden items**; macOS: **Command-Shift-.** in Finder; Linux: **Ctrl+H**). Now can you see `.sample-folder`?
+3. Find three names that break the [course folder's naming rules](../../course-folder.qmd#naming-rules) (`My Essay FINAL (2).txt`, `report card FINAL.py`, `download (3).txt`...).
+4. Sketch, in your tracing notebook, a tidier folder: what would go where, and what would you archive? **Don't move anything.** Write it as a plan.
+
+::: {.callout-tip title="Teacher prompt: read-only programs (first use)"}
+"Every program in this module only *reads* files. A program that deletes or moves files can wreck hundreds of them in a second, and there's no recycle bin for Python. Real tools that change files first do a **dry run**: they print what they *would* do (`Would move game-patch.bin to old-stuff`) so a person can check, and they only run for real after a backup. That's why your plan is on paper today, and why backups come before anything else later in the module."
+:::
+
+### Spot the problem (8 min)
+
+Predict what will happen, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l01_mistake_hours.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l01_mistake_wrong_folder.py" >}}
+
+1. Program A: is `track-08.wav` really 33,666 days old? (That's 92 years.) What did line 6 actually calculate? Fix it.
+2. Program A: `lab-pc-07.log` says 50 days, which *looks* believable. Why is a believable wrong answer more dangerous than an obviously wrong one?
+3. Program B: what error, on which line? On this page it says `[Errno 44]`; on your computer it's `[Errno 2]`, the same error. On the classroom computer, Program B works when run from the terminal in `ics3u`, and crashes when run from `lesson-01`. Why? (Module 1, Lesson 6: the current folder.) How did `l01_scan_folder.py` avoid that?
+4. Which is a logic error and which is a run-time error?
+
+## Modify (5 min)
+
+Predict each change, then run it.
+
+1. Show each size in KB with one decimal place, so `download (2).txt` no longer says 0.
+2. Print `(empty)` instead of a size when a file has 0 bytes.
+3. Add `"track-05.wav"` (381996 bytes) to the lists. What must you change so the last line is still right?
+
+```{pyodide}
+# Four files from sample-folder/downloads, copied from a real listing.
+names = ["game-patch.bin", "download (2).txt", "photos-backup.zip", "setup-installer.bin"]
+sizes = [1583269, 165, 0, 452161]
+
+for i in range(len(names)):
+    print(names[i], sizes[i] // 1000, "KB")
+print(len(names), "files")
+```
+
+## Make: List the Folder (10 min)
+
+On the classroom computer, students save `list_folder.py` in `ics3u/module-06/lesson-01/` (start from `l01_file_details.py`). It:
+
+1. Has one line near the top that sets which folder of the sample folder to list (start with `downloads`).
+2. Prints `[folder]` and the name for each folder, and for each file its name, size in KB (one decimal place), and date modified.
+3. Keeps every file name in a list, `names`, with `.append()`, and after the loop prints how many files there were.
+4. Never changes, moves, or deletes anything.
+
+Students run it on three folders (`downloads`, `music`, `projects`), paste the output as a comment at the bottom, and add one sentence: which folder would you tidy first, and how? **Extension:** add a dry run: for each file over 400 KB, print `Would archive` and its name, without touching it.
+
+## Check: Exit Ticket (5 min)
+
+1. These lists were copied from `sample-folder/documents`. Write the exact output:
+
+   ```python
+   names = ["My Essay FINAL (2).txt", "math", "README.md"]
+   sizes = [242, 0, 54]
+   is_file = [True, False, True]
+
+   for i in range(len(names)):
+       if is_file[i]:
+           print(names[i], sizes[i], "bytes")
+       else:
+           print("[folder]", names[i])
+   ```
+
+2. Give one reason the programs in this module only read files.
+
+## After the Lesson
+
+- Students do the [Lesson 1 practice](practice.qmd#after-lesson-1-whats-in-this-folder).
+- **Suggested hand-in:** `list_folder.py`, with the three runs' output and the sentence in comments at the bottom.
+- Read the exit tickets. `math 0 bytes` means the student ignored the `if`; a missing `[folder]` line means they skipped the `else`. Answers to question 2 that mention backups or "you can't undo it" show the safety idea landed.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab. `l01_scan_folder.py` and `l01_file_details.py` need the sample folder on a real computer; in Colab or Callysto they can't find it, just like the browser.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Security software.** Building 156 files, then reading them, is exactly what some ransomware does, so antivirus or endpoint software may slow, quarantine, or block `make_sample_folder.py` or a student's scan. If it does, take the [requirements table](../../before-you-begin.qmd#what-students-programs-need) to IT; don't ask students to turn protection off.
+- **Files that persist.** The sample folder, and every student's toolkit, must survive log-out for the rest of the module. If computers reset, see the [course folder page](../../course-folder.qmd) and Before You Begin; a USB key works, but then the path in the programs changes (`E:\ics3u\sample-folder`), and students edit the one `folder =` line.
+- **Default seed today.** Everyone builds with the default seed (2026), so every size and date in this lesson and the answer key matches. The tool's dates are measured from a fixed day (September 1, 2026), not from today. The module assignment has each student build with their own `--seed`.
+- **OneDrive.** If the course folder syncs to OneDrive or a network drive, building the folder triggers a sync, and sync software can change dates. The course folder page explains where to put it.
+- **Order.** `os.scandir()` returns entries in whatever order the file system keeps them: often alphabetical on Windows, mixed on macOS and Linux. Don't mark order.
+- **Folders have sizes too.** On macOS and Linux, a folder's own `st_size` is a small number that isn't the size of what's inside it (on Windows it's 0). That's why the programs only report sizes for files; adding up a folder is a later lesson.
+- **KB.** The course uses 1 KB = 1000 bytes, as Module 2 did; the file browser may use 1024 and show slightly different numbers.
+- **Lists, not dictionaries.** The curriculum asks for one-dimensional arrays, so names and sizes go in lists, side by side (parallel lists, from Module 5). Students who know dictionaries can try one as an extension, but don't teach them.
+- **`os.walk()`** lists every file in every sub-folder; students who finish early can try it as an extension. Lesson 2 stays with one folder at a time.
+- **A1.6** (declare, initialize, modify, and access arrays) is the `names` list in the Make and the lists in the step-throughs. **A3.1** (use existing subprograms) is `os.scandir()`, `.stat()`, `os.path.expanduser()`, and `fromtimestamp()`. **A4.1** is Spot the Problem: hours instead of days (logic) and the missing folder (`FileNotFoundError`). **A4.4** is the predict-then-step work. **C2.1** (organize files on local and shared drives) is building the folder, showing hidden files, and the tidy-up plan; talk through how the same plan would work on a shared school drive.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Module 6 overview](index.qmd) · [Lesson 1 slides](lesson-01-whats-in-this-folder-slides.qmd) · [Practice](practice.qmd#after-lesson-1-whats-in-this-folder)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

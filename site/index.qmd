@@ -1116,12 +1116,29 @@ Students find out how their computer talks to the rest of the world, and build a
 
 ```{=html}
 <details class="mod-panel">
-<summary><span class="mod-badge">Planned</span><span class="mod-title">Module 6: Data Detective</span><span class="mod-meta">about 15 hours · overview ready</span><i class="bi bi-chevron-down mod-chev" aria-hidden="true"></i></summary>
+<summary><span class="mod-badge">In progress</span><span class="mod-title">Module 6: Data Detective</span><span class="mod-meta">about 15 hours · 1 of 11 lessons</span><i class="bi bi-chevron-down mod-chev" aria-hidden="true"></i></summary>
 ```
 
 ::: {.mod-body}
 
-Students investigate data about their own computer use. Lessons are on the way. [Read the module overview →](modules/module-06-data-detective/index.qmd)
+Students investigate data about their own computer use. Lesson 1 is ready; the rest are on the way. [Module overview →](modules/module-06-data-detective/index.qmd)
+
+::: {.lesson-list}
+
+::: {.lesson-row}
+[1]{.lesson-num}
+
+::: {.lesson-text}
+[What's in This Folder?]{.lesson-title}
+[Build the messy sample folder, then list it: names, sizes, dates, and a hidden file.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-06-data-detective/lesson-01-whats-in-this-folder.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-06-data-detective/lesson-01-whats-in-this-folder-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-06-data-detective/practice.qmd#after-lesson-1-whats-in-this-folder){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+:::
 
 :::
 

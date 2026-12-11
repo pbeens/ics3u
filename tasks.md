@@ -47,6 +47,27 @@ Home page candidates, in suggested order:
 
 After the home page: apply what works to module overviews and lesson plans (At a Glance).
 
+### Module 6: Data Detective, Lesson 1 (built 2026-12-11; awaiting author review)
+
+Module 6 is now **In progress** (decision 2026-12-10): Lesson 1 only, as a quality experiment against Modules 1–5. Lessons 2–11, the Quick Builds, the assignment, the Skill Builder, and the test are not written. The lesson clock adds to 75 minutes (Review 5, Teach 15, Predict 10, Investigate 25, Modify 5, Make 10, Check 5). Coverage reports no mismatches (37 of 57 taught, 57 of 57 planned).
+
+- [x] 10 example programs in `examples/`, each run on Python 3.11 against a default-seed sample folder; notebooks built. `l01_scan_folder.py` and `l01_file_details.py` read the real sample folder, so the site shows them as code blocks with real sample output; the step-throughs use names, sizes, and timestamps copied from a real listing.
+- [x] Lesson plan and slides, with teacher prompts at first uses (the sample folder tool in Module 6, paths from the home folder with `os.path.expanduser`, `os.scandir()`, sizes and timestamps, read-only programs and dry runs)
+- [x] Practice (After Lesson 1 only: Read and predict, Spot the mistake, Code files); answer keys for the lesson and the practice, and a sample solution (`solutions/list_folder.py`); listed in `answer-keys/README.md`
+- [x] Overview: In progress callout, Lessons Written So Far, Planned Lessons table for Lessons 2–12; Assignment and Practising the Basics stay planned, with a line pointing teachers to the Lesson 1 practice. Expectations line now includes A3.1 and A4.1 (Lesson 1 tags them); planned Lesson 4 now tags A3.2 (the overview lists it, and the coverage check flagged that no row did).
+- [x] Home panel (In progress badge, one lesson row, closed), navbar "6. Data Detective (in progress)", Module 6 sidebar with written pages only
+- [x] Render, link check across `docs/` (146 pages, 0 problems, no links to answer keys), and all 10 steppers (lesson 4, slides 4, practice 2) run in Chromium. Output matches CPython in all 10. Program B in Spot the Problem stops with the same `FileNotFoundError` on line 5, but the browser shows `/home/pyodide/sample-folder` and `[Errno 44]` where a real computer shows its own folder and `[Errno 2]`; the plan says so. The browser's home folder holds `.matplotlib` and `.ipython`, which the plan mentions.
+- [ ] Author review. Links go to the published site, so they work after you push; before that, run `quarto preview site` and open the same path.
+  - Site-wide
+    - [ ] [Home page](https://peter.beens.ca/ics3u/index.html): the Module 6 panel has an In progress badge, "1 of 11 lessons", one lesson row, and starts closed.
+    - [ ] Modules menu in the navbar: "6. Data Detective (in progress)".
+    - [ ] [Expectation Coverage](https://peter.beens.ca/ics3u/expectation-coverage.html): Module 6's column links Lesson 1 (A1.6, A3.1, A4.1, A4.4, C2.1); the rest stays grey.
+  - [ ] [Module 6 overview](https://peter.beens.ca/ics3u/modules/module-06-data-detective/index.html): In progress callout, the Lesson 1 row, Planned Lessons 2–12, the new A3.1/A4.1 on the Expectations line and A3.2 on the Lesson 4 row.
+  - [ ] Lesson 1, What's in This Folder?: [lesson plan](https://peter.beens.ca/ics3u/modules/module-06-data-detective/lesson-01-whats-in-this-folder.html) · [slides](https://peter.beens.ca/ics3u/modules/module-06-data-detective/lesson-01-whats-in-this-folder-slides.html). Look at: building with `--reset` (rebuilds for everyone; harmless if there's no folder yet), the read-the-tool questions, `expanduser("~")` as the fix for Module 1's current-folder problem (assumes `ics3u` is in the home folder, as the course folder page says), the hidden `.sample-folder` as the only `[file]`, the browser cell, the timestamp arithmetic, the read-only/dry-run prompt, and the security-software note in Prepare.
+  - [ ] [Practice](https://peter.beens.ca/ics3u/modules/module-06-data-detective/practice.html): After Lesson 1 only.
+  - Answer keys (in the repository, not on the site)
+    - [ ] [Lesson 1 answers](answer-keys/module-06-data-detective/lesson-01-answers.md), [practice answers](answer-keys/module-06-data-detective/practice-answers.md), [sample solution](answer-keys/module-06-data-detective/solutions/list_folder.py)
+
 ### Module 5: On the Network, all lessons (built 2026-12-10; awaiting author review)
 
 All ten lessons, practice, two Quick Builds, the assignment, and answer keys. The overview, navbar, sidebar, and home panel are now Ready. Every lesson clock adds to 75 minutes. Coverage reports no mismatches (37 of 57 taught, 57 of 57 planned).

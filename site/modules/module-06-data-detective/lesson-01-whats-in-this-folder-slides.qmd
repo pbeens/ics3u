@@ -1,0 +1,231 @@
+---
+title: "What's in This Folder?"
+subtitle: "Module 6, Lesson 1"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 1 plan](lesson-01-whats-in-this-folder.html) · [Module 6](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. `sizes = [452161, 0, 855922]`: what are `sizes[1]` and `len(sizes)`? What does `sizes[3]` do?
+2. A log opened with `"w"` instead of `"a"`: what happens to last week's lines?
+3. `os.path.join("sample-folder", "music")` on a Mac? On Windows?
+
+## Where did the space go?
+
+Your drive is full.
+
+You could open every folder and sort by size, one at a time.
+
+Or a program could look for you. First, it has to see what's in a folder.
+
+## Build the sample folder
+
+1. Save [`make_sample_folder.py`](../../tools/make_sample_folder.py){download="make_sample_folder.py"} in `ics3u`
+2. In a terminal:
+
+```text
+cd ~/ics3u
+python3 make_sample_folder.py --reset
+```
+
+(Windows: `cd ~\ics3u` and `py make_sample_folder.py --reset`)
+
+3. Expect: `Made 156 files (6.9 MB)` · `Seed: 2026`
+
+::: {.notes}
+Students who have no sample-folder yet can leave off --reset; it does no harm either way.
+
+TEACHER PROMPT (the sample folder tool, first use in Module 6): "All module long we'll investigate a fake, messy folder that a course tool builds, the same for everyone. Not your files. If a program goes wrong, nothing real is lost: run the tool again. This tool can delete: --reset throws the old sample folder away. Before you trust a tool that deletes, read how it decides what to delete."
+:::
+
+## Read the tool
+
+Open `make_sample_folder.py`. Don't read all 300 lines.
+
+1. The comment at the top: what does it make? What will it **never** delete?
+2. `def build(`: which folders will be in `sample-folder`?
+3. `def prepare(`: what does it check before it deletes?
+4. `def apply_dates(`: why set the dates at the **end**?
+
+::: {.notes}
+Answers: text, CSV, Python, logs, PNG, WAV, zip, sub-folders, awkward names, duplicates, old dates; it never touches a folder without its marker. Folders: documents, data, photos, music, projects, logs, downloads, old-stuff, empty-folder. prepare checks for the marker file .sample-folder. Writing a file changes its date, so dates go on last.
+
+"So a file's date is something a program can set. When we play detective, a date is evidence, not proof."
+:::
+
+## Look inside
+
+```python
+# Runs on your own computer only: the browser can't see your sample folder.
+import os
+
+home = os.path.expanduser("~")
+folder = os.path.join(home, "ics3u", "sample-folder")
+print("Looking in", folder)
+
+with os.scandir(folder) as entries:
+    for entry in entries:
+        if entry.is_dir():
+            print("[folder]", entry.name)
+        else:
+            print("[file]  ", entry.name)
+```
+
+How many `[file]` lines?
+
+::: {.notes}
+Run l01_scan_folder.py on the classroom computer after the class predicts. One [file]: .sample-folder, the hidden marker.
+
+TEACHER PROMPT (paths from the home folder, first use): "In Module 1, a program that said just sample-folder only worked if you started it in the right place. expanduser('~') asks the operating system for your home folder, the one ics3u lives in. Joined with ics3u and sample-folder, it's a full path, so the program works wherever you start it."
+
+TEACHER PROMPT (os.scandir, first use): "scandir opens a folder and hands back one entry for each thing inside. Each entry knows its .name and can answer .is_dir() and .is_file(). with works like with open() in Module 5: Python closes the folder for us. The file browser hides names that start with a dot; the program doesn't. The order is whatever the operating system hands back: not alphabetical, and different on Windows and Mac."
+:::
+
+## The same idea in the browser
+
+```{pyodide}
+import os
+
+home = os.path.expanduser("~")
+print("Home folder:", home)
+print("What's in it:", os.listdir(home))
+print("Sample folder?", os.path.isdir(os.path.join(home, "ics3u", "sample-folder")))
+```
+
+::: {.notes}
+The browser is a different computer: its home folder is /home/pyodide, and it holds only two hidden setup folders (.matplotlib, .ipython) that the browser's Python made for itself. It can't see your drive at all, which is good, or any website could read your files. Module 1: where does my code run? Module 5: emscripten. Real folder programs run on your computer; on these slides we read listings copied from the real folder.
+:::
+
+## A listing, copied from `downloads`
+
+{{< stepper file="examples/l01_listing.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Two files say 0 KB. Which is really empty? photos-backup.zip has 0 bytes; the text file has 165, but // rounds down. We fix that in Modify.
+:::
+
+## Sizes and dates
+
+```python
+with os.scandir(folder) as entries:
+    for entry in entries:
+        if entry.is_file():
+            info = entry.stat()
+            kb = info.st_size / 1000
+            date = datetime.datetime.fromtimestamp(info.st_mtime)
+            print(f"{entry.name:<22}{kb:>9.1f} KB   {date.strftime('%Y-%m-%d')}")
+```
+
+`l01_file_details.py`, on the classroom computer
+
+::: {.notes}
+Run l01_file_details.py on the classroom computer. Every size and date matches the answer key; the order may not.
+
+TEACHER PROMPT (sizes and timestamps, first use): "entry.stat() asks the operating system for the facts it keeps about a file. st_size is the size in bytes. st_mtime is the modified time: not a date but a timestamp, the number of seconds since January 1, 1970. fromtimestamp turns the seconds into a date, with the strftime pattern from Module 5's log."
+:::
+
+## How old is each file?
+
+{{< stepper file="examples/l01_file_age.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+60 * 60 * 24 = 86,400 seconds in a day. 2947 days is about 8 years. Age alone isn't enough to decide what to clear out: an old file may be the one you need.
+:::
+
+## Organize it, on paper
+
+1. Sort `downloads` by size, then by date. Same as the program?
+2. Show hidden files. Can you see `.sample-folder`?
+3. Find three names that break the naming rules
+4. Sketch a tidier folder. **Don't move anything.**
+
+::: {.notes}
+Hidden files: Windows View > Show > Hidden items; macOS Command-Shift-period in Finder; Linux Ctrl+H.
+
+TEACHER PROMPT (read-only programs, first use): "Every program in this module only reads files. A program that deletes or moves files can wreck hundreds of them in a second, and there's no recycle bin for Python. Real tools first do a dry run: they print what they would do, so a person can check, and they only run for real after a backup. That's why your plan is on paper today."
+:::
+
+## Spot the problem: A
+
+{{< stepper file="examples/l01_mistake_hours.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+33,666 days is 92 years: line 6 counts hours (60 * 60), not days. Fix: 60 * 60 * 24. The 50 "days" for the log looks believable, which makes it more dangerous. A logic error.
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l01_mistake_wrong_folder.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+Looking in /home/pyodide/sample-folder, then FileNotFoundError on line 5 ([Errno 44] here, [Errno 2] on a real computer). On the classroom computer it works from the terminal in ics3u and crashes from lesson-01: the current folder (Module 1 Lesson 6). l01_scan_folder.py avoided it with a full path from expanduser. A run-time error.
+:::
+
+## Modify
+
+1. KB with one decimal place
+2. `(empty)` for a 0-byte file
+3. Add `"track-05.wav"` (381996 bytes)
+
+```{pyodide}
+# Four files from sample-folder/downloads, copied from a real listing.
+names = ["game-patch.bin", "download (2).txt", "photos-backup.zip", "setup-installer.bin"]
+sizes = [1583269, 165, 0, 452161]
+
+for i in range(len(names)):
+    print(names[i], sizes[i] // 1000, "KB")
+print(len(names), "files")
+```
+
+## Make: list the folder
+
+`list_folder.py` in `ics3u/module-06/lesson-01/`:
+
+- One line sets which folder to list
+- Folders: `[folder]` and the name; files: name, KB, date
+- Keep the file names in a list; print how many
+- Never change, move, or delete anything
+
+Run it on `downloads`, `music`, `projects`. Which would you tidy first?
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+names = ["My Essay FINAL (2).txt", "math", "README.md"]
+sizes = [242, 0, 54]
+is_file = [True, False, True]
+
+for i in range(len(names)):
+    if is_file[i]:
+        print(names[i], sizes[i], "bytes")
+    else:
+        print("[folder]", names[i])
+```
+
+Why do this module's programs only read files?
+
+## After class
+
+Do the [Lesson 1 practice](practice.qmd#after-lesson-1-whats-in-this-folder).
