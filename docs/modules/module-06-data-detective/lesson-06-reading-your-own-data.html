@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-CA" xml:lang="en-CA"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Lesson 6: Reading Your Own Data – ICS3U</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../images/logo.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-70e6ac4c2bf3d0217192f470ddb3b698.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-9785a595f2983b58490fed32fee35998.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-70e6ac4c2bf3d0217192f470ddb3b698.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
+<link href="../../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
+<script src="../../site_libs/quarto-contrib/stepper-1.0.0/stepper.js"></script>
+<link href="../../site_libs/quarto-contrib/stepper-1.0.0/stepper.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="module" src="../../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="../../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="Lesson 6: Reading Your Own Data – ICS3U">
+<meta property="og:description" content="Module 6 — Data Detective">
+<meta property="og:image" content="https://peter.beens.ca/ics3u/modules/module-06-data-detective/images/social-preview.png">
+<meta property="og:site_name" content="ICS3U">
+<meta name="twitter:title" content="Lesson 6: Reading Your Own Data – ICS3U">
+<meta name="twitter:description" content="Module 6 — Data Detective">
+<meta name="twitter:image" content="https://peter.beens.ca/ics3u/modules/module-06-data-detective/images/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../images/logo.svg" alt="" class="navbar-logo light-content">
+    <img src="../../images/logo.svg" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">ICS3U</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-getting-started" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Getting Started</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-getting-started">    
+        <li>
+    <a class="dropdown-item" href="../../before-you-begin.html">
+ <span class="dropdown-text">Before You Begin</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../how-a-lesson-works.html">
+ <span class="dropdown-text">How a Lesson Works</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../scope-and-sequence.html">
+ <span class="dropdown-text">Scope and Sequence</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../expectation-coverage.html">
+ <span class="dropdown-text">Expectation Coverage</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">For students</li>
+        <li>
+    <a class="dropdown-item" href="../../course-folder.html">
+ <span class="dropdown-text">Set Up Your Course Folder</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-modules" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Modules</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-modules">    
+        <li>
+    <a class="dropdown-item" href="../../modules/module-01-about-this-computer/index.html">
+ <span class="dropdown-text">1. About This Computer</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/module-02-spec-checker/index.html">
+ <span class="dropdown-text">2. Spec Checker</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/module-03-benchmark-lab/index.html">
+ <span class="dropdown-text">3. Benchmark Lab</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/module-04-passwords-and-secret-messages/index.html">
+ <span class="dropdown-text">4. Passwords and Secret Messages</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/module-05-on-the-network/index.html">
+ <span class="dropdown-text">5. On the Network</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/module-06-data-detective/index.html">
+ <span class="dropdown-text">6. Data Detective</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/module-07-software-project/index.html">
+ <span class="dropdown-text">7. Software Development Project (planned)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../../modules/computer-science-in-the-world/index.html">
+ <span class="dropdown-text">Computer Science in the World (planned)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://buymeacoffee.com/pbeens"> 
+<span class="menu-text">☕ Buy me a coffee</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../modules/module-06-data-detective/lesson-01-whats-in-this-folder.html">For teachers</a></li><li class="breadcrumb-item"><a href="../../modules/module-06-data-detective/lesson-06-reading-your-own-data.html">Lesson 6 plan</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-06-data-detective/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 6 overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">For teachers</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-06-data-detective/lesson-01-whats-in-this-folder.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 1 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-06-data-detective/lesson-02-counting-and-comparing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 2 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-06-data-detective/lesson-03-top-ten.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 3 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-06-data-detective/lesson-04-breaking-it-into-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 4 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-06-data-detective/lesson-05-back-it-up-and-prove-it.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 5 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-06-data-detective/lesson-06-reading-your-own-data.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Lesson 6 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-06-data-detective/lesson-07-what-does-the-lab-cost-to-run.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 7 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-06-data-detective/lesson-08-where-old-computers-go.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 8 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-06-data-detective/lesson-09-healthy-computing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 9 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-06-data-detective/lesson-10-testing-with-every-case.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 10 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-06-data-detective/lesson-11-review-and-work-period.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 11 plan</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">For the class</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-06-data-detective/lesson-01-whats-in-this-folder-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 1 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-06-data-detective/lesson-02-counting-and-comparing-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 2 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-06-data-detective/lesson-03-top-ten-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 3 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-06-data-detective/lesson-04-breaking-it-into-functions-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 4 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-06-data-detective/lesson-05-back-it-up-and-prove-it-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 5 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-06-data-detective/lesson-06-reading-your-own-data-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 6 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-06-data-detective/lesson-07-what-does-the-lab-cost-to-run-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 7 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-06-data-detective/lesson-08-where-old-computers-go-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 8 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-06-data-detective/lesson-09-healthy-computing-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 9 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-06-data-detective/lesson-10-testing-with-every-case-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 10 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-06-data-detective/lesson-11-review-and-work-period-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 11 slides</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">For students</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../course-folder.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Set Up Your Course Folder</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-06-data-detective/practice.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Practice</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-06-data-detective/quick-build-extension-report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quick Build: Extension Report</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-06-data-detective/quick-build-duplicate-finder.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quick Build: Duplicate Finder</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-06-data-detective/assignment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Assignment: Folder Detective</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#at-a-glance" id="toc-at-a-glance" class="nav-link active" data-scroll-target="#at-a-glance">At a Glance</a></li>
+  <li><a href="#learning-goals" id="toc-learning-goals" class="nav-link" data-scroll-target="#learning-goals">Learning Goals</a></li>
+  <li><a href="#success-criteria" id="toc-success-criteria" class="nav-link" data-scroll-target="#success-criteria">Success Criteria</a></li>
+  <li><a href="#review-5-min" id="toc-review-5-min" class="nav-link" data-scroll-target="#review-5-min">Review (5 min)</a></li>
+  <li><a href="#teach-a-table-saved-as-text-15-min" id="toc-teach-a-table-saved-as-text-15-min" class="nav-link" data-scroll-target="#teach-a-table-saved-as-text-15-min">Teach: A Table Saved as Text (15 min)</a></li>
+  <li><a href="#predict-then-step-read-a-log-10-min" id="toc-predict-then-step-read-a-log-10-min" class="nav-link" data-scroll-target="#predict-then-step-read-a-log-10-min">Predict, Then Step: Read a Log (10 min)</a></li>
+  <li><a href="#investigate-25-min" id="toc-investigate-25-min" class="nav-link" data-scroll-target="#investigate-25-min">Investigate (25 min)</a>
+  <ul class="collapse">
+  <li><a href="#group-by-hour-10-min" id="toc-group-by-hour-10-min" class="nav-link" data-scroll-target="#group-by-hour-10-min">Group by hour (10 min)</a></li>
+  <li><a href="#on-a-whole-week-5-min" id="toc-on-a-whole-week-5-min" class="nav-link" data-scroll-target="#on-a-whole-week-5-min">On a whole week (5 min)</a></li>
+  <li><a href="#spot-the-problem-10-min" id="toc-spot-the-problem-10-min" class="nav-link" data-scroll-target="#spot-the-problem-10-min">Spot the problem (10 min)</a></li>
+  </ul></li>
+  <li><a href="#modify-5-min" id="toc-modify-5-min" class="nav-link" data-scroll-target="#modify-5-min">Modify (5 min)</a></li>
+  <li><a href="#make-when-was-the-network-slowest-10-min" id="toc-make-when-was-the-network-slowest-10-min" class="nav-link" data-scroll-target="#make-when-was-the-network-slowest-10-min">Make: When Was the Network Slowest? (10 min)</a></li>
+  <li><a href="#check-exit-ticket-5-min" id="toc-check-exit-ticket-5-min" class="nav-link" data-scroll-target="#check-exit-ticket-5-min">Check: Exit Ticket (5 min)</a></li>
+  <li><a href="#after-the-lesson" id="toc-after-the-lesson" class="nav-link" data-scroll-target="#after-the-lesson">After the Lesson</a></li>
+  <li><a href="#code-for-this-lesson" id="toc-code-for-this-lesson" class="nav-link" data-scroll-target="#code-for-this-lesson">Code for This Lesson</a></li>
+  <li><a href="#teacher-notes" id="toc-teacher-notes" class="nav-link" data-scroll-target="#teacher-notes">Teacher Notes</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/pbeens/ics3u/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../modules/module-06-data-detective/lesson-01-whats-in-this-folder.html">For teachers</a></li><li class="breadcrumb-item"><a href="../../modules/module-06-data-detective/lesson-06-reading-your-own-data.html">Lesson 6 plan</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Lesson 6: Reading Your Own Data</h1>
+<p class="subtitle lead">Module 6 — Data Detective</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-important no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>For teachers.</strong> This is the lesson plan: use it to prepare and as your script in class. Students work from the <strong>slides</strong>, the <strong>code files and notebooks</strong>, and the <strong>practice</strong> page. The step-through boxes and runnable code are here so you can try every activity first. <a href="../../how-a-lesson-works.html">How a lesson works →</a></p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Time:</strong> 75 minutes · <strong>Expectations:</strong> A1.6, A2.3, A3.1, A4.1, A4.4 · <a href="../../modules/module-06-data-detective/index.html">Module 6 overview</a> · <strong>Previous:</strong> <a href="../../modules/module-06-data-detective/lesson-05-back-it-up-and-prove-it.html">Lesson 5</a> · <strong>Next:</strong> <a href="../../modules/module-06-data-detective/lesson-07-what-does-the-lab-cost-to-run.html">Lesson 7</a></p>
+<div class="info-buttons">
+<p><a href="../../modules/module-06-data-detective/lesson-06-reading-your-own-data-slides.html" class="btn btn-sm btn-outline-primary"><i class="bi bi-easel" aria-hidden="true"></i> Slides</a> <a href="../../modules/module-06-data-detective/practice.html#after-lesson-6-reading-your-own-data" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil-square" aria-hidden="true"></i> Practice</a> <span class="btn-hint">Press <strong>S</strong> in the slides for speaker notes.</span></p>
+</div>
+</div>
+</div>
+</div>
+<section id="at-a-glance" class="level2">
+<h2 class="anchored" data-anchor-id="at-a-glance">At a Glance</h2>
+<ul>
+<li><strong>Big idea:</strong> a CSV file is a table saved as text. The <code>csv</code> module reads it back one row at a time, as a <strong>list of text</strong>, and a program turns the columns into lists (converting numbers with <code>float()</code>) and asks questions of them. A real log has traps (a heading row, failed tests marked <code>-1</code>), and the answer to “when was the network slowest?” depends on handling them.</li>
+<li><strong>Students will:</strong> read a small CSV into three lists; slice the hour out of a timestamp; average the response time for each hour with parallel lists; leave out failed tests; find a program that adds text to a number, and an average that counts failures; run an analysis on a week of log rows.</li>
+<li><strong>Students make:</strong> <code>slowest_hour.py</code>, which reads a log and reports the slowest and fastest hour of the day, and how many tests failed.</li>
+<li><strong>Prepare:</strong>
+<ul>
+<li>Run <code>l06_make_sample_log.py</code> and then <code>l06_analyze_log.py</code> (in <a href="#code-for-this-lesson">Code for This Lesson</a>) on a student computer. The first makes <code>sample_network_log.csv</code>, a made-up week of rows in the same form as Module 5’s <code>network_log.csv</code>, for any student who doesn’t have a log.</li>
+<li>Ask students to bring (or find) the <code>network_log.csv</code> they made in Module 5, in <code>ics3u/toolkit/</code>. Check that it has rows from more than one time of day; a log made all in one afternoon can’t answer “when was it slowest?”.</li>
+<li>Open the slides a few minutes before class so Python finishes loading.</li>
+</ul></li>
+<li><strong>After class:</strong> <a href="../../modules/module-06-data-detective/practice.html#after-lesson-6-reading-your-own-data">Lesson 6 practice</a>.</li>
+<li><strong>Where it fits:</strong> Module 5, Lesson 6 wrote the log, and the Module 5 assignment collected it. Today the same file is data to read. Lesson 7 reads a different file (a lab’s devices) and calculates what it costs.</li>
+</ul>
+</section>
+<section id="learning-goals" class="level2">
+<h2 class="anchored" data-anchor-id="learning-goals">Learning Goals</h2>
+<ul>
+<li>Read a CSV file into lists with the <code>csv</code> module, converting text to numbers.</li>
+<li>Use slicing and parallel lists to group values (here, by hour), leaving out values that don’t belong.</li>
+<li>Find the highest and lowest of the group averages, and say what the data shows.</li>
+</ul>
+</section>
+<section id="success-criteria" class="level2">
+<h2 class="anchored" data-anchor-id="success-criteria">Success Criteria</h2>
+<p>Students can say:</p>
+<ul>
+<li>I can explain why every value from <code>csv.reader</code> starts as text.</li>
+<li>I can explain why failed tests (-1) have to be left out of an average.</li>
+<li>I can describe, in a sentence, what a log shows about when the network is slow.</li>
+</ul>
+</section>
+<section id="review-5-min" class="level2">
+<h2 class="anchored" data-anchor-id="review-5-min">Review (5 min)</h2>
+<p>Without running anything, answer in tracing notebooks:</p>
+<ol type="1">
+<li>Module 5, Lesson 6: what does opening a file with <code>"a"</code> do that <code>"w"</code> doesn’t?</li>
+<li>Module 4, Lesson 3: <code>stamp = "2026-11-02 19:05"</code>. What is <code>stamp[:4]</code>? What is <code>stamp[11:13]</code>?</li>
+<li>Module 6, Lesson 5: which file did the dated name <code>sample-folder-2026-09-15.zip</code> come from? When was it made?</li>
+</ol>
+<p>Then pose the problem: “In Module 5 your program logged how fast the network answered. You’ve got rows and rows of numbers. Is the network slower in the evening? Which hour is the worst? A spreadsheet can answer that. Today our programs will, and they can do it on a log of any size.”</p>
+</section>
+<section id="teach-a-table-saved-as-text-15-min" class="level2">
+<h2 class="anchored" data-anchor-id="teach-a-table-saved-as-text-15-min">Teach: A Table Saved as Text (15 min)</h2>
+<p>Open <code>network_log.csv</code> (a student’s own from Module 5, or the sample) in a text editor first, then in a spreadsheet. “Same file, two views. The first is what the program sees: lines of text with commas.”</p>
+<p>On the classroom computer, run <code>l06_make_sample_log.py</code> to make <code>sample_network_log.csv</code>, a made-up week of tests, in the same form as Module 5’s log. Open it.</p>
+<pre class="text"><code>time,site,ms
+2026-11-02 07:00,example.com,31.5
+2026-11-02 07:00,python.org,26.2
+2026-11-02 07:00,wikipedia.org,18.0</code></pre>
+<div class="callout callout-style-default callout-tip callout-titled" title="Teacher prompt: reading a CSV (first use of csv.reader)">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Teacher prompt: reading a CSV (first use of csv.reader)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>“In Module 5 we <em>wrote</em> rows with <code>csv.writer</code>. <code>csv.reader</code> does the opposite: each time round the loop, it hands us one line as a <strong>list</strong>, with the commas already taken out. <code>row[0]</code> is the time, <code>row[1]</code> is the site, <code>row[2]</code> is the response.”</li>
+<li>“But everything that comes out of a file is <strong>text</strong>. <code>row[2]</code> is <code>"31.5"</code>, not 31.5. Add it to a number and Python complains. We convert with <code>float()</code>.”</li>
+<li>“The first row is often a <strong>heading</strong>, not data. Our program checks whether <code>row[0]</code> is <code>"time"</code> and skips it. A log written without a heading works too: the check is just never true.”</li>
+<li>“A test that failed was logged as <code>-1</code>. A response time can’t really be negative, so <code>-1</code> means <em>no answer</em>. If we average it in, the average gets better (smaller) when the network fails!”</li>
+</ul>
+</div>
+</div>
+<p>Read <code>l06_analyze_log.py</code> with the class before running it: where does it build each list? What is <code>hour</code>? What do <code>hours</code>, <code>totals</code>, and <code>counts</code> hold? What happens to a row with <code>-1</code>?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Runs on your own computer only: it reads a log file from your computer.</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Run l06_make_sample_log.py first, or point LOG_FILE at your own network_log.csv.</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>home <span class="op">=</span> os.path.expanduser(<span class="st">"~"</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>LOG_FILE <span class="op">=</span> os.path.join(home, <span class="st">"ics3u"</span>, <span class="st">"module-06"</span>, <span class="st">"lesson-06"</span>, <span class="st">"sample_network_log.csv"</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Your own log from Module 5: os.path.join(home, "ics3u", "toolkit", "network_log.csv")</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>stamps <span class="op">=</span> []</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>sites <span class="op">=</span> []</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>times <span class="op">=</span> []</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(LOG_FILE, newline<span class="op">=</span><span class="st">""</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    reader <span class="op">=</span> csv.reader(<span class="bu">file</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> row <span class="kw">in</span> reader:</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> row[<span class="dv">0</span>] <span class="op">!=</span> <span class="st">"time"</span>:                <span class="co"># skip the heading row, if there is one</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>            stamps.append(row[<span class="dv">0</span>])</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>            sites.append(row[<span class="dv">1</span>])</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>            times.append(<span class="bu">float</span>(row[<span class="dv">2</span>]))</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>failed <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>hours <span class="op">=</span> []</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>totals <span class="op">=</span> []</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> []</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(times)):</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> times[i] <span class="op">&lt;</span> <span class="dv">0</span>:</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>        failed <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>        hour <span class="op">=</span> stamps[i][<span class="dv">11</span>:<span class="dv">13</span>]</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> hour <span class="kw">not</span> <span class="kw">in</span> hours:</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>            hours.append(hour)</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>            totals.append(<span class="dv">0</span>)</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>            counts.append(<span class="dv">0</span>)</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>        where <span class="op">=</span> hours.index(hour)</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>        totals[where] <span class="op">+=</span> times[i]</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>        counts[where] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(times), <span class="st">"rows,"</span>, failed, <span class="st">"failed"</span>)</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>averages <span class="op">=</span> []</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(hours)):</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    averages.append(totals[i] <span class="op">/</span> counts[i])</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>slowest <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>fastest <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(hours)):</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> averages[i] <span class="op">&gt;</span> averages[slowest]:</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>        slowest <span class="op">=</span> i</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> averages[i] <span class="op">&lt;</span> averages[fastest]:</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>        fastest <span class="op">=</span> i</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Average by hour (ms):"</span>)</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(hours)):</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>hours[i]<span class="sc">}</span><span class="ss">:00  </span><span class="sc">{</span>averages[i]<span class="sc">:6.1f}</span><span class="ss">"</span>)</span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Slowest hour:"</span>, hours[slowest] <span class="op">+</span> <span class="st">":00,"</span>, <span class="bu">round</span>(averages[slowest], <span class="dv">1</span>), <span class="st">"ms"</span>)</span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Fastest hour:"</span>, hours[fastest] <span class="op">+</span> <span class="st">":00,"</span>, <span class="bu">round</span>(averages[fastest], <span class="dv">1</span>), <span class="st">"ms"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Ask for predictions before running it: which hour will be slowest? Then run it.</p>
+<pre class="text"><code>126 rows, 2 failed
+Average by hour (ms):
+  07:00    24.9
+  12:00    26.0
+  16:00    27.1
+  19:00    74.6
+  21:00    84.4
+  23:00    25.9
+Slowest hour: 21:00, 84.4 ms
+Fastest hour: 07:00, 24.9 ms</code></pre>
+</section>
+<section id="predict-then-step-read-a-log-10-min" class="level2">
+<h2 class="anchored" data-anchor-id="predict-then-step-read-a-log-10-min">Predict, Then Step: Read a Log (10 min)</h2>
+<p>The box writes a tiny log file first (in the browser’s own memory, nowhere on your computer), then reads it back. Read the program <strong>without running it</strong>, then answer in tracing notebooks:</p>
+<ol type="1">
+<li>How many rows are written? How many end up in the lists? Why not the same?</li>
+<li>What type is <code>row[2]</code> when it’s read? What type is <code>times[0]</code>?</li>
+<li>Write the exact output. (What does <code>-1</code> look like after <code>float()</code>?)</li>
+</ol>
+<div class="stepper" data-file="l06_read_log.py"><pre class="stepper-source" hidden="">import csv
+
+with open("tiny_log.csv", "w", newline="") as file:
+    writer = csv.writer(file)
+    writer.writerow(["time", "site", "ms"])
+    writer.writerow(["2026-11-02 07:00", "example.com", 24.1])
+    writer.writerow(["2026-11-02 19:00", "example.com", 88.5])
+    writer.writerow(["2026-11-02 19:00", "python.org", -1])
+    writer.writerow(["2026-11-02 21:00", "python.org", 97.2])
+
+stamps = []
+sites = []
+times = []
+with open("tiny_log.csv", newline="") as file:
+    reader = csv.reader(file)
+    for row in reader:
+        if row[0] != "time":
+            stamps.append(row[0])
+            sites.append(row[1])
+            times.append(float(row[2]))
+print(len(times), "rows")
+print(times)</pre></div>
+</section>
+<section id="investigate-25-min" class="level2">
+<h2 class="anchored" data-anchor-id="investigate-25-min">Investigate (25 min)</h2>
+<section id="group-by-hour-10-min" class="level3">
+<h3 class="anchored" data-anchor-id="group-by-hour-10-min">Group by hour (10 min)</h3>
+<p>Predict, then step. The eight rows are made up, and one test failed.</p>
+<div class="stepper" data-file="l06_by_hour.py"><pre class="stepper-source" hidden=""># Eight rows from a made-up log.
+stamps = ["2026-11-02 07:00", "2026-11-02 19:00", "2026-11-02 21:00", "2026-11-03 07:00",
+          "2026-11-03 19:00", "2026-11-03 19:00", "2026-11-03 21:00", "2026-11-04 07:00"]
+times = [24.1, 88.5, 97.2, 21.0, -1, 91.3, 102.4, 26.5]
+
+hours = []
+totals = []
+counts = []
+for i in range(len(times)):
+    if times[i] &gt;= 0:
+        hour = stamps[i][11:13]
+        if hour not in hours:
+            hours.append(hour)
+            totals.append(0)
+            counts.append(0)
+        where = hours.index(hour)
+        totals[where] += times[i]
+        counts[where] += 1
+
+slowest = 0
+for i in range(len(hours)):
+    average = totals[i] / counts[i]
+    print(hours[i], round(average, 1))
+    if average &gt; totals[slowest] / counts[slowest]:
+        slowest = i
+print("Slowest hour:", hours[slowest])</pre></div>
+<ol type="1">
+<li>What does <code>stamps[i][11:13]</code> give for <code>"2026-11-02 19:00"</code>? Why those numbers? (Count the characters.)</li>
+<li>What do <code>hours</code>, <code>totals</code>, and <code>counts</code> hold when the loop ends? How are they related?</li>
+<li>Why is the <code>-1</code> row skipped by the <code>if times[i] &gt;= 0</code> test, before anything is added?</li>
+<li>Which hour is slowest? How is it chosen? (Same highest-so-far idea as Lesson 2.)</li>
+</ol>
+</section>
+<section id="on-a-whole-week-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="on-a-whole-week-5-min">On a whole week (5 min)</h3>
+<p>The classroom computer’s output above came from 126 rows. Which hours does the network slow down in? Why might that be? (Everyone at home is streaming.) What would a family do with this answer?</p>
+</section>
+<section id="spot-the-problem-10-min" class="level3">
+<h3 class="anchored" data-anchor-id="spot-the-problem-10-min">Spot the problem (10 min)</h3>
+<p>Predict what will happen, then step through each.</p>
+<p><strong>Program A</strong></p>
+<div class="stepper" data-file="l06_mistake_text.py"><pre class="stepper-source" hidden="">import csv
+
+with open("tiny_log.csv", "w", newline="") as file:
+    writer = csv.writer(file)
+    writer.writerow(["time", "site", "ms"])
+    writer.writerow(["2026-11-02 07:00", "example.com", 24.1])
+    writer.writerow(["2026-11-02 19:00", "example.com", 88.5])
+
+total = 0
+with open("tiny_log.csv", newline="") as file:
+    reader = csv.reader(file)
+    for row in reader:
+        total += row[2]
+print("Total:", total)</pre></div>
+<p><strong>Program B</strong></p>
+<div class="stepper" data-file="l06_mistake_failures.py"><pre class="stepper-source" hidden="">times = [24.0, -1, 30.0, 27.0]
+
+total = 0
+for time in times:
+    total += time
+average = total / len(times)
+print("Average:", round(average, 1), "ms")
+print("Slowest:", max(times), "ms")</pre></div>
+<ol type="1">
+<li>Program A: what error, on which line? What type is <code>row[2]</code>? Fix it. (There are two things to fix: one for the type, and one for the first row.)</li>
+<li>Program B: the average is 20.0 ms. What should it be for the three tests that worked? Why is it wrong?</li>
+<li>Which is a logic error and which is a run-time error?</li>
+</ol>
+</section>
+</section>
+<section id="modify-5-min" class="level2">
+<h2 class="anchored" data-anchor-id="modify-5-min">Modify (5 min)</h2>
+<p>Predict each change, then run it.</p>
+<ol type="1">
+<li>Print how many good tests each hour had, as well as its average.</li>
+<li>Also print the <strong>fastest</strong> hour.</li>
+<li>Add a row for <code>"2026-11-04 12:00"</code> at 30.0 ms. What changes?</li>
+</ol>
+<div>
+<div id="pyodide-1" class="exercise-cell">
+
+</div>
+<script type="pyodide-1-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBFaWdodCByb3dzIGZyb20gYSBtYWRlLXVwIGxvZy5cbnN0YW1wcyA9IFtcIjIwMjYtMTEtMDIgMDc6MDBcIiwgXCIyMDI2LTExLTAyIDE5OjAwXCIsIFwiMjAyNi0xMS0wMiAyMTowMFwiLCBcIjIwMjYtMTEtMDMgMDc6MDBcIixcbiAgICAgICAgICBcIjIwMjYtMTEtMDMgMTk6MDBcIiwgXCIyMDI2LTExLTAzIDE5OjAwXCIsIFwiMjAyNi0xMS0wMyAyMTowMFwiLCBcIjIwMjYtMTEtMDQgMDc6MDBcIl1cbnRpbWVzID0gWzI0LjEsIDg4LjUsIDk3LjIsIDIxLjAsIC0xLCA5MS4zLCAxMDIuNCwgMjYuNV1cblxuaG91cnMgPSBbXVxudG90YWxzID0gW11cbmNvdW50cyA9IFtdXG5mb3IgaSBpbiByYW5nZShsZW4odGltZXMpKTpcbiAgICBpZiB0aW1lc1tpXSA+PSAwOlxuICAgICAgICBob3VyID0gc3RhbXBzW2ldWzExOjEzXVxuICAgICAgICBpZiBob3VyIG5vdCBpbiBob3VyczpcbiAgICAgICAgICAgIGhvdXJzLmFwcGVuZChob3VyKVxuICAgICAgICAgICAgdG90YWxzLmFwcGVuZCgwKVxuICAgICAgICAgICAgY291bnRzLmFwcGVuZCgwKVxuICAgICAgICB3aGVyZSA9IGhvdXJzLmluZGV4KGhvdXIpXG4gICAgICAgIHRvdGFsc1t3aGVyZV0gKz0gdGltZXNbaV1cbiAgICAgICAgY291bnRzW3doZXJlXSArPSAxXG5cbnNsb3dlc3QgPSAwXG5mb3IgaSBpbiByYW5nZShsZW4oaG91cnMpKTpcbiAgICBhdmVyYWdlID0gdG90YWxzW2ldIC8gY291bnRzW2ldXG4gICAgcHJpbnQoaG91cnNbaV0sIHJvdW5kKGF2ZXJhZ2UsIDEpKVxuICAgIGlmIGF2ZXJhZ2UgPiB0b3RhbHNbc2xvd2VzdF0gLyBjb3VudHNbc2xvd2VzdF06XG4gICAgICAgIHNsb3dlc3QgPSBpXG5wcmludChcIlNsb3dlc3QgaG91cjpcIiwgaG91cnNbc2xvd2VzdF0pIn0=
+</script>
+</div>
+</section>
+<section id="make-when-was-the-network-slowest-10-min" class="level2">
+<h2 class="anchored" data-anchor-id="make-when-was-the-network-slowest-10-min">Make: When Was the Network Slowest? (10 min)</h2>
+<p>On the classroom computer, students save <code>slowest_hour.py</code> in <code>ics3u/module-06/lesson-06/</code> (start from <code>l06_analyze_log.py</code>). It reads a log (the sample log, or their own from Module 5), and prints:</p>
+<ol type="1">
+<li>How many rows it read, and how many tests failed.</li>
+<li>The slowest hour and its average, and the fastest hour and its average.</li>
+<li>A comment at the bottom, in plain words: what would you tell someone at home about when the network is slowest, and what could they do about it?</li>
+</ol>
+<p>Students with their own log paste its slowest and fastest hours too. If their own log is too short to compare hours, they say so in a comment. <strong>Extension:</strong> add the slowest <em>site</em>, using the same method with <code>sites</code>.</p>
+</section>
+<section id="check-exit-ticket-5-min" class="level2">
+<h2 class="anchored" data-anchor-id="check-exit-ticket-5-min">Check: Exit Ticket (5 min)</h2>
+<p>Write the exact output:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>stamp <span class="op">=</span> <span class="st">"2026-11-02 19:05"</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(stamp[<span class="dv">11</span>:<span class="dv">13</span>])</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">int</span>(stamp[<span class="dv">11</span>:<span class="dv">13</span>]) <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(stamp[:<span class="dv">10</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="after-the-lesson" class="level2">
+<h2 class="anchored" data-anchor-id="after-the-lesson">After the Lesson</h2>
+<ul>
+<li>Students do the <a href="../../modules/module-06-data-detective/practice.html#after-lesson-6-reading-your-own-data">Lesson 6 practice</a>.</li>
+<li><strong>Suggested hand-in:</strong> <code>slowest_hour.py</code>, with its output pasted as a comment at the bottom.</li>
+<li>Read the exit tickets. <code>19</code> on the second line means the student ignored the <code>+ 1</code>; a third line of <code>2026-11-0</code> means the slice stopped a character early; <code>19:05</code> on the first line means they sliced <code>[11:]</code>.</li>
+</ul>
+</section>
+<section id="code-for-this-lesson" class="level2">
+<h2 class="anchored" data-anchor-id="code-for-this-lesson">Code for This Lesson</h2>
+<p>Every program in this lesson, ready to run outside the browser. Download the <code>.py</code> file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Program</th>
+<th>Python file</th>
+<th>Notebook</th>
+<th>Open notebook in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Analyze log</td>
+<td><a href="examples/l06_analyze_log.py" download="l06_analyze_log.py"><code>l06_analyze_log.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/06-06-analyze-log.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/06-06-analyze-log.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/06-06-analyze-log.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>By hour</td>
+<td><a href="examples/l06_by_hour.py" download="l06_by_hour.py"><code>l06_by_hour.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/06-06-by-hour.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/06-06-by-hour.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/06-06-by-hour.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Exit ticket</td>
+<td><a href="examples/l06_exit_ticket.py" download="l06_exit_ticket.py"><code>l06_exit_ticket.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/06-06-exit-ticket.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/06-06-exit-ticket.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/06-06-exit-ticket.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Make sample log</td>
+<td><a href="examples/l06_make_sample_log.py" download="l06_make_sample_log.py"><code>l06_make_sample_log.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/06-06-make-sample-log.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/06-06-make-sample-log.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/06-06-make-sample-log.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Mistake: failures</td>
+<td><a href="examples/l06_mistake_failures.py" download="l06_mistake_failures.py"><code>l06_mistake_failures.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/06-06-mistake-failures.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/06-06-mistake-failures.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/06-06-mistake-failures.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Mistake: text</td>
+<td><a href="examples/l06_mistake_text.py" download="l06_mistake_text.py"><code>l06_mistake_text.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/06-06-mistake-text.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/06-06-mistake-text.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/06-06-mistake-text.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Practice mistake</td>
+<td><a href="examples/l06_practice_mistake.py" download="l06_practice_mistake.py"><code>l06_practice_mistake.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/06-06-practice-mistake.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/06-06-practice-mistake.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/06-06-practice-mistake.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Practice read</td>
+<td><a href="examples/l06_practice_read.py" download="l06_practice_read.py"><code>l06_practice_read.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/06-06-practice-read.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/06-06-practice-read.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/06-06-practice-read.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Read log</td>
+<td><a href="examples/l06_read_log.py" download="l06_read_log.py"><code>l06_read_log.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/06-06-read-log.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/06-06-read-log.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/06-06-read-log.ipynb">Colab</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="teacher-notes" class="level2">
+<h2 class="anchored" data-anchor-id="teacher-notes">Teacher Notes</h2>
+<ul>
+<li><strong>Students’ own logs.</strong> A student whose Module 5 log is short, in one afternoon, or missing can use <code>sample_network_log.csv</code>. A log from a day when the network was down has mostly <code>-1</code>s: a good example for “what would you tell someone?”.</li>
+<li><strong>Heading or not.</strong> Module 5’s Lesson 6 added a heading row only when a file didn’t exist, so some logs have <code>time,site,ms</code> and some don’t. The programs here skip a <code>time</code> row if it’s there. A log with a different heading needs one changed word.</li>
+<li><strong>Why text first.</strong> A value in a CSV file is <em>always</em> text, even <code>31.5</code>. <code>float()</code> converts it. <code>int()</code> would fail on <code>31.5</code>.</li>
+<li><strong>Not a spreadsheet.</strong> A spreadsheet can average by hour with a pivot table. The program does the same thing by hand: students see each step, and it’s the same method used for the files in the folder detective. If students ask, the answer is: yes, a spreadsheet can; this is how it works inside.</li>
+<li><strong>Slicing the hour.</strong> <code>stamps[i][11:13]</code> depends on the exact format <code>"YYYY-MM-DD HH:MM"</code>. A log with a different format needs a different slice; a good reason to check the file first.</li>
+<li><strong>Paths.</strong> The programs build their paths from the home folder, as in Lesson 1. A student who keeps the log somewhere else changes the one <code>LOG_FILE</code> line.</li>
+<li><strong>A1.6</strong> (declare, initialize, modify, and access arrays) is building the lists from the file. <strong>A2.3</strong> (nested algorithms) is the group-and-average loop and the highest/lowest search. <strong>A3.1</strong> is <code>csv</code>, slicing, and <code>float()</code>. <strong>A4.1</strong> is Spot the Problem. <strong>A4.4</strong> is predict-then-step.</li>
+<li>Answers are in the <code>answer-keys</code> folder of the course’s GitHub repository, not on this site.</li>
+</ul>
+</section>
+<section id="previous-and-next" class="level2 unlisted">
+<h2 class="unlisted anchored" data-anchor-id="previous-and-next">Previous and Next</h2>
+<p><a href="../../modules/module-06-data-detective/lesson-05-back-it-up-and-prove-it.html">← Lesson 5</a> · <a href="../../modules/module-06-data-detective/lesson-06-reading-your-own-data-slides.html">Lesson 6 slides</a> · <a href="../../modules/module-06-data-detective/practice.html#after-lesson-6-reading-your-own-data">Practice</a> · <a href="../../modules/module-06-data-detective/lesson-07-what-does-the-lab-cost-to-run.html">Lesson 7 →</a></p>
+</section>
+<section id="feedback" class="level2 unlisted">
+<h2 class="unlisted anchored" data-anchor-id="feedback">Feedback</h2>
+<div class="feedback-section">
+<p>Found a mistake, a code example that doesn't run, or an idea that would make this lesson better? Feedback from teachers and students is always appreciated.</p>
+<p><a href="https://github.com/pbeens/ics3u/issues/new?template=feedback.yml&amp;title=%5BLesson%206%3A%20Reading%20Your%20Own%20Data%5D%20&amp;page=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-06-data-detective%2Flesson-06-reading-your-own-data.html" rel="noopener" target="_blank"><strong>Report an error or suggest a change</strong></a> opens a short form on GitHub with this lesson already filled in. Please don't post answers to worksheets, quizzes, or tests: issues are public.</p>
+<p>No GitHub account? <a href="https://docs.google.com/forms/d/e/1FAIpQLScI9qD_mr02kj8sqVdfarnlmPOxlr66rbpZL0aRaIlB37XQiQ/viewform?usp=pp_url&amp;entry.1446477366=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-06-data-detective%2Flesson-06-reading-your-own-data.html" rel="noopener" target="_blank"><strong>Send feedback privately</strong></a> with a Google Form instead. This page's address is filled in for you, and only the author sees your response.</p>
+</div>
+
+
+<script type="pyodide-data">
+eyJvcHRpb25zIjp7ImVudiI6eyJQTE9UTFlfUkVOREVSRVIiOiJwbG90bHlfbWltZXR5cGUifSwiaW5kZXhVUkwiOiJodHRwczovL2Nkbi5qc2RlbGl2ci5uZXQvcHlvZGlkZS92MC4yOC4xL2Z1bGwvIn0sInBhY2thZ2VzIjp7InBrZ3MiOlsicHlvZGlkZV9odHRwIiwibWljcm9waXAiLCJpcHl0aG9uIl19fQ==
+</script>
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3siY2VsbE5hbWUiOiJweW9kaWRlLTEiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF9weW9kaWRlX2VkaXRvcl8xID0ge1xuICBjb25zdCB7IFB5b2RpZGVFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuXG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwicHlvZGlkZS0xLWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHB5b2RpZGUtMS1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBQeW9kaWRlRXhlcmNpc2VFZGl0b3IoXG4gICAgcHlvZGlkZU9qcy5weW9kaWRlUHJvbWlzZSxcbiAgICBibG9jay5jb2RlLFxuICAgIG9wdGlvbnNcbiAgKTtcblxuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbl9weW9kaWRlX3ZhbHVlXzEgPSBweW9kaWRlT2pzLnByb2Nlc3MoX3B5b2RpZGVfZWRpdG9yXzEsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJweW9kaWRlLXByZWx1ZGUiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJweW9kaWRlT2pzID0ge1xuICBjb25zdCB7XG4gICAgUHlvZGlkZUV2YWx1YXRvcixcbiAgICBQeW9kaWRlRW52aXJvbm1lbnRNYW5hZ2VyLFxuICAgIHNldHVwUHl0aG9uLFxuICAgIHN0YXJ0UHlvZGlkZVdvcmtlcixcbiAgICBiNjREZWNvZGUsXG4gICAgY29sbGFwc2VQYXRoLFxuICB9ID0gd2luZG93Ll9leGVyY2lzZV9vanNfcnVudGltZTtcblxuICBjb25zdCBzdGF0dXNDb250YWluZXIgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChcImV4ZXJjaXNlLWxvYWRpbmctc3RhdHVzXCIpO1xuICBjb25zdCBpbmRpY2F0b3JDb250YWluZXIgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChcImV4ZXJjaXNlLWxvYWRpbmctaW5kaWNhdG9yXCIpO1xuICBpbmRpY2F0b3JDb250YWluZXIuY2xhc3NMaXN0LnJlbW92ZShcImQtbm9uZVwiKTtcblxuICBsZXQgc3RhdHVzVGV4dCA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoXCJkaXZcIilcbiAgc3RhdHVzVGV4dC5jbGFzc0xpc3QgPSBcImV4ZXJjaXNlLWxvYWRpbmctZGV0YWlsc1wiO1xuICBzdGF0dXNUZXh0ID0gc3RhdHVzQ29udGFpbmVyLmFwcGVuZENoaWxkKHN0YXR1c1RleHQpO1xuICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYEluaXRpYWxpc2VgO1xuXG4gIC8vIEhvaXN0IGluZGljYXRvciBvdXQgZnJvbSBmaW5hbCBzbGlkZSB3aGVuIHJ1bm5pbmcgdW5kZXIgcmV2ZWFsXG4gIGNvbnN0IHJldmVhbFN0YXR1cyA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoXCIucmV2ZWFsIC5leGVyY2lzZS1sb2FkaW5nLWluZGljYXRvclwiKTtcbiAgaWYgKHJldmVhbFN0YXR1cykge1xuICAgIHJldmVhbFN0YXR1cy5yZW1vdmUoKTtcbiAgICBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKFwiLnJldmVhbCA+IC5zbGlkZXNcIikuYXBwZW5kQ2hpbGQocmV2ZWFsU3RhdHVzKTtcbiAgfVxuXG4gIC8vIE1ha2UgYW55IHJldmVhbCBzbGlkZXMgd2l0aCBsaXZlIGNlbGxzIHNjcm9sbGFibGVcbiAgZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbChcIi5yZXZlYWwgLmV4ZXJjaXNlLWNlbGxcIikuZm9yRWFjaCgoZWwpID0+IHtcbiAgICBlbC5jbG9zZXN0KCdzZWN0aW9uLnNsaWRlJykuY2xhc3NMaXN0LmFkZChcInNjcm9sbGFibGVcIik7XG4gIH0pXG5cbiAgLy8gUHlvZGlkZSBzdXBwbGVtZW50YWwgZGF0YSBhbmQgb3B0aW9uc1xuICBjb25zdCBkYXRhQ29udGVudCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoYHNjcmlwdFt0eXBlPVxcXCJweW9kaWRlLWRhdGFcXFwiXWApLnRleHRDb250ZW50O1xuICBjb25zdCBkYXRhID0gSlNPTi5wYXJzZShiNjREZWNvZGUoZGF0YUNvbnRlbnQpKTtcblxuICAvLyBHcmFiIGxpc3Qgb2YgcmVzb3VyY2VzIHRvIGJlIGRvd25sb2FkZWRcbiAgY29uc3QgZmlsZXNDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcInZmcy1maWxlXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgZmlsZXMgPSBKU09OLnBhcnNlKGI2NERlY29kZShmaWxlc0NvbnRlbnQpKTtcblxuICBsZXQgcHlvZGlkZVByb21pc2UgPSAoYXN5bmMgKCkgPT4ge1xuICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBgRG93bmxvYWRpbmcgUHlvZGlkZWA7XG4gICAgY29uc3QgcHlvZGlkZSA9IGF3YWl0IHN0YXJ0UHlvZGlkZVdvcmtlcihkYXRhLm9wdGlvbnMpO1xuXG4gICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBEb3dubG9hZGluZyBwYWNrYWdlOiBtaWNyb3BpcGA7XG4gICAgYXdhaXQgcHlvZGlkZS5sb2FkUGFja2FnZShcIm1pY3JvcGlwXCIpO1xuICAgIGNvbnN0IG1pY3JvcGlwID0gYXdhaXQgcHlvZGlkZS5weWltcG9ydChcIm1pY3JvcGlwXCIpO1xuICAgIGF3YWl0IGRhdGEucGFja2FnZXMucGtncy5tYXAoKHBrZykgPT4gKCkgPT4ge1xuICAgICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBEb3dubG9hZGluZyBwYWNrYWdlOiAke3BrZ31gO1xuICAgICAgcmV0dXJuIG1pY3JvcGlwLmluc3RhbGwocGtnKTtcbiAgICB9KS5yZWR1Y2UoKGN1ciwgbmV4dCkgPT4gY3VyLnRoZW4obmV4dCksIFByb21pc2UucmVzb2x2ZSgpKTtcbiAgICBhd2FpdCBtaWNyb3BpcC5kZXN0cm95KCk7XG5cbiAgICAvLyBEb3dubG9hZCBhbmQgaW5zdGFsbCByZXNvdXJjZXNcbiAgICBhd2FpdCBmaWxlcy5tYXAoKGZpbGUpID0+IGFzeW5jICgpID0+IHtcbiAgICAgIGNvbnN0IG5hbWUgPSBmaWxlLnN1YnN0cmluZyhmaWxlLmxhc3RJbmRleE9mKCcvJykgKyAxKTtcbiAgICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBgRG93bmxvYWRpbmcgcmVzb3VyY2U6ICR7bmFtZX1gO1xuICAgICAgY29uc3QgcmVzcG9uc2UgPSBhd2FpdCBmZXRjaChmaWxlKTtcbiAgICAgIGlmICghcmVzcG9uc2Uub2spIHtcbiAgICAgICAgdGhyb3cgbmV3IEVycm9yKGBDYW4ndCBkb3dubG9hZCBcXGAke2ZpbGV9XFxgLiBFcnJvciAke3Jlc3BvbnNlLnN0YXR1c306IFwiJHtyZXNwb25zZS5zdGF0dXNUZXh0fVwiLmApO1xuICAgICAgfVxuICAgICAgY29uc3QgZGF0YSA9IGF3YWl0IHJlc3BvbnNlLmFycmF5QnVmZmVyKCk7XG5cbiAgICAgIC8vIFN0b3JlIFVSTHMgaW4gdGhlIGN3ZCB3aXRob3V0IGFueSBzdWJkaXJlY3Rvcnkgc3RydWN0dXJlXG4gICAgICBpZiAoZmlsZS5pbmNsdWRlcyhcIjovL1wiKSkge1xuICAgICAgICBmaWxlID0gbmFtZTtcbiAgICAgIH1cblxuICAgICAgLy8gQ29sbGFwc2UgaGlnaGVyIGRpcmVjdG9yeSBzdHJ1Y3R1cmVcbiAgICAgIGZpbGUgPSBjb2xsYXBzZVBhdGgoZmlsZSk7XG5cbiAgICAgIC8vIENyZWF0ZSBkaXJlY3RvcnkgdHJlZSwgaWdub3JpbmcgXCJkaXJlY3RvcnkgZXhpc3RzXCIgVkZTIGVycm9yc1xuICAgICAgY29uc3QgcGFydHMgPSBmaWxlLnNwbGl0KCcvJykuc2xpY2UoMCwgLTEpO1xuICAgICAgbGV0IHBhdGggPSAnJztcbiAgICAgIHdoaWxlIChwYXJ0cy5sZW5ndGggPiAwKSB7XG4gICAgICAgIHBhdGggKz0gcGFydHMuc2hpZnQoKSArICcvJztcbiAgICAgICAgdHJ5IHtcbiAgICAgICAgICBhd2FpdCBweW9kaWRlLkZTLm1rZGlyKHBhdGgpO1xuICAgICAgICB9IGNhdGNoIChlKSB7XG4gICAgICAgICAgaWYgKGUubmFtZSAhPT0gXCJFcnJub0Vycm9yXCIpIHRocm93IGU7XG4gICAgICAgICAgaWYgKGUuZXJybm8gIT09IDIwKSB7XG4gICAgICAgICAgICBjb25zdCBlcnJvclRleHRQdHIgPSBhd2FpdCBweW9kaWRlLl9tb2R1bGUuX3N0cmVycm9yKGUuZXJybm8pO1xuICAgICAgICAgICAgY29uc3QgZXJyb3JUZXh0ID0gYXdhaXQgcHlvZGlkZS5fbW9kdWxlLlVURjhUb1N0cmluZyhlcnJvclRleHRQdHIpO1xuICAgICAgICAgICAgdGhyb3cgbmV3IEVycm9yKGBGaWxlc3lzdGVtIEVycm9yICR7ZS5lcnJub30gXCIke2Vycm9yVGV4dH1cIi5gKTtcbiAgICAgICAgICB9XG4gICAgICAgIH1cbiAgICAgIH1cblxuICAgICAgLy8gV3JpdGUgdGhpcyBmaWxlIHRvIHRoZSBWRlNcbiAgICAgIHRyeSB7XG4gICAgICAgIHJldHVybiBhd2FpdCBweW9kaWRlLkZTLndyaXRlRmlsZShmaWxlLCBuZXcgVWludDhBcnJheShkYXRhKSk7XG4gICAgICB9IGNhdGNoIChlKSB7XG4gICAgICAgIGlmIChlLm5hbWUgIT09IFwiRXJybm9FcnJvclwiKSB0aHJvdyBlO1xuICAgICAgICBjb25zdCBlcnJvclRleHRQdHIgPSBhd2FpdCBweW9kaWRlLl9tb2R1bGUuX3N0cmVycm9yKGUuZXJybm8pO1xuICAgICAgICBjb25zdCBlcnJvclRleHQgPSBhd2FpdCBweW9kaWRlLl9tb2R1bGUuVVRGOFRvU3RyaW5nKGVycm9yVGV4dFB0cik7XG4gICAgICAgIHRocm93IG5ldyBFcnJvcihgRmlsZXN5c3RlbSBFcnJvciAke2UuZXJybm99IFwiJHtlcnJvclRleHR9XCIuYCk7XG4gICAgICB9XG4gICAgfSkucmVkdWNlKChjdXIsIG5leHQpID0+IGN1ci50aGVuKG5leHQpLCBQcm9taXNlLnJlc29sdmUoKSk7XG5cbiAgICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYFB5b2RpZGUgZW52aXJvbm1lbnQgc2V0dXBgO1xuICAgIGF3YWl0IHNldHVwUHl0aG9uKHB5b2RpZGUpO1xuXG4gICAgc3RhdHVzVGV4dC5yZW1vdmUoKTtcbiAgICBpZiAoc3RhdHVzQ29udGFpbmVyLmNoaWxkcmVuLmxlbmd0aCA9PSAwKSB7XG4gICAgICBzdGF0dXNDb250YWluZXIucGFyZW50Tm9kZS5yZW1vdmUoKTtcbiAgICB9XG4gICAgcmV0dXJuIHB5b2RpZGU7XG4gIH0pKCkuY2F0Y2goKGVycikgPT4ge1xuICAgIHN0YXR1c1RleHQuc3R5bGUuY29sb3IgPSBcInZhcigtLWV4ZXJjaXNlLWVkaXRvci1obC1lciwgI0FEMDAwMClcIjtcbiAgICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gZXJyLm1lc3NhZ2U7XG4gICAgLy9pbmRpY2F0b3JDb250YWluZXIucXVlcnlTZWxlY3RvcihcIi5zcGlubmVyLWdyb3dcIikuY2xhc3NMaXN0LmFkZChcImQtbm9uZVwiKTtcbiAgICB0aHJvdyBlcnI7XG4gIH0pO1xuXG4gIC8vIEtlZXAgdHJhY2sgb2YgaW5pdGlhbCBPSlMgYmxvY2sgcmVuZGVyXG4gIGNvbnN0IHJlbmRlcmVkT2pzID0ge307XG5cbiAgY29uc3QgcHJvY2VzcyA9IGFzeW5jIChjb250ZXh0LCBpbnB1dHMpID0+IHtcbiAgICBjb25zdCBweW9kaWRlID0gYXdhaXQgcHlvZGlkZVByb21pc2U7XG4gICAgY29uc3QgZXZhbHVhdG9yID0gbmV3IFB5b2RpZGVFdmFsdWF0b3IocHlvZGlkZSwgY29udGV4dCk7XG4gICAgYXdhaXQgZXZhbHVhdG9yLnByb2Nlc3MoaW5wdXRzKTtcbiAgICByZXR1cm4gZXZhbHVhdG9yLmNvbnRhaW5lcjtcbiAgfVxuXG4gIHJldHVybiB7XG4gICAgcHlvZGlkZVByb21pc2UsXG4gICAgcmVuZGVyZWRPanMsXG4gICAgcHJvY2VzcyxcbiAgfTtcbn1cbiJ9XX0=
+</script>
+<div id="exercise-loading-indicator" class="exercise-loading-indicator d-none d-flex align-items-center gap-2">
+<div id="exercise-loading-status" class="d-flex gap-2">
+
+</div>
+<div class="spinner-grow spinner-grow-sm">
+
+</div>
+</div>
+<script type="vfs-file">
+W10=
+</script>
+</section>
+
+</main> <!-- /main -->
+<script>
+/*
+  Feedback links: open the GitHub feedback form with this page's title and
+  address filled in. Rewrites Quarto's "Report an issue" link in the margin
+  and adds a line at the end of the page, which also links the Google Form
+  (for people without a GitHub account) with this page's address filled in.
+*/
+(function () {
+  var main = document.querySelector("main#quarto-document-content");
+  if (!main) return; // slides and other formats
+  var heading = document.querySelector("h1.title");
+  var pageTitle = (heading ? heading.textContent : document.title).trim();
+  var url = "https://github.com/pbeens/ics3u/issues/new?template=feedback.yml" +
+    "&title=" + encodeURIComponent("[" + pageTitle + "] ") +
+    "&page=" + encodeURIComponent(window.location.href.split("#")[0]);
+  var label = "Report an error or suggest a change";
+  var formUrl = "https://docs.google.com/forms/d/e/1FAIpQLScI9qD_mr02kj8sqVdfarnlmPOxlr66rbpZL0aRaIlB37XQiQ/viewform?usp=pp_url&entry.1446477366=" +
+    encodeURIComponent(window.location.href.split("#")[0]);
+
+  function rewrite(a) {
+    a.href = url;
+    a.setAttribute("data-original-href", url);
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.innerHTML = '<i class="bi bi-github"></i>' + label + ' (GitHub)';
+    addPrivate(a);
+  }
+  // Beside each GitHub link, add the private Google Form option.
+  function addPrivate(a) {
+    var li = a.closest("li");
+    if (!li || (li.nextElementSibling && li.nextElementSibling.classList.contains("feedback-private"))) return;
+    var item = document.createElement("li");
+    item.className = "feedback-private";
+    item.innerHTML = '<a class="' + a.className + '" target="_blank" rel="noopener" href="' + formUrl +
+      '"><i class="bi bi-envelope"></i>Send feedback privately (no account)</a>';
+    li.parentNode.insertBefore(item, li.nextSibling);
+  }
+  function rewriteAll() {
+    document.querySelectorAll('a[href$="/issues/new"], a[href*="/issues/new?template=feedback.yml"]').forEach(rewrite);
+  }
+  // Quarto copies the margin links after this script runs, so repeat on load
+  // and catch any copy at click time.
+  rewriteAll();
+  window.addEventListener("load", rewriteAll);
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href$="/issues/new"]');
+    if (a) rewrite(a);
+  }, true);
+
+  if (document.querySelector(".feedback-section")) return; // page has its own Feedback section
+  var note = document.createElement("p");
+  note.className = "feedback-link small text-muted";
+  note.style.marginTop = "3rem";
+  note.innerHTML = 'Found a mistake or have an idea? <a target="_blank" rel="noopener" href="' +
+    url + '">' + label + '</a> on GitHub, or <a target="_blank" rel="noopener" href="' +
+    formUrl + '">send it privately</a> (no account needed). Feedback is always appreciated.';
+  main.appendChild(note);
+})();
+</script>
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W119
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../modules/module-06-data-detective";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "../..";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/peter\.beens\.ca\/ics3u\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            // default icon
+            link.classList.add("external");
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>ICS3U · Ontario Curriculum (2008) · <a href="https://github.com/pbeens/ics3u/blob/main/LICENSE">MIT License</a></p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/pbeens/ics3u/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

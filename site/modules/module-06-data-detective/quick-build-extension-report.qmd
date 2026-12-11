@@ -1,0 +1,76 @@
+---
+title: "Quick Build: Extension Report"
+subtitle: "Module 6 — Data Detective · For students"
+expectations: [A1.6, A2.3, A3.1]
+---
+
+::: {.callout-note appearance="simple"}
+**For students.** After [Lesson 2](lesson-02-counting-and-comparing-slides.qmd). Start in class, finish for next class. Work on your classroom computer (Thonny, IDLE, or VS Code). **Hand in:** `extension_report.py`, saved in `ics3u/module-06/lesson-02/` in your [course folder](../../course-folder.qmd). The program only **reads** your sample folder; it writes one new file, `extension_report.csv`, next to itself. · [Module 6 overview](index.qmd)
+:::
+
+## The Job
+
+Which kinds of files take up your sample folder? Write a program that walks the whole folder, counts the files of each type (by their extension), adds up the bytes for each type, and saves the result as a CSV file you could open in a spreadsheet.
+
+Here's an example of the style. Your layout and messages can be different, but the CSV must have exactly this heading and these three columns. (These are the first rows with the default sample folder, `--seed 2026`; the `...` stands for the rest.)
+
+```text
+(none)     1        62
+.bin       3   2891352
+.csv       8     19127
+...
+10 types, 157 files, saved to /Users/sam/ics3u/module-06/lesson-02/extension_report.csv
+```
+
+```text
+type,files,bytes
+(none),1,62
+.bin,3,2891352
+.csv,8,19127
+...
+```
+
+## Your Program Must
+
+1. Start with a comment giving your name, the date, and what the program does.
+2. Walk `ics3u/sample-folder` and every sub-folder with `os.walk()`. Build the folder's path with `os.path.join()` and `os.path.expanduser("~")`, so it works on any computer.
+3. Get each file's type with `os.path.splitext()`, in **lower case**. A file with no extension counts as `(none)`.
+4. Keep the types, the counts, and the byte totals in **three parallel lists**: no dictionaries.
+5. Write `extension_report.csv` with the heading `type,files,bytes` and one row per type, **sorted by type**.
+6. Print the same table on the screen, and finish with the number of types, the number of files, and where the report was saved.
+7. **Read only.** Never rename, move, or delete a file in the sample folder. The only file you write is `extension_report.csv`.
+
+## Plan It First
+
+In your tracing notebook, write what each of the three lists holds after the **first three files** have been seen. Then answer: what do you do when a file's type is *already* in the list? When it isn't? Why does `kinds.index(kind)` help you update the other two lists?
+
+## Stretch
+
+- Add a fourth column, `percent`, with each type's share of all the bytes (whole numbers).
+- Sort the CSV by **bytes**, biggest first, instead of by type. (Lesson 3's insert method works.)
+- Print the type that takes the most space, in words: *Most space: .wav files, 2,544,754 bytes.*
+
+## Check Before You Hand In
+
+- [ ] It runs on the classroom computer with no errors, and the CSV opens in a spreadsheet.
+- [ ] The files column adds up to the number of files `os.walk()` found (157 with the default sample folder).
+- [ ] The types are lower case, and extensionless files are `(none)`.
+- [ ] It uses three parallel lists and no dictionaries.
+- [ ] Nothing in the sample folder was changed.
+- [ ] Header comment at the top; output pasted as a comment at the bottom.
+
+## Success Criteria
+
+| | Level 1–2 | Level 3 | Level 4 |
+|---|---|---|---|
+| **Application** | Some types counted, or the CSV missing or the wrong shape | Every type counted with bytes, saved in a correct CSV, sorted by type, with `(none)` handled | Also a stretch: the percent column, or a sort by size |
+| **Thinking** | Totals not checked | Totals checked: the counts add up to the file count and the bytes to the folder's total | Explains in a comment what a report like this could and couldn't tell you (for example, why `.png` having the most files isn't the same as the most space) |
+| **Communication** | Missing header comment or unclear output | Header comment; clear names and a readable table | Clear, consistent names, output, and comments throughout |
+
+## Previous and Next {.unlisted}
+
+[← Lesson 2 practice](practice.qmd#after-lesson-2-counting-and-comparing) · [Module 6 overview](index.qmd) · [Lesson 3 →](lesson-03-top-ten.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

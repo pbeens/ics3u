@@ -3,7 +3,7 @@ title: "Module 6 Practice"
 subtitle: "Module 6 — Data Detective · For students"
 format: live-html
 engine: markdown
-expectations: [A1.6, A4.1, A4.4]
+expectations: [A1.5, A1.6, A2.3, A3.1, A3.2, A4.1, A4.4, A4.5, C2.3, D1.1, D1.2]
 ---
 
 ::: {.callout-note appearance="simple"}
@@ -36,19 +36,536 @@ This program has a mistake. Predict what it prints before it stops, then the err
 
 {{< stepper file="examples/l01_practice_mistake.py" >}}
 
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Change `1000` to `5000`.
+2. After the loop, print the total of the sizes in `big`. (Keep the sizes in a second list as you go.)
+3. Add a fourth file, `"screen-time-maya.csv"` with size `1308`. How many files pass now?
+
+```{pyodide}
+names = ["screen-time-alex.csv", "lab-power-readings.csv", "screen-time-sam.csv"]
+sizes = [692, 7895, 2050]
+
+big = []
+for i in range(len(names)):
+    if sizes[i] > 1000:
+        big.append(names[i])
+print(len(big), "files over 1 KB:")
+print(big)
+```
+
+### Make
+
+Write `big_files.py`, which lists every file in your own `sample-folder/data` that is over 1000 bytes, one per line with its size, and ends with how many there were. Use `os.scandir()` as in Lesson 1.
+
 ### Code files
 
 Lesson 1's programs, including the ones above. `l01_scan_folder.py` and `l01_file_details.py` need the sample folder on your own computer.
 
 {{< lesson-code lesson="01" hide="exit_ticket" >}}
 
+## After Lesson 2: Counting and Comparing
+
+### Read and predict
+
+Read the program **without running it**. Write the exact output in your tracing notebook, then type your prediction in the box and press **Step**. (These come from `sample-folder/data`.)
+
+1. Which index does `lowest` hold after the loop?
+2. What does `total` hold when the loop ends?
+3. Write both output lines.
+
+{{< stepper file="examples/l02_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. What is `biggest` before the loop? What *type* of value is it?
+2. What error happens, on which line, and when `i` is what?
+3. Fix it. What should `biggest` start as, and why?
+
+{{< stepper file="examples/l02_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Make it find the *biggest* file instead of the smallest. What do you change?
+2. Print the average size, rounded to a whole number.
+3. Add a fourth file, `"screen-time-sam.csv"` with size `2050`, to both lists. What are the new totals?
+
+```{pyodide}
+names = ["lab-power-readings.csv", "screen-time-alex.csv", "screen-time-maya.csv"]
+sizes = [7895, 692, 1308]
+
+lowest = 0
+total = 0
+for i in range(len(sizes)):
+    total += sizes[i]
+    if sizes[i] < sizes[lowest]:
+        lowest = i
+print(names[lowest], "is the smallest")
+print("Together:", total, "bytes")
+```
+
+### Make
+
+Write `oldest_file.py`, which uses `os.scandir()` on your own `sample-folder/old-stuff` and prints the name and date of the **oldest** file. (Use `entry.stat().st_mtime` and keep the *index* of the lowest, as in the program above.)
+
+### Code files
+
+Lesson 2's programs, including the ones above. Download a `.py` file for Thonny, IDLE, or VS Code, or open the notebook in Callysto or Colab.
+
+{{< lesson-code lesson="02" hide="exit_ticket" >}}
+
+## After Lesson 3: Top Ten
+
+### Read and predict
+
+Read the program **without running it**. Write the exact output in your tracing notebook, then type your prediction in the box and press **Step**. It keeps the two biggest sizes.
+
+1. What is in `top` after the first size, `1308`, is handled?
+2. Why does `top.pop()` run only sometimes?
+3. Write the exact output.
+
+{{< stepper file="examples/l03_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. What is `top[spot]` when `spot` is `3`?
+2. What error happens, on which line, and why?
+3. Fix the `while` line so it also checks `spot < len(top)`. What does the program print now?
+
+{{< stepper file="examples/l03_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Keep the **three** biggest. What changes?
+2. Add a fifth size, `5000`, at the end of `sizes`. What is in `top` now?
+3. Change `>` to `<` in the `while` line. What is in `top` now, and what does the list hold?
+
+```{pyodide}
+sizes = [1308, 2303, 692, 7895]
+
+top = []
+for size in sizes:
+    spot = 0
+    while spot < len(top) and top[spot] > size:
+        spot += 1
+    top.insert(spot, size)
+    if len(top) > 2:
+        top.pop()
+print(top)
+```
+
+### Make
+
+Write `top_five.py`, which keeps the **five** biggest files in your own `sample-folder/downloads` as two parallel lists (names and sizes), and prints them as `name size`, biggest first.
+
+### Code files
+
+Lesson 3's programs, including the ones above. Download a `.py` file for Thonny, IDLE, or VS Code, or open the notebook in Callysto or Colab.
+
+{{< lesson-code lesson="03" hide="exit_ticket" >}}
+
+## After Lesson 4: Breaking It into Functions
+
+### Read and predict
+
+Read the program **without running it**. Write the exact output in your tracing notebook, then type your prediction in the box and press **Step**.
+
+1. What does `to_kb(1308)` return? What does `to_kb(692)` return?
+2. What does `total` hold at the end?
+3. Write both output lines.
+
+{{< stepper file="examples/l04_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. What does `to_kb(7895)` print?
+2. What error happens, on which line, and what does the message say is missing?
+3. Fix the call so the program prints two numbers.
+
+{{< stepper file="examples/l04_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Add a function `to_mb(size)` that returns `size / 1000000`, and print `to_mb(1583269)`.
+2. Change `to_kb` to *round* instead of `//`. What does the program print now?
+3. Call `to_kb("1308")`. Read the error. What does it tell you?
+
+```{pyodide}
+def to_kb(size):
+    """
+    Return a size in bytes as whole kilobytes.
+    """
+    return size // 1000
+
+
+sizes = [1308, 7895, 692]
+total = 0
+for size in sizes:
+    total += to_kb(size)
+print(total, "KB")
+print(to_kb(total * 1000))
+```
+
+### Make
+
+Write `size_label.py` with a function `size_label(size)` that **returns** text such as `"42 bytes"`, `"348 KB"`, or `"1.6 MB"` (bytes under 1000, KB under 1,000,000, otherwise MB with one decimal). Test it on `42`, `348706`, and `1583269`.
+
+### Code files
+
+Lesson 4's programs, including the ones above. Download a `.py` file for Thonny, IDLE, or VS Code, or open the notebook in Callysto or Colab.
+
+{{< lesson-code lesson="04" hide="exit_ticket" >}}
+
+## After Lesson 5: Back It Up and Prove It
+
+### Read and predict
+
+Read the program **without running it**. Write the exact output in your tracing notebook, then type your prediction in the box and press **Step**.
+
+1. How many different contents are there? How many repeats?
+2. What does `digest in digests` ask?
+3. Write the output line.
+
+{{< stepper file="examples/l05_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. What type is `day`?
+2. What error happens, on which line, and what does the message say?
+3. Fix it with `str(day)`. What name does the program print?
+
+{{< stepper file="examples/l05_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Add `b"abd"` to the end of `contents`. What does it print now?
+2. After the loop, print the first 8 characters of `digests[0]`. (They don't change if you run it again.)
+3. Change `b"abc"` in the first position to `b"ABC"`. What happens to the result? Why?
+
+```{pyodide}
+import hashlib
+
+contents = [b"abc", b"abd", b"abc", b"abc"]
+digests = []
+copies = 0
+for data in contents:
+    digest = hashlib.sha256(data).hexdigest()
+    if digest in digests:
+        copies += 1
+    else:
+        digests.append(digest)
+print(len(digests), "different,", copies, "copies")
+```
+
+### Make
+
+Write `dated_name.py` with a function `backup_name(day)` that takes a `datetime.date` and returns `"backup-2026-09-14.zip"`. Test it on `datetime.date(2026, 9, 14)` and on `datetime.date.today()`.
+
+### Code files
+
+Lesson 5's programs, including the ones above. Download a `.py` file for Thonny, IDLE, or VS Code, or open the notebook in Callysto or Colab.
+
+{{< lesson-code lesson="05" hide="exit_ticket" >}}
+
+## After Lesson 6: Reading Your Own Data
+
+### Read and predict
+
+Read the program **without running it**. Write the exact output in your tracing notebook, then type your prediction in the box and press **Step**. (The file is written, then read back, in the same program.)
+
+1. What is in `row` for the first line read?
+2. Why is the Tuesday value left out?
+3. Write both output lines.
+
+{{< stepper file="examples/l06_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. What is `row[1]` for the first line? What type is it?
+2. What error happens, on which line, and what does the message quote?
+3. Fix it so the heading row is skipped.
+
+{{< stepper file="examples/l06_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Add a Thursday row with `60.0`, and a Friday row with `-1`. What does the program print now?
+2. Print the biggest value in `good` after the loop, using your own loop.
+3. Change the test to count only values over `40`. What is in `good`?
+
+```{pyodide}
+import csv
+
+with open("days.csv", "w", newline="") as file:
+    writer = csv.writer(file)
+    writer.writerow(["day", "ms"])
+    writer.writerow(["Mon", 30.5])
+    writer.writerow(["Tue", -1])
+    writer.writerow(["Wed", 45.5])
+
+good = []
+with open("days.csv", newline="") as file:
+    for row in csv.reader(file):
+        if row[0] != "day" and float(row[1]) >= 0:
+            good.append(float(row[1]))
+print(good)
+print(sum(good) / len(good))
+```
+
+### Make
+
+Write `failed_tests.py`, which reads `sample_network_log.csv` (Lesson 6) and prints how many rows there were, how many failed (`-1`), and the percentage that failed to one decimal place.
+
+### Code files
+
+Lesson 6's programs, including the ones above. Download a `.py` file for Thonny, IDLE, or VS Code, or open the notebook in Callysto or Colab.
+
+{{< lesson-code lesson="06" hide="exit_ticket" >}}
+
+## After Lesson 7: What Does the Lab Cost to Run?
+
+### Read and predict
+
+Read the program **without running it**. Write the exact output in your tracing notebook, then type your prediction in the box and press **Step**.
+
+1. What is the first number added to `total`? (Work it out: 20 × 8 ÷ 1000.)
+2. What unit is `total` in? What does the second line print, and why is it rounded?
+3. Write both output lines.
+
+{{< stepper file="examples/l07_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. How long is each list?
+2. What error happens, on which line, and when `i` is what?
+3. Fix it by adding a third value to `hours`. Why can't this mistake happen if the program reads each device from one row of a CSV?
+
+{{< stepper file="examples/l07_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Change the rate from `0.12` to `0.15`. What does the cost line print?
+2. Add a fourth device: 40 watts, on 24 hours. What is the total, and the cost?
+3. Print the cost for a whole year (365 days) instead of one day.
+
+```{pyodide}
+watts = [20, 60, 250]
+hours = [8, 5, 2]
+
+total = 0
+for i in range(len(watts)):
+    total += watts[i] * hours[i] / 1000
+print(total, "kWh")
+print(round(total * 0.12, 2))
+```
+
+### Make
+
+Write `my_room.py`, which lists at least four electrical devices in your own room or home (use made-up hours if you prefer), prints each one's kWh per day, the total, and the cost for a 30-day month. State the rate you used and say where you got it.
+
+### Code files
+
+Lesson 7's programs, including the ones above. Download a `.py` file for Thonny, IDLE, or VS Code, or open the notebook in Callysto or Colab.
+
+{{< lesson-code lesson="07" hide="exit_ticket" >}}
+
+## After Lesson 8: Where Old Computers Go
+
+### Read and predict
+
+Read the program **without running it**. Write the exact output in your tracing notebook, then type your prediction in the box and press **Step**.
+
+1. What does `youngest` hold after the loop?
+2. Why is `min(years)` the oldest device?
+3. Write both output lines.
+
+{{< stepper file="examples/l08_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. Which line fails, and why? What error message do you expect?
+2. What did the program already print before it stopped?
+3. Fix it by counting the broken devices in the same loop.
+
+{{< stepper file="examples/l08_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Add the year `2010` to the end of `years`. What changes, and what doesn't?
+2. Print the average age, rounded to one decimal place.
+3. Change the program to find the *oldest* device with a loop instead of `min()`.
+
+```{pyodide}
+years = [2015, 2022, 2019]
+THIS_YEAR = 2026
+
+youngest = 0
+for i in range(len(years)):
+    if years[i] > years[youngest]:
+        youngest = i
+print("Newest:", years[youngest], "age", THIS_YEAR - years[youngest])
+print("Oldest age:", THIS_YEAR - min(years))
+```
+
+### Make
+
+Write `condition_percent.py`, which takes a list of conditions (`"works"`, `"repairable"`, `"broken"`) of at least ten devices and prints each condition with its count and a whole-number percentage. Use a list of the kinds, as in Lesson 8.
+
+### Code files
+
+Lesson 8's programs, including the ones above. Download a `.py` file for Thonny, IDLE, or VS Code, or open the notebook in Callysto or Colab.
+
+{{< lesson-code lesson="08" hide="exit_ticket" >}}
+
+## After Lesson 9: Healthy Computing
+
+### Read and predict
+
+Read the program **without running it**. Write the exact output in your tracing notebook, then type your prediction in the box and press **Step**.
+
+1. Which days are over an hour?
+2. What does `sum(video) % 60` give, and why is it paired with `// 60`?
+3. Write both output lines.
+
+{{< stepper file="examples/l09_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. What does the first `print` show?
+2. What error happens, on which line, and why?
+3. Fix it by finding the maximum with a loop.
+
+{{< stepper file="examples/l09_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Change `60` to `140`. How many days are over?
+2. Print the average number of minutes, rounded to a whole number.
+3. Print the largest number of minutes, using your own loop.
+
+```{pyodide}
+video = [146, 8, 45, 138]
+
+long_days = 0
+for m in video:
+    if m > 60:
+        long_days += 1
+print(long_days, "of", len(video), "days over an hour")
+print(sum(video) // 60, "hours", sum(video) % 60, "minutes")
+```
+
+### Make
+
+Write `screen_goal.py`: a list of seven days of made-up minutes, a goal you choose, and a report with the total in hours and minutes, the average, and the days over the goal. Add a comment saying why you chose that goal. This is a made-up week; nobody should have to share their own screen time.
+
+### Code files
+
+Lesson 9's programs, including the ones above. Download a `.py` file for Thonny, IDLE, or VS Code, or open the notebook in Callysto or Colab.
+
+{{< lesson-code lesson="09" hide="exit_ticket" >}}
+
+## After Lesson 10: Testing with Every Case
+
+### Read and predict
+
+Read the program **without running it**. Write the exact output in your tracing notebook, then type your prediction in the box and press **Step**.
+
+1. What does `check` print when the two values are equal? When they're not?
+2. Which test fails? Why?
+3. Is the program wrong, or is the test wrong?
+
+{{< stepper file="examples/l10_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. What does `sizes[0]` do on an empty list?
+2. What error happens, on which line?
+3. Fix it so the program says `Biggest: no files` for an empty list.
+
+{{< stepper file="examples/l10_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Fix the failing test so every test passes. What should it expect?
+2. Add a test that `sum([])` is `0`.
+3. Add a test you expect to **fail**. Read the line it prints.
+
+```{pyodide}
+def check(label, actual, expected):
+    """
+    Print PASS or FAIL for one test.
+    """
+    if actual == expected:
+        print("PASS", label)
+    else:
+        print("FAIL", label)
+
+
+sizes = [10, 20, 30]
+check("count", len(sizes), 3)
+check("last", sizes[len(sizes) - 1], 20)
+check("empty", len([]), 0)
+```
+
+### Make
+
+Write a test plan (a table in a comment) of **eight tests** for a program that finds the **oldest** file in a folder, with the expected result of each *before* you run anything. Include an empty folder, a missing folder, and two files with the same date.
+
+### Code files
+
+Lesson 10's programs, including the ones above. Download a `.py` file for Thonny, IDLE, or VS Code, or open the notebook in Callysto or Colab.
+
+{{< lesson-code lesson="10" hide="exit_ticket" >}}
+
 ## Next
 
-Practice for the later lessons in this module will appear here as they're added.
+Now do the Module 6 quick builds and assignment:
+
+- [Quick Build: Extension Report](quick-build-extension-report.qmd): a CSV of file types, counts, and bytes
+- [Quick Build: Duplicate Finder](quick-build-duplicate-finder.qmd): find copies by hash
+- [Assignment: Folder Detective](assignment.qmd)
 
 ## Previous and Next {.unlisted}
 
-[← Module 6 overview](index.qmd)
+[← Module 6 overview](index.qmd) · [Folder Detective →](assignment.qmd)
 
 ## Feedback {.unlisted}
 

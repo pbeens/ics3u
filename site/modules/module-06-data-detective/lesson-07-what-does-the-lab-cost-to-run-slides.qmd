@@ -1,0 +1,163 @@
+---
+title: "What Does the Lab Cost to Run?"
+subtitle: "Module 6, Lesson 7"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 7 plan](lesson-07-what-does-the-lab-cost-to-run.html) · [Module 6](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. A 2 MB file arrives in 4 seconds: how many megabits per second?
+2. What type is every value from `csv.reader`? How do you make `"95"` a number?
+3. What does `total += sizes[i]` do each time round?
+
+## What does the lab cost to run?
+
+Thirty computers. Thirty monitors. A projector.
+
+Who pays for the electricity? How much?
+
+If we changed one rule, how much would we save?
+
+## Watts, hours, kilowatt-hours
+
+| | |
+|---|---|
+| **watt** | how fast a device uses energy |
+| **kilowatt-hour** | how much it used |
+| **rate** | dollars per kWh (an example: $0.12) |
+
+kWh = watts × hours ÷ 1000
+
+::: {.notes}
+TEACHER PROMPT (watts and kilowatt-hours, first use): "A watt is a speed: how fast a device uses energy. A kilowatt-hour is an amount, like kilometres, not kilometres per hour. Your electricity bill is charged by the kWh. To get kWh from watts, multiply by hours, then divide by 1000 because kilo means 1000. A 100 W bulb on for 10 hours uses 1 kWh. The rate is dollars per kWh. Ours is an example: the real one is on your bill, and it changes, so the program keeps it in one place at the top, in capitals. All of this is an estimate. Computers use more power when they're working than when they're idle, and we guess the hours. A good estimate says what it assumed."
+
+Tell the class the current published price where you teach.
+:::
+
+## One device
+
+{{< stepper file="examples/l07_kwh.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+95 × 6 ÷ 1000 = 0.57 kWh a day; at $0.12, about $0.07 a day. For one desktop, about $13 a year.
+:::
+
+## The whole lab
+
+{{< stepper file="examples/l07_lab_cost.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Desktops 3249 kWh, monitors 855, the projector 238, the network switches 701: total 5042 kWh, $605.08. The switches run 24 hours a day, 365 days a year.
+:::
+
+## Read a table of devices
+
+`l07_lab_bill.py`, on the classroom computer.
+
+Which device costs the most? Why do two small switches cost more than the projector?
+
+::: {.notes}
+Run l07_make_lab_csv.py, then l07_lab_bill.py. Total 5695 kWh, $683.46 with the laptops and printer. The desktops cost the most (30 of them); the switches ($84.10) cost more than the projector ($28.50) because they are on all day, all year.
+:::
+
+## Sleep mode
+
+{{< stepper file="examples/l07_sleep.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+(95 - 3) × 3 × 30 × 190 ÷ 1000 = 1573 kWh; $188.78. Assumes: 3 idle hours a day, 30 computers, 190 school days, 3 W asleep. Which assumption matters most? The idle hours.
+:::
+
+## Reduce the impact
+
+1. Three ways to use less power in the lab
+2. One negative effect of heavy power use
+3. Is saving money the only reason?
+
+## Spot the problem: A
+
+{{< stepper file="examples/l07_mistake_units.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+570 kWh per day, $68.4 a day for one computer: it forgot to divide by 1000. A logic error, and the one that looks like a real bill.
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l07_mistake_text.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+TypeError on line 3: row[1] is text, "95". Multiplying text by a number repeats the text; dividing it fails. Fix: float(row[1]).
+:::
+
+## Modify
+
+1. `RATE` to `0.15`
+2. Four idle hours
+3. Add a laptop cart: 15 laptops, 45 W, 4 hours, 190 days
+
+```{pyodide}
+RATE = 0.12    # dollars per kWh: an example, look up the real rate
+
+devices = ["Desktop computer", "Monitor", "Projector", "Network switch"]
+watts = [95, 25, 250, 40]
+counts = [30, 30, 1, 2]
+hours = [6, 6, 5, 24]
+days = [190, 190, 190, 365]
+
+total_kwh = 0
+for i in range(len(devices)):
+    kwh = watts[i] * counts[i] * hours[i] * days[i] / 1000
+    total_kwh += kwh
+    print(devices[i], round(kwh), "kWh")
+print("Total:", round(total_kwh), "kWh")
+print("Cost: $" + str(round(total_kwh * RATE, 2)))
+```
+
+## Make: the bill and a rule
+
+`lab_bill.py` in `ics3u/module-06/lesson-07/`:
+
+- Read `lab_devices.csv`; a table of kWh and cost; a total
+- One rule of your choice, and what it saves
+- Three sentences to the principal
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+watts = 200
+hours = 5
+kwh = watts * hours / 1000
+print(kwh)
+print(kwh * 0.1)
+print(round(kwh * 0.1 * 100))
+```
+
+## After class
+
+Do the [Lesson 7 practice](practice.qmd#after-lesson-7-what-does-the-lab-cost-to-run).
+

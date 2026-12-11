@@ -1,0 +1,155 @@
+---
+title: "Lesson 11: Review and Assignment Work Period"
+subtitle: "Module 6 — Data Detective"
+format: live-html
+engine: markdown
+expectations: [A1.6, A2.3, A4.4]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** reviews Module 6 · [Module 6 overview](index.qmd) · **Previous:** [Lesson 10](lesson-10-testing-with-every-case.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-11-review-and-work-period-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-clipboard-check" aria-hidden="true"></i> Assignment](assignment.qmd){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** retrieval, then application. A fast review game brings back the main ideas of Module 6: finding the biggest and totalling, a sorted top list, functions and what they return, hashes, reading a CSV, and units and bounds. Then students use the rest of the period to finish *Folder Detective*, with the teacher conferencing.
+- **Students will:** predict the output of six short programs in teams, check their own readiness for the test, and finish the assignment.
+- **Students make:** the finished [Folder Detective](assignment.qmd) assignment, handed in at the end of the period or by a date you set.
+- **Prepare:**
+  - Know who is behind on the assignment (a quick hand-up: "Does your toolkit run on a folder you didn't build it with? Is your test plan done? Does your backup check run?"). Have a conferencing list.
+  - Students should have `make_sample_folder.py` and a sample folder. Anyone whose folder was damaged can run the tool again with `--reset`.
+  - Open the slides a few minutes before class so Python finishes loading.
+- **After class:** review for the Module 6 test.
+- **Where it fits:** the second-last period of Module 6, in the same pattern as Modules 1 to 5.
+
+## Learning Goals
+
+- Recall and apply the ideas from Lessons 1–10 by predicting the output of short programs.
+- Identify what to review before the test.
+- Finish and check the Module 6 assignment.
+
+## Success Criteria
+
+Students can say:
+
+- I can predict the output of a short program that uses a biggest-and-total loop, a sorted insert, a function, a hash, a CSV, or units.
+- I know which topics I need to review before the test.
+- My assignment meets every requirement in the checklist.
+
+## Review Game: Predict-Off (25 min)
+
+Teams of three or four, one whiteboard (or a sheet of paper) per team. For each program: 60 seconds to write the exact output, then step through it to reveal. A point for each exactly correct line; a bonus point for naming the kind of error correctly when there is one.
+
+::: {.callout-tip title="Teacher prompt"}
+"Exact means exact: square brackets, quotation marks, and decimal points count. A trace table is allowed, and for Rounds 2 and 5 it's a good idea." After each reveal, ask one team to explain the trickiest part *before* you do.
+:::
+
+**Round 1: biggest and total** (Lesson 2)
+
+{{< stepper file="examples/l11_review_1.py" >}}
+
+**Round 2: a sorted top list** (Lesson 3)
+
+{{< stepper file="examples/l11_review_2.py" >}}
+
+**Round 3: what a function returns** (Lesson 4)
+
+{{< stepper file="examples/l11_review_3.py" >}}
+
+**Round 4: hashes and copies** (Lesson 5)
+
+{{< stepper file="examples/l11_review_4.py" >}}
+
+**Round 5: reading a log** (Lesson 6)
+
+{{< stepper file="examples/l11_review_5.py" >}}
+
+**Round 6: units, then an error** (Lessons 7 and 9)
+
+{{< stepper file="examples/l11_review_6.py" >}}
+
+**Lightning round** (spoken answers, one per team in turn):
+
+1. What does `os.walk()` give you that `os.scandir()` doesn't?
+2. Why does `biggest` start at `0` (an index) and not at the biggest size?
+3. What does a function with no `return` give back?
+4. Why does a backup need to be *checked*? What did we use to check?
+5. Why are values from `csv.reader` text? What happens if you add one to a number?
+6. kWh from watts: what do you multiply by, and what do you divide by?
+7. What are the *edge* cases of a folder program?
+8. In the 3-2-1 backup rule, what do the numbers mean?
+
+## Test Check-In (5 min)
+
+Show the test outline (below). Each student rates themselves 1–3 on each topic in their tracing notebook, and circles the two they'll review first.
+
+| Topic | Lessons |
+|---|---|
+| Files, folders, paths; `os.scandir`, `os.path`; sizes and dates | 1 |
+| Count, total, biggest, oldest, search; `os.walk()`; file types | 2 |
+| Sorted lists; insert, delete, shift; a top-ten list | 3 |
+| Functions, parameters, `return`; scope; structure charts; modules | 4 |
+| Backups and the 3-2-1 rule; hashes; copies; verifying | 5 |
+| Reading a CSV into lists; slicing a timestamp; leaving out bad values | 6 |
+| Watts, kWh, and cost; an estimate and its assumptions | 7 |
+| E-waste; reduce, reuse, refurbish, recycle; counting by condition | 8 |
+| Ergonomics; averages in hours; off-by-one and `//` mistakes | 9 |
+| Tests: ordinary, edge, bad input; expected first; ties | 10 |
+| A short basics section: write a short list or function program | 2–5 |
+
+## Assignment Work Period (40 min)
+
+Students finish [Folder Detective](assignment.qmd). Circulate with your conferencing list: start with students whose toolkit crashes on an empty or missing folder, then students without a test plan.
+
+Before handing in, students check their work against this list:
+
+- [ ] Part A: all six answers about `top_two` in the comments of `folder_detective.py`.
+- [ ] Part B: every TODO done; the toolkit counts files by type, finds the biggest and oldest files, finds copies by hash, lists archive candidates, and never crashes on a bad folder; the Lesson 5 backup is copied in as `backup.py`.
+- [ ] Part C: a structure chart and a test plan with at least 8 tests, including an empty folder, one file, a missing folder, a file instead of a folder, a tie, and another seed.
+- [ ] Part D: a write-up of findings and a dry-run archive plan, with nothing deleted or moved.
+- [ ] The program is saved as `folder_detective.py` in `ics3u/module-06/assignment/`, and `folder_detective.py` and `backup.py` are copied into `ics3u/toolkit/`.
+
+## Check (5 min)
+
+No exit ticket today. Students write one sentence in their tracing notebooks: "The topic I'm least sure of is ___, and I'll review it by ___." Collect a few to adjust tomorrow's warm-up if your test isn't until later.
+
+## After the Lesson
+
+- Students review for the test, starting with the two topics they circled. The [practice page](practice.qmd) has every lesson's read-and-predict and spot-the-mistake questions.
+- The Module 6 test, with answers, is in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Keep the game moving.** Sixty seconds per program, reveal, one explanation, next. If a round reveals a widespread gap, note it and move on; it goes into the test review, not a reteach now.
+- **Round 1** is `1 235`: the biggest is the *index* 1 (the first 90, because `>` doesn't replace on a tie), and the total is 40 + 90 + 15 + 90.
+- **Round 2** is `1 [90, 60, 50]`: 60 goes at index 1, the list becomes four long, and `pop()` removes the last (20).
+- **Round 3** is `2 KB`, then `2 None`: `label` prints but returns nothing, so `y` is `None`; the first line is printed *inside* `label`.
+- **Round 4** is `3 2`: five contents, two different, three repeats.
+- **Round 5** is `1 90.0`: only the first row is at 19:00 *and* not a failure (-1); the second row is at 07:00.
+- **Round 6** is `0.7`, `0.07`, then `IndexError` on line 9: two elements, indexes 0 and 1.
+- **Conferencing.** Two or three minutes per student: "Run it on your folder, then on a folder you didn't build it with. What did it do on the empty one?" Students who finish early can add a second archive rule, or tidy the report.
+- **The toolkit.** The assignment adds `folder_detective.py` and `backup.py` to `ics3u/toolkit/`; check before the period ends that students actually copied them.
+- **Slides.** Open the slides on the projector and this plan on your own screen. Press **S** for speaker view.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 10](lesson-10-testing-with-every-case.qmd) · [Lesson 11 slides](lesson-11-review-and-work-period-slides.qmd) · [Module 6 overview](index.qmd) · [Assignment →](assignment.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

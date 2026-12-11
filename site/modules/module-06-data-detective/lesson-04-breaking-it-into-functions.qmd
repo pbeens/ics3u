@@ -1,0 +1,257 @@
+---
+title: "Lesson 4: Breaking It into Functions"
+subtitle: "Module 6 — Data Detective"
+format: live-html
+engine: markdown
+expectations: [A3.2, B2.2, B2.3, B2.4, A4.1, A4.4]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A3.2, B2.2, B2.3, B2.4, A4.1, A4.4 · [Module 6 overview](index.qmd) · **Previous:** [Lesson 3](lesson-03-top-ten.qmd) · **Next:** [Lesson 5](lesson-05-back-it-up-and-prove-it.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-04-breaking-it-into-functions-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-4-breaking-it-into-functions){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** the folder detective is growing. Splitting it into functions, each with one job, makes each part short enough to trace, test, and reuse. A **structure chart** shows the pieces and which one calls which. Two programs can give the same answer with different designs, and a good designer can describe each design and say which is easier to change.
+- **Students will:** read a structure chart for the folder detective; trace functions that take a list and return a value; use a local variable and a global constant; compare a one-loop program with a program built from functions, in words; find a function that prints instead of returning, and a local variable used outside its function; run a detective that imports its functions from a module.
+- **Students make:** `folder_tools.py` (their own module of functions) and `folder_detective.py`, which imports it. They also draw the structure chart.
+- **Prepare:**
+  - Download `l04_folder_tools.py` and `l04_folder_detective.py` (in [Code for This Lesson](#code-for-this-lesson)) into **one folder** on a classroom computer, build the sample folder, and run `l04_folder_detective.py` once before class. Imports don't work in the browser.
+  - Have the structure chart ready to draw on the board (the diagram in the Teach section).
+  - Open the slides a few minutes before class so Python finishes loading.
+- **After class:** [Lesson 4 practice](practice.qmd#after-lesson-4-breaking-it-into-functions).
+- **Where it fits:** Module 4, Lesson 5 taught functions with parameters and return values, and Lesson 6 put them in a module. Today the same ideas organize a bigger program, with lists as the parameters. The assignment's Part C asks for a structure chart of the finished folder detective.
+
+## Learning Goals
+
+- Use functions with parameters and return values to organize a program, and keep variables local.
+- Read and draw a structure chart for a program.
+- Describe two designs for the same job, and compare them (B2.2, B2.3).
+
+## Success Criteria
+
+Students can say:
+
+- I can say what a function takes and what it returns from its header and docstring.
+- I can explain why a local variable can't be used outside its function.
+- I can describe the difference between a one-loop design and a design with a function for each job.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Module 6, Lesson 3: where does `top.insert(spot, 400)` put the new value in `[900, 500, 300]` if `spot` is 2?
+2. Module 4, Lesson 5: what does a function give back if it has no `return` statement?
+3. Module 4, Lesson 6: what does `import password_tools as tools` let you write?
+
+Then pose the problem: "The folder detective already scans, totals, finds the biggest and oldest, counts types, and keeps a top list. One long program with all of that is hard to read, hard to test, and hard to change. How do you break a big job into small ones?"
+
+## Teach: A Chart for the Detective (15 min)
+
+Draw this structure chart on the board, one box at a time. Each box is a function (or the main program), and an arrow means *calls*.
+
+```{mermaid}
+flowchart TD
+  M["folder_detective.py<br/>(the report)"] --> S["scan_folder(root)"]
+  M --> T["total_size(sizes)"]
+  M --> B["biggest_index(sizes)"]
+  M --> O["oldest_index(stamps)"]
+  M --> N["top_n(names, sizes, n)"]
+  M --> C["count_by_type(names)"]
+  C --> K["file_kind(name)"]
+```
+
+1. Which box is at the top? What does each function **take** and **return**? (The labels in the boxes are the *parameters*; students add the return values in their tracing notebooks.)
+2. Which function is called by another function, not by the main program?
+3. If the report said `Biggest:` wrong, which box would you look in?
+
+::: {.callout-tip title="Teacher prompt: structure charts (first use)"}
+- "A **structure chart** is a map of a program. The top box is the main program. Each box underneath is a function it calls. We draw it *before* we write the code, so we know which pieces to build, and *after*, so someone else can find their way in."
+- "It shows who calls who, not the order things happen. It doesn't show loops or decisions. That's a flow chart's job. It's the table of contents."
+- "Each box has one job, and its name says what it is. If you can't name a box without the word *and*, it's probably two functions."
+:::
+
+On the classroom computer, open the two downloaded files. Ask students to read `l04_folder_tools.py` first.
+
+1. What happens when you run `l04_folder_tools.py` on its own? (Nothing: it only defines functions.)
+2. In `l04_folder_detective.py`, what does `import l04_folder_tools as tools` do? What does `tools.total_size(sizes)` mean?
+3. Which lines of the detective call functions that return *two or more* lists? How are they caught?
+
+Run `l04_folder_detective.py`. Compare its output with Lessons 2 and 3.
+
+```text
+157 files, 6945089 bytes
+Biggest: game-patch.bin 1583269 bytes
+Oldest: old-notes-9.txt 2018-08-06
+Types:
+  (none)     1
+  .bin       3
+  .csv       8
+  .log       6
+  .md        1
+  .png      63
+  .py       16
+  .txt      48
+  .wav       9
+  .zip       2
+Top 3:
+  1 game-patch.bin 1583269
+  2 driver-update.bin 855922
+  3 setup-installer.bin 452161
+```
+
+## Predict, Then Step: Functions with Lists (10 min)
+
+Read this **without running it**, then answer in tracing notebooks:
+
+1. What do the two function calls at the bottom receive? What does each give back?
+2. Where do `total` and `biggest` exist? Can the main program see them?
+3. Write the exact output.
+
+{{< stepper file="examples/l04_functions.py" >}}
+
+Then a function that uses a **global constant** and has its own **local** variable. Predict all three lines.
+
+{{< stepper file="examples/l04_scope.py" >}}
+
+::: {.callout-tip title="Teacher prompt: local and global"}
+"`LIMIT` is outside every function, so every function can *read* it: that's a global. We write it in capitals because it's a constant: nobody changes it. `count` is made inside `count_big`, so it exists only while that function runs: it's local. Two functions can each have their own `count` without bumping into each other. That's what makes it safe to build a program from small pieces."
+:::
+
+## Investigate (25 min)
+
+### Two designs, one answer (10 min)
+
+Predict the output of each program. Then compare.
+
+**Design A**
+
+{{< stepper file="examples/l04_design_a.py" >}}
+
+**Design B**
+
+{{< stepper file="examples/l04_design_b.py" >}}
+
+Students copy this table into their tracing notebooks and complete it in words (not code). One sentence in each box.
+
+| | Design A | Design B |
+|---|---|---|
+| What does the program look like? | | |
+| Where would you look if the total were wrong? | | |
+| What changes if you also want the *smallest* file? | | |
+| Could another program reuse any part? | | |
+| Which would you rather hand to a teammate? Why? | | |
+
+Close with: "Neither design is *wrong*. A is shorter. B is easier to test, change, and reuse. What would make A the better choice?" (A short program that will be used once.)
+
+### Scope (5 min)
+
+1. In `l04_scope.py`, what does `count_big([10, 20])` print? Why isn't it the same as the first call?
+2. Could `count_big` change `LIMIT`? Should it?
+3. Why can `print(LIMIT)` run at the bottom, but `print(count)` wouldn't?
+
+### Spot the problem (10 min)
+
+Predict what will happen, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l04_mistake_return.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l04_mistake_scope.py" >}}
+
+1. Program A: `total_size` prints the total but doesn't `return` it. What is `total_size(sizes)` worth in line 12? What error does that cause? Fix it.
+2. Program B: what error, and on which line? Where does `count` exist? Fix it (two ways: print the function's result, or store it).
+3. Name the error type each program shows. Are they syntax, logic, or run-time errors? (Both stop the program: run-time.)
+
+## Modify (5 min)
+
+Predict each change, then run it.
+
+1. Add a function `count_over(sizes, limit)` that returns how many sizes are over `limit`, and print `count_over(sizes, 300000)`.
+2. Add a function `smallest_index(sizes)`, and print the smallest file's name.
+3. Change `total_size` so it also works for an empty list. What does it return?
+
+```{pyodide}
+def total_size(sizes):
+    """
+    Return the total of a list of sizes.
+    """
+    total = 0
+    for size in sizes:
+        total += size
+    return total
+
+
+names = ["track-01.wav", "track-03.wav", "track-05.wav", "track-07.wav", "track-08.wav"]
+sizes = [348706, 125814, 381996, 219646, 368100]
+print("Total:", total_size(sizes))
+```
+
+## Make: Folder Tools (10 min)
+
+On the classroom computer, students save two files in `ics3u/module-06/lesson-04/`:
+
+1. `folder_tools.py`: start from `l04_folder_tools.py`. Add one function of their own: `oldest_n(names, stamps, n)`, which returns the names and timestamps of the *n oldest* files, oldest first, with the Lesson 3 method turned upside down. Every function has a docstring. The file prints nothing.
+2. `folder_detective.py`: imports `folder_tools`, scans the sample folder, and prints the file count, total size, biggest and oldest file, the types, the top three, and the five oldest.
+3. On paper, a **structure chart** of `folder_detective.py` with every function in `folder_tools.py` that it calls.
+
+Students keep both files and the chart: `folder_tools.py` grows in the assignment, and Part C uses the chart. **Extension:** a function that returns both the biggest *and* the smallest index as two values.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+def double(x):
+    return x * 2
+
+
+def show(x):
+    print(x * 2)
+
+
+a = double(21)
+b = show(21)
+print(a, b)
+```
+
+## After the Lesson
+
+- Students do the [Lesson 4 practice](practice.qmd#after-lesson-4-breaking-it-into-functions).
+- **Suggested hand-in:** `folder_tools.py`, `folder_detective.py`, and the structure chart.
+- Read the exit tickets. `42 / 42 None` is right; `42 / 42 42` means the student thinks `show` returns its value; a missing first `42` means they missed that `show` prints as it runs.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Imports and notebooks.** `l04_folder_detective.py` imports `l04_folder_tools.py`, so the two files must be in the same folder. Their notebook versions won't run in Colab or Callysto on their own (no sample folder, and the import needs both files); use the `.py` files.
+- **Tuples.** `scan_folder` returns four lists at once, and the caller catches them with `names, paths, sizes, stamps = ...`. Students don't need the word *tuple* yet: it's "a function can hand back more than one thing", as Module 5's Web Address Splitter did.
+- **Sorted scan.** `folder_tools.scan_folder` sorts the folders and files it visits, so every computer gets the same lists, and ties (equal sizes) are always broken the same way. Students may have noticed in Lesson 2 that `os.walk()`'s order varies.
+- **Structure chart tools.** Paper is fine. If students want software, a diagram tool or the Mermaid text in this plan works. A structure chart isn't a flow chart (no decisions, no loops); say so, because students mix them up.
+- **What the chart should show.** `folder_detective.py` at the top; one box for each function it calls; `count_by_type` calling `file_kind`. Marks go to correct names, correct arrows, and a short label for what each function takes and returns.
+- **A3.2** (write subprograms with parameters and scope) is the functions, the local and global lesson, and the Make. **B2.2** (describe designs) is the Two Designs table. **B2.3** (modularity, reusable code) is `folder_tools.py` and importing it. **B2.4** (industry-standard design tools) is the structure chart. **A4.1** is Spot the Problem. **A4.4** is predict-then-step.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 3](lesson-03-top-ten.qmd) · [Lesson 4 slides](lesson-04-breaking-it-into-functions-slides.qmd) · [Practice](practice.qmd#after-lesson-4-breaking-it-into-functions) · [Lesson 5 →](lesson-05-back-it-up-and-prove-it.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

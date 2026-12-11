@@ -1,0 +1,239 @@
+---
+title: "Lesson 3: Top Ten"
+subtitle: "Module 6 — Data Detective"
+format: live-html
+engine: markdown
+expectations: [A1.5, A1.6, B3.1, A4.1, A4.4]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A1.5, A1.6, B3.1, A4.1, A4.4 · [Module 6 overview](index.qmd) · **Previous:** [Lesson 2](lesson-02-counting-and-comparing.qmd) · **Next:** [Lesson 4](lesson-04-breaking-it-into-functions.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-03-top-ten-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-3-top-ten){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** a list can be kept **in order** as items arrive. To add to a sorted list, find the spot, make room, and put the item there; to delete from the middle, close the gap. The program keeps only the ten biggest files, so it never sorts all 157. This is the course's first design of an algorithm on an array (B3.1), and the **bounds** of a list (the first and last valid index) decide whether it works.
+- **Students will:** trace how a new value shifts the list to make room; use the `.insert()` and `.pop()` shortcuts; trace the delete-from-the-middle version; read a top-three program that keeps names and sizes together; find an `IndexError` from `top[len(top)]` and an insert that leaves the list out of order.
+- **Students make:** `top_ten.py`, which scans the sample folder and prints its ten biggest files, biggest first.
+- **Prepare:**
+  - Build the sample folder, and run `l03_top_ten.py` (in [Code for This Lesson](#code-for-this-lesson)) once. Its result is the answer key for the Make.
+  - Have the board ready for a drawing of a list as numbered boxes (indexes 0 to 4), so you can show values moving.
+  - Open the slides a few minutes before class so Python finishes loading.
+- **After class:** [Lesson 3 practice](practice.qmd#after-lesson-3-top-ten).
+- **Where it fits:** Lesson 2 found the single biggest file by comparing every file with the best so far. Today the "best so far" is a whole sorted list. Lesson 4 puts all of this into functions.
+
+## Learning Goals
+
+- Describe the structure of a list (elements, indexes, and bounds) and use them to design an algorithm.
+- Insert into a sorted list, and delete from the middle of a list, in a loop or with `.insert()`, `.pop()`, and `del`.
+- Keep two parallel lists in step when inserting and deleting.
+
+## Success Criteria
+
+Students can say:
+
+- I can say which index is the last valid one in a list of length `n`, and what happens one past it.
+- I can explain what "make room" means when I insert into the middle of a list.
+- I can trace a sorted insert, and say where a tie goes.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Module 6, Lesson 2: why do `biggest` and `oldest` hold *indexes*, not values?
+2. Module 5, Lesson 2: `top = [90, 70, 40]`. What is `top[3]`? What is the last valid index?
+3. Module 3, Lesson 5: how many times does `n = 1` then `while n < 100: n = n * 2` go around?
+
+Then pose the problem: "The drive is full. Show me the ten biggest files. We could sort all 157 files and take ten. But a program that keeps its *own sorted list of ten*, and only touches it when a new file is big enough, does less work, and teaches us how a sorted list is kept. Today we do it by hand, so we can see every move."
+
+## Teach: Making Room in a Sorted List (15 min)
+
+Draw a list on the board as numbered boxes, biggest first:
+
+| index | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| value | 1583269 | 855922 | 452161 | 348706 |
+
+A new file arrives, 381996 bytes. Ask: where does it belong? (Between 452161 and 348706: index 3.) "To put it at index 3, what happens to 348706? It moves to index 4, so we need a new box at the end first. Everything after the spot shifts one place right."
+
+Show `l03_shift.py` on the projector and read it aloud. Which line makes room? Which loop finds the spot? Which loop shifts? Why does the shift loop run *backwards*?
+
+```python
+top = [1583269, 855922, 452161, 348706]    # biggest first
+new = 381996
+
+top.append(0)                              # make room at the end
+spot = 0
+while spot < len(top) - 1 and top[spot] > new:
+    spot += 1
+for i in range(len(top) - 1, spot, -1):    # shift everything after the spot right
+    top[i] = top[i - 1]
+top[spot] = new
+print(top)
+```
+
+::: {.callout-tip title="Teacher prompt: sorted lists, spots, and shifting (first use)"}
+- "A list is a row of numbered boxes. To keep it **sorted**, a new value has to go in its *spot*, and that can be the middle. There's no empty box in the middle, so everything after the spot moves one box to the right."
+- "The `while` finds the spot: keep going while there's still a box to look at (`spot < len(top) - 1`) *and* the value in it is bigger than the new one. The order of those two tests matters: if we looked at `top[spot]` first and `spot` was past the end, we'd crash. That's the **bounds** of the list."
+- "Why does the shift run backwards? If we copied forward, box 3 would be copied over box 4, then box 4 (now a copy of 3) would be copied over box 5... and we'd fill the list with one value. Moving the *last* box first leaves nothing overwritten."
+- "Python has a shortcut for all of that, `.insert(spot, value)`. We'll see it next. It does the same shifting. We do it by hand once so we know what the shortcut hides."
+:::
+
+## Predict, Then Step: Insert (10 min)
+
+Read this program **without running it**, then answer in tracing notebooks. Use the list above: `[1583269, 855922, 452161, 348706]`, and a new value, `381996`.
+
+1. After `top.append(0)`, what is the list? What is `len(top) - 1`?
+2. What is `spot` when the `while` ends? How many times did the `for` loop run, and what did it copy?
+3. Write the exact output.
+
+{{< stepper file="examples/l03_shift.py" >}}
+
+Now the shortcut. Predict the two output lines.
+
+{{< stepper file="examples/l03_insert.py" >}}
+
+"`.insert(spot, new)` puts `new` at index `spot` and shifts the rest right. Same answer, three lines shorter. The loop that finds the spot is still ours."
+
+## Investigate (25 min)
+
+### Deleting from the middle (7 min)
+
+Predict both outputs, then step. The top list has a file we want to remove: the one at index 2.
+
+{{< stepper file="examples/l03_delete.py" >}}
+
+1. In the first version, what does the `for` loop copy? Which direction does it move values? Why is the shift forwards here and backwards for an insert?
+2. After the loop, why does `top.pop()` run? What was in the last box?
+3. `del other[2]` does the same work. What did the lesson hide this time?
+
+### Keep names and sizes together (8 min)
+
+The top list needs a name for every size. Two parallel lists stay in step if we change both **in the same way** at the same time. Predict the output, then step.
+
+{{< stepper file="examples/l03_top_three.py" >}}
+
+1. Both `.insert()` calls use the same `spot`. Why?
+2. When `len(top_sizes) > 3`, what runs? Which file is dropped from the first six?
+3. The `while` line says `>=`. What would change if two files had the same size, and it said `>`? (Which one goes first? Try it in Modify.)
+
+### Spot the problem (10 min)
+
+Predict what will happen, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l03_mistake_index.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l03_mistake_order.py" >}}
+
+1. Program A: what kind of error, and on which line? What is the last valid index of a list of length 3? Fix it two ways (`len(top) - 1` and `-1`).
+2. Program B: does it crash? What's wrong with its output? Which symbol on line 5 is wrong, and why does the wrong one put the new value at index 0?
+3. Which is a logic error and which is a run-time error?
+
+## Modify (5 min)
+
+Predict each change, then run it.
+
+1. Keep the top **five**, not three.
+2. Change `>=` to `>`. Add a second 500000-byte file (`"track-08b.wav"`, `500000`). Which of the two same-size files is listed first now?
+3. Print the biggest and the smallest of the top list *without* a loop (`top_sizes[0]` and `top_sizes[-1]`).
+
+```{pyodide}
+# Six files from the sample folder, in the order a scan found them.
+names = ["setup-installer.bin", "track-05.wav", "game-patch.bin",
+         "track-08.wav", "driver-update.bin", "track-01.wav"]
+sizes = [452161, 381996, 1583269, 368100, 855922, 348706]
+
+top_names = []
+top_sizes = []
+for i in range(len(sizes)):
+    spot = 0
+    while spot < len(top_sizes) and top_sizes[spot] >= sizes[i]:
+        spot += 1
+    top_names.insert(spot, names[i])
+    top_sizes.insert(spot, sizes[i])
+    if len(top_sizes) > 3:
+        top_names.pop()
+        top_sizes.pop()
+
+for i in range(len(top_names)):
+    print(i + 1, top_names[i], top_sizes[i])
+```
+
+## Make: The Ten Biggest (10 min)
+
+On the classroom computer, students save `top_ten.py` in `ics3u/module-06/lesson-03/`. Before they type, they sketch on paper what happens to the list when the very first file arrives, when a file bigger than everything arrives, and when a file too small to make the top ten arrives. The program:
+
+1. Scans the sample folder with `os.walk()` (start from `l02_walk_totals.py`) and keeps the ten biggest files in a sorted list, as the file is scanned (no `sorted()`, no sorting the whole list afterwards).
+2. Keeps the names and sizes in two parallel lists.
+3. Prints a numbered list of ten lines: rank, name, and size.
+4. Uses a constant `SHOW = 10`, so changing it to 5 shows five.
+5. Never changes, moves, or deletes anything.
+
+```text
+The 10 biggest files:
+ 1. game-patch.bin          1583269 bytes
+ 2. driver-update.bin        855922 bytes
+ 3. setup-installer.bin      452161 bytes
+ 4. track-05.wav             381996 bytes
+ 5. track-08.wav             368100 bytes
+ 6. track-01.wav             348706 bytes
+ 7. track-06.wav             292606 bytes
+ 8. track-02.wav             282854 bytes
+ 9. track-04.wav             280112 bytes
+10. track-09.wav             244920 bytes
+```
+
+Students compare their output with the example (a sample, with the same ten files in this order) and pass it back for checking. **Extension:** also keep the *oldest* ten with the same method.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+top = [90, 70, 40]
+top.insert(1, 80)
+top.pop()
+del top[0]
+print(top)
+```
+
+## After the Lesson
+
+- Students do the [Lesson 3 practice](practice.qmd#after-lesson-3-top-ten).
+- **Suggested hand-in:** `top_ten.py`, with its output pasted as a comment at the bottom.
+- Read the exit tickets. `[90, 80, 70]` means the student forgot `del top[0]`; `[80, 70, 40]` means they forgot the `pop()`; `[90, 80, 40]` means they inserted at the wrong place.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Why not just `sorted()`?** Sorting 157 files to keep ten is more work than a ten-slot list, and `sorted()` hides the lesson: the curriculum names *add to a sorted array* and *delete from the middle of an array* (B3.1) as the algorithms to design. Let students use `sorted()` later, once they can say what it does. A tracing question on the test asks about the insert, not the shortcut.
+- **`.insert()` and `.pop()`.** `.insert(index, value)` shifts later elements right; `.pop()` removes the last element (and `.pop(i)` removes index `i`); `del top[i]` removes index `i`. All three close or open a gap, and none of them need the shifting loop. The hand-written loops stay in the lesson because tracing them is the learning.
+- **Ties.** With `>=`, a file that ties with one already in the list goes *after* it, so earlier-scanned files stay first. The sample folder's ten biggest files have no ties, but the assignment's sorted scan makes ties come out the same on every computer.
+- **A1.5** (structure of arrays: elements, indexes, bounds) is the board drawing, the shifting, and `top[len(top)]`. **A1.6** is the parallel lists. **B3.1** (add to a sorted array; delete from the middle) is the lesson. **A4.1** is Spot the Problem. **A4.4** is predict-then-step.
+- **Folders in the top ten.** `os.walk()` gives files, so folders can't appear. A student who uses `os.scandir()` should skip folders with `is_file()`.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 2](lesson-02-counting-and-comparing.qmd) · [Lesson 3 slides](lesson-03-top-ten-slides.qmd) · [Practice](practice.qmd#after-lesson-3-top-ten) · [Lesson 4 →](lesson-04-breaking-it-into-functions.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

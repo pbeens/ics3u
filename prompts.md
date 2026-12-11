@@ -4,6 +4,17 @@ Program-related prompts for this project, newest first. Paraphrased, not verbati
 
 ---
 
+## User Prompt 127
+
+- **Timestamp:** 2026-12-11T15:00
+- **Goal:** Build the rest of Module 6 (Data Detective).
+- **Summary:** Write Lessons 2–11 (plans, slides, example programs), the practice page for Lessons 1–10, the two Quick Builds (Extension Report, Duplicate Finder), the Folder Detective assignment with its skeleton, and the answer keys and a 60-mark test. Switch the overview, home panel, navbar, and sidebar from In progress to Ready. Programs stay read-only except the Lesson 5 backup, which only adds new files in `ics3u/backups`.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Lessons 7–9 use made-up data and hedge environmental and health claims; run every program on Python 3.11, rebuild notebooks and coverage, render, link-check, and run every stepper in Chromium; add an author-review checklist to `tasks.md`.
+
+---
+
 ## User Prompt 126
 
 - **Timestamp:** 2026-12-11T13:15

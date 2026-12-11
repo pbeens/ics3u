@@ -1,0 +1,167 @@
+---
+title: "Testing with Every Case"
+subtitle: "Module 6, Lesson 10"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 10 plan](lesson-10-testing-with-every-case.html) · [Module 6](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. What does a function with no `return` give back?
+2. Top three is `[90, 50, 20]`; `60` arrives. Where does it go? What falls off?
+3. What does `range(len(days) + 1)` cause?
+
+## Would you hand it to a friend?
+
+Folder Detective works on **our** sample folder.
+
+What could go wrong on someone else's?
+
+How would you find out *before* they did?
+
+## Kinds of test
+
+| Kind | Example |
+|---|---|
+| **Ordinary** | a folder with a few files |
+| **Edge** | empty; one file; a tie; a zero-byte file |
+| **Bad input** | missing folder; a file, not a folder |
+| **Scale** | thousands of files |
+
+::: {.notes}
+TEACHER PROMPT (a test, an expected result, a check, first use): "A test is a question you already know the answer to: if the folder has these three files, the total should be 600. Run the program and compare. The expected result has to be written before you run. If you look at the output first and then decide it looks right, you aren't testing, you're agreeing with the program. A check function does the comparing, so the program prints PASS or FAIL for every test. A failed test means the program is wrong, or the test is wrong. Tracing decides which."
+
+Ask which kind a student's plan usually forgets: the empty folder, ties, the bad path.
+:::
+
+## The empty folder
+
+{{< stepper file="examples/l10_empty_list.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+biggest_index([]) returns 0, because the loop never runs. Then names[0] fails: IndexError on line 15.
+:::
+
+## The guard
+
+{{< stepper file="examples/l10_guard.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Biggest: b.txt, then No files to compare. The function returns -1 for an empty list, and the caller checks.
+:::
+
+## Ties
+
+{{< stepper file="examples/l10_ties.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+['c.png', 'a.png', 'b.png'] and [900, 500, 500]. The while uses >=, so a new file goes after equal ones: the earlier files stay, and d.png falls off. >= or > is a choice; the plan has to say which.
+:::
+
+## Self-checking tests
+
+{{< stepper file="examples/l10_test_table.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Four PASS lines. The edge tests are the empty folder (0) and the zero-byte files.
+:::
+
+## A wrong test
+
+{{< stepper file="examples/l10_mistake_expected.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+FAIL two small files - expected 3000 but got 4000. 1500 + 2500 = 4000: the program is right, the test is wrong. Second test passes.
+:::
+
+## Other folders, bad paths
+
+1. `sample-folder-7`: `python3 make_sample_folder.py sample-folder-7 --seed 7`
+2. `l10_try_folders.py`
+
+Which line stops a crash before it happens?
+
+::: {.notes}
+Run l10_try_folders.py: the sample folder (157 files, 6945089 bytes), the empty folder (no files), a file path and a missing folder (both "not a folder").
+:::
+
+## Modify
+
+1. A test for all zero-byte files
+2. Keep the *later* file on a tie
+3. A negative size: check for it?
+
+```{pyodide}
+def total_size(sizes):
+    """
+    Return the total of a list of sizes.
+    """
+    total = 0
+    for size in sizes:
+        total += size
+    return total
+
+
+def check(label, actual, expected):
+    """
+    Print PASS or FAIL for one test.
+    """
+    if actual == expected:
+        print("PASS", label)
+    else:
+        print("FAIL", label, "- expected", expected, "but got", actual)
+
+
+check("empty folder", total_size([]), 0)
+check("one file", total_size([500]), 500)
+check("three files", total_size([100, 200, 300]), 600)
+```
+
+## Make: a test plan
+
+At least **eight** tests for `folder_detective.py`, expected result written first:
+
+- an empty folder, one file, a tie
+- a missing folder, a file instead of a folder
+- `sample-folder-7`
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+sizes = [40, 40, 10]
+
+biggest = 0
+for i in range(len(sizes)):
+    if sizes[i] > sizes[biggest]:
+        biggest = i
+print(biggest)
+print(len(sizes) == 0)
+```
+
+## After class
+
+Do the [Lesson 10 practice](practice.qmd#after-lesson-10-testing-with-every-case).
+

@@ -1,0 +1,142 @@
+---
+title: "Module 6 Assignment: Folder Detective"
+subtitle: "Module 6 — Data Detective · For students"
+format: live-html
+engine: markdown
+expectations: [A1.5, A1.6, A2.3, A3.1, A3.2, A4.1, A4.5, B2.2, B2.4, C2.3]
+---
+
+::: {.callout-note appearance="simple"}
+**For students.** Covers Lessons 1–10 of Module 6. Work on your classroom computer (Thonny, IDLE, or VS Code): this program reads real folders, so it can't run in the browser. Download the skeleton, [folder_detective.py](examples/m06_folder_detective_skeleton.py){download="folder_detective.py"}, and save it in `ics3u/module-06/assignment/` in your [course folder](../../course-folder.qmd), with exactly that name. Answer Part A in its comments, and complete it in Part B. Hand it in with your Part C test plan and structure chart, and your Part D report. When it works, copy `folder_detective.py` and your Lesson 5 backup program (as `backup.py`) into `ics3u/toolkit/`. · [Module 6 overview](index.qmd)
+:::
+
+::: {.callout-tip appearance="simple"}
+**When to do each part.** Lesson 4 introduces the assignment, and its toolkit is the model. Every TODO in Part B uses Lessons 1 to 5, so start Parts A and B then and add a function at a time. Part C: write each expected result before you test (Lesson 10). Part D after Lesson 9. Finish everything in the work period (Lesson 11).
+:::
+
+## The Job
+
+A friend hands you their laptop and says: *"It's full. What's taking up the space, what's old, and what's the same file twice?"* You'll build a **Folder Detective** that answers, for any folder: how many files and bytes there are, which types take the space, which files are the biggest and the oldest, which are exact copies, and which are worth archiving. It **only reads**. It never deletes, moves, or changes a file, because deciding what to remove is the owner's job. Then you'll test it on folders it wasn't built on, and report what you found.
+
+## Part A: Read
+
+This function should keep the two biggest files. Read it **without running it**, then answer the questions in **Part A of `folder_detective.py`**. Use the line numbers shown.
+
+```{.python .number-lines}
+def top_two(names, sizes):
+    top_names = []
+    top_sizes = []
+    for i in range(len(sizes)):
+        spot = 0
+        while spot < len(top_sizes) and top_sizes[spot] > sizes[i]:
+            spot += 1
+        top_names.insert(spot, names[i])
+        top_sizes.insert(spot, sizes[i])
+        if len(top_sizes) > 2:
+            top_names.pop()
+            top_sizes.pop()
+    return top_names
+
+
+print(top_two(["a.txt", "b.txt", "c.txt", "d.txt"], [30, 50, 50, 10]))
+print(top_two(["x.txt"], [5]))
+print(top_two([], []))
+```
+
+1. What do `top_names` and `top_sizes` hold, and why are they kept in the same order? What does `spot` mean on lines 5 to 7?
+2. Trace the first call in a table with columns `i`, `spot`, `top_names` and `top_sizes` after the pass.
+3. Write the exact output of lines 16, 17, and 18.
+4. In the first call, `b.txt` and `c.txt` are both 50. Which one is kept? Which single character on line 6 would make the *other* one win?
+5. Why does line 10 say `> 2`? What happens on the second call, which has only one file?
+6. Why doesn't line 18 crash? Name the Lesson 10 test it is.
+
+When you've written your answers, check them by stepping through. For question 4, change the program on your classroom computer.
+
+{{< stepper file="examples/m06_assignment_read.py" >}}
+
+## Part B: Write
+
+The skeleton has one function marked **DONE**: don't change it. Complete every **TODO**:
+
+1. Add your name and the date to the header comment.
+2. **`count_by_type(names, sizes)`**: return three parallel lists, sorted by type: the types (lower case, `(none)` for no extension), the number of files, and the total bytes. Use `os.path.splitext()`. This is your Extension Report, as a function.
+3. **`top_n(names, sizes, n)`**: return the names and sizes of the `n` biggest files, biggest first, by inserting each file where it belongs and dropping the extra one (Lesson 3). When two files tie, the one scanned first stays first.
+4. **`oldest_n(names, stamps, n)`**: the same method, for the `n` oldest files, oldest first.
+5. **`find_copies(paths)`**: return two parallel lists: each file that is an exact copy of an earlier one (same SHA-256 hash), and that earlier file. This is your Duplicate Finder, as a function. Open files in `"rb"` mode.
+6. **`archive_candidates(names, sizes, stamps, now)`**: return the names of the files that haven't changed for at least `ARCHIVE_DAYS` days and are at least `ARCHIVE_BYTES` big.
+7. **`main()`**: print the report. If `ROOT` isn't a folder, or it has no files, say so and stop, with no crash. Otherwise show the number of files and total bytes; files by type; the `SHOW` biggest files; the `OLDEST` oldest files with their dates; every exact copy and how many bytes the copies waste; and *Would archive ...* for each candidate.
+8. **Read only.** Nothing in the program may write to, move, rename, or delete a file in the folder it scans. It only prints.
+9. Every function keeps a docstring that says what it takes and what it returns. Don't use dictionaries.
+10. Copy your Lesson 5 backup program into `ics3u/toolkit/` as `backup.py`, and make sure it still runs.
+
+Lessons 2 to 5 have programs that do each part on its own. Use them, but make the code fit this program.
+
+Example of the style, from the default sample folder (your messages and layout can be different):
+
+```text
+Folder detective: /Users/sam/ics3u/sample-folder
+157 files, 6945089 bytes
+
+Files by type:
+  (none)     1 files        62 bytes
+  .bin       3 files   2891352 bytes
+  ...
+
+The 10 biggest files:
+   1. game-patch.bin          1583269 bytes
+   ...
+
+Exact copies:
+  photos/to-sort/Copy of IMG_1534.png = photos/2025/IMG_1534.png
+  ...
+  10 copies; 198726 bytes could be freed
+
+Worth archiving (not changed for 2 years and over 100 KB):
+  Would archive track-01.wav
+  ...
+```
+
+## Part C: Test Plan and Structure Chart
+
+**Structure chart.** Draw a structure chart (on paper or in a drawing tool) for your program: `main()` at the top, each function it calls below it, and arrows showing what each one takes and returns. Label which functions are pure (they only return) and which print.
+
+**Test plan.** Write a **test plan** with **at least 8 tests**, as a table in a document or as a comment at the bottom of `folder_detective.py`. Every row needs all five parts:
+
+| Scenario | Input | Expected | Actual | Pass or fail |
+|---|---|---|---|---|
+| An empty folder | `ics3u/empty-test` | `no files` message, no crash | | |
+
+Fill in the **Expected** column *before* you run the test. Your tests must include:
+
+1. An **empty folder**, and a folder with **exactly one file**.
+2. A folder that **doesn't exist**, and a **path to a file** instead of a folder.
+3. Two files of the **same size** (a tie), checked in `top_n`.
+4. At least 2 tests of a function with lists you make up, so you know the answer (`count_by_type`, `top_n`, or `archive_candidates`).
+5. The whole program on a **different seed**: make one with `python3 make_sample_folder.py sample-folder-7 --seed 7` and change `ROOT`. Compare the totals with the sum of your type counts.
+6. If a test fails, don't change the expected value to match. Find out whether the program or your expected value is wrong, fix it, and add a sentence saying which it was.
+
+## Part D: What the Folder Said
+
+Write a short report (one page) for the owner of the folder, using the numbers from your program on **your own seed's folder**:
+
+1. **Findings:** which type takes the most space and which has the most files (they may differ: say why), the biggest and the oldest file, and how much the copies waste.
+2. **An archive plan, as a dry run:** which files you'd move to a backup or an archive and why (use your archive candidates). Say what you would check *first*: that the backup exists and passes its hash check (Lesson 5), and what you'd ask the owner. **Do not move or delete anything**; the report only describes the plan.
+3. **What the report can't tell you:** two things the program doesn't know (for example, whether a file is still needed, or whether two *different* files are the same photo).
+4. **One sentence** on what the 3-2-1 backup rule says about where the archive should go.
+
+## Success Criteria
+
+| | Level 1–2 | Level 3 | Level 4 |
+|---|---|---|---|
+| **Knowledge** (Part A) | Some outputs correct | All outputs correct; the trace is complete; the tie and the empty list explained | Correct and clear, including why the change on line 6 flips the tie and what the assignment needs |
+| **Application** (Part B) | Runs, but some TODOs missing, or crashes on a bad folder | Every TODO done: types, top and oldest lists with insertion, copies by hash, archive candidates, the report; read-only; never crashes on an empty, missing, or non-folder path | Also well designed: small functions with clear docstrings, no repeated code, a neat report, and the backup program working in the toolkit |
+| **Thinking** (Parts C and D) | Fewer than 8 tests, or expected values copied from the output; a report that lists numbers only | 8+ tests with expected values written first, including an empty folder, a missing folder, a file, a tie, and another seed; a correct structure chart; findings checked against the output; a dry-run archive plan | Failures investigated and explained; an archive plan that puts the backup and its check first; limits of the report stated clearly |
+| **Communication** | Few comments or docstrings; unclear output | Header comments, docstrings, clear names; a clear report | Clear, consistent names, messages, and docstrings; a report the folder's owner could act on |
+
+## Previous and Next {.unlisted}
+
+[← Practice](practice.qmd) · [Module 6 overview](index.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

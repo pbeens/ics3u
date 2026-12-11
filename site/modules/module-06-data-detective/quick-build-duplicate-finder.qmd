@@ -1,0 +1,68 @@
+---
+title: "Quick Build: Duplicate Finder"
+subtitle: "Module 6 — Data Detective · For students"
+expectations: [A1.6, A3.1, C2.3]
+---
+
+::: {.callout-note appearance="simple"}
+**For students.** After [Lesson 5](lesson-05-back-it-up-and-prove-it-slides.qmd). Start in class, finish for next class. Work on your classroom computer (Thonny, IDLE, or VS Code). **Hand in:** `duplicate_finder.py`, saved in `ics3u/module-06/lesson-05/` in your [course folder](../../course-folder.qmd). The program only **reads** your sample folder; it never deletes or moves anything. · [Module 6 overview](index.qmd)
+:::
+
+## The Job
+
+Copies pile up: `Copy of IMG_1534.png`, `report (1).py`, the same file in two folders. Write a program that finds every file in your sample folder that is an **exact copy** of another one, by comparing their hashes, and says how many bytes the copies waste.
+
+Here's an example of the style. Your layout and messages can be different. (These are the first lines with the default sample folder, `--seed 2026`; the `...` stands for the rest.)
+
+```text
+photos/to-sort/Copy of IMG_1534.png = photos/2025/IMG_1534.png (12420 bytes)
+photos/to-sort/Copy of IMG_2207.png = photos/2023/IMG_2207.png (12420 bytes)
+photos/to-sort/Copy of IMG_3685.png = photos/2024/IMG_3685.png (49348 bytes)
+...
+10 copies; 198726 bytes could be freed
+```
+
+## Your Program Must
+
+1. Start with a comment giving your name, the date, and what the program does.
+2. Walk `ics3u/sample-folder` and every sub-folder with `os.walk()`, and put every file's full path in a list. **Sort the list**, so the same file is always the "original" and the answers don't change from run to run.
+3. For each file, read its bytes (open it with `"rb"`) and make its SHA-256 hash with `hashlib`.
+4. Keep the hashes you've seen, and the path of the first file with each one, in **two parallel lists**: no dictionaries. If a file's hash is already in the list, it's a copy.
+5. For each copy, print the copy's path, the original's path (both relative to the sample folder, using `os.path.relpath()`), and the copy's size.
+6. Finish with how many copies there were and how many bytes they waste.
+7. **Read only.** Never delete, move, or rename a file. Finding copies is not the same as removing them.
+
+## Plan It First
+
+In your tracing notebook, say what the two lists hold after these four files have been seen: `a.txt` (hello), `b.txt` (world), `c.txt` (hello), `d.txt` (hello). How many copies, and which file is the "original" of each? Then explain why comparing two files' *names* wouldn't find them, but comparing their hashes does.
+
+## Stretch
+
+- Skip empty files (zero bytes), since every empty file is a copy of every other empty one. Say how many you skipped.
+- Print a **summary by original**: each original and how many copies it has.
+- Print a warning if two files with the *same size* have *different* hashes, and say why that's not a problem.
+
+## Check Before You Hand In
+
+- [ ] It runs on the classroom computer with no errors.
+- [ ] The paths are sorted, and running it twice gives the same output.
+- [ ] A hash is made with `hashlib.sha256()` from the file's bytes, not from its name.
+- [ ] The two lists stay the same length; no dictionaries.
+- [ ] Nothing in the sample folder was changed.
+- [ ] Header comment at the top; output pasted as a comment at the bottom.
+
+## Success Criteria
+
+| | Level 1–2 | Level 3 | Level 4 |
+|---|---|---|---|
+| **Application** | Some copies found, or names compared instead of hashes | Every copy found by hash, with its original and size, and a correct summary | Also a stretch: empty files handled, or a summary by original |
+| **Thinking** | Results not checked | Checked against the plan on paper and by looking at two reported files | Explains in a comment why two different files almost never share a hash, and what would happen if they did |
+| **Communication** | Missing header comment or unclear output | Header comment; clear names and output | Clear, consistent names, output, and comments throughout |
+
+## Previous and Next {.unlisted}
+
+[← Lesson 5 practice](practice.qmd#after-lesson-5-back-it-up-and-prove-it) · [Module 6 overview](index.qmd) · [Lesson 6 →](lesson-06-reading-your-own-data.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

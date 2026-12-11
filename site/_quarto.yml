@@ -57,7 +57,7 @@ website:
           - href: modules/module-05-on-the-network/index.qmd
             text: "5. On the Network"
           - href: modules/module-06-data-detective/index.qmd
-            text: "6. Data Detective (in progress)"
+            text: "6. Data Detective"
           - href: modules/module-07-software-project/index.qmd
             text: "7. Software Development Project (planned)"
           - text: "---"
@@ -407,16 +407,62 @@ website:
           contents:
             - href: modules/module-06-data-detective/lesson-01-whats-in-this-folder.qmd
               text: "Lesson 1 plan"
+            - href: modules/module-06-data-detective/lesson-02-counting-and-comparing.qmd
+              text: "Lesson 2 plan"
+            - href: modules/module-06-data-detective/lesson-03-top-ten.qmd
+              text: "Lesson 3 plan"
+            - href: modules/module-06-data-detective/lesson-04-breaking-it-into-functions.qmd
+              text: "Lesson 4 plan"
+            - href: modules/module-06-data-detective/lesson-05-back-it-up-and-prove-it.qmd
+              text: "Lesson 5 plan"
+            - href: modules/module-06-data-detective/lesson-06-reading-your-own-data.qmd
+              text: "Lesson 6 plan"
+            - href: modules/module-06-data-detective/lesson-07-what-does-the-lab-cost-to-run.qmd
+              text: "Lesson 7 plan"
+            - href: modules/module-06-data-detective/lesson-08-where-old-computers-go.qmd
+              text: "Lesson 8 plan"
+            - href: modules/module-06-data-detective/lesson-09-healthy-computing.qmd
+              text: "Lesson 9 plan"
+            - href: modules/module-06-data-detective/lesson-10-testing-with-every-case.qmd
+              text: "Lesson 10 plan"
+            - href: modules/module-06-data-detective/lesson-11-review-and-work-period.qmd
+              text: "Lesson 11 plan"
         - section: "For the class"
           contents:
             - href: modules/module-06-data-detective/lesson-01-whats-in-this-folder-slides.qmd
               text: "Lesson 1 slides"
+            - href: modules/module-06-data-detective/lesson-02-counting-and-comparing-slides.qmd
+              text: "Lesson 2 slides"
+            - href: modules/module-06-data-detective/lesson-03-top-ten-slides.qmd
+              text: "Lesson 3 slides"
+            - href: modules/module-06-data-detective/lesson-04-breaking-it-into-functions-slides.qmd
+              text: "Lesson 4 slides"
+            - href: modules/module-06-data-detective/lesson-05-back-it-up-and-prove-it-slides.qmd
+              text: "Lesson 5 slides"
+            - href: modules/module-06-data-detective/lesson-06-reading-your-own-data-slides.qmd
+              text: "Lesson 6 slides"
+            - href: modules/module-06-data-detective/lesson-07-what-does-the-lab-cost-to-run-slides.qmd
+              text: "Lesson 7 slides"
+            - href: modules/module-06-data-detective/lesson-08-where-old-computers-go-slides.qmd
+              text: "Lesson 8 slides"
+            - href: modules/module-06-data-detective/lesson-09-healthy-computing-slides.qmd
+              text: "Lesson 9 slides"
+            - href: modules/module-06-data-detective/lesson-10-testing-with-every-case-slides.qmd
+              text: "Lesson 10 slides"
+            - href: modules/module-06-data-detective/lesson-11-review-and-work-period-slides.qmd
+              text: "Lesson 11 slides"
         - section: "For students"
           contents:
             - href: course-folder.qmd
               text: "Set Up Your Course Folder"
             - href: modules/module-06-data-detective/practice.qmd
               text: "Practice"
+            - href: modules/module-06-data-detective/quick-build-extension-report.qmd
+              text: "Quick Build: Extension Report"
+            - href: modules/module-06-data-detective/quick-build-duplicate-finder.qmd
+              text: "Quick Build: Duplicate Finder"
+            - href: modules/module-06-data-detective/assignment.qmd
+              text: "Assignment: Folder Detective"
   page-footer:
     center: "ICS3U · Ontario Curriculum (2008) · [MIT License](https://github.com/pbeens/ics3u/blob/main/LICENSE)"
 

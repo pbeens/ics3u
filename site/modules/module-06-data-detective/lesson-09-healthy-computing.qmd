@@ -1,0 +1,232 @@
+---
+title: "Lesson 9: Healthy Computing"
+subtitle: "Module 6 — Data Detective"
+format: live-html
+engine: markdown
+expectations: [A1.6, A2.3, A4.1, A4.4, D1.1, D1.2]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A1.6, A2.3, A4.1, A4.4, D1.1, D1.2 · [Module 6 overview](index.qmd) · **Previous:** [Lesson 8](lesson-08-where-old-computers-go.qmd) · **Next:** [Lesson 10](lesson-10-testing-with-every-case.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-09-healthy-computing-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-9-healthy-computing){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** using computers for long stretches can affect the body: **eye strain**, sore necks, backs, and wrists (**musculoskeletal** problems), too little movement, and for some people less time with others. **Ergonomics** is setting up the work (the chair, the screen, the breaks) to fit the person. A program can measure screen time honestly, and can remind someone to take a break. It cannot decide what is healthy for anyone, and it should never be treated as medical advice.
+- **Students will:** describe three effects of heavy computer use on health and three ergonomic measures that reduce them; trace a week of made-up screen-time data with parallel lists; calculate averages, the busiest day, and days over a personal goal; find a program that rounds the wrong way and one that runs one step past the end of a list; and run a break reminder.
+- **Students make:** a **break reminder** and a **screen-time report** for their own made-up or real week, with a personal goal they chose.
+- **Prepare:**
+  - Run `l09_screen_report.py` and `l09_break_reminder.py` (in [Code for This Lesson](#code-for-this-lesson)) on a student computer. The screen-time files in the sample folder are **made-up**.
+  - Students should never be required to share their own screen time. They use the made-up files, or measure their own privately and choose whether to say.
+  - Check your school's and board's guidance on healthy device use, and be ready to point to it. This lesson is not medical advice; if a student raises a concern about their own health, treat it as a real concern and follow your usual process.
+  - Open the slides a few minutes before class so Python finishes loading.
+- **After class:** [Lesson 9 practice](practice.qmd#after-lesson-9-healthy-computing).
+- **Where it fits:** Lesson 8 looked at what computers do to the environment; today looks at what they do to the people using them. Both are D1.1 and D1.2. The method is Lesson 6's: a CSV into parallel lists. Lesson 10 is about testing programs with every case, and it uses today's mistakes.
+
+## Learning Goals
+
+- Describe negative effects of computer use on human health (D1.1).
+- Identify ergonomic measures that reduce them, and describe a good setup (D1.2).
+- Read a CSV into lists, then find an average, a maximum, and a count over a goal.
+- Explain why a program that is not careful with units or ranges gives a wrong answer.
+
+## Success Criteria
+
+Students can say:
+
+- I can name three health effects of heavy computer use and three measures that reduce them.
+- I can calculate an average in hours from minutes and say what rounding does.
+- I can say why a loop must stop at the end of the list.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Lesson 8: why does the list `kinds` end up shorter than the list `conditions`?
+2. Lesson 6: what does `row[0] != "date"` do?
+3. Lesson 2: if `best = 0` and the first value is `0`, does `>` ever replace it? Why start `best` at 0 and not at a big number?
+
+Then ask: "How many hours did you spend on a screen yesterday? You don't have to say. Just think of it. How did your eyes and neck feel at the end?"
+
+## Teach: Computers and the Body (15 min)
+
+Start with the real setup of the room: "Look at how you're sitting right now." Ask students to adjust one thing. Draw a person at a desk on the board and label it with them:
+
+| Part | Ergonomic measure |
+|---|---|
+| **Eyes** | the top of the screen at or just below eye level, an arm's length away; look away often |
+| **Neck and back** | feet flat, back supported, screen straight ahead, not on a lap |
+| **Wrists and arms** | elbows near 90 degrees, wrists straight when typing, a rest from the mouse |
+| **Whole body** | stand and stretch; move around; take breaks |
+
+::: {.callout-tip title="Teacher prompt: ergonomics and the 20-20-20 rule (first use)"}
+- "**Ergonomics** means setting up the work to fit the person, not making the person fit the work: the chair, the desk height, the screen position, how long we sit."
+- "Long stretches of looking at a screen can tire the eyes, and long stretches of sitting or typing can strain the neck, back, and wrists. Not moving much has its own health effects. Some people also find that time on a screen replaces time with other people."
+- "A common guideline for eye strain is the **20-20-20 rule**: every 20 minutes, look at something about 20 feet (6 metres) away for at least 20 seconds."
+- "I'm not a doctor and this is not medical advice. If something hurts or worries you, tell a parent or guardian or someone who can help."
+:::
+
+Discuss in pairs, then as a class (D1.1, D1.2):
+
+1. Name two negative effects of heavy computer use on health, and what causes each.
+2. Name two measures that help, and who decides them (you? the lab rules? the school's furniture policy? a standard?).
+3. What would you change in *this room*?
+
+## Predict, Then Step: One Week of Screen Time (10 min)
+
+Here is one week of **made-up** screen time in minutes: school work, gaming, and video each day. Read the program **without running it**, then answer in tracing notebooks:
+
+1. What does `leisure` store? What does `day_total` add that `leisure` doesn't?
+2. Why does `busiest_total` start at 0? Could any real day be lower?
+3. Write the two output lines.
+
+{{< stepper file="examples/l09_screen_week.py" >}}
+
+Expected: `Busiest day: 2026-08-03 548 minutes`, `Days over the goal: 1`.
+
+Now averages. Predict first.
+
+1. What do `total_gaming` and `total_video` hold when the loop ends?
+2. In `total_gaming / len(gaming) / 60`, what does each `/` do?
+3. Write the two output lines.
+
+{{< stepper file="examples/l09_averages.py" >}}
+
+Expected: `Gaming: 1.5 hours a day`, `Video: 1.4 hours a day`.
+
+## Investigate (25 min)
+
+### Run the screen-time report (8 min)
+
+On the classroom computer, run `l09_screen_report.py`. It reads `sample-folder/data/screen-time-sam.csv`, a **made-up** record of 92 days, and reports the average, the busiest day, and the days over a goal.
+
+```text
+92 days, from 2026-06-02 to 2026-09-01
+Average: 5.8 hours a day
+Busiest day: 2026-07-04 9.3 hours
+Days with gaming and video over 4 hours: 31
+```
+
+Ask:
+
+1. The goal in the program is 4 hours of gaming and video a day. Who chose it? Would you pick the same? (It's a personal goal, set by the person, not a medical limit. Change `GOAL` and see what happens.)
+2. Is the *average* a good summary of this person's screen time? What does it hide? (A few very long days and many short ones average the same as a steady pattern.)
+3. What would you want to know before telling anyone what the data "means"? (Why the time was spent. Whether it was school work. How they felt. The program only counts minutes.)
+
+### A break reminder (7 min)
+
+On the classroom computer, run `l09_break_reminder.py`. It uses `time.sleep()` as in Module 5 to wait, and prints a reminder to look away. The demo times are short (5 seconds of "work"); the comments show the real ones (20 minutes and 20 seconds).
+
+1. Which two constants would you change to make this useful?
+2. What does `for round_number in range(1, ROUNDS + 1)` count? Why `ROUNDS + 1`?
+3. What does a break reminder *not* do? (It can't make you look away.)
+
+### Spot the problem (10 min)
+
+Predict what will happen, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l09_mistake_hours.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l09_mistake_range.py" >}}
+
+1. Program A: the true total is 2243 minutes, which is 37.4 hours, and the true average is about 5.3 hours a day. What does the program say, and why? (`//` drops the fraction.) Fix it.
+2. Program B: what error, on which line, and what is the value of `i` when it happens? Fix it.
+3. Which program stops, and which keeps going with a wrong answer? Which is more dangerous?
+
+## Modify (5 min)
+
+Predict each change, then run it.
+
+1. Change `GOAL` to `180`. How many days are over now?
+2. Print the *least busy* day, as well as the busiest.
+3. Print the average of `school` in hours a day.
+
+```{pyodide}
+days = ["2026-08-03", "2026-08-04", "2026-08-05", "2026-08-06", "2026-08-07", "2026-08-08", "2026-08-09"]
+school = [234, 45, 101, 65, 207, 147, 207]
+gaming = [168, 170, 76, 68, 91, 43, 13]
+video = [146, 8, 45, 138, 32, 47, 192]
+GOAL = 240
+
+busiest = 0
+busiest_total = 0
+over = 0
+for i in range(len(days)):
+    leisure = gaming[i] + video[i]
+    day_total = school[i] + leisure
+    if leisure > GOAL:
+        over += 1
+    if day_total > busiest_total:
+        busiest_total = day_total
+        busiest = i
+print("Busiest day:", days[busiest], busiest_total, "minutes")
+print("Days over the goal:", over)
+```
+
+## Make: A Break Reminder and a Report (10 min)
+
+On the classroom computer, students save `healthy_computing.py` in `ics3u/module-06/lesson-09/` (start from `l09_screen_report.py` and `l09_break_reminder.py`). It:
+
+1. Reads `screen-time-sam.csv` (or `screen-time-alex.csv`) into lists, and prints the average, the busiest day, and the days over a goal **the student chose**, with a comment saying why they chose it.
+2. Has a `remind()` section that prints the 20-20-20 reminder three times, with the demo times as named constants.
+3. Ends with a comment of **three sentences**: one health effect, one ergonomic measure, and what the report can and can't tell you.
+
+Students paste the output at the bottom. **Extension:** report the average for each of school, gaming, and video, in hours, on separate lines.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+minutes = [90, 150, 60]
+
+total = 0
+for m in minutes:
+    total += m
+print(total // 60, total % 60)
+print(round(total / len(minutes), 1))
+```
+
+## After the Lesson
+
+- Students do the [Lesson 9 practice](practice.qmd#after-lesson-9-healthy-computing).
+- **Suggested hand-in:** `healthy_computing.py`, with its output and the three-sentence comment.
+- Read the exit tickets. `5 0` then `100.0` is right. `5.0 0` means they used `/`; `100` means `round(..., 1)` was forgotten.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Not medical advice.** The lesson describes common, widely stated effects and measures (eye strain, musculoskeletal strain, low activity, 20-20-20) at the level of a school health lesson. It does not diagnose or give limits. Don't quote screen-time "limits" as scientific fact; the 4 hours in the program is only a personal goal.
+- **Privacy and sensitivity.** The screen-time files are made-up. Do not ask students to share their own totals or compare them, and don't judge anyone's use. Some students may have health conditions or difficult home circumstances; keep it about setup and habits, not blame.
+- **Mental health and social isolation** are named in D1.1. Treat them with care: say that screens can be part of how people connect as well as a way to withdraw, and that anyone worried about themselves or a friend should talk to someone who can help.
+- **The sample file.** `screen-time-sam.csv` is in the sample folder (92 days). `lab-power-readings.csv` in the same folder has the same kind of columns; despite its name it holds screen-time minutes, not power readings (a quirk of the sample-folder tool), which is why Lesson 7 builds its own device table.
+- **`//` and `round`.** Program A uses whole-number division twice, so the average loses its fraction. Link it to Module 4's integer division. The fix is `/` and `round(..., 1)`.
+- **Off-by-one.** Program B's `range(len(days) + 1)` goes one step past the end. The error appears on the *fourth* round, after three correct lines; students should see that the program was fine until it ran out of data.
+- **Break reminder.** It uses `time.sleep()` for real waiting, so it runs on a real computer; in the browser it will still run, but may freeze the page for a few seconds.
+- **D1.1** (health effects) and **D1.2** (ergonomic measures) are the Teach discussion and the Make's third part. **A1.6** is the lists from the CSV. **A2.3** is the totalling and maximum loops. **A4.1** is Spot the Problem. **A4.4** is predict-then-step.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 8](lesson-08-where-old-computers-go.qmd) · [Lesson 9 slides](lesson-09-healthy-computing-slides.qmd) · [Practice](practice.qmd#after-lesson-9-healthy-computing) · [Lesson 10 →](lesson-10-testing-with-every-case.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

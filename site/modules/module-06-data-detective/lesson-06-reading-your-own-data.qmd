@@ -1,0 +1,282 @@
+---
+title: "Lesson 6: Reading Your Own Data"
+subtitle: "Module 6 — Data Detective"
+format: live-html
+engine: markdown
+expectations: [A1.6, A2.3, A3.1, A4.1, A4.4]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A1.6, A2.3, A3.1, A4.1, A4.4 · [Module 6 overview](index.qmd) · **Previous:** [Lesson 5](lesson-05-back-it-up-and-prove-it.qmd) · **Next:** [Lesson 7](lesson-07-what-does-the-lab-cost-to-run.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-06-reading-your-own-data-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-6-reading-your-own-data){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** a CSV file is a table saved as text. The `csv` module reads it back one row at a time, as a **list of text**, and a program turns the columns into lists (converting numbers with `float()`) and asks questions of them. A real log has traps (a heading row, failed tests marked `-1`), and the answer to "when was the network slowest?" depends on handling them.
+- **Students will:** read a small CSV into three lists; slice the hour out of a timestamp; average the response time for each hour with parallel lists; leave out failed tests; find a program that adds text to a number, and an average that counts failures; run an analysis on a week of log rows.
+- **Students make:** `slowest_hour.py`, which reads a log and reports the slowest and fastest hour of the day, and how many tests failed.
+- **Prepare:**
+  - Run `l06_make_sample_log.py` and then `l06_analyze_log.py` (in [Code for This Lesson](#code-for-this-lesson)) on a student computer. The first makes `sample_network_log.csv`, a made-up week of rows in the same form as Module 5's `network_log.csv`, for any student who doesn't have a log.
+  - Ask students to bring (or find) the `network_log.csv` they made in Module 5, in `ics3u/toolkit/`. Check that it has rows from more than one time of day; a log made all in one afternoon can't answer "when was it slowest?".
+  - Open the slides a few minutes before class so Python finishes loading.
+- **After class:** [Lesson 6 practice](practice.qmd#after-lesson-6-reading-your-own-data).
+- **Where it fits:** Module 5, Lesson 6 wrote the log, and the Module 5 assignment collected it. Today the same file is data to read. Lesson 7 reads a different file (a lab's devices) and calculates what it costs.
+
+## Learning Goals
+
+- Read a CSV file into lists with the `csv` module, converting text to numbers.
+- Use slicing and parallel lists to group values (here, by hour), leaving out values that don't belong.
+- Find the highest and lowest of the group averages, and say what the data shows.
+
+## Success Criteria
+
+Students can say:
+
+- I can explain why every value from `csv.reader` starts as text.
+- I can explain why failed tests (-1) have to be left out of an average.
+- I can describe, in a sentence, what a log shows about when the network is slow.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Module 5, Lesson 6: what does opening a file with `"a"` do that `"w"` doesn't?
+2. Module 4, Lesson 3: `stamp = "2026-11-02 19:05"`. What is `stamp[:4]`? What is `stamp[11:13]`?
+3. Module 6, Lesson 5: which file did the dated name `sample-folder-2026-09-15.zip` come from? When was it made?
+
+Then pose the problem: "In Module 5 your program logged how fast the network answered. You've got rows and rows of numbers. Is the network slower in the evening? Which hour is the worst? A spreadsheet can answer that. Today our programs will, and they can do it on a log of any size."
+
+## Teach: A Table Saved as Text (15 min)
+
+Open `network_log.csv` (a student's own from Module 5, or the sample) in a text editor first, then in a spreadsheet. "Same file, two views. The first is what the program sees: lines of text with commas."
+
+On the classroom computer, run `l06_make_sample_log.py` to make `sample_network_log.csv`, a made-up week of tests, in the same form as Module 5's log. Open it.
+
+```text
+time,site,ms
+2026-11-02 07:00,example.com,31.5
+2026-11-02 07:00,python.org,26.2
+2026-11-02 07:00,wikipedia.org,18.0
+```
+
+::: {.callout-tip title="Teacher prompt: reading a CSV (first use of csv.reader)"}
+- "In Module 5 we *wrote* rows with `csv.writer`. `csv.reader` does the opposite: each time round the loop, it hands us one line as a **list**, with the commas already taken out. `row[0]` is the time, `row[1]` is the site, `row[2]` is the response."
+- "But everything that comes out of a file is **text**. `row[2]` is `"31.5"`, not 31.5. Add it to a number and Python complains. We convert with `float()`."
+- "The first row is often a **heading**, not data. Our program checks whether `row[0]` is `"time"` and skips it. A log written without a heading works too: the check is just never true."
+- "A test that failed was logged as `-1`. A response time can't really be negative, so `-1` means *no answer*. If we average it in, the average gets better (smaller) when the network fails!"
+:::
+
+Read `l06_analyze_log.py` with the class before running it: where does it build each list? What is `hour`? What do `hours`, `totals`, and `counts` hold? What happens to a row with `-1`?
+
+```python
+# Runs on your own computer only: it reads a log file from your computer.
+# Run l06_make_sample_log.py first, or point LOG_FILE at your own network_log.csv.
+import csv
+import os
+
+home = os.path.expanduser("~")
+LOG_FILE = os.path.join(home, "ics3u", "module-06", "lesson-06", "sample_network_log.csv")
+# Your own log from Module 5: os.path.join(home, "ics3u", "toolkit", "network_log.csv")
+
+stamps = []
+sites = []
+times = []
+with open(LOG_FILE, newline="") as file:
+    reader = csv.reader(file)
+    for row in reader:
+        if row[0] != "time":                # skip the heading row, if there is one
+            stamps.append(row[0])
+            sites.append(row[1])
+            times.append(float(row[2]))
+
+failed = 0
+hours = []
+totals = []
+counts = []
+for i in range(len(times)):
+    if times[i] < 0:
+        failed += 1
+    else:
+        hour = stamps[i][11:13]
+        if hour not in hours:
+            hours.append(hour)
+            totals.append(0)
+            counts.append(0)
+        where = hours.index(hour)
+        totals[where] += times[i]
+        counts[where] += 1
+
+print(len(times), "rows,", failed, "failed")
+averages = []
+for i in range(len(hours)):
+    averages.append(totals[i] / counts[i])
+
+slowest = 0
+fastest = 0
+for i in range(len(hours)):
+    if averages[i] > averages[slowest]:
+        slowest = i
+    if averages[i] < averages[fastest]:
+        fastest = i
+
+print("Average by hour (ms):")
+for i in range(len(hours)):
+    print(f"  {hours[i]}:00  {averages[i]:6.1f}")
+print("Slowest hour:", hours[slowest] + ":00,", round(averages[slowest], 1), "ms")
+print("Fastest hour:", hours[fastest] + ":00,", round(averages[fastest], 1), "ms")
+```
+
+Ask for predictions before running it: which hour will be slowest? Then run it.
+
+```text
+126 rows, 2 failed
+Average by hour (ms):
+  07:00    24.9
+  12:00    26.0
+  16:00    27.1
+  19:00    74.6
+  21:00    84.4
+  23:00    25.9
+Slowest hour: 21:00, 84.4 ms
+Fastest hour: 07:00, 24.9 ms
+```
+
+## Predict, Then Step: Read a Log (10 min)
+
+The box writes a tiny log file first (in the browser's own memory, nowhere on your computer), then reads it back. Read the program **without running it**, then answer in tracing notebooks:
+
+1. How many rows are written? How many end up in the lists? Why not the same?
+2. What type is `row[2]` when it's read? What type is `times[0]`?
+3. Write the exact output. (What does `-1` look like after `float()`?)
+
+{{< stepper file="examples/l06_read_log.py" >}}
+
+## Investigate (25 min)
+
+### Group by hour (10 min)
+
+Predict, then step. The eight rows are made up, and one test failed.
+
+{{< stepper file="examples/l06_by_hour.py" >}}
+
+1. What does `stamps[i][11:13]` give for `"2026-11-02 19:00"`? Why those numbers? (Count the characters.)
+2. What do `hours`, `totals`, and `counts` hold when the loop ends? How are they related?
+3. Why is the `-1` row skipped by the `if times[i] >= 0` test, before anything is added?
+4. Which hour is slowest? How is it chosen? (Same highest-so-far idea as Lesson 2.)
+
+### On a whole week (5 min)
+
+The classroom computer's output above came from 126 rows. Which hours does the network slow down in? Why might that be? (Everyone at home is streaming.) What would a family do with this answer?
+
+### Spot the problem (10 min)
+
+Predict what will happen, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l06_mistake_text.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l06_mistake_failures.py" >}}
+
+1. Program A: what error, on which line? What type is `row[2]`? Fix it. (There are two things to fix: one for the type, and one for the first row.)
+2. Program B: the average is 20.0 ms. What should it be for the three tests that worked? Why is it wrong?
+3. Which is a logic error and which is a run-time error?
+
+## Modify (5 min)
+
+Predict each change, then run it.
+
+1. Print how many good tests each hour had, as well as its average.
+2. Also print the **fastest** hour.
+3. Add a row for `"2026-11-04 12:00"` at 30.0 ms. What changes?
+
+```{pyodide}
+# Eight rows from a made-up log.
+stamps = ["2026-11-02 07:00", "2026-11-02 19:00", "2026-11-02 21:00", "2026-11-03 07:00",
+          "2026-11-03 19:00", "2026-11-03 19:00", "2026-11-03 21:00", "2026-11-04 07:00"]
+times = [24.1, 88.5, 97.2, 21.0, -1, 91.3, 102.4, 26.5]
+
+hours = []
+totals = []
+counts = []
+for i in range(len(times)):
+    if times[i] >= 0:
+        hour = stamps[i][11:13]
+        if hour not in hours:
+            hours.append(hour)
+            totals.append(0)
+            counts.append(0)
+        where = hours.index(hour)
+        totals[where] += times[i]
+        counts[where] += 1
+
+slowest = 0
+for i in range(len(hours)):
+    average = totals[i] / counts[i]
+    print(hours[i], round(average, 1))
+    if average > totals[slowest] / counts[slowest]:
+        slowest = i
+print("Slowest hour:", hours[slowest])
+```
+
+## Make: When Was the Network Slowest? (10 min)
+
+On the classroom computer, students save `slowest_hour.py` in `ics3u/module-06/lesson-06/` (start from `l06_analyze_log.py`). It reads a log (the sample log, or their own from Module 5), and prints:
+
+1. How many rows it read, and how many tests failed.
+2. The slowest hour and its average, and the fastest hour and its average.
+3. A comment at the bottom, in plain words: what would you tell someone at home about when the network is slowest, and what could they do about it?
+
+Students with their own log paste its slowest and fastest hours too. If their own log is too short to compare hours, they say so in a comment. **Extension:** add the slowest *site*, using the same method with `sites`.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+stamp = "2026-11-02 19:05"
+print(stamp[11:13])
+print(int(stamp[11:13]) + 1)
+print(stamp[:10])
+```
+
+## After the Lesson
+
+- Students do the [Lesson 6 practice](practice.qmd#after-lesson-6-reading-your-own-data).
+- **Suggested hand-in:** `slowest_hour.py`, with its output pasted as a comment at the bottom.
+- Read the exit tickets. `19` on the second line means the student ignored the `+ 1`; a third line of `2026-11-0` means the slice stopped a character early; `19:05` on the first line means they sliced `[11:]`.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Students' own logs.** A student whose Module 5 log is short, in one afternoon, or missing can use `sample_network_log.csv`. A log from a day when the network was down has mostly `-1`s: a good example for "what would you tell someone?".
+- **Heading or not.** Module 5's Lesson 6 added a heading row only when a file didn't exist, so some logs have `time,site,ms` and some don't. The programs here skip a `time` row if it's there. A log with a different heading needs one changed word.
+- **Why text first.** A value in a CSV file is *always* text, even `31.5`. `float()` converts it. `int()` would fail on `31.5`.
+- **Not a spreadsheet.** A spreadsheet can average by hour with a pivot table. The program does the same thing by hand: students see each step, and it's the same method used for the files in the folder detective. If students ask, the answer is: yes, a spreadsheet can; this is how it works inside.
+- **Slicing the hour.** `stamps[i][11:13]` depends on the exact format `"YYYY-MM-DD HH:MM"`. A log with a different format needs a different slice; a good reason to check the file first.
+- **Paths.** The programs build their paths from the home folder, as in Lesson 1. A student who keeps the log somewhere else changes the one `LOG_FILE` line.
+- **A1.6** (declare, initialize, modify, and access arrays) is building the lists from the file. **A2.3** (nested algorithms) is the group-and-average loop and the highest/lowest search. **A3.1** is `csv`, slicing, and `float()`. **A4.1** is Spot the Problem. **A4.4** is predict-then-step.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 5](lesson-05-back-it-up-and-prove-it.qmd) · [Lesson 6 slides](lesson-06-reading-your-own-data-slides.qmd) · [Practice](practice.qmd#after-lesson-6-reading-your-own-data) · [Lesson 7 →](lesson-07-what-does-the-lab-cost-to-run.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

@@ -1,0 +1,176 @@
+---
+title: "Breaking It into Functions"
+subtitle: "Module 6, Lesson 4"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 4 plan](lesson-04-breaking-it-into-functions.html) · [Module 6](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. `top.insert(spot, 400)` into `[900, 500, 300]` with `spot` 2: what is the list?
+2. What does a function give back if it has no `return`?
+3. What does `import password_tools as tools` let you write?
+
+## One long program?
+
+The folder detective scans, totals, finds the biggest and oldest, counts types, keeps a top list.
+
+How do you break a big job into small ones?
+
+## A structure chart
+
+```{mermaid}
+flowchart TD
+  M["folder_detective.py<br/>(the report)"] --> S["scan_folder(root)"]
+  M --> T["total_size(sizes)"]
+  M --> B["biggest_index(sizes)"]
+  M --> O["oldest_index(stamps)"]
+  M --> N["top_n(names, sizes, n)"]
+  M --> C["count_by_type(names)"]
+  C --> K["file_kind(name)"]
+```
+
+What does each box **take** and **return**?
+
+::: {.notes}
+Draw it on the board one box at a time. Which box calls another function? (count_by_type calls file_kind.) If "Biggest:" were wrong, which box would you look in?
+
+TEACHER PROMPT (structure charts, first use): "A structure chart is a map of a program. The top box is the main program; each box underneath is a function it calls. We draw it before we write the code, so we know which pieces to build, and after, so someone else can find their way in. It shows who calls who, not the order, and not loops or decisions: that's a flow chart's job. Each box has one job, and its name says what it is. If you can't name a box without the word 'and', it's probably two functions."
+:::
+
+## Import your own functions
+
+`l04_folder_detective.py`:
+
+```python
+import l04_folder_tools as tools
+
+names, paths, sizes, stamps = tools.scan_folder(root)
+print(len(names), "files,", tools.total_size(sizes), "bytes")
+where = tools.biggest_index(sizes)
+print("Biggest:", names[where], sizes[where], "bytes")
+```
+
+What happens when you run `l04_folder_tools.py` by itself?
+
+::: {.notes}
+Run l04_folder_detective.py on the classroom computer with l04_folder_tools.py in the same folder. Nothing prints from the tools file alone: it only defines functions. 157 files, 6945089 bytes; biggest game-patch.bin 1583269 bytes; oldest old-notes-9.txt 2018-08-06; types by sorted type; top 3.
+:::
+
+## Functions with lists
+
+{{< stepper file="examples/l04_functions.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Total: 1444262, Biggest: track-05.wav. total and biggest exist only inside their functions; the main program uses what they return.
+:::
+
+## Local and global
+
+{{< stepper file="examples/l04_scope.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (local and global): "LIMIT is outside every function, so every function can read it: a global. We write it in capitals because it's a constant. count is made inside count_big, so it exists only while that function runs: a local. Two functions can each have their own count without bumping into each other. That's what makes it safe to build a program from small pieces."
+
+3, 0, 300000.
+:::
+
+## Two designs
+
+{{< stepper file="examples/l04_design_a.py" >}}
+
+{{< stepper file="examples/l04_design_b.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Same output, different designs. Fill in the comparison table in the tracing notebook, in words: what each looks like; where to look if the total were wrong; what changes to add the smallest file; whether another program could reuse a part; which you'd hand a teammate. A is shorter and fine for a short program used once; B is easier to test, change, and reuse.
+:::
+
+## Spot the problem: A
+
+{{< stepper file="examples/l04_mistake_return.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+856516 prints from inside the function, then TypeError on line 12: total_size has no return, so it gives back None, and None / 1000000 fails. Fix: return total (and don't print in the function).
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l04_mistake_scope.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+NameError on line 14: count exists only inside count_big. Fix: store what it returns, big = count_big(sizes), and print big.
+:::
+
+## Modify
+
+1. `count_over(sizes, limit)`
+2. `smallest_index(sizes)`
+3. What does `total_size([])` return?
+
+```{pyodide}
+def total_size(sizes):
+    """
+    Return the total of a list of sizes.
+    """
+    total = 0
+    for size in sizes:
+        total += size
+    return total
+
+
+names = ["track-01.wav", "track-03.wav", "track-05.wav", "track-07.wav", "track-08.wav"]
+sizes = [348706, 125814, 381996, 219646, 368100]
+print("Total:", total_size(sizes))
+```
+
+## Make: folder tools
+
+In `ics3u/module-06/lesson-04/`:
+
+- `folder_tools.py`: start from `l04_folder_tools.py`; add `oldest_n(names, stamps, n)`; docstrings; prints nothing
+- `folder_detective.py`: imports it; count, total, biggest, oldest, types, top 3, five oldest
+- On paper: a structure chart
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+def double(x):
+    return x * 2
+
+
+def show(x):
+    print(x * 2)
+
+
+a = double(21)
+b = show(21)
+print(a, b)
+```
+
+## After class
+
+Do the [Lesson 4 practice](practice.qmd#after-lesson-4-breaking-it-into-functions).
+

@@ -1,0 +1,225 @@
+---
+title: "Lesson 8: Where Old Computers Go"
+subtitle: "Module 6 — Data Detective"
+format: live-html
+engine: markdown
+expectations: [A1.6, A2.3, A4.1, A4.4, D1.1, D1.3, D1.4]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A1.6, A2.3, A4.1, A4.4, D1.1, D1.3, D1.4 · [Module 6 overview](index.qmd) · **Previous:** [Lesson 7](lesson-07-what-does-the-lab-cost-to-run.qmd) · **Next:** [Lesson 9](lesson-09-healthy-computing.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-08-where-old-computers-go-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-8-where-old-computers-go){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** a computer has a **life**: it's made, used, and then finished. What happens at the end matters. **E-waste** is discarded electronics, and it holds both useful materials and harmful ones. The choices, in order, are **reduce** (buy and discard less), **reuse** (pass it on), **refurbish** (repair it for another user), and **recycle** (take it apart for materials). A program can turn a device list into the counts that support a decision, and computers themselves can help protect the environment.
+- **Students will:** describe e-waste and why it is a problem; order reduce, reuse, refurbish, and recycle; name community partners that take computers and where to check what is available locally; count items by condition and compute ages with parallel lists; find a program that includes the heading row in its total, and one that divides by an empty count.
+- **Students make:** an **end-of-life policy** for the school's devices, based on counts from a device list, with a rule for each condition.
+- **Prepare:**
+  - Run `l08_make_devices_csv.py` and `l08_analyze_devices.py` (in [Code for This Lesson](#code-for-this-lesson)) on a student computer. The device list is made-up.
+  - **Check what is available locally before class.** Look up your school board's policy for retired devices, and your municipality's e-waste drop-off. Programs such as Ontario Computers for Schools, and the producer-run electronics recycling program in Ontario, have changed names and rules over time; confirm the current ones and give students the real names and a link.
+  - Tell students the device list is invented, so its percentages describe an example school, not theirs.
+  - Open the slides a few minutes before class so Python finishes loading.
+- **After class:** [Lesson 8 practice](practice.qmd#after-lesson-8-where-old-computers-go).
+- **Where it fits:** Lesson 7 asked what a device costs to run; today asks what to do when it is finished. Both use a CSV read into lists. Lesson 9 turns from the environment to the people using the computers.
+
+## Learning Goals
+
+- Describe e-waste and its effect on the environment (D1.1).
+- Order reduce, reuse, refurbish, and recycle, and name a community partner or government agency that helps (D1.4).
+- Describe one way a computer helps reduce resource use or protect the environment (D1.3).
+- Count and average from parallel lists, and skip a heading row.
+
+## Success Criteria
+
+Students can say:
+
+- I can explain why e-waste is a problem, with one cause and one effect.
+- I can match a device's condition to reduce, reuse, refurbish, or recycle.
+- I can count items in each group with parallel lists and calculate percentages.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Lesson 7: what does `watts * hours / 1000` give you, and in what unit?
+2. Lesson 6: the first row of a CSV is the heading. What happens if a program turns it into a number?
+3. Lesson 2: how do you find the *largest* of a list with a loop? What do you keep track of?
+
+Then ask: "The school replaced thirty computers last summer. Where did the old ones go? Does anyone know?"
+
+## Teach: The End of a Computer's Life (15 min)
+
+Ask: "How old is your oldest device at home? What happened to the one before it?" Draw on the board, and have students suggest each step: **make, ship, use, finish**. Then:
+
+| Choice | What it means | Example |
+|---|---|---|
+| **Reduce** | buy and throw away less | repair a screen; keep a laptop a year longer |
+| **Reuse** | pass it on unchanged | give a working laptop to a younger student |
+| **Refurbish** | repair and clean it for a new user | a program that fixes donated computers |
+| **Recycle** | take it apart and recover the materials | a drop-off depot |
+
+::: {.callout-tip title="Teacher prompt: e-waste (first use)"}
+- "**E-waste** is electronics that someone has thrown away: computers, phones, monitors, cables, batteries."
+- "Why does it matter? Computers contain useful materials (metals worth recovering) and some harmful ones. If they go to a landfill, or are taken apart without care, those can end up in soil and water. And making a new computer takes a lot of energy and material, so the best choice is often to *use the one we have for longer*."
+- "The order matters: reduce, then reuse, then refurbish, then recycle. Recycling is the last resort, not the first."
+- "**Wipe the data before it leaves.** A computer that is reused or recycled still has someone's files on it. We'll come back to that."
+:::
+
+Discuss, in pairs, then as a class:
+
+1. Name one **negative effect** of e-waste on the environment, and one cause (D1.1).
+2. Name one way computers help *protect* the environment, for example computer models of weather and climate, tracking forests and water, scheduling that cuts delivery trips, or a thermostat that learns when nobody is home (D1.3).
+3. Who takes old computers near us? Give the real names you looked up: the school board's process, a municipal depot, a community group that refurbishes computers, a store's recycling bin (D1.4).
+
+## Predict, Then Step: Counting by Condition (10 min)
+
+Here is a short, made-up list of ten devices. Read it **without running it**, then answer in tracing notebooks:
+
+1. Why does `kinds` end up with only three items when there are ten conditions?
+2. What do `kinds` and `counts` store? How do they line up?
+3. Write the three output lines, in order. (Careful: the order is the order each condition *first* appears.)
+
+{{< stepper file="examples/l08_condition.py" >}}
+
+Expected: `broken 3 30%`, `works 5 50%`, `repairable 2 20%`.
+
+Next, the age of each device, and the oldest one. Predict first.
+
+1. What does `age` store, in the first pass round the loop?
+2. In the `if`, what is `oldest` storing?
+3. Write the two output lines.
+
+{{< stepper file="examples/l08_age.py" >}}
+
+Expected: `Average age: 8.6 years`, `Oldest: Monitor 13 years`.
+
+## Investigate (25 min)
+
+### Run the whole analysis (8 min)
+
+On the classroom computer, run `l08_make_devices_csv.py` to write `school_devices.csv`, a made-up list of forty school devices. Then run `l08_analyze_devices.py`. It does the same two jobs on a bigger list, and counts the devices that still work and are eight years old or less.
+
+```text
+40 devices
+  broken      16  40%
+  repairable  15  38%
+  works        9  22%
+Average age: 7.9 years
+Oldest: Projector 13 years
+Working and 8 years old or less (could be passed on): 7
+```
+
+Ask:
+
+1. What share of the devices are broken? Is that a number you'd want a principal to see, and what would you check before trusting it? (Whether the list is complete, who judged the condition, how old the data is.)
+2. The last line counts "works and 8 years or less" as devices that could be passed on. What rule would you pick, and why? Change the `8` and see what changes.
+3. Which choice (reduce, reuse, refurbish, recycle) fits each condition: *works*, *repairable*, *broken*?
+
+### Match the choice (7 min)
+
+In pairs, students take the three conditions and write a one-line rule for each, with a reason. A good answer is specific: "works and 8 years old or less: reuse, offer to another school or a family; wipe first"; "repairable: refurbish if a partner takes them, else recycle"; "broken: recycle through a certified depot". Collect two or three on the board and ask: what would you need to *know* to be sure? (Cost to repair, what the partner accepts, the data on the drives.)
+
+### Spot the problem (10 min)
+
+Predict what will happen, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l08_mistake_header.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l08_mistake_empty.py" >}}
+
+1. Program A: what error, on which line, and why? (Hint: the first row is the heading.) Fix it so the heading row is skipped.
+2. Program B: what error, on which line, and why? What is `len(broken_years)`? Fix it so the program says something sensible when the list is empty.
+3. Both programs "work" until they meet a particular kind of data. How would you have found these *before* the principal did? (This is Lesson 10.)
+
+## Modify (5 min)
+
+Predict each change, then run it.
+
+1. Change the `8` to `5`. How many devices could be passed on now?
+2. Print the percentage of devices that are *broken or repairable*.
+3. Add a fourth condition, `"donated"`, to the data. Does the program still work?
+
+```{pyodide}
+devices = ["Desktop", "Laptop", "Desktop", "Monitor", "Laptop",
+           "Projector", "Desktop", "Printer", "Monitor", "Laptop"]
+years = [2014, 2021, 2016, 2013, 2023, 2015, 2019, 2012, 2018, 2024]
+conditions = ["broken", "works", "repairable", "broken", "works",
+              "repairable", "works", "broken", "works", "works"]
+THIS_YEAR = 2026
+
+reuse = 0
+for i in range(len(devices)):
+    age = THIS_YEAR - years[i]
+    if conditions[i] == "works" and age <= 8:
+        reuse += 1
+print("Could be passed on:", reuse, "of", len(devices))
+```
+
+## Make: An End-of-Life Policy (10 min)
+
+On the classroom computer, students save `end_of_life.py` in `ics3u/module-06/lesson-08/` (start from `l08_analyze_devices.py`). It:
+
+1. Reads `school_devices.csv` into lists, skipping the heading row.
+2. Counts how many devices fall into each plan: **reuse** (works, 8 years or less), **refurbish** (repairable), **recycle** (everything else).
+3. Prints a three-line summary with counts and percentages.
+4. Ends with a comment of **three sentences**: what the school should do first, which community partner or agency it would use (use a real, current one), and one thing the school should do *before* a device leaves (wipe the data).
+
+Students paste the output at the bottom. **Extension:** add the *oldest* device in each plan.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+conditions = ["works", "broken", "works", "repairable"]
+
+working = 0
+for condition in conditions:
+    if condition == "works":
+        working += 1
+print(working, "of", len(conditions))
+print(round(working / len(conditions) * 100), "%")
+```
+
+## After the Lesson
+
+- Students do the [Lesson 8 practice](practice.qmd#after-lesson-8-where-old-computers-go).
+- **Suggested hand-in:** `end_of_life.py`, with its output and the three-sentence comment.
+- Read the exit tickets. `2 of 4` then `50 %` is right (note the space before `%`). `0.5` means no multiplication by 100; `2 of 4` with `50%` means the student didn't notice `print` adds the space.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Local facts need checking.** Programs and agencies that take electronics change names, rules, and what they accept. Look up your board's and municipality's current ones before class and give students the real names. If you are unsure whether a program still exists, say so; this is better than a confident wrong answer.
+- **The device list is invented.** The 40 devices in `school_devices.csv` come from a fixed random seed. Do not let a percentage in this lesson be quoted as a real statistic about any school.
+- **Data security.** Recycled or donated computers keep their data unless it is wiped. The lesson only mentions this; a proper erase (not just deleting files) is a good short discussion, and a natural link to Module 4's discussion of how data is stored.
+- **Avoid scare claims.** E-waste is a real problem, but be specific and modest: say what the materials are and what can go wrong, and don't quote numbers you haven't checked.
+- **The order of the output.** `kinds` is in order of first appearance, so the output order depends on the data. That is correct, and a good chance to ask why the order was not "alphabetical".
+- **D1.1** (effects of e-waste) and **D1.3** (computers that help the environment) are the Teach discussion. **D1.4** (agencies and partners) is the local lookup and the Make comment. **A1.6** is the lists from the CSV. **A2.3** is the counting and averaging loops. **A4.1** is Spot the Problem. **A4.4** is predict-then-step.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 7](lesson-07-what-does-the-lab-cost-to-run.qmd) · [Lesson 8 slides](lesson-08-where-old-computers-go-slides.qmd) · [Practice](practice.qmd#after-lesson-8-where-old-computers-go) · [Lesson 9 →](lesson-09-healthy-computing.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

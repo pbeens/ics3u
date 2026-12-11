@@ -86,9 +86,12 @@ Answer keys and teacher-only material. This folder is in the public GitHub repos
 - [module-05-on-the-network/assignment-marking.md](module-05-on-the-network/assignment-marking.md) — marking notes for the Module 5 assignment (sample solution in `solutions/`).
 - [module-05-on-the-network/quick-build-speed-log-summary-marking.md](module-05-on-the-network/quick-build-speed-log-summary-marking.md) — marking notes for the Speed Log Summary Quick Build.
 - [module-05-on-the-network/quick-build-web-address-splitter-marking.md](module-05-on-the-network/quick-build-web-address-splitter-marking.md) — marking notes for the Web Address Splitter Quick Build.
-- [module-06-data-detective/lesson-01-answers.md](module-06-data-detective/lesson-01-answers.md) — answers for Module 6, Lesson 1.
-- [module-06-data-detective/practice-answers.md](module-06-data-detective/practice-answers.md) — answers for the Module 6 practice (Lesson 1 so far).
-- [module-06-data-detective/solutions/list_folder.py](module-06-data-detective/solutions/list_folder.py) — sample solution for the Module 6, Lesson 1 Make.
+- [module-06-data-detective/lesson-01-answers.md](module-06-data-detective/lesson-01-answers.md) to [lesson-11-answers.md](module-06-data-detective/lesson-11-answers.md) — answers for every Module 6 lesson (Lesson 11 is the review game).
+- [module-06-data-detective/module-06-test.md](module-06-data-detective/module-06-test.md) and [module-06-test-answers.md](module-06-data-detective/module-06-test-answers.md) — the Module 6 test (60 marks) and its answers and marking.
+- [module-06-data-detective/practice-answers.md](module-06-data-detective/practice-answers.md) — answers for the Module 6 practice (Lessons 1 to 10).
+- [module-06-data-detective/assignment-marking.md](module-06-data-detective/assignment-marking.md) — marking notes for Folder Detective (sample solution in `solutions/`).
+- [module-06-data-detective/quick-build-extension-report-marking.md](module-06-data-detective/quick-build-extension-report-marking.md) and [quick-build-duplicate-finder-marking.md](module-06-data-detective/quick-build-duplicate-finder-marking.md) — marking notes for the two Quick Builds.
+- [module-06-data-detective/solutions/](module-06-data-detective/solutions/) — sample solutions for the Lesson 1 Make, the two Quick Builds, the Lesson 5 backup, and the assignment.
 
 Organize by module, matching the folder names in `site/modules/`.
 

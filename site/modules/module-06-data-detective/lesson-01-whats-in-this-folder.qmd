@@ -11,7 +11,7 @@ expectations: [A1.6, A3.1, A4.1, A4.4, C2.1]
 :::
 
 ::: {.callout-note appearance="simple"}
-**Time:** 75 minutes · **Expectations:** A1.6, A3.1, A4.1, A4.4, C2.1 · [Module 6 overview](index.qmd) · **Previous:** [Module 5, Lesson 10](../module-05-on-the-network/lesson-10-review-and-work-period.qmd) · **Next:** Lesson 2, *Counting and Comparing* (not yet written)
+**Time:** 75 minutes · **Expectations:** A1.6, A3.1, A4.1, A4.4, C2.1 · [Module 6 overview](index.qmd) · **Previous:** [Module 5, Lesson 10](../module-05-on-the-network/lesson-10-review-and-work-period.qmd) · **Next:** [Lesson 2](lesson-02-counting-and-comparing.qmd)
 
 ::: {.info-buttons}
 [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-01-whats-in-this-folder-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-1-whats-in-this-folder){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
@@ -326,13 +326,13 @@ Every program in this lesson, ready to run outside the browser. Download the `.p
 - **Folders have sizes too.** On macOS and Linux, a folder's own `st_size` is a small number that isn't the size of what's inside it (on Windows it's 0). That's why the programs only report sizes for files; adding up a folder is a later lesson.
 - **KB.** The course uses 1 KB = 1000 bytes, as Module 2 did; the file browser may use 1024 and show slightly different numbers.
 - **Lists, not dictionaries.** The curriculum asks for one-dimensional arrays, so names and sizes go in lists, side by side (parallel lists, from Module 5). Students who know dictionaries can try one as an extension, but don't teach them.
-- **`os.walk()`** lists every file in every sub-folder; students who finish early can try it as an extension. Lesson 2 stays with one folder at a time.
+- **`os.walk()`** lists every file in every sub-folder; Lesson 2 teaches it, so students who finish early can try it first. Today stays with one folder at a time.
 - **A1.6** (declare, initialize, modify, and access arrays) is the `names` list in the Make and the lists in the step-throughs. **A3.1** (use existing subprograms) is `os.scandir()`, `.stat()`, `os.path.expanduser()`, and `fromtimestamp()`. **A4.1** is Spot the Problem: hours instead of days (logic) and the missing folder (`FileNotFoundError`). **A4.4** is the predict-then-step work. **C2.1** (organize files on local and shared drives) is building the folder, showing hidden files, and the tidy-up plan; talk through how the same plan would work on a shared school drive.
 - Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
 
 ## Previous and Next {.unlisted}
 
-[← Module 6 overview](index.qmd) · [Lesson 1 slides](lesson-01-whats-in-this-folder-slides.qmd) · [Practice](practice.qmd#after-lesson-1-whats-in-this-folder)
+[← Module 6 overview](index.qmd) · [Lesson 1 slides](lesson-01-whats-in-this-folder-slides.qmd) · [Practice](practice.qmd#after-lesson-1-whats-in-this-folder) · [Lesson 2 →](lesson-02-counting-and-comparing.qmd)
 
 ## Feedback {.unlisted}
 

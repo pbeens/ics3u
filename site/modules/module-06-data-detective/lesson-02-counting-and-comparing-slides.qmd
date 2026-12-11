@@ -1,0 +1,177 @@
+---
+title: "Counting and Comparing"
+subtitle: "Module 6, Lesson 2"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 2 plan](lesson-02-counting-and-comparing.html) · [Module 6](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. What does `entry.is_file()` ask? `entry.stat().st_size`?
+2. Why does `lowest` start at `times[0]`, not `0`?
+3. `names = ["a", "b", "c"]`, `sizes = [10, 20, 30]`: what is `sizes[names.index("c")]`?
+
+## How many files are *really* there?
+
+The tool said **156**.
+
+How many? How big together? Biggest? Oldest?
+
+Lesson 1 looked in one folder. This folder has sub-folders.
+
+## One scan, three lists
+
+```python
+names = []
+sizes = []
+stamps = []
+for folder, subfolders, files in os.walk(root):
+    for name in files:
+        path = os.path.join(folder, name)
+        names.append(name)
+        sizes.append(os.path.getsize(path))
+        stamps.append(os.path.getmtime(path))
+```
+
+How many files will it find?
+
+::: {.notes}
+Run l02_walk_totals.py on the classroom computer after the class predicts. 157 files, 6945089 bytes; biggest game-patch.bin 1583269 bytes; oldest old-notes-9.txt 2018-08-06. 157, not 156: the extra file is the hidden .sample-folder marker. "A program counts what is really there, not what the tool says it made."
+
+TEACHER PROMPT (os.walk, first use): "Lesson 1's scandir looks in one folder. os.walk looks in a folder, then every folder inside it, and so on down. Each time around it hands us three things: the folder it's in, a list of that folder's subfolders, and a list of its files. The inner loop goes through the files; join makes each full path; getsize and getmtime ask for the size and the modified time. Every time we find a file, append adds its facts to three lists at the same index: parallel lists. names[7], sizes[7] and stamps[7] all describe the same file. biggest and oldest, when we get to them, are indexes: which file."
+:::
+
+## Count and total
+
+{{< stepper file="examples/l02_totals.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+5 files, 1444262 bytes; average 288852 (whole bytes, //). The average is worked out once, after the loop.
+:::
+
+## Biggest
+
+{{< stepper file="examples/l02_biggest.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+biggest is an index: 2. Printing names[biggest] and sizes[biggest] gives the file and its size.
+:::
+
+## Oldest
+
+{{< stepper file="examples/l02_oldest.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+An older file has a smaller timestamp (seconds since 1970), so the test is < , not >. oldest starts at index 0, a real element: the warning in Module 5 was about starting the value at 0.
+:::
+
+## Search
+
+{{< stepper file="examples/l02_search.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+found = -1 means not found yet: -1 can never be a real index. The if after the loop reports the answer once.
+:::
+
+## Count by type
+
+{{< stepper file="examples/l02_types.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (counting by category without a dictionary): "Some languages have a dictionary for this. Our curriculum is about arrays, so we do it by hand: one list of the categories we've seen, and a second list, side by side, of how many of each. index finds where in the first list a category sits, and that same number picks its count from the second."
+
+['.png', '.txt', '.wav', '.py'] and [3, 2, 1, 1].
+:::
+
+## Spot the problem: A
+
+{{< stepper file="examples/l02_mistake_smallest.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Smallest: 0. smallest starts at 0, a value nothing is smaller than. Start at sizes[0] (or index 0). A logic error.
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l02_mistake_search.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+The if/else runs for every name, so "is not here" prints for every file that isn't track-03.wav. Use a found flag and report after the loop. A logic error.
+:::
+
+## Modify
+
+1. Average in KB, one decimal
+2. How many files are over 300000?
+3. The name of the smallest file
+
+```{pyodide}
+# Five files from sample-folder/music, copied from a real scan.
+names = ["track-01.wav", "track-03.wav", "track-05.wav", "track-07.wav", "track-08.wav"]
+sizes = [348706, 125814, 381996, 219646, 368100]
+
+count = 0
+total = 0
+for size in sizes:
+    count += 1
+    total += size
+print(count, "files,", total, "bytes")
+print("Average:", total // count, "bytes")
+```
+
+## Make: the Extension Report
+
+Plan on paper first:
+
+1. Which lists? (`kinds`, `counts`, total bytes)
+2. First time you see a type? Seen before?
+3. What do you call a file with no extension?
+
+Then start the [Extension Report](quick-build-extension-report.qmd).
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+sizes = [220, 0, 54, 1308]
+
+count = 0
+smallest = sizes[0]
+for size in sizes:
+    if size > 100:
+        count += 1
+    if size < smallest:
+        smallest = size
+print(count, smallest)
+```
+
+## After class
+
+Do the [Lesson 2 practice](practice.qmd#after-lesson-2-counting-and-comparing) and finish the Extension Report.
+

@@ -1,0 +1,147 @@
+---
+title: "Where Old Computers Go"
+subtitle: "Module 6, Lesson 8"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 8 plan](lesson-08-where-old-computers-go.html) · [Module 6](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. What does `watts * hours / 1000` give you?
+2. What happens if a program turns a CSV heading into a number?
+3. How do you find the largest item of a list with a loop?
+
+## Where do old computers go?
+
+The school replaced thirty computers last summer.
+
+Where did the old ones go?
+
+## The end of a computer's life
+
+**Reduce** → **Reuse** → **Refurbish** → **Recycle**
+
+Recycling is the last resort, not the first.
+
+::: {.notes}
+TEACHER PROMPT (e-waste, first use): "E-waste is electronics that someone has thrown away: computers, phones, monitors, cables, batteries. Why does it matter? Computers contain useful materials, metals worth recovering, and some harmful ones. If they go to a landfill, or are taken apart without care, those can end up in soil and water. And making a new computer takes a lot of energy and material, so the best choice is often to use the one we have for longer. The order matters: reduce, then reuse, then refurbish, then recycle. Wipe the data before it leaves."
+
+Give the real names of local programs; look them up before class.
+:::
+
+## Discuss
+
+1. One negative effect of e-waste, and its cause
+2. One way computers *help* the environment
+3. Who takes old computers near us?
+
+## Count by condition
+
+{{< stepper file="examples/l08_condition.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+broken 3 30%, works 5 50%, repairable 2 20%. The order is the order of first appearance. kinds and counts line up: kinds[i] goes with counts[i].
+:::
+
+## Age and the oldest
+
+{{< stepper file="examples/l08_age.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Ages: 12, 5, 10, 13, 3; total 43; average 8.6. Oldest: Monitor, 13 years.
+:::
+
+## The whole analysis
+
+`l08_analyze_devices.py`, on the classroom computer.
+
+Which choice fits *works*, *repairable*, *broken*?
+
+::: {.notes}
+Run l08_make_devices_csv.py, then l08_analyze_devices.py. Forty made-up devices: 16 broken (40%), 15 repairable (38%), 9 works (22%); average age 7.9; oldest Projector 13; 7 could be passed on. Stress: made-up data.
+:::
+
+## Spot the problem: A
+
+{{< stepper file="examples/l08_mistake_header.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+ValueError on line 7: int("year"). The first row is the heading. Skip it: if row[0] != "device".
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l08_mistake_empty.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+ZeroDivisionError on line 10: len(broken_years) is 0 because nothing is older than 2010. Fix: check the length first.
+:::
+
+## Modify
+
+1. `8` to `5`
+2. Percentage broken or repairable
+3. Add a `"donated"` condition
+
+```{pyodide}
+devices = ["Desktop", "Laptop", "Desktop", "Monitor", "Laptop",
+           "Projector", "Desktop", "Printer", "Monitor", "Laptop"]
+years = [2014, 2021, 2016, 2013, 2023, 2015, 2019, 2012, 2018, 2024]
+conditions = ["broken", "works", "repairable", "broken", "works",
+              "repairable", "works", "broken", "works", "works"]
+THIS_YEAR = 2026
+
+reuse = 0
+for i in range(len(devices)):
+    age = THIS_YEAR - years[i]
+    if conditions[i] == "works" and age <= 8:
+        reuse += 1
+print("Could be passed on:", reuse, "of", len(devices))
+```
+
+## Make: an end-of-life policy
+
+`end_of_life.py` in `ics3u/module-06/lesson-08/`:
+
+- Read `school_devices.csv`, skip the heading
+- Count reuse, refurbish, recycle, with percentages
+- Three sentences: what first, which partner, wipe the data
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+conditions = ["works", "broken", "works", "repairable"]
+
+working = 0
+for condition in conditions:
+    if condition == "works":
+        working += 1
+print(working, "of", len(conditions))
+print(round(working / len(conditions) * 100), "%")
+```
+
+## After class
+
+Do the [Lesson 8 practice](practice.qmd#after-lesson-8-where-old-computers-go).
+

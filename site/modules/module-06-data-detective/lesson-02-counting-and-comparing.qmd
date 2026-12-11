@@ -1,0 +1,250 @@
+---
+title: "Lesson 2: Counting and Comparing"
+subtitle: "Module 6 — Data Detective"
+format: live-html
+engine: markdown
+expectations: [A1.6, A2.3, A3.1, A4.1, A4.4]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A1.6, A2.3, A3.1, A4.1, A4.4 · [Module 6 overview](index.qmd) · **Previous:** [Lesson 1](lesson-01-whats-in-this-folder.qmd) · **Next:** [Lesson 3](lesson-03-top-ten.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-02-counting-and-comparing-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-2-counting-and-comparing){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: Extension Report](quick-build-extension-report.qmd){.btn .btn-sm .btn-soft} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** to answer a question about many files, a program scans the folder once into **parallel lists** (names, sizes, times), then loops over them. The list algorithms are the ones from Module 5, with files as the data: **count**, **total**, **highest**, **lowest**, and **search**. `os.walk()` visits a folder and every folder inside it, so one loop sees all 157 files.
+- **Students will:** run a program that walks the whole sample folder; trace count, total, biggest, oldest, and search on listings copied from it; count files by type with two parallel lists; find a `lowest` that starts at 0 and a search that says "not found" for every file that isn't the one.
+- **Students make:** the **Extension Report** [Quick Build](quick-build-extension-report.qmd): count the sample folder's files by type, and save the counts in a CSV file.
+- **Prepare:**
+  - Build the sample folder (default seed) and run `l02_walk_totals.py` (in [Code for This Lesson](#code-for-this-lesson)) on a student computer. The tool says it made 156 files, and the program finds **157**; the extra one is the hidden `.sample-folder` marker. Students will ask.
+  - Read the Quick Build page (linked above) so you can answer questions about the CSV.
+  - Open the slides a few minutes before class so Python finishes loading.
+- **After class:** [Lesson 2 practice](practice.qmd#after-lesson-2-counting-and-comparing); finish the [Extension Report](quick-build-extension-report.qmd).
+- **Where it fits:** Lesson 1 listed one folder at a time. Today one scan covers the whole sample folder, and the lists answer questions about it. Lesson 3 keeps a sorted top-ten list of the biggest files.
+
+## Learning Goals
+
+- Use `os.walk()` to scan a folder and everything inside it into parallel lists.
+- Count, total, find the highest and lowest (and which element they are), and search a list with loops.
+- Count items by category with two parallel lists and `.index()`.
+
+## Success Criteria
+
+Students can say:
+
+- I can explain why `biggest` and `oldest` are indexes, not values.
+- I can explain why `lowest` must start at a real element, not at 0.
+- I can count files by type without a dictionary.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Module 6, Lesson 1: what does `entry.is_file()` ask? What does `entry.stat().st_size` give?
+2. Module 5, Lesson 4: why does `lowest` start at `times[0]` and not at `0`?
+3. Module 5, Lesson 3: `names = ["a", "b", "c"]` and `sizes = [10, 20, 30]`. What is `sizes[names.index("c")]`?
+
+Then pose the problem: "The tool said it made 156 files in the sample folder. How many are *really* there? How big are they all together? Which is biggest? Which is oldest? Lesson 1 listed one folder. Could you answer these by hand, with 10 folders and sub-folders?"
+
+## Teach: One Scan, Many Questions (15 min)
+
+On the classroom computer, open `l02_walk_totals.py`. Read it with the class first: where do the three lists get their values? What are `folder`, `subfolders`, and `files`? Then ask for predictions before running it: how many files? (The tool said 156.)
+
+```python
+# Runs on your own computer only: the browser can't see your sample folder.
+import datetime
+import os
+
+root = os.path.join(os.path.expanduser("~"), "ics3u", "sample-folder")
+
+names = []
+sizes = []
+stamps = []
+for folder, subfolders, files in os.walk(root):
+    for name in files:
+        path = os.path.join(folder, name)
+        names.append(name)
+        sizes.append(os.path.getsize(path))
+        stamps.append(os.path.getmtime(path))
+
+print(len(names), "files,", sum(sizes), "bytes")
+
+biggest = 0
+oldest = 0
+for i in range(len(names)):
+    if sizes[i] > sizes[biggest]:
+        biggest = i
+    if stamps[i] < stamps[oldest]:
+        oldest = i
+print("Biggest:", names[biggest], sizes[biggest], "bytes")
+date = datetime.datetime.fromtimestamp(stamps[oldest])
+print("Oldest:", names[oldest], date.strftime("%Y-%m-%d"))
+```
+
+```text
+157 files, 6945089 bytes
+Biggest: game-patch.bin 1583269 bytes
+Oldest: old-notes-9.txt 2018-08-06
+```
+
+"157, not 156. Who is the extra file? (Lesson 1: the hidden `.sample-folder` marker.) A program counts what is really there, not what the tool says it made. That's what a detective does: check the claim."
+
+::: {.callout-tip title="Teacher prompt: os.walk() (first use)"}
+- "Lesson 1's `os.scandir()` looks in *one* folder. `os.walk()` looks in a folder, then in every folder inside it, and so on down. Each time around the loop it hands us three things: the **folder** it's in, a list of that folder's **subfolders**, and a list of its **files**."
+- "Then we use what we know. The inner loop goes through the files; `os.path.join` makes each file's full path; `getsize` and `getmtime` ask for its size and its modified time. Every time we find a file, `.append()` adds its facts to three lists at the same index. They are **parallel lists**: `names[7]`, `sizes[7]`, and `stamps[7]` all describe the same file."
+- "`biggest` and `oldest` are not sizes or dates. They're **indexes**: *which file* is biggest. That's why we can print `names[biggest]` too."
+:::
+
+## Predict, Then Step: Count, Total, Biggest (10 min)
+
+The step-through boxes use five files from `sample-folder/music`, copied from a real scan. Read each **without running it**, then answer in tracing notebooks.
+
+**Count and total**
+
+1. What are `count`, `total`, and `average` when the loop ends? (Use `//`: whole bytes.)
+2. Why is `average` worked out *after* the loop, once?
+
+{{< stepper file="examples/l02_totals.py" >}}
+
+**Biggest**
+
+1. What is `biggest` after the first pass? After the last?
+2. Which index is printed? Is it the size? Is it the name?
+
+{{< stepper file="examples/l02_biggest.py" >}}
+
+## Investigate (25 min)
+
+### The oldest file (7 min)
+
+Predict, then step. Remember: a timestamp is *seconds since 1970*, so an **older** file has a **smaller** number.
+
+{{< stepper file="examples/l02_oldest.py" >}}
+
+1. Why is the test `<` here, but `>` for the biggest?
+2. Why does `oldest` start at `0`, an index, when Module 5 warned about starting `lowest` at 0? (It's an *index* of a real element, so `stamps[0]` is a real value; the warning was about starting the *value* at 0.)
+3. `1667078190` seconds since 1970 is about how many years? (A year is about 31.5 million seconds: 365 × 24 × 60 × 60.) What year does that land in?
+
+### Search for a name (6 min)
+
+{{< stepper file="examples/l02_search.py" >}}
+
+1. What does `found = -1` mean? Why `-1`? (Module 5: `-1` can never be a real index.)
+2. Change `wanted` to `"track-99.wav"`. What prints, and from which branch?
+3. Why does the `if found == -1` come *after* the loop?
+
+### Count by type (7 min)
+
+Files come in types, shown by their extension (`.png`, `.txt`). `os.path.splitext(name)` splits a name into the part before the dot and the extension: `("IMG_1534", ".png")`, so `[1]` is the extension. Predict the two lists, then step.
+
+{{< stepper file="examples/l02_types.py" >}}
+
+1. When does `kinds.append(kind)` run? When does `counts.append(0)` run? Why do they always run together?
+2. What does `kinds.index(kind)` give? How does that update the right count?
+3. How are `kinds` and `counts` related? (Parallel lists again.)
+
+::: {.callout-tip title="Teacher prompt: counting by category without a dictionary"}
+"Some languages have a tool for this called a dictionary. Our curriculum is about **arrays**, so we do it by hand: one list of the categories we've seen, and a second list, side by side, of how many of each. `.index()` finds where in the first list a category sits, and that same number picks its count from the second. It's slower than a dictionary, but we can see every step."
+:::
+
+### Spot the problem (5 min)
+
+Predict what will happen, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l02_mistake_smallest.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l02_mistake_search.py" >}}
+
+1. Program A: the smallest size is 125814. Why does it print `0`? What did Module 5, Lesson 4 say about where to start? Fix it.
+2. Program B: it searches for `track-03.wav`, which *is* in the list. Why does it print "is not here" twice? Fix it so it prints only `Found` (hint: use a `found` flag, and report once, after the loop, as the search step-through did).
+3. Both programs run without crashing. Which kind of error are they?
+
+## Modify (5 min)
+
+Predict each change, then run it.
+
+1. Print the average in KB with one decimal place.
+2. Count how many files are over 300000 bytes, and print the count.
+3. Print the name of the *smallest* file.
+
+```{pyodide}
+# Five files from sample-folder/music, copied from a real scan.
+names = ["track-01.wav", "track-03.wav", "track-05.wav", "track-07.wav", "track-08.wav"]
+sizes = [348706, 125814, 381996, 219646, 368100]
+
+count = 0
+total = 0
+for size in sizes:
+    count += 1
+    total += size
+print(count, "files,", total, "bytes")
+print("Average:", total // count, "bytes")
+```
+
+## Make: Start the Extension Report (10 min)
+
+Students start the [Extension Report Quick Build](quick-build-extension-report.qmd): count the sample folder's files by type (the `l02_types.py` method, on the real scan), and write a CSV. Before they type anything, they plan on paper:
+
+1. Which lists will the program need? (`kinds`, `counts`, and a third for the total bytes of each type.)
+2. When it sees a type for the first time, what does it do? When it has seen it before?
+3. What should it call a file with no extension? (`.sample-folder` has none.)
+
+Students who finish early write the three lists for the first five files by hand. They finish the program for next class.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+sizes = [220, 0, 54, 1308]
+
+count = 0
+smallest = sizes[0]
+for size in sizes:
+    if size > 100:
+        count += 1
+    if size < smallest:
+        smallest = size
+print(count, smallest)
+```
+
+## After the Lesson
+
+- Students do the [Lesson 2 practice](practice.qmd#after-lesson-2-counting-and-comparing) and finish the [Extension Report](quick-build-extension-report.qmd).
+- Read the exit tickets. `2 54` means the student started `smallest` correctly but didn't update it past the `0`; `3 0` means they counted `>=`. A `0 0` shows a student who didn't trace the `if`.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **157 files.** The tool reports 156 because the `.sample-folder` marker isn't one of the files it builds. `os.walk()` sees it. Students who skip it in their counts get 156; the Extension Report counts it under `(none)`, and that's fine: say so in the marking.
+- **Order.** `os.walk()` returns folders and files in whatever order the operating system keeps them. Totals, the biggest, and the oldest don't depend on the order, but anything with ties does. Lesson 3 and the assignment fix that by sorting.
+- **Why not `os.path.getsize()` in Lesson 1?** Lesson 1 used `entry.stat()`, which `os.scandir()` hands over for free. `os.walk()` gives only names, so we ask the path. Same facts, two tools.
+- **Timestamps are seconds since 1970** in every operating system, so an older file always has a smaller number.
+- **A1.6** (declare, initialize, modify, and access arrays) is the three lists and `kinds`/`counts`. **A2.3** (nested structures: count, total, highest or lowest, linear search) is the whole lesson. **A3.1** is `os.walk()`, `os.path.getsize()`, `getmtime()`, `splitext()`. **A4.1** is Spot the Problem (a start-at-zero logic error and a search that reports in the wrong place). **A4.4** is predict-then-step.
+- **Dictionaries and `os.path.splitext()`.** Students who know dictionaries can try one as an extension; don't teach them. `splitext` is the one new function in the type counting; if students ask, `name.split(".")[-1]` is a longer way that fails on names with no dot.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 1](lesson-01-whats-in-this-folder.qmd) · [Lesson 2 slides](lesson-02-counting-and-comparing-slides.qmd) · [Practice](practice.qmd#after-lesson-2-counting-and-comparing) · [Lesson 3 →](lesson-03-top-ten.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

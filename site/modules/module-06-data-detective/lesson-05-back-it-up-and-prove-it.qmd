@@ -1,0 +1,290 @@
+---
+title: "Lesson 5: Back It Up, and Prove It"
+subtitle: "Module 6 — Data Detective"
+format: live-html
+engine: markdown
+expectations: [A1.6, A3.1, A4.1, A4.4, C2.3]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A1.6, A3.1, A4.1, A4.4, C2.3 · [Module 6 overview](index.qmd) · **Previous:** [Lesson 4](lesson-04-breaking-it-into-functions.qmd) · **Next:** [Lesson 6](lesson-06-reading-your-own-data.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-05-back-it-up-and-prove-it-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-5-back-it-up-and-prove-it){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: Duplicate Finder](quick-build-duplicate-finder.qmd){.btn .btn-sm .btn-soft} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** a backup is only as good as your proof that it works. A program can copy a folder into a dated zip, then **prove** each copy is perfect by comparing hashes (Module 4's SHA-256 again). The same hashes find files that are exact copies of each other, whatever they're called, and matching *size* isn't enough. This is also the one lesson where a program *writes*: it creates new files only inside `backups`.
+- **Students will:** read how a dated backup name is built; run a program that makes a zip of the sample folder and another that checks every file in it against the original; hash two photos that look the same; trace a search for copies; find a backup name that overwrites yesterday's backup, and a hash of text that wasn't encoded.
+- **Students make:** the **Duplicate Finder** [Quick Build](quick-build-duplicate-finder.qmd): list every file in the sample folder that is an exact copy of another, and how many bytes the copies waste.
+- **Prepare:**
+  - Build the sample folder, then run `l05_backup.py`, `l05_verify.py`, and `l05_hash_pairs.py` (in [Code for This Lesson](#code-for-this-lesson)). The backup is about 4 MB. Check that `ics3u/backups` is created and persists, and that security software lets Python write a zip and read every file.
+  - Make sure students know where the `backups` folder lives: it's in the [course folder](../../course-folder.qmd) layout, next to `sample-folder`.
+  - Open the slides a few minutes before class so Python finishes loading.
+- **After class:** [Lesson 5 practice](practice.qmd#after-lesson-5-back-it-up-and-prove-it); finish the [Duplicate Finder](quick-build-duplicate-finder.qmd).
+- **Where it fits:** Module 4, Lesson 8 hashed passwords to compare without storing them; today the same tool compares whole files. Module 6, Lesson 1 said programs only read, and this lesson makes the first exception: new files, in `backups`, never touching the original. Lesson 6 reads data from a file again.
+
+## Learning Goals
+
+- Describe standard procedures for backing up and archiving files (C2.3): copies, dates, the 3-2-1 rule, and testing a backup.
+- Use `shutil.make_archive()`, `zipfile`, and `hashlib` to make a backup and check it.
+- Explain why identical hashes mean identical files, and why identical sizes don't.
+
+## Success Criteria
+
+Students can say:
+
+- I can explain the 3-2-1 rule, and the difference between a backup and an archive.
+- I can explain why a backup name has the date in it.
+- I can explain why hashing proves two files are the same, and why "same size" doesn't.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Module 6, Lesson 4: what does `return` do? What does a function without one give back?
+2. Module 4, Lesson 8: does `hashlib.sha256(b"abc").hexdigest()` give the same answer every time? What if one letter changes?
+3. Module 6, Lesson 1: why do this module's programs only read files?
+
+Then pose the problem: "Your toolkit folder has a month of work in it. A drive fails, or a program wrecks a file. How do you get it back? And if you made a copy, how do you *know* the copy is perfect, without opening every file?"
+
+## Teach: Backups, and the Rule of Three (15 min)
+
+Start with what students already do: "Where is your course folder? What is the *only* copy? On the board: *If it's in one place, it isn't backed up.*"
+
+::: {.callout-tip title="Teacher prompt: backups and archives (first use)"}
+- "A **backup** is a copy you can restore from if the original is lost or damaged. An **archive** is a copy of files you're *finished with*, stored long-term so you can free space. We use zip files for both: many files packed into one."
+- "The **3-2-1 rule**: **3** copies of anything you care about (the original and two more), on **2** different kinds of storage (the computer and a USB drive, say), with **1** copy somewhere else (cloud storage, or a drive at another address). A fire, a stolen laptop, and a failed drive each take out only one of them."
+- "A backup that's never been checked is just a hope. Today we *prove* ours."
+- "**This is the first program in the module that writes.** It only makes a *new* zip file in a folder called `backups`. It never touches `sample-folder`. A program that creates a new file next to your work can't damage it; a program that deletes or overwrites could."
+:::
+
+On the classroom computer, run `l05_backup.py`. Read it first: where does the backup go? What is the file called? Which line does the packing?
+
+```python
+# Runs on your own computer only: it needs your sample folder.
+# Makes a NEW zip file in ics3u/backups. It never changes the sample folder.
+import datetime
+import os
+import shutil
+
+course = os.path.join(os.path.expanduser("~"), "ics3u")
+source = os.path.join(course, "sample-folder")
+backups = os.path.join(course, "backups")
+os.makedirs(backups, exist_ok=True)
+
+today = datetime.date.today().strftime("%Y-%m-%d")
+base = os.path.join(backups, "sample-folder-" + today)
+zip_path = shutil.make_archive(base, "zip", root_dir=source)
+
+print("Made", zip_path)
+print("Size:", os.path.getsize(zip_path), "bytes")
+```
+
+Sample output (macOS; your path and date will be different; the size varies a little between computers):
+
+```text
+Made /Users/sam/ics3u/backups/sample-folder-2026-12-14.zip
+Size: 4234271 bytes
+```
+
+Open the `backups` folder in the file browser. Open the zip, but don't extract it. The zip is 4.2 MB for a 6.9 MB folder: compressed, except the uncompressible files.
+
+## Predict, Then Step: Names and Hashes (10 min)
+
+Read this **without running it**, then answer in tracing notebooks:
+
+1. What is the file name on each of the three days?
+2. Why is the date written year-month-day, with leading zeros, and not `9/14/2026`? (Sorting a folder by name puts the days in order.)
+
+{{< stepper file="examples/l05_dated_names.py" >}}
+
+Now hashes. Predict the three lines. Which two are the same? Why is only the first part of each shown?
+
+{{< stepper file="examples/l05_hash_text.py" >}}
+
+"A hash is a fingerprint: the same bytes always give the same one; change one character and the whole fingerprint changes. Two *different* files with the same fingerprint is so unlikely it can be ignored. So if the fingerprint of the original matches the fingerprint of the copy, the copy is perfect."
+
+## Investigate (25 min)
+
+### Prove the backup (8 min)
+
+On the classroom computer, read `l05_verify.py` before running it. Where does it open the zip? What does it compare, and for how many files? What does it say if one file differs?
+
+```python
+# Runs on your own computer only: it needs your sample folder and a backup.
+# Reads the newest backup and checks every file against the original.
+import hashlib
+import os
+import zipfile
+
+course = os.path.join(os.path.expanduser("~"), "ics3u")
+source = os.path.join(course, "sample-folder")
+backups = os.path.join(course, "backups")
+
+zips = []
+for name in os.listdir(backups):
+    if name.endswith(".zip"):
+        zips.append(name)
+zips.sort()
+zip_path = os.path.join(backups, zips[-1])
+print("Checking", zip_path)
+
+checked = 0
+bad = []
+with zipfile.ZipFile(zip_path) as archive:
+    for name in archive.namelist():
+        if not name.endswith("/"):         # skip folder entries
+            with open(os.path.join(source, name), "rb") as file:
+                original = hashlib.sha256(file.read()).hexdigest()
+            copy = hashlib.sha256(archive.read(name)).hexdigest()
+            checked += 1
+            if original != copy:
+                bad.append(name)
+
+print(checked, "files checked,", len(bad), "different")
+if bad:
+    print("Problems:", bad)
+else:
+    print("Every file in the backup is identical to the original.")
+```
+
+```text
+Checking /Users/sam/ics3u/backups/sample-folder-2026-12-11.zip
+157 files checked, 0 different
+Every file in the backup is identical to the original.
+```
+
+1. Why does `zips.sort()` and `zips[-1]` pick the *newest* backup? (Date-first names, from the step above.)
+2. Why `"rb"`? (A hash needs the exact bytes, not text.)
+3. The folder holds 157 files, and the check says 157. Why is that the number to look for?
+4. Students change one letter in a *copy* of a text file (not the original), re-hash it, and see the fingerprint change. (Don't edit anything in `sample-folder`.)
+
+### The same size is not the same file (6 min)
+
+Run `l05_hash_pairs.py`. Read the output before the explanation: which pairs match?
+
+```text
+f85f66776ba6 12420 IMG_1534.png
+f85f66776ba6 12420 Copy of IMG_1534.png
+8ab6b8267dca 12420 IMG_8956.png
+d58b4721a5d4 7028 IMG_6286 (1).png
+```
+
+1. The first two files are the same photo, one copied as `Copy of IMG_1534.png`. How can you tell, without opening them?
+2. `IMG_8956.png` is **12,420 bytes**, like the first two. Is it the same photo? How do you know? (Same size, different hash.)
+3. `IMG_6286 (1).png` has a different size. Is it a copy of something? (Yes: the full run finds its original. The point: a copy can have any name.)
+
+### Find the copies (6 min)
+
+Predict, then step. The contents are made up and tiny, so you can follow the hashes; the names are from the sample folder.
+
+{{< stepper file="examples/l05_find_copies.py" >}}
+
+1. What do `seen` and `first` hold, and why are they parallel lists?
+2. `digest in seen`: what is it checking? What does `seen.index(digest)` give?
+3. What would change if `notes.txt` were renamed `IMG_1534 copy.png` but kept its contents `b"hello"`? (Nothing: names don't matter.)
+
+### Spot the problem (5 min)
+
+Predict what will happen, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l05_mistake_name.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l05_mistake_encode.py" >}}
+
+1. Program A: what name does each day's backup get? What happens to Monday's backup on Tuesday? What kind of error is it? Fix it.
+2. Program B: what error, on which line? What does `.encode()` do, and why did Module 4 need it?
+3. Which is a logic error and which is a run-time error?
+
+## Modify (5 min)
+
+Predict each change, then run it. The contents are made up and tiny.
+
+1. Add a fifth file, `"IMG_1534 (1).png"`, with the contents `b"photo-1534"`.
+2. Print how many copies were found at the end.
+3. Also print the total number of bytes the copies waste, using `len(contents[i])`.
+
+```{pyodide}
+import hashlib
+
+# Names from the sample folder; the contents are made up and tiny.
+names = ["IMG_1534.png", "notes.txt", "Copy of IMG_1534.png", "IMG_8956.png"]
+contents = [b"photo-1534", b"hello", b"photo-1534", b"photo-8956"]
+
+seen = []
+first = []
+for i in range(len(names)):
+    digest = hashlib.sha256(contents[i]).hexdigest()
+    if digest in seen:
+        where = seen.index(digest)
+        print(names[i], "is a copy of", first[where])
+    else:
+        seen.append(digest)
+        first.append(names[i])
+print(len(seen), "different files")
+```
+
+## Make: Start the Duplicate Finder (10 min)
+
+Students start the [Duplicate Finder Quick Build](quick-build-duplicate-finder.qmd): scan every file in the sample folder, hash it, and report each file that is an exact copy of an earlier one. Before they type anything, they plan on paper:
+
+1. Which two lists keep the fingerprints and the first file for each? (`seen` and `originals`.)
+2. In what order should the files be looked at, so the "original" is always the same file? (Sort the paths first.)
+3. What should it report for a copy, and what total at the end?
+
+They finish the program for next class. **Extension:** write the dated-backup program's log line (the date, the zip's name, how many files were checked, and OK or PROBLEM) to `ics3u/backups/backup_log.txt`, with `"a"` (append), so tomorrow's backup doesn't erase today's record.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+import hashlib
+
+a = hashlib.sha256(b"cat").hexdigest()
+b = hashlib.sha256(b"cat").hexdigest()
+c = hashlib.sha256(b"cat ").hexdigest()
+print(a == b, a == c, len(a))
+```
+
+## After the Lesson
+
+- Students do the [Lesson 5 practice](practice.qmd#after-lesson-5-back-it-up-and-prove-it) and finish the [Duplicate Finder](quick-build-duplicate-finder.qmd).
+- **A real backup.** Students back up their own `ics3u` folder using the 3-2-1 rule and the [course folder page](../../course-folder.qmd#back-it-up): copy the folder to a USB drive or cloud drive, with the date in its name.
+- Read the exit tickets. `True True 64` means the student thinks a trailing space doesn't matter; `False False 64` means they think two hashes of the same text differ.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Writes, and only writes new files.** This is the one lesson (with the Extension Report's CSV and the log in Lesson 6) where a program writes. Nothing deletes, overwrites, or moves a file in `sample-folder`. The backup goes in `backups`, and `os.makedirs(..., exist_ok=True)` makes the folder only if it's missing.
+- **Where do backups live?** In the course folder's `backups` folder, which sits beside `sample-folder`. Warn that a backup in the same drive isn't enough (that's the *3-2-1* part): students should copy real backups elsewhere.
+- **Zip size.** `shutil.make_archive()` compresses with zlib, so the exact size differs slightly between Python builds. The *contents* (157 files, every hash) don't.
+- **Why the zip itself isn't hashed.** A zip records the time it was made, so two zips of the same folder differ by a few bytes. Compare the files *inside* it, which is also the thing that matters.
+- **SHA-256 and collisions.** Two different files with the same hash would be a *collision*. For SHA-256 there's no known way to find one; the older MD5 and SHA-1 can be fooled on purpose. This is why the course uses SHA-256.
+- **Security software.** Reading and zipping 157 files can trigger antivirus or endpoint software (see Lesson 1's note). A blocked backup is a good IT conversation, not a student mistake.
+- **A1.6** is the parallel lists in the duplicate search. **A3.1** is `shutil.make_archive()`, `zipfile`, `hashlib`, and `datetime`. **A4.1** is Spot the Problem. **A4.4** is predict-then-step. **C2.3** (standard procedures to back up and archive) is the 3-2-1 rule, dated backups, verification, and the difference between a backup and an archive.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 4](lesson-04-breaking-it-into-functions.qmd) · [Lesson 5 slides](lesson-05-back-it-up-and-prove-it-slides.qmd) · [Practice](practice.qmd#after-lesson-5-back-it-up-and-prove-it) · [Lesson 6 →](lesson-06-reading-your-own-data.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

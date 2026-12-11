@@ -1,0 +1,168 @@
+---
+title: "Healthy Computing"
+subtitle: "Module 6, Lesson 9"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 9 plan](lesson-09-healthy-computing.html) · [Module 6](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. Why is `kinds` shorter than `conditions`?
+2. What does `row[0] != "date"` do?
+3. Why does `best` start at 0, not a big number?
+
+## Think, don't say
+
+How many hours were you on a screen yesterday?
+
+How did your eyes and neck feel at the end?
+
+## Ergonomics
+
+| Part | Measure |
+|---|---|
+| Eyes | screen at or below eye level, an arm's length away; look away |
+| Neck and back | feet flat, back supported, screen straight ahead |
+| Wrists | elbows near 90 degrees, wrists straight, rest from the mouse |
+| Whole body | stand, stretch, move |
+
+**20-20-20:** every 20 minutes, look 20 feet (6 metres) away for 20 seconds.
+
+::: {.notes}
+TEACHER PROMPT (ergonomics and 20-20-20, first use): "Ergonomics means setting up the work to fit the person, not the person to fit the work: the chair, the desk height, the screen position, how long we sit. Long stretches of looking at a screen can tire the eyes, and long stretches of sitting or typing can strain the neck, back, and wrists. Not moving much has its own health effects. A common guideline for eye strain is the 20-20-20 rule: every 20 minutes, look at something about 20 feet, or 6 metres, away for at least 20 seconds. I'm not a doctor and this isn't medical advice. If something hurts or worries you, tell a parent or guardian or someone who can help."
+
+Ask students to adjust one thing in how they're sitting.
+:::
+
+## Discuss
+
+1. Two effects of heavy computer use on health, and the cause of each
+2. Two measures that help, and who decides them
+3. What would you change in this room?
+
+## One week (made up)
+
+{{< stepper file="examples/l09_screen_week.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Busiest: 2026-08-03, 548 minutes (234 + 168 + 146). Over the goal: only that day (leisure 314 over 240). busiest_total starts at 0 because no day can have fewer than 0 minutes.
+:::
+
+## Averages in hours
+
+{{< stepper file="examples/l09_averages.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Gaming total 629 minutes; 629 / 7 / 60 = 1.5 hours a day. Video 608; 1.4.
+:::
+
+## The screen-time report
+
+`l09_screen_report.py`, on the classroom computer.
+
+Who chose the goal? What does the average hide?
+
+::: {.notes}
+The data is made up. 92 days; average 5.8 hours a day; busiest day 2026-07-04 at 9.3 hours; 31 days with gaming and video over 4 hours. The goal is personal, not medical. Do not ask students to share their own totals.
+:::
+
+## A break reminder
+
+`l09_break_reminder.py`, on the classroom computer.
+
+1. Which two constants make it useful?
+2. Why `ROUNDS + 1`?
+
+::: {.notes}
+Real values: WORK_SECONDS = 20 * 60, LOOK_SECONDS = 20. The demo uses 5 and 3 seconds. A reminder can't make you look away.
+:::
+
+## Spot the problem: A
+
+{{< stepper file="examples/l09_mistake_hours.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+It says 37 hours and 5 hours a day. The truth: 37.4 and about 5.3. // drops the fraction. No error: a wrong answer that looks fine.
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l09_mistake_range.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+IndexError on line 5, when i is 3. range(len(days) + 1) goes one step past the end. Three correct lines first.
+:::
+
+## Modify
+
+1. `GOAL` to `180`
+2. The least busy day
+3. The average of `school`, in hours
+
+```{pyodide}
+days = ["2026-08-03", "2026-08-04", "2026-08-05", "2026-08-06", "2026-08-07", "2026-08-08", "2026-08-09"]
+school = [234, 45, 101, 65, 207, 147, 207]
+gaming = [168, 170, 76, 68, 91, 43, 13]
+video = [146, 8, 45, 138, 32, 47, 192]
+GOAL = 240
+
+busiest = 0
+busiest_total = 0
+over = 0
+for i in range(len(days)):
+    leisure = gaming[i] + video[i]
+    day_total = school[i] + leisure
+    if leisure > GOAL:
+        over += 1
+    if day_total > busiest_total:
+        busiest_total = day_total
+        busiest = i
+print("Busiest day:", days[busiest], busiest_total, "minutes")
+print("Days over the goal:", over)
+```
+
+## Make: a reminder and a report
+
+`healthy_computing.py` in `ics3u/module-06/lesson-09/`:
+
+- Read a screen-time CSV: average, busiest day, days over **your** goal
+- A break reminder, three rounds
+- Three sentences: an effect, a measure, what the report can't tell you
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+minutes = [90, 150, 60]
+
+total = 0
+for m in minutes:
+    total += m
+print(total // 60, total % 60)
+print(round(total / len(minutes), 1))
+```
+
+## After class
+
+Do the [Lesson 9 practice](practice.qmd#after-lesson-9-healthy-computing).
+

@@ -1,0 +1,221 @@
+---
+title: "Lesson 7: What Does the Lab Cost to Run?"
+subtitle: "Module 6 — Data Detective"
+format: live-html
+engine: markdown
+expectations: [A1.6, A2.3, A4.1, A4.4, D1.1, D1.2]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A1.6, A2.3, A4.1, A4.4, D1.1, D1.2 · [Module 6 overview](index.qmd) · **Previous:** [Lesson 6](lesson-06-reading-your-own-data.qmd) · **Next:** [Lesson 8](lesson-08-where-old-computers-go.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-07-what-does-the-lab-cost-to-run-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-7-what-does-the-lab-cost-to-run){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** a computer's power use is a **cost** (to the school's budget) and an **impact** (on the environment). Watts say how fast a device uses energy; **kilowatt-hours** say how much it used. A program can turn a table of devices into a yearly bill, and show how much a rule such as "sleep when idle" would save. The numbers are estimates, and an honest estimate says what it assumed.
+- **Students will:** calculate kilowatt-hours and cost for one device by hand and in a program; trace a lab's yearly total from parallel lists; estimate the savings from sleep mode; find a program that forgot to divide by 1000, and one that multiplied text; read a CSV of devices into lists, and say what rule would save the most.
+- **Students make:** a yearly **power bill** for the lab and the savings from a rule they choose, with a three-sentence recommendation.
+- **Prepare:**
+  - Run `l07_make_lab_csv.py` and `l07_lab_bill.py` (in [Code for This Lesson](#code-for-this-lesson)) on a student computer. The CSV is made-up and typical, not measured.
+  - **Look up the current electricity price** where you teach (your electricity bill, or the Ontario Energy Board's published prices) before class, and tell students what it is. The programs use `RATE = 0.12` dollars per kWh as an *example*.
+  - If you can borrow a plug-in power meter, measure one lab computer idle and in use, and bring the numbers; they're better than any table.
+  - Open the slides a few minutes before class so Python finishes loading.
+- **After class:** [Lesson 7 practice](practice.qmd#after-lesson-7-what-does-the-lab-cost-to-run).
+- **Where it fits:** Lesson 6 read a CSV into lists; today the same method reads a table of devices. Lesson 8 asks where the devices go when they're finished, and Lesson 9 turns to the people using them.
+
+## Learning Goals
+
+- Explain what a watt and a kilowatt-hour are, and calculate a device's energy and cost.
+- Describe the effect of heavy power use on the environment, and at least two measures that reduce it (D1.1, D1.2).
+- Read a table of devices into lists and total them with a loop.
+
+## Success Criteria
+
+Students can say:
+
+- I can calculate kilowatt-hours from watts and hours, and say why I divide by 1000.
+- I can say what an estimate assumes, and which assumption matters most.
+- I can recommend one rule that saves energy and say how much it saves.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Module 5, Lesson 7: a 2 MB file arrives in 4 seconds. How many megabits per second is that? (Units matter: bytes, then bits.)
+2. Module 6, Lesson 6: every value from `csv.reader` is what type? How do you turn `"95"` into a number?
+3. Module 6, Lesson 2: what does `total += sizes[i]` do each time round the loop?
+
+Then pose the problem: "The lab has thirty computers, thirty monitors, a projector. Someone pays for the electricity they use. How much? And if we changed one rule, how much would we save? We can work it out with a program, and check our guesses against the real bill."
+
+## Teach: Watts, Hours, and Kilowatt-Hours (15 min)
+
+Ask for a hand count: "Who has a phone charger plugged in right now? Does it use power when nothing's connected?" (A little.) Write on the board:
+
+| Word | What it measures | Example |
+|---|---|---|
+| **watt (W)** | how fast a device uses energy | a desktop computer, about 95 W |
+| **kilowatt-hour (kWh)** | how much energy was used | 1000 watts for one hour |
+| **rate** | what a kWh costs | an example: $0.12 per kWh |
+
+::: {.callout-tip title="Teacher prompt: watts and kilowatt-hours (first use)"}
+- "A **watt** is a speed: how fast a device uses energy. A **kilowatt-hour** is an amount: like kilometres, not kilometres per hour. Your electricity bill is charged by the kWh."
+- "To get kWh from watts: multiply by hours, then divide by 1000 (because *kilo* means 1000). A 100 W bulb on for 10 hours uses 100 × 10 ÷ 1000 = 1 kWh."
+- "The **rate** is dollars per kWh. Ours is an example. The real one is on your bill, and it changes. That's why the program keeps it in one place at the top, in capitals."
+- "All of this is an **estimate**. Computers use more power when they're working than when they're idle. We guess the hours. A good estimate says what it assumed."
+:::
+
+Read this with the class, then step it in the next section: a desktop computer at 95 W, on for 6 hours: `95 * 6 / 1000` = 0.57 kWh a day. At $0.12 a kWh, that's about $0.07 a day, and about $13 a year for one computer. Multiply by 30. (About $390.)
+
+On the classroom computer, run `l07_make_lab_csv.py` to write `lab_devices.csv`, a made-up table of the lab. Then run `l07_lab_bill.py` and read its output. The program reads each row into lists, as Lesson 6 did.
+
+```text
+Desktop computer       3249 kWh  $  389.88
+Monitor                 855 kWh  $  102.60
+Laptop                  513 kWh  $   61.56
+Projector               238 kWh  $   28.50
+Network switch          701 kWh  $   84.10
+Printer (idle)          140 kWh  $   16.82
+Total                  5695 kWh  $  683.46
+```
+
+Ask: which device costs the most? Which would you check first with a power meter? (The desktops: there are 30 of them.) Why does the *network switch*, a small box, cost more than the projector? (It's on 24 hours a day, 365 days a year; the projector is on a few hours on school days.)
+
+## Predict, Then Step: One Device, Then the Lab (10 min)
+
+Read this **without running it**, then answer in tracing notebooks:
+
+1. What is `kwh` for one desktop in one day? What is the cost?
+2. Why is the output in two lines, and why is `round()` used for the dollars?
+
+{{< stepper file="examples/l07_kwh.py" >}}
+
+Now the whole lab, with parallel lists. Predict the totals.
+
+1. Which line works out one device's yearly kWh? What four numbers does it multiply?
+2. Why do the network switches use `24` hours and `365` days?
+3. Write the total kWh (use `round`), and the cost.
+
+{{< stepper file="examples/l07_lab_cost.py" >}}
+
+## Investigate (25 min)
+
+### How much would sleep mode save? (8 min)
+
+A desktop that's on but idle uses nearly as much power as one in use. In sleep, it uses a few watts. Suppose each of the thirty desktops is idle for three hours a day, and sleep mode starts then. Predict, then step.
+
+{{< stepper file="examples/l07_sleep.py" >}}
+
+1. What does `(watts_on - watts_sleep)` stand for? Why subtract?
+2. How many kWh and dollars does sleep mode save in a year?
+3. What did the estimate *assume*? Which assumption, if wrong, would change the answer most?
+
+### Reduce the impact (7 min)
+
+Students list in their tracing notebooks, then share:
+
+1. Three ways the school could use less electricity in the lab (D1.2). Which would save the most? Which costs the least to start? (Sleep settings; shutting down at night; power bars that switch off; turning off monitors; buying efficient hardware; lab rules.)
+2. One negative effect of heavy power use on the environment (D1.1). (Most electricity involves burning fuel somewhere, or building and maintaining the equipment that makes it; the less we use, the less of that is needed. Ontario's grid has a lot of low-carbon power, so the effect depends on where and when. A good answer says so.)
+3. The estimate says dollars. Is saving money the only reason to save power?
+
+### Spot the problem (10 min)
+
+Predict what will happen, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l07_mistake_units.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l07_mistake_text.py" >}}
+
+1. Program A: it says a desktop costs $68.40 a day. What did it forget? Fix it.
+2. Program B: what error, on which line? What type is `row[1]`? Fix it.
+3. Which is a logic error and which is a run-time error? Which one is more dangerous? (Hint: which one would make a bill that *looks* reasonable?)
+
+## Modify (5 min)
+
+Predict each change, then run it.
+
+1. Change `RATE` to `0.15`. What changes, and by how much?
+2. Make the idle time 4 hours a day. What does sleep mode save now?
+3. Add a laptop cart: 15 laptops, 45 W, 4 hours a day, 190 days.
+
+```{pyodide}
+RATE = 0.12    # dollars per kWh: an example, look up the real rate
+
+devices = ["Desktop computer", "Monitor", "Projector", "Network switch"]
+watts = [95, 25, 250, 40]
+counts = [30, 30, 1, 2]
+hours = [6, 6, 5, 24]
+days = [190, 190, 190, 365]
+
+total_kwh = 0
+for i in range(len(devices)):
+    kwh = watts[i] * counts[i] * hours[i] * days[i] / 1000
+    total_kwh += kwh
+    print(devices[i], round(kwh), "kWh")
+print("Total:", round(total_kwh), "kWh")
+print("Cost: $" + str(round(total_kwh * RATE, 2)))
+```
+
+## Make: The Lab's Bill and a Rule (10 min)
+
+On the classroom computer, students save `lab_bill.py` in `ics3u/module-06/lesson-07/` (start from `l07_lab_bill.py`). It:
+
+1. Reads `lab_devices.csv` into lists and prints a table of each device's yearly kWh and cost, with a total, using the rate you gave them.
+2. Adds **one rule of their choice** (sleep after 15 minutes, shut the lab down at the end of the day, turn the monitors off, or one of their own), as a few lines that estimate the kWh and dollars saved. State what the rule assumes in a comment.
+3. Ends with a comment of **three sentences** to the principal: the rule, how much it saves a year, and why it matters beyond the money.
+
+Students paste the output at the bottom. **Extension:** put the cost of the *whole year* next to the cost of the school day only, and say which assumption made the biggest difference.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+watts = 200
+hours = 5
+kwh = watts * hours / 1000
+print(kwh)
+print(kwh * 0.1)
+print(round(kwh * 0.1 * 100))
+```
+
+## After the Lesson
+
+- Students do the [Lesson 7 practice](practice.qmd#after-lesson-7-what-does-the-lab-cost-to-run).
+- **Suggested hand-in:** `lab_bill.py`, with its output and the three-sentence recommendation in comments.
+- Read the exit tickets. `1.0 / 0.1 / 10` is right. `1000 / ...` means the student forgot to divide by 1000; `0.1` on the third line means they forgot to multiply by 100.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **The numbers are made up and rough.** The watts in `lab_devices.csv` are typical, not measured; the lab, the hours, and the days are invented. Students should treat the answers as estimates. A plug-in power meter turns a guess into data, and is worth borrowing.
+- **The rate.** Electricity in Ontario can be billed under tiered or time-of-use prices, and the price changes. Tell students the current published price (your bill, or the Ontario Energy Board's website), and let them use it. `RATE = 0.12` is just an example.
+- **`lab-power-readings.csv`.** The sample folder has a file called `lab-power-readings.csv`, but its columns are screen-time minutes, not watts (the tool reuses one generator for its CSV files). This lesson doesn't use it, and makes its own `lab_devices.csv`. Lesson 9 does use a screen-time file.
+- **Sleep mode.** A computer asleep uses a few watts; one that's idle but awake uses most of what it does when busy. The savings depend on how many hours are really idle. Students who say "turn them off at night" are right, and that's usually bigger than the three idle hours.
+- **Environmental effect.** Avoid a flat "electricity is dirty". Where electricity comes from varies by place and time; fossil fuel generation adds greenhouse gases and air pollution, and building any power plant has an impact. Ontario's mix is cleaner than many places', which is a good conversation. Students answer D1.1 with an effect and its cause.
+- **D1.1** (negative effects of heavy power consumption) and **D1.2** (measures that reduce the impact: school policy, lab rules) are the Reduce the Impact discussion and the Make's recommendation. **A1.6** is the lists from the CSV. **A2.3** is the totalling loop. **A4.1** is Spot the Problem. **A4.4** is predict-then-step.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 6](lesson-06-reading-your-own-data.qmd) · [Lesson 7 slides](lesson-07-what-does-the-lab-cost-to-run-slides.qmd) · [Practice](practice.qmd#after-lesson-7-what-does-the-lab-cost-to-run) · [Lesson 8 →](lesson-08-where-old-computers-go.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

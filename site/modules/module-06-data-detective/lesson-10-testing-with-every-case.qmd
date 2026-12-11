@@ -1,0 +1,235 @@
+---
+title: "Lesson 10: Testing with Every Case"
+subtitle: "Module 6 — Data Detective"
+format: live-html
+engine: markdown
+expectations: [A1.5, A4.1, A4.4, A4.5]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A1.5, A4.1, A4.4, A4.5 · [Module 6 overview](index.qmd) · **Previous:** [Lesson 9](lesson-09-healthy-computing.qmd) · **Next:** [Lesson 11](lesson-11-review-and-work-period.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-10-testing-with-every-case-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-10-testing-with-every-case){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** a program that works on *your* data may fail on someone else's. A **test** runs a program on an input where you already know the answer. Good tests include the **ordinary** case, the **edges** (an empty list, one item, a tie), and the **bad** inputs (a missing folder, a file where a folder should be). Writing the expected answer *before* running is what makes a test a test.
+- **Students will:** find the crash a program hits on an empty list; add a guard and see it fixed; read a small test table with `check()` and its PASS and FAIL lines; find a test whose expected answer is wrong; run the same analysis on a differently seeded sample folder and on bad paths; write a test plan.
+- **Students make:** a **test plan** of at least eight tests for the Folder Detective toolkit, with the expected result of each written *before* running it, and a run of the toolkit on a folder they did not build it with.
+- **Prepare:**
+  - Have the sample-folder tool ready: `python3 make_sample_folder.py sample-folder-7 --seed 7` makes a second folder with different files (it goes in the same `ics3u` folder; see [`make_sample_folder.py`](../../tools/make_sample_folder.py)). Check it runs on a student computer first.
+  - Run `l10_try_folders.py` (in [Code for This Lesson](#code-for-this-lesson)) on a student computer. It needs `l04_folder_tools.py` in the same folder.
+  - Students should have `folder_detective.py` from Lesson 4 working, because the Make tests it.
+  - Open the slides a few minutes before class so Python finishes loading.
+- **After class:** [Lesson 10 practice](practice.qmd#after-lesson-10-testing-with-every-case).
+- **Where it fits:** Module 2 and Module 5 both asked for test plans. This lesson makes the idea precise with a `check()` function, and aims it at the Module 6 assignment, which needs its own test plan. Lesson 11 is the review and work period.
+
+## Learning Goals
+
+- Explain why a program should be tested on an empty folder, a one-file folder, and ties.
+- Read a table of tests with their expected results, and say what each PASS or FAIL means.
+- Write a test plan with the expected answer decided before running the program (A4.5).
+- Find and fix the cause of a failure by tracing (A4.1).
+
+## Success Criteria
+
+Students can say:
+
+- I can write down the expected result of a test before I run it.
+- I can name at least four kinds of input a program should be tested on.
+- I can tell a wrong program from a wrong test.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Lesson 4: what does a function's `return` do? What does a function with no `return` give back?
+2. Lesson 3: a top-three list holds `[90, 50, 20]`. A new size `60` arrives. Where does it go, and what falls off?
+3. Lesson 9: what error does `range(len(days) + 1)` cause, and when?
+
+Then pose the problem: "Folder Detective works on our sample folder. Would you hand it to a friend with a different folder? What could go wrong? How would you find out before they did?"
+
+## Teach: Test the Edges (15 min)
+
+Show a program that "works" and ask: "How do you know?" Students usually say "I ran it." Push: "On what? Just one folder?" Then draw on the board:
+
+| Kind of test | Example | Why |
+|---|---|---|
+| **Ordinary** | a folder with a few files | proves the main idea |
+| **Edge** | an empty folder; one file; two files the same size; a zero-byte file | where loops and indexes break |
+| **Bad input** | a folder that doesn't exist; a path to a file; no permission | where the program has to say something sensible |
+| **Scale** | a folder with thousands of files | where slow code shows |
+
+::: {.callout-tip title="Teacher prompt: a test, an expected result, a check (first use)"}
+- "A **test** is a question you already know the answer to: if the folder has these three files, the total should be 600. Run the program and compare."
+- "The **expected result** has to be written *before* you run. If you look at the output first and then decide it looks right, you are not testing, you are agreeing with the program."
+- "A **check** function does the comparing, so the program prints PASS or FAIL for every test. Then a test plan becomes a list, not a feeling."
+- "A failed test means the program is wrong, *or* the test is wrong. Tracing decides which."
+:::
+
+Ask: "Which of these would a *student's* test plan usually forget?" (The empty folder, ties, the bad path.) "Which one forgets the most dangerous bug?" (An empty list: the crash happens when the folder is the one thing nobody tried.)
+
+## Predict, Then Step: The Empty Folder (10 min)
+
+Read this **without running it**, then answer in tracing notebooks:
+
+1. What does `biggest_index([])` return? Why?
+2. What happens on the last line? What error, and why?
+
+{{< stepper file="examples/l10_empty_list.py" >}}
+
+Expected: the function returns `0` (the loop doesn't run), and `names[0]` fails with `IndexError` on line 15.
+
+Now the repaired version. Predict first.
+
+1. What does `biggest_index` return for an empty list now?
+2. Write both output lines.
+
+{{< stepper file="examples/l10_guard.py" >}}
+
+Expected: `Biggest: b.txt`, then `No files to compare`.
+
+## Investigate (25 min)
+
+### Ties (6 min)
+
+When two files are the same size, which one is "the biggest"? Predict, then step.
+
+{{< stepper file="examples/l10_ties.py" >}}
+
+1. Four files, three of them 500 bytes, one of them 900. What is in the top three?
+2. Which of the 500-byte files are kept? Which falls off? Which comparison (`>=` or `>`) decides that?
+3. Is that the *right* rule? There isn't one right answer; what matters is that the program does the same thing every time and the test plan says what it is.
+
+### Self-checking tests (7 min)
+
+Here is a test table with a `check()` function.
+
+{{< stepper file="examples/l10_test_table.py" >}}
+
+1. What does `check` print for a PASS? For a FAIL?
+2. Which test is the *edge*? Why does `total_size([])` have to be `0`?
+3. Add a test of your own that should pass. Add one you know will fail, and read the FAIL line.
+
+Now a table where something is wrong. Predict first.
+
+{{< stepper file="examples/l10_mistake_expected.py" >}}
+
+1. Which test fails? What does the FAIL line say?
+2. Is `total_size` wrong, or is the test wrong? Show with arithmetic: 1500 + 2500 = ?
+3. Which is worse: a wrong program, or a wrong test? (A wrong test can make a *right* program look broken, or a wrong one look fine.)
+
+### Different folders, bad paths (12 min)
+
+On the classroom computer, students run Lesson 4's `folder_detective.py` on a second folder: make `sample-folder-7` with `python3 make_sample_folder.py sample-folder-7 --seed 7`, change the `root` line, and run it. Does it still work? Do the totals still agree (the types add up to the file count)?
+
+Then run `l10_try_folders.py`, which tries four folders. Read the output first.
+
+```text
+sample-folder: 157 files, 6945089 bytes
+empty-folder: no files
+photos-backup.zip: not a folder, so there is nothing to scan
+no-such-folder: not a folder, so there is nothing to scan
+```
+
+1. Which of the four paths is a real folder with files? Which is empty? Which two aren't folders at all?
+2. What would the Lesson 4 program have done on the empty folder? On the file path? (Look at `biggest_index`.)
+3. Which line of `l10_try_folders.py` stops a crash before it happens?
+
+## Modify (5 min)
+
+Predict each change, then run it.
+
+1. Add a test for a folder whose files are all zero bytes.
+2. Change the ties rule to keep the *later* file. What changes in `top_names`?
+3. Add a test with a negative size (it can't happen). Should the program check for it? Why or why not?
+
+```{pyodide}
+def total_size(sizes):
+    """
+    Return the total of a list of sizes.
+    """
+    total = 0
+    for size in sizes:
+        total += size
+    return total
+
+
+def check(label, actual, expected):
+    """
+    Print PASS or FAIL for one test.
+    """
+    if actual == expected:
+        print("PASS", label)
+    else:
+        print("FAIL", label, "- expected", expected, "but got", actual)
+
+
+check("empty folder", total_size([]), 0)
+check("one file", total_size([500]), 500)
+check("three files", total_size([100, 200, 300]), 600)
+```
+
+## Make: A Test Plan (10 min)
+
+Students create `test_plan.md` or a comment block in `ics3u/module-06/lesson-10/` with a table of **at least eight tests** for `folder_detective.py`:
+
+| # | What I test | Folder or input | Expected result (written first) | Actual | Pass? |
+|---|---|---|---|---|---|
+
+Must include: an empty folder, a folder with one file, two files of the same size, a folder that doesn't exist, a path to a file (not a folder), and the program run on `sample-folder-7`. They fill in *Actual* by running it, and write one line on what they would change in the program for any FAIL.
+
+**Extension:** add `check()` calls to a small test file for `total_size`, `biggest_index`, and `count_by_type`.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+sizes = [40, 40, 10]
+
+biggest = 0
+for i in range(len(sizes)):
+    if sizes[i] > sizes[biggest]:
+        biggest = i
+print(biggest)
+print(len(sizes) == 0)
+```
+
+## After the Lesson
+
+- Students do the [Lesson 10 practice](practice.qmd#after-lesson-10-testing-with-every-case).
+- **Suggested hand-in:** the test plan, with every row filled in.
+- Read the exit tickets. `0` then `False` is right (`>` doesn't replace on a tie). `1` means the student thought the later 40 wins; `True` means they read `len(sizes) == 0` backwards.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Expected first.** The habit that matters is writing *Expected* before running. Look at plans where *Expected* matches the output exactly in a place where the program is wrong, and ask the student whether they wrote it before or after.
+- **There is no one right tie rule.** `>` keeps the earlier file, `>=` the later. Either is fine if the plan states it. Students who say "ties don't happen" haven't seen how many files a real folder has with the same size (empty files, copies).
+- **`biggest_index([])` returns 0.** That is a real hazard: an index that looks fine and then fails somewhere else. The guard returns `-1` and the caller checks it. A good discussion: why not just raise an error? (We have not met `raise`; both are fine.)
+- **The sample-folder tool.** `make_sample_folder.py` takes a folder name and a `--seed`. Different seeds make different files, sizes, and duplicates, so a program that works only on seed 2026 will often be caught. Students need the same `ics3u` folder, and may need to tell the program where to look.
+- **Browser vs. computer.** The step-through boxes can't see a real folder. Anything that touches files runs on a real computer, which is why `l10_try_folders.py` is run in class, not in the browser.
+- **A wrong test.** In `l10_mistake_expected.py`, the program is right and the expected value (3000) is wrong. Students who "fix the program" to make the test pass have broken it; make them do the arithmetic.
+- **A4.5** is the test plan, with expected results first. **A1.5** (building on a list-based design) shows up in the tie rule for the top-three list. **A4.1** is tracing a failure to its cause. **A4.4** is predict-then-step.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 9](lesson-09-healthy-computing.qmd) · [Lesson 10 slides](lesson-10-testing-with-every-case-slides.qmd) · [Practice](practice.qmd#after-lesson-10-testing-with-every-case) · [Lesson 11 →](lesson-11-review-and-work-period.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

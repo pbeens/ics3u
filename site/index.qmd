@@ -1116,12 +1116,12 @@ Students find out how their computer talks to the rest of the world, and build a
 
 ```{=html}
 <details class="mod-panel">
-<summary><span class="mod-badge">In progress</span><span class="mod-title">Module 6: Data Detective</span><span class="mod-meta">about 15 hours · 1 of 11 lessons</span><i class="bi bi-chevron-down mod-chev" aria-hidden="true"></i></summary>
+<summary><span class="mod-badge mod-ready">Ready</span><span class="mod-title">Module 6: Data Detective</span><span class="mod-meta">about 15 hours · 11 lessons · assignment</span><i class="bi bi-chevron-down mod-chev" aria-hidden="true"></i></summary>
 ```
 
 ::: {.mod-body}
 
-Students investigate data about their own computer use. Lesson 1 is ready; the rest are on the way. [Module overview →](modules/module-06-data-detective/index.qmd)
+Students investigate data about their own computer use: what fills a folder, what to back up, what the lab costs to run, and how to test a program on every case. [Module overview →](modules/module-06-data-detective/index.qmd)
 
 ::: {.lesson-list}
 
@@ -1137,6 +1137,150 @@ Students investigate data about their own computer use. Lesson 1 is ready; the r
 [<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-06-data-detective/lesson-01-whats-in-this-folder.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-06-data-detective/lesson-01-whats-in-this-folder-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-06-data-detective/practice.qmd#after-lesson-1-whats-in-this-folder){.btn .btn-sm .btn-outline-primary}
 :::
 :::
+
+::: {.lesson-row}
+[2]{.lesson-num}
+
+::: {.lesson-text}
+[Counting and Comparing]{.lesson-title}
+[Walk every folder, then find the total, biggest, oldest, and the files of each type.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-06-data-detective/lesson-02-counting-and-comparing.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-06-data-detective/lesson-02-counting-and-comparing-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-06-data-detective/practice.qmd#after-lesson-2-counting-and-comparing){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: Extension Report](modules/module-06-data-detective/quick-build-extension-report.qmd){.btn .btn-sm .btn-soft}
+:::
+:::
+
+::: {.lesson-row}
+[3]{.lesson-num}
+
+::: {.lesson-text}
+[Top Ten]{.lesson-title}
+[Keep a sorted list by hand: make room, insert, delete, and show the ten biggest files.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-06-data-detective/lesson-03-top-ten.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-06-data-detective/lesson-03-top-ten-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-06-data-detective/practice.qmd#after-lesson-3-top-ten){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[4]{.lesson-num}
+
+::: {.lesson-text}
+[Breaking It into Functions]{.lesson-title}
+[Draw a structure chart, then split the folder detective into functions you can import.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-06-data-detective/lesson-04-breaking-it-into-functions.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-06-data-detective/lesson-04-breaking-it-into-functions-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-06-data-detective/practice.qmd#after-lesson-4-breaking-it-into-functions){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[5]{.lesson-num}
+
+::: {.lesson-text}
+[Back It Up and Prove It]{.lesson-title}
+[Make a dated backup, then use hashes to prove every file matches and to find copies.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-06-data-detective/lesson-05-back-it-up-and-prove-it.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-06-data-detective/lesson-05-back-it-up-and-prove-it-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-06-data-detective/practice.qmd#after-lesson-5-back-it-up-and-prove-it){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: Duplicate Finder](modules/module-06-data-detective/quick-build-duplicate-finder.qmd){.btn .btn-sm .btn-soft}
+:::
+:::
+
+::: {.lesson-row}
+[6]{.lesson-num}
+
+::: {.lesson-text}
+[Reading Your Own Data]{.lesson-title}
+[Read a log from a CSV file into lists, leave out the failures, and find the slowest hour.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-06-data-detective/lesson-06-reading-your-own-data.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-06-data-detective/lesson-06-reading-your-own-data-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-06-data-detective/practice.qmd#after-lesson-6-reading-your-own-data){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[7]{.lesson-num}
+
+::: {.lesson-text}
+[What Does the Lab Cost to Run?]{.lesson-title}
+[Turn watts into kilowatt-hours and dollars, then see what a sleep setting would save.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-06-data-detective/lesson-07-what-does-the-lab-cost-to-run.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-06-data-detective/lesson-07-what-does-the-lab-cost-to-run-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-06-data-detective/practice.qmd#after-lesson-7-what-does-the-lab-cost-to-run){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[8]{.lesson-num}
+
+::: {.lesson-text}
+[Where Old Computers Go]{.lesson-title}
+[Count a school's devices by condition, and plan reduce, reuse, refurbish, and recycle.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-06-data-detective/lesson-08-where-old-computers-go.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-06-data-detective/lesson-08-where-old-computers-go-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-06-data-detective/practice.qmd#after-lesson-8-where-old-computers-go){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[9]{.lesson-num}
+
+::: {.lesson-text}
+[Healthy Computing]{.lesson-title}
+[Ergonomics, breaks, and a week of made-up screen-time data: what a report can and can't say.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-06-data-detective/lesson-09-healthy-computing.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-06-data-detective/lesson-09-healthy-computing-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-06-data-detective/practice.qmd#after-lesson-9-healthy-computing){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[10]{.lesson-num}
+
+::: {.lesson-text}
+[Testing with Every Case]{.lesson-title}
+[Empty folders, ties, and bad paths: write the expected result first, then test.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-06-data-detective/lesson-10-testing-with-every-case.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-06-data-detective/lesson-10-testing-with-every-case-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-06-data-detective/practice.qmd#after-lesson-10-testing-with-every-case){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[11]{.lesson-num}
+
+::: {.lesson-text}
+[Review and Assignment Work Period]{.lesson-title}
+[A Predict-Off review game, then time to finish the assignment.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-06-data-detective/lesson-11-review-and-work-period.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-06-data-detective/lesson-11-review-and-work-period-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row .lesson-assignment}
+[<i class="bi bi-clipboard-check" aria-hidden="true"></i>]{.lesson-num}
+
+::: {.lesson-text}
+[Module assignment: Folder Detective]{.lesson-title}
+[Students hand it in after Lesson 11.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-clipboard-check" aria-hidden="true"></i> Assignment](modules/module-06-data-detective/assignment.qmd){.btn .btn-sm .btn-primary}
+:::
+:::
+
 
 :::
 

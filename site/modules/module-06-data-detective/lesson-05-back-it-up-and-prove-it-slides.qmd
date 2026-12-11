@@ -1,0 +1,198 @@
+---
+title: "Back It Up, and Prove It"
+subtitle: "Module 6, Lesson 5"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 5 plan](lesson-05-back-it-up-and-prove-it.html) · [Module 6](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. What does `return` do? What if a function has none?
+2. Does `hashlib.sha256(b"abc").hexdigest()` give the same answer every time? What if one letter changes?
+3. Why do this module's programs only read files?
+
+## Is your work backed up?
+
+A month of work is in your toolkit folder.
+
+A drive fails. A program wrecks a file.
+
+How do you get it back? And how do you **know** the copy is perfect?
+
+## The 3-2-1 rule
+
+- **3** copies
+- on **2** kinds of storage
+- **1** somewhere else
+
+A **backup** can be restored. An **archive** is for files you're finished with.
+
+::: {.notes}
+TEACHER PROMPT (backups and archives, first use): "A backup is a copy you can restore from if the original is lost or damaged. An archive is a copy of files you're finished with, stored long-term so you can free space. We use zip files for both. The 3-2-1 rule: three copies of anything you care about, on two different kinds of storage, with one copy somewhere else. A fire, a stolen laptop, and a failed drive each take out only one. A backup that's never been checked is just a hope; today we prove ours. This is the first program in the module that writes. It only makes a new zip file in a folder called backups. It never touches sample-folder. A program that creates a new file next to your work can't damage it; one that deletes or overwrites could."
+:::
+
+## Make a dated backup
+
+```python
+today = datetime.date.today().strftime("%Y-%m-%d")
+base = os.path.join(backups, "sample-folder-" + today)
+zip_path = shutil.make_archive(base, "zip", root_dir=source)
+```
+
+`l05_backup.py`: writes only inside `backups`.
+
+::: {.notes}
+Run l05_backup.py on the classroom computer. About 4.2 MB, and the exact size varies a little between computers. Open the backups folder in the file browser and open (don't extract) the zip.
+:::
+
+## Names that sort
+
+{{< stepper file="examples/l05_dated_names.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+sample-folder-2026-09-14.zip, then -15, then -16. Year-month-day with leading zeros sorts in date order.
+:::
+
+## A fingerprint
+
+{{< stepper file="examples/l05_hash_text.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (hashes as fingerprints): "A hash is a fingerprint: the same bytes always give the same one; change one character and the whole fingerprint changes. If the fingerprint of the original matches the fingerprint of the copy, the copy is perfect."
+
+report twice with the same 12 characters; Report with a capital is completely different.
+:::
+
+## Prove the backup
+
+```python
+with zipfile.ZipFile(zip_path) as archive:
+    for name in archive.namelist():
+        if not name.endswith("/"):
+            with open(os.path.join(source, name), "rb") as file:
+                original = hashlib.sha256(file.read()).hexdigest()
+            copy = hashlib.sha256(archive.read(name)).hexdigest()
+            checked += 1
+            if original != copy:
+                bad.append(name)
+```
+
+`l05_verify.py`: how many files should it check?
+
+::: {.notes}
+Run l05_verify.py. 157 files checked, 0 different. "rb" because a hash needs the exact bytes, not text. zips.sort() and zips[-1] pick the newest because the names start with the date.
+:::
+
+## Same size, same file?
+
+```text
+f85f66776ba6 12420 IMG_1534.png
+f85f66776ba6 12420 Copy of IMG_1534.png
+8ab6b8267dca 12420 IMG_8956.png
+d58b4721a5d4 7028 IMG_6286 (1).png
+```
+
+Which are copies? How do you know?
+
+::: {.notes}
+Run l05_hash_pairs.py on the classroom computer. The first two match: the same photo under two names. IMG_8956.png has the same size (12,420 bytes) but a different hash: a different picture. Same size isn't the same file. IMG_6286 (1).png has its own size; its original is IMG_6286.png in photos/2025.
+:::
+
+## Find the copies
+
+{{< stepper file="examples/l05_find_copies.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Copy of IMG_1534.png is a copy of IMG_1534.png; 3 different files. seen and first are parallel lists: the hash and the first file that had it. Names don't matter, only contents.
+:::
+
+## Spot the problem: A
+
+{{< stepper file="examples/l05_mistake_name.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Both days get sample-folder-backup.zip, so Tuesday's backup overwrites Monday's. A logic error: the date has to be in the name.
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l05_mistake_encode.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+TypeError on line 4: Strings must be encoded before hashing. A hash works on bytes; .encode() turns text into bytes, as in Module 4.
+:::
+
+## Modify
+
+1. Add `"IMG_1534 (1).png"` with contents `b"photo-1534"`
+2. Print how many copies
+3. Print the bytes the copies waste
+
+```{pyodide}
+import hashlib
+
+# Names from the sample folder; the contents are made up and tiny.
+names = ["IMG_1534.png", "notes.txt", "Copy of IMG_1534.png", "IMG_8956.png"]
+contents = [b"photo-1534", b"hello", b"photo-1534", b"photo-8956"]
+
+seen = []
+first = []
+for i in range(len(names)):
+    digest = hashlib.sha256(contents[i]).hexdigest()
+    if digest in seen:
+        where = seen.index(digest)
+        print(names[i], "is a copy of", first[where])
+    else:
+        seen.append(digest)
+        first.append(names[i])
+print(len(seen), "different files")
+```
+
+## Make: the Duplicate Finder
+
+Plan on paper first:
+
+1. Two lists: fingerprints seen, and the first file with each
+2. Sort the paths, so the "original" is always the same
+3. What to report for a copy? What total at the end?
+
+Then start the [Duplicate Finder](quick-build-duplicate-finder.qmd).
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+import hashlib
+
+a = hashlib.sha256(b"cat").hexdigest()
+b = hashlib.sha256(b"cat").hexdigest()
+c = hashlib.sha256(b"cat ").hexdigest()
+print(a == b, a == c, len(a))
+```
+
+## After class
+
+Do the [Lesson 5 practice](practice.qmd#after-lesson-5-back-it-up-and-prove-it), back up your own `ics3u` folder, and finish the Duplicate Finder.
+

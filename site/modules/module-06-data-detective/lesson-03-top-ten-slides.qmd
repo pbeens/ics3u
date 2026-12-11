@@ -1,0 +1,164 @@
+---
+title: "Top Ten"
+subtitle: "Module 6, Lesson 3"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 3 plan](lesson-03-top-ten.html) · [Module 6](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. Why do `biggest` and `oldest` hold *indexes*?
+2. `top = [90, 70, 40]`: what is `top[3]`? The last valid index?
+3. How many times does `n = 1` then `while n < 100: n = n * 2` go around?
+
+## The ten biggest files
+
+The drive is full.
+
+We could sort all 157 files and take ten.
+
+Or keep a **sorted list of ten**, and touch it only when a new file is big enough.
+
+## Making room
+
+| index | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| value | 1583269 | 855922 | 452161 | 348706 |
+
+A new file arrives: **381996**.
+
+Where does it go? What has to move?
+
+::: {.notes}
+Draw the boxes on the board. 381996 belongs at index 3, between 452161 and 348706. 348706 has to move to index 4, so a new box is needed first.
+
+TEACHER PROMPT (sorted lists, spots, and shifting, first use): "A list is a row of numbered boxes. To keep it sorted, a new value has to go in its spot, and that can be the middle. There's no empty box in the middle, so everything after the spot moves one box right. The while finds the spot: keep going while there's still a box to look at, and the value in it is bigger than the new one. The order of those two tests matters; if we looked at top[spot] first and spot was past the end, we'd crash. That's the bounds of the list. Why does the shift run backwards? Copying forward, box 3 goes over box 4, then box 4, now a copy, goes over box 5, and we fill the list with one value. Moving the last box first overwrites nothing. insert does the same shifting; we do it by hand once so we know what the shortcut hides."
+:::
+
+## Insert by hand
+
+{{< stepper file="examples/l03_shift.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+[1583269, 855922, 452161, 381996, 348706]. append(0) makes the extra box; spot ends at 3; the for loop runs once, copying top[3] into top[4].
+:::
+
+## The shortcut
+
+{{< stepper file="examples/l03_insert.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+insert(spot, new) shifts the rest right for us; our loop still finds the spot.
+:::
+
+## Delete from the middle
+
+{{< stepper file="examples/l03_delete.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Deleting shifts forward (left), the opposite of inserting; pop() removes the spare copy at the end. del other[2] does the same work.
+:::
+
+## Names and sizes together
+
+{{< stepper file="examples/l03_top_three.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Both inserts use the same spot, so the lists stay in step. When there are more than three, pop() drops the last of each. >= keeps an earlier-scanned file ahead of a tie.
+:::
+
+## Spot the problem: A
+
+{{< stepper file="examples/l03_mistake_index.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+Biggest: 1583269, then IndexError on line 4. A list of 3 has indexes 0 to 2; top[len(top)] is one past the end. Fix: top[len(top) - 1] or top[-1]. A run-time error.
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l03_mistake_order.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+It doesn't crash, but 381996 ends up at index 0: line 5 uses < instead of >, so the loop stops at once. A logic error.
+:::
+
+## Modify
+
+1. Keep the top **five**
+2. `>=` to `>`; add `"track-08b.wav"`, `500000`
+3. Print the biggest and smallest with no loop
+
+```{pyodide}
+# Six files from the sample folder, in the order a scan found them.
+names = ["setup-installer.bin", "track-05.wav", "game-patch.bin",
+         "track-08.wav", "driver-update.bin", "track-01.wav"]
+sizes = [452161, 381996, 1583269, 368100, 855922, 348706]
+
+top_names = []
+top_sizes = []
+for i in range(len(sizes)):
+    spot = 0
+    while spot < len(top_sizes) and top_sizes[spot] >= sizes[i]:
+        spot += 1
+    top_names.insert(spot, names[i])
+    top_sizes.insert(spot, sizes[i])
+    if len(top_sizes) > 3:
+        top_names.pop()
+        top_sizes.pop()
+
+for i in range(len(top_names)):
+    print(i + 1, top_names[i], top_sizes[i])
+```
+
+## Make: the ten biggest
+
+`top_ten.py` in `ics3u/module-06/lesson-03/`:
+
+- Scan with `os.walk()`
+- Keep the ten biggest in a sorted list **as you scan**
+- Names and sizes in parallel lists
+- Ranks, names, sizes; `SHOW = 10`
+- Change nothing
+
+Sketch first: the first file, a file bigger than all, a file too small.
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+top = [90, 70, 40]
+top.insert(1, 80)
+top.pop()
+del top[0]
+print(top)
+```
+
+## After class
+
+Do the [Lesson 3 practice](practice.qmd#after-lesson-3-top-ten).
+

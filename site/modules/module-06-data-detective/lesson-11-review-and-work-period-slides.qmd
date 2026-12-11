@@ -1,0 +1,129 @@
+---
+title: "Review and Assignment Work Period"
+subtitle: "Module 6, Lesson 11"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 11 plan](lesson-11-review-and-work-period.html) · [Module 6](index.html)"
+engine: markdown
+---
+
+## Predict-Off
+
+- Teams of three or four, one whiteboard
+- 60 seconds: write the **exact** output
+- A point per exactly correct line; a bonus for naming an error's kind
+
+::: {.notes}
+"Exact means exact: square brackets, quotation marks, and decimal points count. A trace table is allowed, and for Rounds 2 and 5 it's a good idea." After each reveal, one team explains the trickiest part before you do.
+:::
+
+## Round 1
+
+{{< stepper file="examples/l11_review_1.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+1 235: the biggest is index 1 (> doesn't replace on a tie); the total is 40 + 90 + 15 + 90.
+:::
+
+## Round 2
+
+{{< stepper file="examples/l11_review_2.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+1 [90, 60, 50]: 60 goes at index 1; the list is four long; pop() removes the last (20).
+:::
+
+## Round 3
+
+{{< stepper file="examples/l11_review_3.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+2 KB, then 2 None: label prints but returns nothing, so y is None; the first line is printed inside label.
+:::
+
+## Round 4
+
+{{< stepper file="examples/l11_review_4.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+3 2: five contents, two different, three repeats.
+:::
+
+## Round 5
+
+{{< stepper file="examples/l11_review_5.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+1 90.0: only the first row is at 19:00 and not a failure.
+:::
+
+## Round 6
+
+{{< stepper file="examples/l11_review_6.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+0.7, 0.07, then IndexError on line 9: indexes 0 and 1 only.
+:::
+
+## Lightning round
+
+1. `os.walk()` gives you what `scandir` doesn't?
+2. Why does `biggest` start at an index?
+3. A function with no `return` gives back?
+4. Why check a backup? With what?
+5. Why is a CSV value text?
+6. kWh: multiply by? divide by?
+7. Edge cases of a folder program?
+8. 3-2-1: what do the numbers mean?
+
+## On the test
+
+- Files, folders, paths; sizes and dates
+- Count, total, biggest, oldest, search; `os.walk()`
+- Sorted lists: insert, delete, shift
+- Functions, `return`, scope, structure charts
+- Backups, hashes, copies, verifying
+- CSV into lists; timestamps; bad values
+- kWh and cost; estimates
+- E-waste; reduce, reuse, refurbish, recycle
+- Ergonomics; averages; off-by-one
+- Tests: ordinary, edge, bad input
+- A short basics section: write a short list or function program
+
+::: {.notes}
+Students rate themselves 1–3 on each topic and circle the two they'll review first.
+:::
+
+## Work period: Folder Detective
+
+- [ ] Part A: six answers about `top_two`
+- [ ] Part B: every TODO; copies by hash; archive candidates; never crashes; `backup.py` copied in
+- [ ] Part C: structure chart; a test plan of 8+ tests
+- [ ] Part D: findings and a dry-run archive plan; nothing deleted
+- [ ] Saved in `module-06/assignment/`; copies in `toolkit/`
+
+## Before you go
+
+In your tracing notebook:
+
+"The topic I'm least sure of is ___, and I'll review it by ___."
+

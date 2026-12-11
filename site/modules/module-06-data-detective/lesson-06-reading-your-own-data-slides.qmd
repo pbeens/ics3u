@@ -1,0 +1,159 @@
+---
+title: "Reading Your Own Data"
+subtitle: "Module 6, Lesson 6"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 6 plan](lesson-06-reading-your-own-data.html) · [Module 6](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. What does `"a"` do that `"w"` doesn't?
+2. `stamp = "2026-11-02 19:05"`: what are `stamp[:4]` and `stamp[11:13]`?
+3. `sample-folder-2026-09-15.zip`: which file? When was it made?
+
+## When is the network slowest?
+
+In Module 5 your program logged how fast the network answered.
+
+You have rows and rows of numbers.
+
+Is it slower in the evening? Which hour is worst?
+
+## A table saved as text
+
+```text
+time,site,ms
+2026-11-02 07:00,example.com,31.5
+2026-11-02 07:00,python.org,26.2
+2026-11-02 07:00,wikipedia.org,18.0
+```
+
+`csv.reader` gives each line as a **list of text**.
+
+::: {.notes}
+Open network_log.csv (a student's own, or sample_network_log.csv from l06_make_sample_log.py) in a text editor first, then a spreadsheet: same file, two views.
+
+TEACHER PROMPT (reading a CSV, first use): "In Module 5 we wrote rows with csv.writer. csv.reader does the opposite: each time round the loop it hands us one line as a list, with the commas already taken out. row[0] is the time, row[1] the site, row[2] the response. But everything that comes out of a file is text: row[2] is '31.5', not 31.5. Add it to a number and Python complains; we convert with float(). The first row is often a heading, so we skip a row whose first value is 'time'. A failed test was logged as -1. A response time can't be negative, so -1 means no answer. If we average it in, the average gets better when the network fails."
+:::
+
+## Read the log
+
+{{< stepper file="examples/l06_read_log.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+4 rows (the heading is skipped) and [24.1, 88.5, -1.0, 97.2]: float() turns "-1" into -1.0. row[2] is text; times[0] is a float.
+:::
+
+## Group by hour
+
+{{< stepper file="examples/l06_by_hour.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+stamps[i][11:13] is the hour. hours, totals, and counts are parallel lists. The -1 row is skipped in the test, so it never reaches the totals. Slowest hour: 21 (99.8 ms average).
+:::
+
+## A real week
+
+Run `l06_analyze_log.py` on the classroom computer.
+
+Which hour will be slowest?
+
+::: {.notes}
+Run l06_make_sample_log.py first if the sample log doesn't exist. 126 rows, 2 failed; slowest hour 21:00 (84.4 ms), fastest 07:00 (24.9 ms); 19:00 and 21:00 are slow. Why? Everyone at home is streaming. What would a family do with this?
+:::
+
+## Spot the problem: A
+
+{{< stepper file="examples/l06_mistake_text.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+TypeError on line 13: row[2] is text, and total is a number. Fix: float(row[2]), and skip the heading row (its row[2] is "ms", which float() can't convert).
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l06_mistake_failures.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Average: 20.0 ms: the -1 for the failed test is averaged in, so the network looks faster than it was. It should be 27.0 for the three real tests. A logic error.
+:::
+
+## Modify
+
+1. How many good tests each hour had
+2. Also the fastest hour
+3. Add `"2026-11-04 12:00"` at 30.0 ms
+
+```{pyodide}
+# Eight rows from a made-up log.
+stamps = ["2026-11-02 07:00", "2026-11-02 19:00", "2026-11-02 21:00", "2026-11-03 07:00",
+          "2026-11-03 19:00", "2026-11-03 19:00", "2026-11-03 21:00", "2026-11-04 07:00"]
+times = [24.1, 88.5, 97.2, 21.0, -1, 91.3, 102.4, 26.5]
+
+hours = []
+totals = []
+counts = []
+for i in range(len(times)):
+    if times[i] >= 0:
+        hour = stamps[i][11:13]
+        if hour not in hours:
+            hours.append(hour)
+            totals.append(0)
+            counts.append(0)
+        where = hours.index(hour)
+        totals[where] += times[i]
+        counts[where] += 1
+
+slowest = 0
+for i in range(len(hours)):
+    average = totals[i] / counts[i]
+    print(hours[i], round(average, 1))
+    if average > totals[slowest] / counts[slowest]:
+        slowest = i
+print("Slowest hour:", hours[slowest])
+```
+
+## Make: when was it slowest?
+
+`slowest_hour.py` in `ics3u/module-06/lesson-06/`, from `l06_analyze_log.py`:
+
+- Rows read, tests failed
+- Slowest hour and fastest hour, with averages
+- A comment: what would you tell someone at home?
+
+Your own Module 5 log, if it has enough hours; otherwise the sample.
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+stamp = "2026-11-02 19:05"
+print(stamp[11:13])
+print(int(stamp[11:13]) + 1)
+print(stamp[:10])
+```
+
+## After class
+
+Do the [Lesson 6 practice](practice.qmd#after-lesson-6-reading-your-own-data).
+
