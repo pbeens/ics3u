@@ -172,9 +172,11 @@ for n in [100_000, 1_000_000, 10_000_000]:
     print(f"{n:>12,}: {time_it(n):.3f} s")
 ```
 
-## Make: Benchmark, Version 2 (10 min, then homework)
+## Make: Benchmark, Version 2 (20 min, then homework)
 
-Students save `benchmark.py` in `ics3u/module-03/lesson-08/`, rebuilding the Lesson 3 suite as functions:
+**In class (15 min):** every student completes `l08_reaction_skeleton.py` (in **Code for This Lesson**): three TODOs that practise `def`, `return`, and calling a function in a loop.
+
+**Then (5 min, finished as homework):** students save `benchmark.py` in `ics3u/module-03/lesson-08/`, rebuilding the Lesson 3 suite as functions:
 
 1. Three job functions: `count_test(n)`, `string_test(n)`, and `prime_test(limit)`.
 2. One timing function for each job (or, for strong students, one `time_it` that takes the job's name with an `if`/`elif`).
@@ -182,8 +184,6 @@ Students save `benchmark.py` in `ics3u/module-03/lesson-08/`, rebuilding the Les
 4. A short main program that prints a lined-up results table.
 
 When it works, students copy it into `ics3u/toolkit/`. Module 4 imports it.
-
-A skeleton to practise with first, if students need it: `l08_reaction_skeleton.py` (in **Code for This Lesson**) has three TODOs to fill in.
 
 For homework, students read the [assignment](assignment.qmd) and draw a first flow chart for one round of the typing test.
 

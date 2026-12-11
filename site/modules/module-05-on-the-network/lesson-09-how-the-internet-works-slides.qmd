@@ -1,0 +1,142 @@
+---
+title: "How the Internet Works"
+subtitle: "Module 5, Lesson 9"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 9 plan](lesson-09-how-the-internet-works.html) · [Module 5](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. What's a port? Which one does `https` use?
+2. What does DNS do?
+3. For `s = "NETWORK"`, what is `s[2:5]`?
+
+## How did it get here?
+
+50,000 bytes, hundreds of kilometres, a third of a second.
+
+Not in one piece, and not by one road.
+
+## Packets
+
+{{< stepper file="examples/l09_packets.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (packets, first use): "Data is cut into packets of about 1,500 bytes, each labelled with where it's going, where it's from, and its sequence number. Lose one, resend one. Many people's packets share the same cables."
+:::
+
+## Back in order
+
+{{< stepper file="examples/l09_reassemble.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (routers, first use): "Routers pass each packet one step closer. Each decides on its own, so packets can take different routes and arrive out of order. No router knows the whole route, so the internet survives when part of it breaks."
+:::
+
+## A lost packet
+
+1. Which are expected? Which arrived?
+2. How many times does the `if` run?
+3. The exact output?
+
+{{< stepper file="examples/l09_lost_packet.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Notice a gap, ask again. Lots of resending makes a connection feel slow.
+:::
+
+## netsim
+
+[cs.uwaterloo.ca/~m2mazmud/netsim](https://cs.uwaterloo.ca/~m2mazmud/netsim/)
+
+In pairs: build and send packets by hand.
+
+::: {.notes}
+Stagger the start. Afterwards: what had to be in every packet? What happened to lost packets? Flooding is a denial-of-service attack: illegal against real computers.
+:::
+
+## A data flow diagram
+
+```{mermaid}
+flowchart LR
+  U["You"] -- "types python.org" --> B(("Browser"))
+  B -- "site name" --> D(("DNS server"))
+  D -- "IP address" --> B
+  B -- "request, in packets" --> R(("Routers"))
+  R -- "request" --> W(("Web server"))
+  W -- "reads" --> F[("Page files")]
+  W -- "page, in packets" --> R
+  R -- "packets, any order" --> B
+  B -- "page on screen" --> U
+```
+
+::: {.notes}
+TEACHER PROMPT (data flow diagrams, first use): "A DFD shows where data goes. Rectangles: outside people or systems. Circles: processes. Cylinders: stores. Every arrow is labelled with data. A flow chart shows steps; this shows data." Ask which arrows a gaierror breaks, and where the firewall sits.
+:::
+
+## Where's the delay?
+
+{{< stepper file="examples/l09_route.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (distributed computing, D2.1): "A big website is thousands of servers in data centres; DNS sends you to a nearby one. Splitting one job across many computers over a network is distributed computing, an active research area: staying in sync, surviving failures, sharing work."
+:::
+
+## Modify
+
+1. `SIZE = 3`: how many packets?
+2. Number each packet
+3. Your own 20+ character message
+
+```{pyodide}
+message = "MEET AT NOON"
+SIZE = 4
+packets = []
+for i in range(0, len(message), SIZE):
+    packets.append(message[i:i + SIZE])
+print(packets)
+print(len(packets), "packets")
+```
+
+## Make: draw the trip
+
+A data flow diagram of your Lesson 7 download:
+
+- You; browser, DNS, routers, web server; one data store
+- Every arrow labelled with its data
+- Where `http` and `https` differ; where a firewall checks
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+data = "ABCDEFG"
+packets = []
+for i in range(0, len(data), 3):
+    packets.append(data[i:i + 3])
+print(packets, len(packets))
+```
+
+## After class
+
+Do the [Lesson 9 practice](practice.qmd#after-lesson-9-how-the-internet-works). Bring your assignment code to Lesson 10.

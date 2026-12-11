@@ -1,0 +1,150 @@
+---
+title: "Be the Server"
+subtitle: "Module 5, Lesson 8"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 8 plan](lesson-08-be-the-server.html) · [Module 5](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. Scheme, site, and path of `https://example.ca/a/b.html`?
+2. What does `127.0.0.1` (`localhost`) mean?
+3. Which exception means *nothing answered in time*?
+
+## What is a server?
+
+Could your classroom computer be one?
+
+## Ports
+
+{{< stepper file="examples/l08_ports.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (servers and ports, first use): "A server waits for requests and answers them. Each listens on a numbered port, 0 to 65,535. The IP address reaches the computer; the port reaches the program: street address and apartment number. 80 http, 443 https, 53 DNS; over 1024 is free."
+:::
+
+## Start a server
+
+In a folder with only `index.html`:
+
+- **Windows:** `py -m http.server 8000`
+- **macOS / Linux:** `python3 -m http.server 8000`
+
+Visit `http://localhost:8000/` · stop with **Ctrl+C**
+
+::: {.notes}
+Demonstrate on the classroom computer. TEACHER PROMPT: "It shares every file in the folder it starts in, with anyone who can reach your computer. Start it in a folder with nothing but your page. Never your home folder."
+:::
+
+## Which port?
+
+1. Which address has a port written in it?
+2. `p.port` with no port in the address?
+3. The exact output?
+
+{{< stepper file="examples/l08_find_port.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+The browser does exactly this: 443 for https, 80 for http. is None checks for no value.
+:::
+
+## Serve your own page
+
+1. `site/index.html` about a hobby (no personal information)
+2. Start the server on port 8000
+3. Visit `http://localhost:8000/`
+4. A neighbour visits `http://YOUR-ADDRESS:8000/` (if the network allows)
+
+::: {.notes}
+If computers can't reach each other, stay on localhost or visit the teacher's server.
+
+TEACHER PROMPT (firewalls, first use): "A firewall is a set of rules about which connections are allowed. Your computer has one, and so does the school. Blocking incoming connections by default stops a worm getting in through a port nobody's allowed to reach."
+:::
+
+## Is anyone there?
+
+```python
+PORT = 8000
+try:
+    socket.create_connection(("localhost", PORT), timeout=1).close()
+    print("Something is answering on port", PORT)
+except ConnectionRefusedError:
+    print("Nothing is answering on port", PORT, "- is the server running?")
+except OSError:
+    print("Couldn't check port", PORT)
+```
+
+::: {.notes}
+Run l08_check_port.py with the server running, then stop it and run again. Refused is different from no answer: the computer is there, but nothing is listening.
+:::
+
+## Spot the problem
+
+{{< stepper file="examples/l08_mistake_port_text.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+False: "8000" is text and the list holds numbers. Fix: choice = 8000, or int(choice). Happens with input().
+:::
+
+## Modify
+
+1. Add `"https://example.ca:8443/"`
+2. Add `"ftp://files.example.com/"`: right?
+3. Print `default` or `written`
+
+```{pyodide}
+from urllib.parse import urlparse
+
+for url in ["http://192.168.1.24:8000/", "https://example.ca/", "http://localhost/"]:
+    p = urlparse(url)
+    port = p.port
+    if port is None:
+        if p.scheme == "https":
+            port = 443
+        else:
+            port = 80
+    print(p.hostname, port)
+```
+
+## Make: port check
+
+`port_check.py` in `ics3u/module-05/lesson-08/`:
+
+- Ports `[80, 443, 8000, 8001]` on `localhost`
+- `is_open(port)` returns `True` or `False`
+- A list of open ports with `.append()`
+- Run with one server, then two; **stop both**
+
+**Only your own computer.** Checking others' without permission is port scanning.
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+from urllib.parse import urlparse
+
+p = urlparse("http://10.0.0.7:5000/hello")
+print(p.hostname, p.port, p.path)
+```
+
+## After class
+
+Do the [Lesson 8 practice](practice.qmd#after-lesson-8-be-the-server). Stop every server.

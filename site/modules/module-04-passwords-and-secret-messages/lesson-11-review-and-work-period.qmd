@@ -1,0 +1,150 @@
+---
+title: "Lesson 11: Review and Assignment Work Period"
+subtitle: "Module 4 — Passwords and Secret Messages"
+format: live-html
+engine: markdown
+expectations: [A1.2, A3.1, A3.2, A4.4]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** reviews Module 4 · [Module 4 overview](index.qmd) · **Previous:** [Lesson 10](lesson-10-malware-and-a-protection-plan.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-11-review-and-work-period-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-clipboard-check" aria-hidden="true"></i> Assignment](assignment.qmd){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** retrieval, then application. A fast review game brings back the main ideas of Module 4: binary and hex, character codes, indexes and slices, string methods, functions, and the cipher. Then students use the rest of the period to finish the Password Toolkit, with the teacher conferencing.
+- **Students will:** predict the output of six short programs in teams, check their own readiness for the test, and finish the assignment.
+- **Students make:** the finished [Password Toolkit](assignment.qmd), handed in at the end of the period or by a date you set.
+- **Prepare:** know who is behind on the assignment (a quick hand-up: "Does `password_app.py` import your tools? Is your test plan done? Has your protection plan got eight parts?"). Have a conferencing list. Open the slides a few minutes before class so Python finishes loading.
+- **After class:** review for the Module 4 test.
+- **Where it fits:** the second-last period of Module 4, in the same pattern as Modules 1 to 3.
+
+## Learning Goals
+
+- Recall and apply the ideas from Lessons 1–10 by predicting the output of short programs.
+- Identify what to review before the test.
+- Finish and check the Module 4 assignment.
+
+## Success Criteria
+
+Students can say:
+
+- I can predict the output of a short program that uses slices, string methods, functions, `ord()` and `chr()`, or `bin()` and `hex()`.
+- I know which topics I need to review before the test.
+- My assignment meets every requirement in the checklist.
+
+## Review Game: Predict-Off (25 min)
+
+Teams of three or four, one whiteboard (or a sheet of paper) per team. For each program: 60 seconds to write the exact output, then step through it to reveal. A point for each exactly correct line; a bonus point for naming the kind of error correctly when there is one.
+
+::: {.callout-tip title="Teacher prompt"}
+"Exact means exact: spaces, capitals, and quotation marks count. Draw the index boxes for the string questions." After each reveal, ask one team to explain the trickiest part *before* you do.
+:::
+
+**Round 1: slices** (Lesson 3)
+
+{{< stepper file="examples/l11_review_1.py" >}}
+
+**Round 2: string methods** (Lesson 4)
+
+{{< stepper file="examples/l11_review_2.py" >}}
+
+**Round 3: a function with a loop** (Lessons 5 and 6)
+
+{{< stepper file="examples/l11_review_3.py" >}}
+
+**Round 4: binary and hex** (Lesson 1)
+
+{{< stepper file="examples/l11_review_4.py" >}}
+
+**Round 5: codes and the cipher** (Lessons 2 and 9)
+
+{{< stepper file="examples/l11_review_5.py" >}}
+
+**Round 6: errors** (Lesson 3)
+
+{{< stepper file="examples/l11_review_6.py" >}}
+
+**Lightning round** (spoken answers, one per team in turn):
+
+1. How many values can 1 byte hold? Why is one hex digit worth 4 bits?
+2. What's the difference between ASCII and Unicode? Why can an emoji take 4 bytes?
+3. Why does `name.upper()` on its own line not change `name`?
+4. What's the difference between a local and a global variable?
+5. What are the five parts of a test plan?
+6. Why is a long passphrase stronger than a short password with symbols?
+7. What's the difference between hashing and encryption? Why add salt?
+8. Name four kinds of malware and one way each gets onto a computer.
+
+## Test Check-In (5 min)
+
+Show the test outline (below). Each student rates themselves 1–3 on each topic in their tracing notebook, and circles the two they'll review first.
+
+| Topic | Lessons |
+|---|---|
+| Binary, decimal, and hex; bits and bytes; `bin()`, `hex()`, `int(text, base)` | 1 |
+| ASCII and Unicode; `ord()` and `chr()`; UTF-8 bytes | 2 |
+| Indexes, negative indexes, slices; `IndexError`; strings can't be changed | 3 |
+| String methods and `in`; the `is` test methods | 4 |
+| Writing functions: parameters, `return` (including inside a loop), local and global | 5 |
+| Modules and `import`; test plans | 6 |
+| Counting possibilities with `**`; length vs complexity; `secrets` | 7 |
+| Hashes, salt, breaches, password reuse | 8 |
+| The Caesar cipher and `%`; brute force; frequency analysis; real encryption | 9 |
+| Kinds of malware; reading links and file names; a system protection plan | 10 |
+
+## Assignment Work Period (40 min)
+
+Students finish the [Password Toolkit](assignment.qmd). Circulate with your conferencing list: start with students whose `password_app.py` can't import their tools yet, then students without a test plan.
+
+Before handing in, students check their work against this list:
+
+- [ ] Part A: all six answers in the comments of `password_tools.py`.
+- [ ] Part B: every TODO done in `password_tools.py` (`score()`, `character_pool()`, `crack_seconds()`, `make_passphrase()`), each with its docstring; `password_app.py` imports the tools, checks a password (score, crack time, at least two tips), and makes a passphrase.
+- [ ] Part C: a test plan of at least 10 tests, with expected results worked out before running, actual results, and pass or fail.
+- [ ] Part D: a home system protection plan with at least eight parts, each saying what it protects against.
+- [ ] Both files are saved in `ics3u/module-04/assignment/`, and `password_tools.py` is copied into `ics3u/toolkit/`.
+
+## Check (5 min)
+
+No exit ticket today. Students write one sentence in their tracing notebooks: "The topic I'm least sure of is ___, and I'll review it by ___." Collect a few to adjust tomorrow's warm-up if your test isn't until later.
+
+## After the Lesson
+
+- Students review for the test, starting with the two topics they circled. The [practice page](practice.qmd) has every lesson's read-and-predict and spot-the-mistake questions.
+- The Module 4 test, with answers, is in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Code for This Lesson
+
+The review game's programs. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Keep the game moving.** Sixty seconds per program, reveal, one explanation, next. If a round reveals a widespread gap, note it and move on; it goes into the test review, not a reteach now.
+- **Round 1** is `eyb ard`: indexes 1 to 3, then the last three. Teams that write `eybo` included the stop index.
+- **Round 2** chains two methods: `.lower()` first, then `.replace()`, giving `password99`. `.count("s")` is on the original text, and there are two small `s`s: `password99 2`.
+- **Round 3** is `3 0`: three digits in `a1b22`, none in `none`.
+- **Round 4** is `0b1010 0xa 18`: `int("12", 16)` reads 12 as hex, 1 × 16 + 2.
+- **Round 5** wraps: `y` is position 24, plus 4 is 28, and 28 % 26 is 2, which is `c`. So `1 c`.
+- **Round 6** is `2`, then `IndexError` on line 3: `"AB12"` has indexes 0 to 3.
+- **Conferencing.** Two or three minutes per student: "Show me `password_app.py` running, then your test plan. What's left?" Students who finish early can add a rule to `score()` that takes points away for repeated characters, with a test for it.
+- **The toolkit copy.** Students keep a working `password_tools.py` in `ics3u/toolkit/`, next to `benchmark.py`, so later projects can import it.
+- **Slides.** Open the slides on the projector and this plan on your own screen. Press **S** for speaker view.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 10](lesson-10-malware-and-a-protection-plan.qmd) · [Lesson 11 slides](lesson-11-review-and-work-period-slides.qmd) · [Module 4 overview](index.qmd) · [Assignment →](assignment.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

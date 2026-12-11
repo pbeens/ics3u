@@ -1,0 +1,147 @@
+---
+title: "Downloading a Web Page"
+subtitle: "Module 5, Lesson 7"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 7 plan](lesson-07-downloading-a-web-page.html) · [Module 5](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. `"w"` or `"a"`: what's the difference?
+2. Bits in a byte? Megabits in 1 megabyte?
+3. `"https://example.ca/news".find("//")`?
+
+## 100 Mbps, 85, or 10 MB/s?
+
+Are these the same? How does a speed test measure anything?
+
+## Download and measure
+
+```python
+URL = "https://www.python.org/"
+start = time.perf_counter()
+with urllib.request.urlopen(URL, timeout=10) as response:
+    data = response.read()
+seconds = time.perf_counter() - start
+megabits = len(data) * 8 / 1_000_000
+print(f"Downloaded {len(data):,} bytes in {seconds:.2f} s")
+print(f"Speed: {megabits / seconds:.1f} Mbps")
+```
+
+::: {.notes}
+Run l07_download_speed.py on the classroom computer.
+
+TEACHER PROMPT (downloading, first use): "urlopen asks a server for a page, like your browser; read gives bytes. Speed is size over time: bytes times 8, divided by a million. A small page is mostly waiting for DNS and the connection; real speed tests download big files."
+:::
+
+## Bytes to megabits
+
+{{< stepper file="examples/l07_megabits.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+3.1 MB/s is about 25 Mbps: same speed, different unit.
+:::
+
+## Splitting a web address
+
+1. `url.find("//")`? `start`?
+2. What does `url.find("/", start)` find?
+3. The exact output? Why `start - 3`?
+
+{{< stepper file="examples/l07_split_by_hand.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (parts of a URL, first use): "Scheme: how to talk to the server; the s means encrypted. Site: what DNS looks up. Path: which page."
+:::
+
+## `urlparse`
+
+{{< stepper file="examples/l07_urlparse.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+It also finds the port (Lesson 8) and the query after the ?.
+:::
+
+## A path is a list
+
+{{< stepper file="examples/l07_path_list.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+The first element is empty: nothing comes before the first /.
+:::
+
+## Spot the problem: A
+
+{{< stepper file="examples/l07_mistake_bytes.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+2.5 Mbps: it forgot the 8 bits in a byte. Should be 20 Mbps.
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l07_mistake_no_path.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Site: example.c. No / after the site, so find gives -1, and the slice stops one before the end. Check for -1 first.
+:::
+
+## Modify
+
+1. 50 MB at 25 Mbps: how long?
+2. Print MB/s too
+3. 85 of 100 Mbps: what percentage?
+
+```{pyodide}
+size_bytes = 2_500_000
+seconds = 0.8
+megabits = size_bytes * 8 / 1_000_000
+print(megabits, "megabits")
+print(megabits / seconds, "Mbps")
+```
+
+## Make: Web Address Splitter
+
+Start the [Quick Build](quick-build-web-address-splitter.qmd): `web_address_splitter.py` in `ics3u/module-05/lesson-07/`.
+
+- In class: scheme, site, and path, by hand
+- Homework: no path, HTTPS check, compare with `urlparse`, test table
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+from urllib.parse import urlparse
+
+p = urlparse("http://games.example.com/top/list.html")
+print(p.scheme == "https", p.hostname)
+print(p.path.split("/")[-1])
+```
+
+## After class
+
+Do the [Lesson 7 practice](practice.qmd#after-lesson-7-downloading-a-web-page) and finish the Quick Build.

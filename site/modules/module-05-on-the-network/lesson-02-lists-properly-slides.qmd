@@ -1,0 +1,138 @@
+---
+title: "Lists, Properly"
+subtitle: "Module 5, Lesson 2"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 2 plan](lesson-02-lists-properly.html) · [Module 5](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. Is `192.168.0.10` private or public? Why?
+2. For `word = "network"`: `word[0]`, `word[-1]`, `len(word)`?
+3. What is `200` in binary?
+
+## Four numbers glued together
+
+How do we cut a string into pieces, and where do we keep the pieces?
+
+## Lists
+
+{{< stepper file="examples/l02_list_basics.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (lists, first use): "A list is a row of values. Each is an element, at an index from 0. Four elements: indexes 0 to 3, its bounds. Most languages call this an array. Line 4 changes an element: you couldn't do that to a string."
+:::
+
+## Splitting an address
+
+{{< stepper file="examples/l02_split_ip.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (split, first use): "split cuts at every dot and gives a list of strings. 192 + 168 as text glues them; int() first for arithmetic."
+:::
+
+## An address in binary
+
+1. How many times does the loop run?
+2. What does `:08b` do?
+3. Binary for `1` and `24`?
+
+{{< stepper file="examples/l02_ip_binary.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+An IPv4 address is 32 bits: four bytes written as decimal.
+:::
+
+## Building a list
+
+{{< stepper file="examples/l02_append.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (append, first use): "Start with [] and append one element each time round. Start empty, append in a loop: almost every list in this module is built that way."
+:::
+
+## Lists change; strings don't
+
+{{< stepper file="examples/l02_lists_change.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Lists can be changed in place; strings can't. "".join(letters) glues a list of strings together.
+:::
+
+## Spot the problem: A
+
+{{< stepper file="examples/l02_mistake_bounds.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+First: 192, then IndexError on line 3: the bounds are 0 to 3. Fix: parts[3] or parts[-1].
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l02_mistake_text_sum.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+No output, then TypeError on line 4: part is text. Fix: total = total + int(part).
+:::
+
+## Modify
+
+1. Use your own local address
+2. Add hex with `:02x`
+3. After the loop: all 32 bits on one line
+
+```{pyodide}
+address = "192.168.1.24"
+for part in address.split("."):
+    number = int(part)
+    print(f"{number:>3}  {number:08b}")
+```
+
+## Make: IP explainer
+
+`ip_explainer.py` in `ics3u/module-05/lesson-02/`:
+
+- Split an address into a list
+- Exactly four parts, digits only, 0 to 255
+- Build a list of numbers with `.append()`
+- Decimal and binary, lined up; first and last elements
+- Test: yours, `10.0.0.5`, `192.168.1`, `192.168.1.300`
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+parts = "172.16.5.9".split(".")
+print(len(parts), parts[-1])
+print(int(parts[2]) * 2)
+```
+
+## After class
+
+Do the [Lesson 2 practice](practice.qmd#after-lesson-2-lists-properly).

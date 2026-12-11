@@ -1,0 +1,5 @@
+print("2026".isdigit())
+print("Hello".isupper())
+print("HELLO".isupper())
+print("hello".islower())
+print("abc123".isalpha())

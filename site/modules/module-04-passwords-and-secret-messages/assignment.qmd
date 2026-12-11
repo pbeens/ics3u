@@ -1,0 +1,153 @@
+---
+title: "Module 4 Assignment: Password Toolkit"
+subtitle: "Module 4 — Passwords and Secret Messages · For students"
+format: live-html
+engine: markdown
+expectations: [A3.1, A3.2, A4.4, B2.3, B4.4, C2.2]
+---
+
+::: {.callout-note appearance="simple"}
+**For students.** Covers all of Module 4 (Lessons 1–10). Work on your classroom computer (Thonny, IDLE, or VS Code). Download the two skeleton files: [password_tools.py](examples/m04_password_tools_skeleton.py){download="password_tools.py"} and [password_app.py](examples/m04_password_app_skeleton.py){download="password_app.py"}. Save both in `ics3u/module-04/assignment/` in your [course folder](../../course-folder.qmd), with exactly those names. Answer Part A in the comments of `password_tools.py`, and complete both programs in Part B. Hand them in with your Part C test plan and your Part D protection plan. When your toolkit works, copy `password_tools.py` into `ics3u/toolkit/`. · [Module 4 overview](index.qmd)
+:::
+
+::: {.callout-tip appearance="simple"}
+**When to do each part.** Part A after Lesson 6. Part B: `score()` after Lesson 6, `character_pool()`, `crack_seconds()`, and `make_passphrase()` after Lesson 7. Part C: write the expected results as soon as you've planned each function, before you test it. Part D after Lesson 10. Finish everything in the work period (Lesson 11).
+:::
+
+::: {.callout-warning appearance="simple"}
+**Never type a real password** into any program, test plan, or document for this assignment, yours or anyone else's. Make them up.
+:::
+
+## The Job
+
+You'll build a **password toolkit**: a module of functions that score a password, work out how long it would take to crack, and make random passphrases, plus a program that uses it. You'll prove it works with a test plan. Then you'll step back from passwords and write a plan to protect a whole computer at home.
+
+## Part A: Read
+
+This function describes a password. Read it **without running it**, then answer the questions in **Part A of `password_tools.py`**. Use the line numbers shown.
+
+```{.python .number-lines}
+def describe_password(password):
+    kinds = 0
+    if password.lower() != password:
+        kinds += 1
+    if password.upper() != password:
+        kinds += 1
+    for ch in password:
+        if ch.isdigit():
+            kinds += 1
+            break
+    return f"{len(password)} characters, {kinds} of 3 kinds"
+
+
+print(describe_password("tiger"))
+print(describe_password("Tiger42"))
+print(describe_password("42"))
+```
+
+1. What does line 3 check for? What does line 5 check for? Explain how each check works.
+2. Write the exact output of line 14.
+3. Write the exact output of line 15. How many times does the loop on line 7 run for `"Tiger42"`, and why not 7 times?
+4. Write the exact output of line 16. Explain why lines 3 and 5 add nothing for `"42"`.
+5. If line 10 (`break`) were deleted, what would `describe_password("Tiger4242")` return? Why is that wrong?
+6. Give a made-up password that gets *3 of 3 kinds* but is weak, and one that gets *1 of 3 kinds* but is strong. Use Lesson 7 to explain why.
+
+When you've written your answers, check them by stepping through. For questions 5 and 6, change the program on your classroom computer.
+
+{{< stepper file="examples/m04_assignment_read.py" >}}
+
+## Part B: Write
+
+### `password_tools.py`
+
+This is your module. It holds functions and constants, and it doesn't run anything by itself. The skeleton has functions marked **DONE**: don't change them. Complete every **TODO**:
+
+1. Add your name and the date to the header comment.
+2. **`score(password)`**: return a score from 0 to 6. A password in `COMMON` (ignoring capitals) scores 0. Otherwise, one point each for: 8 or more characters; 12 or more characters; a digit; a capital letter; a small letter; a symbol. Use the `has_` functions.
+3. **`character_pool(password)`**: return how many different characters an attacker must try in each position: add 10 if the password has a digit, 26 if it has a capital, 26 if it has a small letter, and 32 if it has a symbol.
+4. **`crack_seconds(password)`**: return the number of seconds needed to try every password of this length and character pool, at `GUESSES_PER_SECOND`.
+5. **`make_passphrase(count)`**: return `count` random words from `WORDS`, joined with hyphens, such as `maple-rocket-island-comet`. Use `secrets.choice()`.
+6. Every function keeps a docstring that says what it takes and what it returns.
+
+Test each function on its own before you use it. For example, `score("Tiger42!")` should give `5`, `character_pool("tiger")` should give `26`, and `crack_seconds("abc")` should give `1.7576e-06`.
+
+### `password_app.py`
+
+This program imports your toolkit with `import password_tools as tools`. It has a menu. Complete every **TODO**:
+
+1. Add your name and the date to the header comment.
+2. **Check a password**: print the score out of 6, the time to crack it in friendly units (use `tools.describe_time()`), and **at least two tips** based on what the password is missing.
+3. **Make a passphrase**: make a four-word passphrase, print it, and print how long it would take to crack.
+4. No function is copied from `password_tools.py` into this file: call the toolkit.
+
+Example of the style (your messages and layout can be different):
+
+```text
+=== Password Toolkit ===
+
+1. Check a password
+2. Make a passphrase
+3. Quit
+Choose 1, 2, or 3: 1
+Make up a password to check: Tiger42!
+Score: 5 out of 6
+Time to crack: 7.1 days
+Tip: longer is stronger. Aim for 12 or more characters.
+Tip: a passphrase of four random words is long and easy to remember.
+
+1. Check a password
+2. Make a passphrase
+3. Quit
+Choose 1, 2, or 3: 2
+Your passphrase: comet-harbour-lemon-violin
+Time to crack: 22,403,776,200,952,353,584,251,404,288 years
+
+1. Check a password
+2. Make a passphrase
+3. Quit
+Choose 1, 2, or 3: 3
+Goodbye!
+```
+
+## Part C: Test Plan
+
+Write a **test plan** for your toolkit with **at least 10 tests**, as a table in a document or as a comment at the bottom of `password_app.py`. Every row needs all five parts:
+
+| Scenario | Input | Expected | Actual | Pass or fail |
+|---|---|---|---|---|
+| A common password, with capitals | `score("LetMeIn")` | 0 | | |
+
+Fill in the **Expected** column by working each answer out by hand, *before* you run the test. Then run it and fill in **Actual** and **Pass or fail**. Your tests must include:
+
+1. At least 6 tests of `score()`: a common password, passwords of exactly 7, 8, 11, and 12 characters, and each kind of character on its own.
+2. At least 2 tests of `character_pool()` or `crack_seconds()`.
+3. At least 1 test of `make_passphrase()`. Its words are random, so test something that doesn't change, such as how many hyphens it has.
+4. If a test fails, don't change the expected value to match. Find out whether the program or your expected value is wrong, fix it, and add a sentence saying which it was.
+
+Level 4 idea: write the tests in code, in a third file `test_tools.py` with a `check()` function like Lesson 6's.
+
+## Part D: Home System Protection Plan
+
+Write a **system protection plan** for a computer (or phone) at your home: one to two pages, in a document. Make it specific to that device and the people who use it, not a general list. It must have:
+
+1. A short description of the device: what it is, its operating system, and who uses it for what. (No personal information: no names, passwords, or account details.)
+2. **At least eight parts**, each with *what to do*, *how often*, and *what it protects against*. Cover at least: updates, antivirus, user accounts, backups (using the 3-2-1 rule), passwords and multi-factor authentication, downloads, email and links, and macros.
+3. At least five of these terms used correctly: *virus*, *worm*, *Trojan horse*, *spyware*, *adware*, *ransomware*, *malicious macro*, *phishing*.
+4. A short "if something goes wrong" section: three steps to take if the device seems to have malware.
+
+## Success Criteria
+
+| | Level 1–2 | Level 3 | Level 4 |
+|---|---|---|---|
+| **Knowledge** (Part A) | Some outputs correct | All outputs correct; each check explained | Correct, with clear explanations, including why the `break` matters and a well-reasoned pair of passwords in question 6 |
+| **Application** (Part B) | Runs, but some TODOs missing or wrong, or the app doesn't import the toolkit | Every TODO done and correct: score, pool, crack time, passphrase with `secrets`; the app imports the toolkit, prints the score, the crack time, two tips, and a passphrase | Also well designed: tips that match exactly what each password is missing, sensible input handling, no repeated code |
+| **Thinking** (Parts C and D) | Fewer than 10 tests, or expected values copied from the output; a protection plan that's a general list | 10+ tests with expected values worked out first, including the boundaries; a plan with eight specific parts, each with what, how often, and why | Tests written in code, or failures investigated and explained; a plan clearly fitted to the device and its users, with a sensible "if something goes wrong" section |
+| **Communication** | Few comments or docstrings; terms used vaguely | Header comments, docstrings, clear names; five terms used correctly | Clear, consistent docstrings, names, and messages; a plan that someone at home could actually follow |
+
+## Previous and Next {.unlisted}
+
+[← Practice](practice.qmd) · [Module 4 overview](index.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

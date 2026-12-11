@@ -3,7 +3,7 @@ title: "Module 4 Practice"
 subtitle: "Module 4 — Passwords and Secret Messages · For students"
 format: live-html
 engine: markdown
-expectations: [A1.2, A3.1, A4.1, A4.4]
+expectations: [A1.2, A3.1, A3.2, A4.1, A4.4, B4.4, C2.2, D2.1]
 ---
 
 ::: {.callout-note appearance="simple"}
@@ -108,13 +108,415 @@ Lesson 2's programs, including the ones above.
 
 {{< lesson-code lesson="02" hide="exit_ticket" >}}
 
+## After Lesson 3: Strings Up Close
+
+### Read and predict
+
+Read this program **without running it**. Draw the string in boxes with its indexes, write the exact output, then press **Step**.
+
+1. What are the indexes of the space in `plate`?
+2. What do `plate[:4]` and `plate[5:]` give?
+3. Why is `len(plate)` 8 and not 7?
+
+{{< stepper file="examples/l03_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. What values does `i` take?
+2. Which letter is never printed? Which index doesn't exist?
+3. Fix the `range()` so it prints all three letters.
+
+{{< stepper file="examples/l03_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Print the middle three characters of `"keyboard"`.
+2. Print every second character, using a loop over `range(0, len(word), 2)`.
+3. Print the word with its first and last letters swapped: `deyboark`. (Build a new string with slices.)
+
+```{pyodide}
+word = "keyboard"
+print(word[0], word[-1])
+print(word[2:5])
+```
+
+### Make
+
+Write `initials_and_ends.py`: it asks for a made-up full name such as `Ada Byron Lovelace` and prints the first three letters of the first name, the last three letters of the whole name, and the name backwards. Test it with a short name like `Al Li` too: what happens?
+
+### Code files
+
+Lesson 3's programs, including the ones above.
+
+{{< lesson-code lesson="03" hide="exit_ticket" >}}
+
+## After Lesson 4: String Methods
+
+### Read and predict
+
+Read this program **without running it**. Write the exact output, then press **Step**.
+
+1. What does `clean` hold after line 2? Watch the spaces and the capitals.
+2. How many dots does `clean` have?
+3. Write the exact output.
+
+{{< stepper file="examples/l04_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. What does Python think `a` is on line 3?
+2. What error happens, and on which line?
+3. Fix it with two characters.
+
+{{< stepper file="examples/l04_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Count the spaces in the sentence.
+2. Print the sentence with every space replaced by `_`, all in capitals.
+3. Print `True` if the sentence contains the word `cat`. Try `"Concatenate"`: is that a problem?
+
+```{pyodide}
+sentence = "The cat sat on the mat"
+print(sentence.lower().count("t"))
+print(sentence.find("cat"))
+```
+
+### Make
+
+Finish the [Username Maker Quick Build](quick-build-username-maker.qmd).
+
+### Code files
+
+Lesson 4's programs, including the ones above.
+
+{{< lesson-code lesson="04" hide="exit_ticket" >}}
+
+## After Lesson 5: Writing Functions
+
+### Read and predict
+
+Read this program **without running it**. Write the exact output, then press **Step**.
+
+1. What are `first[0]` and `last[0]` for the first call?
+2. In line 6, which runs first: `initials()` or `.upper()`?
+3. Write the exact output.
+
+{{< stepper file="examples/l05_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake, but no error message. Predict the output, then press **Step**.
+
+1. What does `area()` work out? What does it give back?
+2. Why does the output say `None`?
+3. Fix it with one word.
+
+{{< stepper file="examples/l05_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Write `count_vowels(text)`, which returns how many of `aeiou` the text has. (Hint: `ch in "aeiou"`.)
+2. Call it on `"password"` and `"rhythm"`.
+3. Make it count capital vowels too, without adding more letters to the string.
+
+```{pyodide}
+def count_upper(text):
+    count = 0
+    for ch in text:
+        if ch.isupper():
+            count += 1
+    return count
+
+
+print(count_upper("PassWord"))
+```
+
+### Make
+
+Finish the [File Name Cleaner Quick Build](quick-build-file-name-cleaner.qmd).
+
+### Code files
+
+Lesson 5's programs, including the ones above.
+
+{{< lesson-code lesson="05" hide="exit_ticket" >}}
+
+## After Lesson 6: Password Strength Checker
+
+### Read and predict
+
+Read this program **without running it**. Write the exact output, then press **Step**.
+
+1. Which `return` runs for a score of 2? For 5?
+2. Why is there no `else` before the last `return`?
+3. Write the exact output.
+
+{{< stepper file="examples/l06_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. What does `for ch in text` need `text` to be?
+2. What error happens on the second call, and on which line?
+3. Write a test-plan row (scenario, input, expected) that would have caught this. How could the call be fixed?
+
+{{< stepper file="examples/l06_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Add a test for `"tigers42"` with the expected score worked out by hand first.
+2. Add a test for a 12-character password of small letters only.
+3. Add a rule to `score()`: take a point away if the password contains `"123"`. Add a test that proves it works.
+
+```{pyodide}
+def score(password):
+    points = 0
+    if len(password) >= 8:
+        points += 1
+    if len(password) >= 12:
+        points += 1
+    for ch in password:
+        if ch.isdigit():
+            points += 1
+            break
+    return points
+
+
+def check(password, expected):
+    actual = score(password)
+    if actual == expected:
+        result = "PASS"
+    else:
+        result = "FAIL"
+    print(f"{password:<16}{expected:>9}{actual:>7}  {result}")
+
+
+check("tiger", 0)
+check("tigerlily", 1)
+```
+
+### Make
+
+Add two functions to your `password_tools.py`: `has_lower(text)` and `is_common(password)` (which ignores capitals). Add a test-plan row for each to your test plan.
+
+### Code files
+
+Lesson 6's programs, including the ones above. `l06_check_password.py` needs `l06_password_tools.py` in the same folder.
+
+{{< lesson-code lesson="06" hide="exit_ticket" >}}
+
+## After Lesson 7: How Long to Crack?
+
+### Read and predict
+
+Read this program **without running it**. Write the exact output, then press **Step**.
+
+1. How many 4-digit PINs are there?
+2. A phone allows 3 tries a minute. How many minutes to try them all? How many hours?
+3. Write the exact output.
+
+{{< stepper file="examples/l07_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. The box types `8`. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. What type is `length`?
+2. What error happens on line 2?
+3. Fix it.
+
+{{< stepper file="examples/l07_practice_mistake.py" input="8" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. How many 6-character passwords of small letters are there?
+2. How many 6-word passphrases from a list of 7,776 words?
+3. Which is bigger: 12 characters from every key (94), or 6 words from 7,776? By how many times?
+
+```{pyodide}
+print(f"{26 ** 6:,}")
+```
+
+### Make
+
+Write `pin_attack.py`: it asks for a PIN length and the number of tries an attacker gets per minute, then prints how long it would take to try every PIN, in sensible units. Use a `describe()` function like Lesson 7's. Then add `character_pool()` and `crack_seconds()` to your assignment toolkit.
+
+### Code files
+
+Lesson 7's programs, including the ones above.
+
+{{< lesson-code lesson="07" hide="exit_ticket" >}}
+
+## After Lesson 8: How Websites Store Passwords
+
+### Read and predict
+
+Read this program **without running it**. Write the exact output, then press **Step**.
+
+1. How long is each input?
+2. How long is each hash?
+3. Write the exact output. What does it show about hashes?
+
+{{< stepper file="examples/l08_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. What is `digest` on line 3: text, or something else?
+2. What error happens on line 4?
+3. Fix line 3 so `digest` is the hex text.
+
+{{< stepper file="examples/l08_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Add a salt: hash `"x7Q" + password` instead.
+2. Make a function `hash_text(text)` and use it.
+3. Check a made-up login: store the hash of `"tiger42"`, then compare it with the hash of `"tiger24"`.
+
+```{pyodide}
+import hashlib
+
+password = "tiger42"    # a made-up password
+print(hashlib.sha256(password.encode("utf-8")).hexdigest()[:16])
+```
+
+### Make
+
+Write one paragraph in your tracing notebook for a younger family member: *Why you should never use the same password on two sites.* Use the words **hash**, **breach**, and **password manager** correctly.
+
+### Code files
+
+Lesson 8's programs, including the ones above.
+
+{{< lesson-code lesson="08" hide="exit_ticket" >}}
+
+## After Lesson 9: Why Simple Ciphers Fail
+
+### Read and predict
+
+Read this program **without running it**. Write the exact output, then press **Step**.
+
+1. What is `26 % 26`? What is `27 % 26`?
+2. What pattern does the second column follow?
+3. Write the exact output.
+
+{{< stepper file="examples/l09_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. When line 5 runs, has `encode()` been defined yet?
+2. What error happens, and on which line?
+3. Fix it by moving one block of code.
+
+{{< stepper file="examples/l09_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Break this message by trying every shift: `wkh sdvvzrug lv wljhu`.
+2. Print only the shift whose result contains the word `the`.
+3. Change `encode()` so it also shifts digits, wrapping from `9` back to `0`.
+
+```{pyodide}
+def encode(message, shift):
+    result = ""
+    for ch in message:
+        if ch.islower():
+            position = (ord(ch) - ord("a") + shift) % 26
+            result += chr(position + ord("a"))
+        else:
+            result += ch
+    return result
+
+
+print(encode("hello", 3))
+```
+
+### Research: modern cryptography
+
+Choose **one** topic: post-quantum cryptography, end-to-end encryption in messaging apps, passkeys, public-key cryptography, or the Enigma machine and the first computers. In your tracing notebook, write:
+
+1. Three facts about it, in your own words.
+2. One sentence on why it matters to someone your age.
+3. The source you used (website name and address, or book title).
+
+### Code files
+
+Lesson 9's programs, including the ones above.
+
+{{< lesson-code lesson="09" hide="exit_ticket" >}}
+
+## After Lesson 10: Malware and a Protection Plan
+
+### Read and predict
+
+Read this program **without running it**. Write the exact output, then press **Step**.
+
+1. What does `name.lower()` give?
+2. Does the file end with `.pdf`? What does it really end with?
+3. What does `name[-4:]` give, and why should that worry you?
+
+{{< stepper file="examples/l10_practice_read.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Add `.bat` and `.vbs` to the risky list, and test `run_me.BAT`.
+2. Count how many of the files are risky, and print the count at the end.
+3. Flag any name with two or more dots as *Check the real extension*.
+
+```{pyodide}
+RISKY = [".exe", ".scr", ".js", ".docm", ".xlsm", ".zip"]
+
+for name in ["essay.docx", "invoice.pdf.exe", "photos.zip"]:
+    risky = False
+    for ending in RISKY:
+        if name.lower().endswith(ending):
+            risky = True
+    print(name, risky)
+```
+
+### Make
+
+Keep working on your home system protection plan (Part D of the [assignment](assignment.qmd)). Check one thing on the real device tonight: when did it last update, and is anything backed up?
+
+### Code files
+
+Lesson 10's programs, including the ones above.
+
+{{< lesson-code lesson="10" hide="exit_ticket" >}}
+
 ## Next
 
-Practice for the later lessons in this module will appear here as they're added.
+After Lesson 4, finish the [Username Maker](quick-build-username-maker.qmd); after Lesson 5, the [File Name Cleaner](quick-build-file-name-cleaner.qmd). After Lesson 6, start the [Module 4 Assignment](assignment.qmd).
 
 ## Previous and Next {.unlisted}
 
-[← Module 4 overview](index.qmd)
+[← Module 4 overview](index.qmd) · [Assignment: Password Toolkit →](assignment.qmd)
 
 ## Feedback {.unlisted}
 

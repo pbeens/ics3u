@@ -1,0 +1,152 @@
+---
+title: "Keep a Log"
+subtitle: "Module 5, Lesson 6"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 6 plan](lesson-06-keep-a-log.html) · [Module 5](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. Why does `except OSError` go after `except TimeoutError`?
+2. A normal, a boundary, and a bad test for a percentage checker?
+3. What units is response time measured in?
+
+## Evidence over days
+
+Every time your program ends, its lists are gone.
+
+Where can a program keep things?
+
+## Writing and reading files
+
+{{< stepper file="examples/l06_write_read.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (files, first use): "open with "w" creates the file, or empties it first. with closes it automatically. write doesn't add a new line: \n does. No mode means reading; .read() gives the whole file."
+:::
+
+## Append
+
+{{< stepper file="examples/l06_append.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+"a" adds to the end and keeps what's there: what a log needs.
+:::
+
+## A CSV log
+
+1. How many rows, counting the heading?
+2. What separates the values?
+3. The exact output?
+
+{{< stepper file="examples/l06_csv_log.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (CSV, first use): "Comma-separated values: lines are rows, commas separate columns. Plain text any spreadsheet opens. csv.writer handles the commas. newline="" stops blank rows on Windows."
+:::
+
+## Reading a CSV back
+
+{{< stepper file="examples/l06_read_csv.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+next(reader) skips the heading. Each value is text, so float().
+:::
+
+## Timestamps
+
+```{pyodide}
+import datetime
+
+now = datetime.datetime.now()
+print(now)
+print(now.strftime("%Y-%m-%d %H:%M"))
+```
+
+::: {.notes}
+TEACHER PROMPT (datetime, first use): "now() is the current date and time. strftime formats it: %Y year, %m month, %d day, %H hour, %M minute. Year first, so sorting the text sorts the times."
+:::
+
+## Spot the problem: A
+
+{{< stepper file="examples/l06_mistake_overwrite.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Wed: "w" empties the file every pass. Use "a", or open once before the loop.
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l06_mistake_number.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+No output, then TypeError on line 3: write needs text. Fix: str(48.5) or an f-string.
+:::
+
+## Modify
+
+1. Add a Thursday line
+2. Print the speeds as numbers, and their total
+3. First `"w"` → `"a"`; run twice
+
+```{pyodide}
+with open("log.txt", "w") as file:
+    file.write("Monday 31.5\n")
+with open("log.txt", "a") as file:
+    file.write("Tuesday 18.0\n")
+
+for line in open("log.txt"):
+    print(line.strip().split())
+```
+
+## Make: network log
+
+`log_run.py` in `ics3u/module-05/lesson-06/`:
+
+- Your own three or more sites
+- A heading row only if the file is new (`os.path.exists()`)
+- Run three times; open it in a spreadsheet
+- Homework: once a day until Module 6
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+with open("t.txt", "w") as f:
+    f.write("a\n")
+with open("t.txt", "a") as f:
+    f.write("b\n")
+with open("t.txt", "w") as f:
+    f.write("c\n")
+print(open("t.txt").read().split())
+```
+
+## After class
+
+Do the [Lesson 6 practice](practice.qmd#after-lesson-6-keep-a-log). Run `log_run.py` once a day.
+
+The [assignment](assignment.qmd) writes the same log.

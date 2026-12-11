@@ -1,0 +1,450 @@
+---
+title: "Module 5 Practice"
+subtitle: "Module 5 — On the Network · For students"
+format: live-html
+engine: markdown
+expectations: [A1.2, A1.5, A1.6, A2.3, A3.1, A3.2, A4.1, A4.4, B1.1]
+---
+
+::: {.callout-note appearance="simple"}
+**For students.** Do each lesson's practice after that lesson. Read first: predict before you run anything. Write your answers in your **tracing notebook** (paper). The prediction box beside the code isn't saved. If your teacher asks you to hand something in, put your written answers in a comment at the top of your `.py` file. · [Module 5 overview](index.qmd)
+
+Save every file in your [course folder](../../course-folder.qmd), in the folder for that lesson (`ics3u/module-05/lesson-01/`, and so on).
+
+The programs on this page run in your browser, so they use made-up sites and addresses. The programs that really use the network run in Thonny, IDLE, or VS Code.
+:::
+
+## After Lesson 1: Who Am I on the Network?
+
+### Read and predict
+
+Read this program **without running it**. Write the exact output in your tracing notebook, then type your prediction in the box and press **Step**.
+
+1. Which of the four addresses are private? How can you tell from the first number?
+2. How many times does `count` go up?
+3. Write the exact output.
+
+{{< stepper file="examples/l01_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. Line 4 uses `address.version`; line 5 uses `address.is_private()`. What's different?
+2. What kind of error happens on line 5?
+3. Fix it by deleting two characters.
+
+{{< stepper file="examples/l01_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Add `"10.20.30.40"` and `"8.8.8.8"` to the list.
+2. Print `private` or `public` beside each address, instead of `True` or `False`.
+3. Add an IPv6 address, `"2001:db8::1"`, and print its version too.
+
+```{pyodide}
+import ipaddress
+
+for text in ["192.168.1.24", "142.250.65.78"]:
+    address = ipaddress.ip_address(text)
+    print(text, address.is_private)
+```
+
+### Make
+
+Write `address_report.py`: ask the user for an IP address, then print its version and whether it's private. Test it with your own computer's address from Lesson 1 and with `1.1.1.1`. (What happens if you type `hello`? You'll fix that in Lesson 5.)
+
+### Code files
+
+Lesson 1's programs, including the ones above. Download a `.py` file for Thonny, IDLE, or VS Code, or open the notebook in Callysto or Colab.
+
+{{< lesson-code lesson="01" hide="exit_ticket" >}}
+
+## After Lesson 2: Lists, Properly
+
+### Read and predict
+
+Read this program **without running it**. Trace `part` and `ones` in a table, then press **Step**.
+
+1. What does `mask` hold after line 1? Is each element a number or text?
+2. How many `1`s are in `255` written in binary? In `0`?
+3. Write the exact output.
+
+{{< stepper file="examples/l02_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. What indexes does `range(1, len(octets) + 1)` give?
+2. What are the list's bounds? Which index is outside them?
+3. Which element never gets printed? Fix the `range()` so all four print.
+
+{{< stepper file="examples/l02_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Change the address to `10.0.0.5`.
+2. Print only the last element, using a negative index.
+3. Use `.append()` to build a list of the four parts as numbers, then print its sum.
+
+```{pyodide}
+address = "192.168.1.24"
+parts = address.split(".")
+print(parts)
+print(len(parts), parts[0])
+```
+
+### Make
+
+Write `octet_check.py`: ask for an IPv4 address, split it, and print *Looks like IPv4* if it has exactly four parts and every part is a number from 0 to 255. Otherwise print what's wrong.
+
+### Code files
+
+Lesson 2's programs, including the ones above.
+
+{{< lesson-code lesson="02" hide="exit_ticket" >}}
+
+## After Lesson 3: Names to Numbers (DNS)
+
+### Read and predict
+
+Read this program **without running it**. Write the exact output, then press **Step**.
+
+1. What does `canadian` hold before the loop starts?
+2. Which sites pass the `if`?
+3. Write the exact output.
+
+{{< stepper file="examples/l03_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. What does `.index()` return for `a.ca`?
+2. What does `.index()` do when the element isn't in the list?
+3. Fix it so the program checks with `in` first and prints *not found*.
+
+{{< stepper file="examples/l03_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Search for `games.example.com` instead.
+2. Search for a site that isn't in the list. What prints?
+3. Count how many addresses start with `198.51.100`, and print the count.
+
+```{pyodide}
+sites = ["school.example.ca", "news.example.org", "games.example.com"]
+addresses = ["192.0.2.10", "198.51.100.7", "203.0.113.42"]
+
+wanted = "news.example.org"
+found = False
+for i in range(len(sites)):
+    if sites[i] == wanted:
+        print(wanted, "is at", addresses[i])
+        found = True
+if not found:
+    print(wanted, "not found")
+```
+
+### Make
+
+Write `lookup_three.py`: build a list of three sites you use, look up each one with `socket.gethostbyname()`, and append each address to a second list. Then print the two lists side by side.
+
+### Code files
+
+Lesson 3's programs, including the ones above.
+
+{{< lesson-code lesson="03" hide="exit_ticket" >}}
+
+## After Lesson 4: How Far Away Is That Server?
+
+### Read and predict
+
+Read this program **without running it**. Trace `p`, `total`, and `over` in a table, then press **Step**.
+
+1. How many pings are over 30 ms?
+2. What is `total` after the loop?
+3. Write the exact output, decimals included.
+
+{{< stepper file="examples/l04_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. On line 4, what is `speeds`? What should it be?
+2. What kind of error happens?
+3. Fix line 4 by adding three characters.
+
+{{< stepper file="examples/l04_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Add a fifth time, `9.5`. What changes?
+2. Find the slowest time too, with its own `if`.
+3. Print the average, rounded to one decimal place.
+
+```{pyodide}
+times = [24.0, 18.0, 44.25, 33.75]
+
+lowest = times[0]
+for t in times:
+    if t < lowest:
+        lowest = t
+print("Fastest:", lowest)
+```
+
+### Make
+
+Finish the [Speed Log Summary](quick-build-speed-log-summary.qmd) Quick Build.
+
+### Code files
+
+Lesson 4's programs, including the ones above.
+
+{{< lesson-code lesson="04" hide="exit_ticket" >}}
+
+## After Lesson 5: When the Network Fails
+
+### Read and predict
+
+Read this program **without running it**. Write the exact output, then press **Step**.
+
+1. Which values cause a `ValueError`?
+2. What does `good` hold at the end?
+3. Write the exact output.
+
+{{< stepper file="examples/l05_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. What happens when `s` is 0?
+2. Why doesn't the `except` catch it?
+3. Fix it so a speed of 0 prints *bad speed*.
+
+{{< stepper file="examples/l05_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Add `"abc"` to the list. What happens?
+2. Add an `except ValueError` block that prints *not a number*.
+3. Add `"-4"` to the list. Should a negative ping be allowed? Print *can't be negative* for it.
+
+```{pyodide}
+for text in ["20", "0", "5"]:
+    try:
+        ms = float(text)
+        print(100 / ms)
+    except ZeroDivisionError:
+        print("can't divide by zero")
+```
+
+### Make
+
+Go back to your `address_report.py` from Lesson 1. Add `try` and `except ValueError` so typing `hello` prints a friendly message instead of crashing. Write three test cases (good, bad, and boundary) as comments at the top.
+
+### Code files
+
+Lesson 5's programs, including the ones above.
+
+{{< lesson-code lesson="05" hide="exit_ticket" >}}
+
+## After Lesson 6: Keep a Log
+
+### Read and predict
+
+Read this program **without running it**. Write the exact output, then press **Step**.
+
+1. What's in `pings.txt` after the first block?
+2. What does each `line` hold when it's read back? Why does `int()` still work?
+3. Write the exact output.
+
+{{< stepper file="examples/l06_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. What file does line 1 create?
+2. What file does line 3 try to open?
+3. What kind of error happens? Fix it.
+
+{{< stepper file="examples/l06_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Change `"w"` to `"a"`, then run it three times. What happens?
+2. Add a third column, `site`, to every row.
+3. Read the file back and print only the times.
+
+```{pyodide}
+with open("log.csv", "w") as file:
+    file.write("day,ms\n")
+    file.write("Mon,24\n")
+    file.write("Tue,31\n")
+
+print(open("log.csv").read())
+```
+
+### Make
+
+Run `log_run.py` once a day for a week, at different times. Then write `read_log.py` to print the average and the slowest time from your log.
+
+### Code files
+
+Lesson 6's programs, including the ones above.
+
+{{< lesson-code lesson="06" hide="exit_ticket" >}}
+
+## After Lesson 7: Downloading a Web Page
+
+### Read and predict
+
+Read this program **without running it**. Write the exact output, then press **Step**.
+
+1. How many bits are in a byte?
+2. How many megabits is 1,000,000 bytes?
+3. Write the exact output, decimals included.
+
+{{< stepper file="examples/l07_practice_read.py" >}}
+
+### Spot the mistake
+
+This program has a mistake. Predict what it prints before it stops, then the error message. Then press **Step**.
+
+1. What is `parts.path`?
+2. What list does `.split("/")` give? How many elements does it have?
+3. Fix line 5 so it prints the file name, `b.html`.
+
+{{< stepper file="examples/l07_practice_mistake.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Try `http://games.example.com:8080/play`.
+2. Print `True` if the address uses `https`, and `False` if not.
+3. Print the last part of the path.
+
+```{pyodide}
+from urllib.parse import urlparse
+
+parts = urlparse("https://www.example.ca/news/today.html")
+print(parts.scheme)
+print(parts.hostname)
+print(parts.path)
+```
+
+### Make
+
+Finish the [Web Address Splitter](quick-build-web-address-splitter.qmd) Quick Build.
+
+### Code files
+
+Lesson 7's programs, including the ones above.
+
+{{< lesson-code lesson="07" hide="exit_ticket" >}}
+
+## After Lesson 8: Be the Server
+
+### Read and predict
+
+Read this program **without running it**. Trace `port` in a table, then press **Step**.
+
+1. Is 8000 in `used` at the start?
+2. How many times does the loop run?
+3. Write the exact output.
+
+{{< stepper file="examples/l08_practice_read.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Change the address to `http://localhost:5000/`.
+2. Change the address to `https://192.168.1.24/index.html`. What does `parts.port` print? Which port will the browser really use?
+3. Print *safe* if the port is 80 or 443, and *check it* otherwise.
+
+```{pyodide}
+from urllib.parse import urlparse
+
+parts = urlparse("http://192.168.1.24:8000/index.html")
+print(parts.hostname, parts.port, parts.path)
+```
+
+### Make
+
+Change your Lesson 8 web page so it has a list of your three favourite sites, then serve it again with `python -m http.server` and open it from your own computer.
+
+### Code files
+
+Lesson 8's programs, including the ones above.
+
+{{< lesson-code lesson="08" hide="exit_ticket" >}}
+
+## After Lesson 9: How the Internet Works
+
+### Read and predict
+
+Read this program **without running it**. Trace `i` and `jumps` in a table, then press **Step**.
+
+1. Why does the `range()` start at 1?
+2. What does `hops[i] - hops[i - 1]` work out?
+3. Write the exact output.
+
+{{< stepper file="examples/l09_practice_read.py" >}}
+
+### Modify
+
+Make each change, predict the new output, then run it.
+
+1. Change the message to `HELLO WORLD`.
+2. Change the packet size to 3.
+3. Print each packet with its number, like `1: MEET`.
+
+```{pyodide}
+message = "MEET AT NOON"
+size = 4
+packets = []
+for start in range(0, len(message), size):
+    packets.append(message[start:start + size])
+print(packets)
+print(len(packets), "packets")
+```
+
+### Make
+
+Draw a data flow diagram for one thing you do online (sending a message, loading a video). Show at least four steps, and mark where a packet could be lost.
+
+### Code files
+
+Lesson 9's programs, including the ones above.
+
+{{< lesson-code lesson="09" hide="exit_ticket" >}}
+
+## Next
+
+After Lesson 4, finish the [Speed Log Summary](quick-build-speed-log-summary.qmd); after Lesson 7, the [Web Address Splitter](quick-build-web-address-splitter.qmd). After Lesson 6, start the [Module 5 Assignment](assignment.qmd).
+
+## Previous and Next {.unlisted}
+
+[← Module 5 overview](index.qmd) · [Assignment: Is It Me or the Wi-Fi? →](assignment.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

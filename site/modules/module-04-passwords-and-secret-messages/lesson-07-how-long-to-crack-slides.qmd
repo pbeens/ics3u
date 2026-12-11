@@ -1,0 +1,163 @@
+---
+title: "How Long to Crack?"
+subtitle: "Module 4, Lesson 7"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 7 plan](lesson-07-how-long-to-crack.html) · [Module 4](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. What score does `Tiger42!` get? Which points?
+2. What are the five columns of a test plan?
+3. How many values can 8 bits hold? Write it as a power of 2.
+
+## Points are opinions
+
+The checker gave `purple ocean lamp` 3 out of 5.
+
+Is it weak? Let's count the guesses.
+
+## Counting PINs
+
+{{< stepper file="examples/l07_pins.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (counting possibilities, first use): "A 2-digit PIN has 10 × 10 = 100. A 4-digit PIN has 10 to the power 4. ** means to the power of. Each extra digit multiplies by 10, so 6 digits is 100 times harder than 4."
+:::
+
+## Eight characters, more kinds
+
+{{< stepper file="examples/l07_charsets.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+26 small letters, 52 both cases, 62 with digits, 94 every key.
+:::
+
+## Length vs symbols
+
+1. Which is longer? Which uses more kinds?
+2. Which has more possibilities?
+3. What does the last line calculate?
+
+{{< stepper file="examples/l07_length_wins.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT: "Symbols make the number in front bigger; length makes the power bigger, and powers grow much faster. Sixteen small letters are over 7 million times harder than 8 of every key. Long and random beats short and tricky."
+:::
+
+## How fast is a guess?
+
+How many guesses? How many per second?
+
+```{pyodide}
+import time
+
+target = "7351"    # a made-up PIN
+start = time.perf_counter()
+guesses = 0
+for n in range(10_000):
+    guess = f"{n:04d}"
+    guesses += 1
+    if guess == target:
+        break
+seconds = time.perf_counter() - start
+print("Found", guess, "after", guesses, "guesses")
+print(f"{guesses / seconds:,.0f} guesses per second")
+```
+
+::: {.notes}
+TEACHER PROMPT (break, first use): "break ends a loop straight away. f"{n:04d}" pads with zeros: 7 becomes 0007. A browser makes millions of guesses a second; a cracking computer makes billions. We'll use 10 billion from now on." Compare numbers around the room.
+:::
+
+## From guesses to years
+
+{{< stepper file="examples/l07_crack_time.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+describe() checks the smallest unit first. 8 to 10 characters is 62 × 62 = 3,844 times longer.
+:::
+
+## Spot the problem: A
+
+{{< stepper file="examples/l07_mistake_power.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Combinations: 496. A logic error: * should be **. Check with an extreme case: even 2 characters give 3,844.
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l07_mistake_join.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+Cracked in about..., then TypeError on line 3: + can't join text and a number. Fix with str(years) or an f-string.
+:::
+
+## Modify: a passphrase
+
+1. Five words: how many phrases?
+2. Add four words to the list
+3. Why `secrets`, not `random`?
+
+```{pyodide}
+import secrets
+
+WORDS = ["apple", "river", "candle", "orbit", "maple", "tiger", "violin",
+         "ladder", "comet", "garden", "pencil", "harbour", "lemon", "rocket",
+         "canyon", "button"]
+
+phrase = ""
+for i in range(4):
+    phrase = phrase + secrets.choice(WORDS) + "-"
+print(phrase[:-1])
+print("Possible phrases:", len(WORDS) ** 4)
+```
+
+::: {.notes}
+TEACHER PROMPT (secrets, first use): "random comes from a formula: see enough numbers and you can work out the rest. secrets uses the operating system's best randomness, made for passwords. Real word lists have about 7,776 words."
+:::
+
+## Make: crack table
+
+`crack_table.py` in `ics3u/module-04/lesson-07/`:
+
+- Constant: guesses per second
+- `seconds_to_crack()` and `describe()`
+- Lengths 4 to 16: digits, small letters, every key
+- Comment: shortest small-letter length over 100 years?
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+print(2 ** 3, 10 ** 2)
+print(len(str(10 ** 6)))
+```
+
+## After class
+
+Do the [Lesson 7 practice](practice.qmd#after-lesson-7-how-long-to-crack).

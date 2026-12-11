@@ -1,0 +1,73 @@
+---
+title: "Quick Build: File Name Cleaner"
+subtitle: "Module 4 — Passwords and Secret Messages · For students"
+expectations: [A3.2]
+---
+
+::: {.callout-note appearance="simple"}
+**For students.** After [Lesson 5](lesson-05-writing-functions-slides.qmd). Start in class, finish for next class. Work on your classroom computer (Thonny, IDLE, or VS Code). **Hand in:** `file_name_cleaner.py`, saved in `ics3u/module-04/lesson-05/` in your [course folder](../../course-folder.qmd). · [Module 4 overview](index.qmd)
+:::
+
+## The Job
+
+File names with spaces, capitals, and brackets cause trouble on websites, in web addresses, and in programs. Write a function that turns a messy file name into a clean one:
+
+- all small letters,
+- spaces turned into hyphens,
+- every other character that isn't a letter, a digit, a hyphen, or a dot removed.
+
+Then test it on at least five names. Here's one example. Your layout can be different.
+
+```text
+Before                       After
+My Essay FINAL (2).docx      my-essay-final-2.docx
+IMG_2041 copy.JPG            img2041-copy.jpg
+budget!!.xlsx                budget.xlsx
+notes.txt                    notes.txt
+```
+
+## Your Program Must
+
+1. Start with a comment giving your name, the date, and what the program does.
+2. Have a function `keep_char(ch)` that returns `True` if `ch` is a letter, a digit, a hyphen, or a dot, and `False` otherwise.
+3. Have a function `clean_name(filename)` that **returns** the clean name. It calls `keep_char()` and builds the new name one character at a time. It doesn't print anything.
+4. Use a constant at the top for any value you'd want to change, such as the character that replaces a space.
+5. Outside the functions, call `clean_name()` on **at least five** file names of your choice and print each name before and after, lined up.
+6. No variable from inside a function is used outside it.
+
+## Plan It First
+
+In your tracing notebook, write the five or more names you'll test and the clean name you **expect** for each, before you write any code. Include:
+
+- a name that's already clean (it shouldn't change),
+- a name with brackets or other symbols,
+- a name with two spaces in a row. What do you expect? Is that what you want?
+
+## Stretch
+
+- Turn two or more hyphens in a row into one: `Report - Draft.pdf` should become `report-draft.pdf`, not `report---draft.pdf`. (Hint: a `while` loop and `in`.)
+- Remove hyphens from the start and end of the name.
+
+## Check Before You Hand In
+
+- [ ] It runs on the classroom computer with no errors.
+- [ ] `clean_name()` returns the new name; it doesn't print.
+- [ ] `keep_char()` is called by `clean_name()`, not copied into it.
+- [ ] At least five tests, including an already-clean name and one with symbols, printed before and after.
+- [ ] Header comment at the top; your expected results and the actual output pasted as a comment at the bottom, with any differences explained.
+
+## Success Criteria
+
+| | Level 1–2 | Level 3 | Level 4 |
+|---|---|---|---|
+| **Application** | Cleans some names, but symbols or capitals get through, or the functions print instead of return | Both functions work, with parameters and `return`, and every test name comes out clean | Also the stretch: no repeated hyphens, and none at the start or end |
+| **Thinking** | Tested with one or two easy names | Wrote expected results first for five or more names, including an already-clean name and one with symbols | Explains in a comment a name that still comes out badly, and why |
+| **Communication** | Missing header comment or unclear names | Header comment; clear function and variable names | Each function has a short docstring saying what it takes and what it returns |
+
+## Previous and Next {.unlisted}
+
+[← Lesson 5 practice](practice.qmd#after-lesson-5-writing-functions) · [Module 4 overview](index.qmd) · [Lesson 6 →](lesson-06-password-strength-checker.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

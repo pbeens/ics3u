@@ -3,15 +3,171 @@ title: "Module 5: On the Network"
 subtitle: "About 14 hours · For teachers"
 ---
 
-::: {.callout-note appearance="simple"}
-**Planned module.** This page shows the direction for Module 5. Lessons, slides, and practice pages are not written yet.
-:::
-
 **The big idea:** students find out how their computer talks to the rest of the world. Their programs report the computer's name and address on the network, look up websites, time how long servers take to answer, and download a page to measure the connection. An IP address is a string to split into a list, so this is where lists are written for the first time. Network failures make a natural reason to handle exceptions, and a test log gives students their first reason to write a file.
 
 **Why students care:** "Is it me or the Wi-Fi?" Students build a troubleshooting tool they can actually use at home, and learn what really happens between typing a web address and seeing the page.
 
-**Expectations:** A1.2, A1.5, A1.6, A2.3, A3.1, A3.2, A4.5, B1.1, B2.4, B3.3, D2.1
+**Expectations:** A1.2, A1.5, A1.6, A2.3, A3.1, A3.2, A4.1, A4.4, A4.5, B1.1, B2.4, B3.3, D2.1 (across the whole module)
+
+## Lessons
+
+::: {.lesson-list}
+
+::: {.lesson-row}
+[1]{.lesson-num}
+
+::: {.lesson-text}
+[Who Am I on the Network?]{.lesson-title}
+[Your computer's name and address, and why the browser says it's called emscripten.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-01-who-am-i-on-the-network.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-01-who-am-i-on-the-network-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-1-who-am-i-on-the-network){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[2]{.lesson-num}
+
+::: {.lesson-text}
+[Lists, Properly]{.lesson-title}
+[Split an IP address into a list, and find the edges of a list the hard way.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-02-lists-properly.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-02-lists-properly-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-2-lists-properly){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[3]{.lesson-num}
+
+::: {.lesson-text}
+[Names to Numbers (DNS)]{.lesson-title}
+[Turn a list of websites into a list of addresses.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-03-names-to-numbers-dns.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-03-names-to-numbers-dns-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-3-names-to-numbers-dns){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[4]{.lesson-num}
+
+::: {.lesson-text}
+[How Far Away Is That Server?]{.lesson-title}
+[Time real servers, then find the fastest, slowest, and average by hand.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-04-how-far-away-is-that-server.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-04-how-far-away-is-that-server-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-4-how-far-away-is-that-server){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: Speed Log Summary](quick-build-speed-log-summary.qmd){.btn .btn-sm .btn-soft}
+:::
+:::
+
+::: {.lesson-row}
+[5]{.lesson-num}
+
+::: {.lesson-text}
+[When the Network Fails]{.lesson-title}
+[Typos, timeouts, and unplugged cables: a timer that never crashes.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-05-when-the-network-fails.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-05-when-the-network-fails-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-5-when-the-network-fails){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[6]{.lesson-num}
+
+::: {.lesson-text}
+[Keep a Log]{.lesson-title}
+[Save every test run to a CSV file, so tomorrow can be compared with today.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-06-keep-a-log.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-06-keep-a-log-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-6-keep-a-log){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[7]{.lesson-num}
+
+::: {.lesson-text}
+[Downloading a Web Page]{.lesson-title}
+[Measure your connection in megabits per second, and take a web address apart.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-07-downloading-a-web-page.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-07-downloading-a-web-page-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-7-downloading-a-web-page){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: Web Address Splitter](quick-build-web-address-splitter.qmd){.btn .btn-sm .btn-soft}
+:::
+:::
+
+::: {.lesson-row}
+[8]{.lesson-num}
+
+::: {.lesson-text}
+[Be the Server]{.lesson-title}
+[Serve a web page from your own computer, and meet ports and firewalls.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-08-be-the-server.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-08-be-the-server-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-8-be-the-server){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[9]{.lesson-num}
+
+::: {.lesson-text}
+[How the Internet Works]{.lesson-title}
+[Packets, routers, and the trip a web request takes, by hand and on paper.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-09-how-the-internet-works.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-09-how-the-internet-works-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-9-how-the-internet-works){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[10]{.lesson-num}
+
+::: {.lesson-text}
+[Review and Assignment Work Period]{.lesson-title}
+[A Predict-Off review game, then time to finish the assignment.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-10-review-and-work-period.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-10-review-and-work-period-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row .lesson-assignment}
+[<i class="bi bi-clipboard-check" aria-hidden="true"></i>]{.lesson-num}
+
+::: {.lesson-text}
+[Module assignment: Is It Me or the Wi-Fi?]{.lesson-title}
+[Students hand it in after Lesson 10.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-clipboard-check" aria-hidden="true"></i> Assignment](assignment.qmd){.btn .btn-sm .btn-primary}
+:::
+:::
+
+::: {.lesson-row}
+[11]{.lesson-num}
+
+::: {.lesson-text}
+[Module 5 test]{.lesson-title}
+[In the `answer-keys` folder of the course's GitHub repository (not on this site).]{.lesson-hook}
+:::
+:::
+
+:::
+
+Each lesson plan's **Code for This Lesson** section has the `.py` files and notebooks. Students find the same files at the end of each lesson's section on the Practice page.
 
 ## Anchor Programs
 
@@ -21,43 +177,21 @@ subtitle: "About 14 hours · For teachers"
 - **Response timer:** times a connection to each server in a list, then reports the fastest, slowest, and average.
 - **Download speed test:** downloads a page with `urllib` and reports the speed in megabits per second.
 
-## Planned Lessons
+## Assignment
 
-| Lesson | Focus | Students read, then build |
-|---|---|---|
-| 1. Who Am I on the Network? | `socket`; host names; local IP addresses and how they compare with `platform.node()`; IPv4 and IPv6; private vs. public addresses with the `ipaddress` module (A3.1) | Add network facts to the computer report card; explain why the school address starts with 10 or 192.168 |
-| 2. Lists, Properly | Elements, indexes, bounds, `IndexError`; `.split()` into a list (A1.5, A1.6) | Split an IP address into four numbers and show each in binary (A1.2) |
-| 3. Names to Numbers: DNS | `socket.gethostbyname()`; building a list of results with `.append()` | Look up a list of favourite websites |
-| 4. How Far Away Is That Server? | Timing a connection; looping over a list; count, total, lowest, highest (A2.3); modifying a response timer | Make: the **Speed Log Summary** Quick Build |
-| 5. When the Network Fails | Timeouts, unknown hosts, `try`/`except` around network code (B3.3); testing with good, slow, and broken addresses (A4.5) | Make the response timer survive a typo and an unplugged cable |
-| 6. Keep a Log | Writing files: `open()` in append mode, `csv.writer`, timestamps with `datetime` | Log each test run to `network_log.csv`, collected over several days for Module 6 |
-| 7. Downloading a Web Page | `urllib.request`; bytes and megabits (Module 2 again); parsing a web address with `urllib.parse`; reading the sample folder generator's download code; modifying a download speed test. Extension: read a page's title with `html.parser` | Make: the **Web Address Splitter** Quick Build |
-| 8. Be the Server | `python -m http.server`; ports; firewalls; visiting a classmate's computer | Serve a page from your own computer to the class |
-| 9. How the Internet Works | Packets and routers with the [netsim](https://cs.uwaterloo.ca/~m2mazmud/netsim/) game; a data flow diagram of a web request (B2.4); distributed computing (D2.1) | Draw the trip a web request takes |
-| 10. Review and assignment work period | A short review of Lessons 1–9, then class time for the assignment | Finish Is It Me or the Wi-Fi? |
-| 11. Module 5 test | Code reading and tracing; a short basics section | |
-
-## Assignment (Planned): Is It Me or the Wi-Fi?
-
-Students write a network troubleshooting tool that:
-
-1. Reports the computer's name, local IP address, and whether that address is private.
-2. Looks up a list of websites and times a connection to each, storing results in lists.
-3. Reports the fastest, slowest, and average response, and which sites failed.
-4. Appends each run to a CSV log with the date and time.
-5. Never crashes: every network failure gets a plain-language message and a suggestion.
-
-They hand in the program, a test plan (including deliberately broken addresses), and a short "what I'd check next" guide for a family member whose internet is slow.
+[**Is It Me or the Wi-Fi?**](assignment.qmd) Students read and trace a `summarize()` function (including what happens when every site fails), then complete a skeleton, `network_check.py`: it reports the computer's name and address and whether the address is private, times a connection to each site in a list, reports the fastest, slowest, and average with its own loop, names the sites that failed, and appends each run to `network_log.csv`. It never crashes: every failure gets a plain-language message and a suggestion. They hand in the code and log, a **test plan** of at least 8 tests (including a misspelled site, a `.invalid` site, and every site failing), and a ***what I'd check next*** guide for a family member: five or more checks in order, from the Wi-Fi to DNS to the site itself. Started after Lesson 6; finished in the Lesson 10 work period.
 
 **Adds to the toolkit:** `network_check.py` and the `network_log.csv` it writes, which Module 6 analyzes.
 
-## Practising the Basics (Planned)
+## Practising the Basics
 
-- **Skill Builder:** creating lists, `.append()`, indexing and bounds, looping over a list, finding the total, highest, and lowest by hand, and writing a line to a file. Includes Module 4 string methods.
+- **Skill Builder (planned):** creating lists, `.append()`, indexing and bounds, looping over a list, finding the total, highest, and lowest by hand, and writing a line to a file. Includes Module 4 string methods.
 - **Quick Builds** (small graded programs; each is the Make product of a lesson, so it needs no extra period):
-  - **Speed Log Summary** (Lesson 4): given a list of download speeds, report the count, average, fastest, slowest, and how many were below a target.
-  - **Web Address Splitter** (Lesson 7): breaks a URL into its scheme, site, and path, and says whether it uses HTTPS.
-- **Warm-ups** in every lesson include a question from an earlier module.
+  - [**Speed Log Summary**](quick-build-speed-log-summary.qmd) (Lesson 4): given a list of download speeds, report the count, average, fastest, slowest, and how many were below a target.
+  - [**Web Address Splitter**](quick-build-web-address-splitter.qmd) (Lesson 7): breaks a URL into its scheme, site, and path, and says whether it uses HTTPS.
+- **Warm-ups** in every lesson include a question from an earlier lesson or module.
+
+Until the Skill Builder is ready, use the [Practice](practice.qmd) page and the exit tickets for retrieval practice.
 
 ## Notes for Teachers
 
@@ -76,7 +210,7 @@ They hand in the program, a test plan (including deliberately broken addresses),
 
 ## Previous and Next {.unlisted}
 
-[← Module 4](../module-04-passwords-and-secret-messages/index.qmd) · [Scope and Sequence](../../scope-and-sequence.qmd) · [Module 6 →](../module-06-data-detective/index.qmd)
+[← Module 4](../module-04-passwords-and-secret-messages/index.qmd) · [Lesson 1 plan →](lesson-01-who-am-i-on-the-network.qmd) · [Module 6 →](../module-06-data-detective/index.qmd)
 
 ## Feedback {.unlisted}
 

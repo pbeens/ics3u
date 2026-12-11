@@ -367,11 +367,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
         <li>
     <a class="dropdown-item" href="../../modules/module-04-passwords-and-secret-messages/index.html">
- <span class="dropdown-text">4. Passwords and Secret Messages (in progress)</span></a>
+ <span class="dropdown-text">4. Passwords and Secret Messages</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../../modules/module-05-on-the-network/index.html">
- <span class="dropdown-text">5. On the Network (planned)</span></a>
+ <span class="dropdown-text">5. On the Network</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../../modules/module-06-data-detective/index.html">
@@ -627,11 +627,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#review-5-min" id="toc-review-5-min" class="nav-link" data-scroll-target="#review-5-min">Review (5 min)</a></li>
   <li><a href="#teach-while-15-min" id="toc-teach-while-15-min" class="nav-link" data-scroll-target="#teach-while-15-min">Teach: while (15 min)</a></li>
   <li><a href="#predict-then-step-10-min" id="toc-predict-then-step-10-min" class="nav-link" data-scroll-target="#predict-then-step-10-min">Predict, Then Step (10 min)</a></li>
-  <li><a href="#investigate-25-min" id="toc-investigate-25-min" class="nav-link" data-scroll-target="#investigate-25-min">Investigate (25 min)</a>
+  <li><a href="#investigate-20-min" id="toc-investigate-20-min" class="nav-link" data-scroll-target="#investigate-20-min">Investigate (20 min)</a>
   <ul class="collapse">
-  <li><a href="#ask-until-its-right-10-min" id="toc-ask-until-its-right-10-min" class="nav-link" data-scroll-target="#ask-until-its-right-10-min">Ask until it’s right (10 min)</a></li>
-  <li><a href="#an-infinite-loop-8-min" id="toc-an-infinite-loop-8-min" class="nav-link" data-scroll-target="#an-infinite-loop-8-min">An infinite loop (8 min)</a></li>
-  <li><a href="#a-loop-that-never-runs-7-min" id="toc-a-loop-that-never-runs-7-min" class="nav-link" data-scroll-target="#a-loop-that-never-runs-7-min">A loop that never runs (7 min)</a></li>
+  <li><a href="#ask-until-its-right-8-min" id="toc-ask-until-its-right-8-min" class="nav-link" data-scroll-target="#ask-until-its-right-8-min">Ask until it’s right (8 min)</a></li>
+  <li><a href="#an-infinite-loop-6-min" id="toc-an-infinite-loop-6-min" class="nav-link" data-scroll-target="#an-infinite-loop-6-min">An infinite loop (6 min)</a></li>
+  <li><a href="#a-loop-that-never-runs-6-min" id="toc-a-loop-that-never-runs-6-min" class="nav-link" data-scroll-target="#a-loop-that-never-runs-6-min">A loop that never runs (6 min)</a></li>
   </ul></li>
   <li><a href="#modify-10-min" id="toc-modify-10-min" class="nav-link" data-scroll-target="#modify-10-min">Modify (10 min)</a></li>
   <li><a href="#make-the-study-timer-10-min-then-homework" id="toc-make-the-study-timer-10-min-then-homework" class="nav-link" data-scroll-target="#make-the-study-timer-10-min-then-homework">Make: The Study Timer (10 min, then homework)</a></li>
@@ -778,10 +778,10 @@ while size_mb &lt; 1000:
     steps += 1
 print(steps, "doublings to reach", size_mb, "MB")</pre></div>
 </section>
-<section id="investigate-25-min" class="level2">
-<h2 class="anchored" data-anchor-id="investigate-25-min">Investigate (25 min)</h2>
-<section id="ask-until-its-right-10-min" class="level3">
-<h3 class="anchored" data-anchor-id="ask-until-its-right-10-min">Ask until it’s right (10 min)</h3>
+<section id="investigate-20-min" class="level2">
+<h2 class="anchored" data-anchor-id="investigate-20-min">Investigate (20 min)</h2>
+<section id="ask-until-its-right-8-min" class="level3">
+<h3 class="anchored" data-anchor-id="ask-until-its-right-8-min">Ask until it’s right (8 min)</h3>
 <p>The box types <code>lots</code>, then <code>-3</code>, then <code>8</code>. Predict, then step.</p>
 <div class="stepper" data-file="l05_ask_until_valid.py" data-input="lots|-3|8"><pre class="stepper-source" hidden="">cores = 0
 while cores &lt;= 0:
@@ -811,8 +811,8 @@ print("Thanks:", cores, "cores")</pre></div>
 </div>
 </div>
 </section>
-<section id="an-infinite-loop-8-min" class="level3">
-<h3 class="anchored" data-anchor-id="an-infinite-loop-8-min">An infinite loop (8 min)</h3>
+<section id="an-infinite-loop-6-min" class="level3">
+<h3 class="anchored" data-anchor-id="an-infinite-loop-6-min">An infinite loop (6 min)</h3>
 <p>Predict, then step. The box stops after 2,000 steps, so it can’t run forever.</p>
 <div class="stepper" data-file="l05_mistake_infinite.py"><pre class="stepper-source" hidden="">seconds = 3
 while seconds &gt; 0:
@@ -837,8 +837,8 @@ print("Go!")</pre></div>
 </div>
 </div>
 </section>
-<section id="a-loop-that-never-runs-7-min" class="level3">
-<h3 class="anchored" data-anchor-id="a-loop-that-never-runs-7-min">A loop that never runs (7 min)</h3>
+<section id="a-loop-that-never-runs-6-min" class="level3">
+<h3 class="anchored" data-anchor-id="a-loop-that-never-runs-6-min">A loop that never runs (6 min)</h3>
 <p>Predict, then step.</p>
 <div class="stepper" data-file="l05_mistake_never_runs.py"><pre class="stepper-source" hidden=""># Charge the battery from 20% to 100%
 battery = 20

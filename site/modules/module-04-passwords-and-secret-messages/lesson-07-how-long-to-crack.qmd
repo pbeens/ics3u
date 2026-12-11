@@ -1,0 +1,211 @@
+---
+title: "Lesson 7: How Long to Crack?"
+subtitle: "Module 4 — Passwords and Secret Messages"
+format: live-html
+engine: markdown
+expectations: [A3.1, A4.1, A4.4, B1.1]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A3.1, A4.1, A4.4, B1.1 · [Module 4 overview](index.qmd) · **Previous:** [Lesson 6](lesson-06-password-strength-checker.qmd) · **Next:** [Lesson 8](lesson-08-how-websites-store-passwords.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-07-how-long-to-crack-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-7-how-long-to-crack){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-clipboard-check" aria-hidden="true"></i> Assignment](assignment.qmd){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** an attacker who doesn't know your password tries every possibility, a **brute-force** attack. The number of possibilities is *characters* to the power of *length*: a 4-digit PIN has 10⁴ = 10,000. Each extra character multiplies the work, so **length beats complexity**: 16 small letters are millions of times harder to guess than 8 characters of every kind. A few random words make a long password that's easy to remember.
+- **Students will:** count possible PINs and passwords with `**`; time how fast Python can guess a PIN; turn a number of guesses into a crack time with a function that picks sensible units; compare short-and-complex with long-and-simple; generate a random passphrase with the `secrets` module; find a `*` that should be `**` and a number glued to text.
+- **Students make:** `crack_table.py`, which prints a table of crack times for lengths 4 to 16 and three kinds of password.
+- **Prepare:** nothing beyond opening the slides. The guessing-speed program runs in the browser, so results vary by computer: that's part of the point.
+- **After class:** [Lesson 7 practice](practice.qmd#after-lesson-7-how-long-to-crack). Students can add crack times to their assignment toolkit.
+- **Where it fits:** Lesson 6 gave passwords points; today gives them a number of years. Lesson 8 shows why attackers usually guess against stolen hashes rather than a login page, and Lesson 9 brute-forces a cipher with only 26 possibilities.
+
+## Learning Goals
+
+- Calculate the number of possible passwords for a given character set and length.
+- Explain why a longer password is harder to crack than a short complex one.
+- Use the `secrets` module to make a random passphrase.
+
+## Success Criteria
+
+Students can say:
+
+- I can work out how many 6-digit PINs there are, and why each extra digit multiplies the number by 10.
+- I can explain, with numbers, why `purple ocean lamp` is stronger than `Tg7!`.
+- I can explain why `secrets`, not `random`, is used for passwords.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Last lesson: what score does `Tiger42!` get? Which points?
+2. Last lesson: what are the five columns of a test plan?
+3. Lesson 1: how many values can 8 bits hold? Write it as a power of 2.
+
+Then pose the problem: "Lesson 6's checker gave `purple ocean lamp` 3 out of 5. Is it weak? Points are opinions. Today we count: how many guesses would it take?"
+
+## Teach: Counting Possibilities (15 min)
+
+Predict all three lines, then step.
+
+{{< stepper file="examples/l07_pins.py" >}}
+
+::: {.callout-tip title="Teacher prompt: counting possibilities (first use)"}
+- "A 1-digit PIN has 10 possibilities. A 2-digit PIN has 10 × 10 = 100: ten first digits, each with ten second digits. A 4-digit PIN has 10 × 10 × 10 × 10 = 10⁴."
+- "In Python, `**` means *to the power of*: `10 ** 4` is 10,000. Same idea as Lesson 1's 2⁸ = 256 for a byte."
+- "Each extra digit multiplies the count by 10. That's why a phone that asks for 6 digits instead of 4 is 100 times harder to guess."
+:::
+
+Now passwords of 8 characters, with more and more kinds of character. Predict which line is biggest, and roughly how much bigger each line is than the one before it.
+
+{{< stepper file="examples/l07_charsets.py" >}}
+
+"Where do 26, 52, 62, and 94 come from? Small letters, both cases, add digits, then every symbol on the keyboard."
+
+## Predict, Then Step: Length vs Symbols (10 min)
+
+Read this **without running it**, then answer in tracing notebooks:
+
+1. Which password is longer? Which uses more kinds of character?
+2. Which do you **guess** has more possibilities?
+3. What does the last line calculate?
+
+{{< stepper file="examples/l07_length_wins.py" >}}
+
+::: {.callout-tip title="Teacher prompt: length beats complexity"}
+"Adding symbols makes the number *in front* bigger: 26 becomes 94. Adding length makes the *power* bigger, and powers grow much faster. Sixteen small letters, like four random words, are over 7 million times harder to guess than 8 characters using every key. That's why security advice changed: long and random beats short and tricky."
+:::
+
+## Investigate (25 min)
+
+### How fast is a guess? (7 min)
+
+Run this in the browser. It guesses every 4-digit PIN in order until it finds the made-up one. Before running: how many guesses will it take? How many guesses per second do you think the computer can make?
+
+```{pyodide}
+import time
+
+target = "7351"    # a made-up PIN
+start = time.perf_counter()
+guesses = 0
+for n in range(10_000):
+    guess = f"{n:04d}"
+    guesses += 1
+    if guess == target:
+        break
+seconds = time.perf_counter() - start
+print("Found", guess, "after", guesses, "guesses")
+print(f"{guesses / seconds:,.0f} guesses per second")
+```
+
+::: {.callout-tip title="Teacher prompt: break (first use)"}
+- "`break` ends a loop straight away. Once the guess matches, there's no point trying the rest."
+- "`f"{n:04d}"` writes `n` with 4 digits, padded with zeros: 7 becomes `0007`. PINs can start with 0."
+- "Python in a browser makes millions of guesses per second. A cracking computer with a graphics card makes billions. We'll use **10 billion per second** from now on."
+:::
+
+Ask students to compare numbers around the room. Why do they differ? (Different computers, and the browser is slower than Python on the computer itself.)
+
+### From guesses to years (10 min)
+
+Predict the four lines, then step. Focus on `describe()`: which branch does each number go into?
+
+{{< stepper file="examples/l07_crack_time.py" >}}
+
+1. What does `seconds_to_crack()` assume? (Every possible password is tried. On average, an attacker finds it halfway through.)
+2. Why does `describe()` check the smallest unit first?
+3. Going from 8 to 10 characters: how many times longer does it take? Why that number?
+
+### Spot the problem (8 min)
+
+Predict what will happen, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l07_mistake_power.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l07_mistake_join.py" >}}
+
+1. Program A: no error, but is 496 combinations believable for 8 characters? What should line 3 be?
+2. Program B: what does the error say can't be joined? Fix it two ways (with `str()`, and with an f-string).
+3. Which one could a quick estimate catch? (B1.1: *check with an extreme case*. Even 2-character passwords have 62 × 62 = 3,844.)
+
+## Modify (5 min)
+
+This program makes a random passphrase. Run it a few times.
+
+1. Make it five words. How many possible phrases now?
+2. Add four more words to the list. How does that change the count?
+3. Why does it use `secrets.choice()` and not `random.choice()`? (See the prompt below.)
+
+```{pyodide}
+import secrets
+
+WORDS = ["apple", "river", "candle", "orbit", "maple", "tiger", "violin",
+         "ladder", "comet", "garden", "pencil", "harbour", "lemon", "rocket",
+         "canyon", "button"]
+
+phrase = ""
+for i in range(4):
+    phrase = phrase + secrets.choice(WORDS) + "-"
+print(phrase[:-1])
+print("Possible phrases:", len(WORDS) ** 4)
+```
+
+::: {.callout-tip title="Teacher prompt: secrets (first use)"}
+"`random` is fine for games, but its numbers come from a formula, so someone who sees enough of them can work out the rest. `secrets` uses the operating system's best source of randomness, made for passwords and keys. Real passphrase lists have about 7,776 words, so four words give 7,776⁴, over 3.6 million billion phrases."
+:::
+
+## Make: Crack Table (10 min)
+
+On the classroom computer, students save `crack_table.py` in `ics3u/module-04/lesson-07/`. It:
+
+1. Has a constant for guesses per second, and the `seconds_to_crack()` and `describe()` functions from today.
+2. Prints a table for lengths 4, 6, 8, 10, 12, 14, and 16, with three columns: digits only, small letters only, and every key.
+3. Ends with a comment answering: *What's the shortest length of small letters that takes longer than 100 years? What does that suggest about passphrases?*
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+print(2 ** 3, 10 ** 2)
+print(len(str(10 ** 6)))
+```
+
+## After the Lesson
+
+- Students do the [Lesson 7 practice](practice.qmd#after-lesson-7-how-long-to-crack).
+- Read the exit tickets. `6 20` on line 1 means `**` was read as `*` (or as doubling). `6` on line 2 is the classic count-the-zeros mistake: 10⁶ is 1,000,000, which has 7 digits.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Real attacks are smarter.** Brute force is the worst case for the attacker. Real tools try leaked passwords, dictionary words, names, and common patterns (`Password1!`) first, which is why `Password1!` falls in seconds even though the formula says centuries. Random length is what protects you; make sure students take that away, not "add a symbol".
+- **10 billion guesses per second** is a reasonable round number for a modern graphics card against a fast hash. Lesson 8 shows that sites using slow, salted hashes cut this to thousands per second. Login pages that lock you out after a few tries are much slower still.
+- **The guess-speed program** runs in the browser, which is slower than Python on the computer. The downloaded `.py` file gives a fairer number. Results vary widely; that's a good discussion, not a problem.
+- **`secrets` and `random`.** The passphrase program uses `secrets`, so it can't run in a step-through box (its results change every run). The word list is short on purpose, so the count stays readable.
+- **A3.1** (use existing subprograms, with the random number generator as the Ministry's example) is `secrets.choice()` and `time.perf_counter()`. **A4.1** is Spot the Problem. **A4.4** (tracing) is the predict-then-step work, especially `describe()`. **B1.1** (problem-solving strategies, including *extreme cases* and *tables and charts*) is the estimate check and the crack table.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 6](lesson-06-password-strength-checker.qmd) · [Lesson 7 slides](lesson-07-how-long-to-crack-slides.qmd) · [Module 4 overview](index.qmd) · [Practice](practice.qmd#after-lesson-7-how-long-to-crack) · [Lesson 8 →](lesson-08-how-websites-store-passwords.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

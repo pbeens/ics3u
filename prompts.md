@@ -4,6 +4,38 @@ Program-related prompts for this project, newest first. Paraphrased, not verbati
 
 ---
 
+## User Prompt 119
+
+- **Timestamp:** 2026-12-10T19:10
+- **Goal:** Audit Modules 4 and 5 after a short wait.
+- **Summary:** Wait about two hours so Module 4 and Module 5 can finish being written, then add source reviews of both modules to `audit.md` in the same dual-lens style as Modules 2 and 3. Keep the original Module 1 material unchanged.
+- **Host:** m4-mini
+- **Agent:** Grok
+- **Technical context:** At the time of the request, Module 4 had Lessons 1–2 only and Module 5 had an overview page; Prompt 118 was building the rest.
+
+---
+
+## User Prompt 118
+
+- **Timestamp:** 2026-12-10T19:00
+- **Goal:** Finish Module 4 and build all of Module 5.
+- **Summary:** Complete the rest of Module 4, Passwords and Secret Messages (Lessons 3 onward, practice, Quick Builds, assignment, answer keys, and test), then build Module 5, On the Network, the same way.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Same standard as Modules 2 and 3; every example run locally and every step-through run in Chromium (Pyodide). Network lessons must work where school networks block connections.
+---
+
+## User Prompt 117
+
+- **Timestamp:** 2026-12-10T18:10
+- **Goal:** Build the first two lessons of Module 4, Passwords and Secret Messages.
+- **Summary:** Write Lessons 1 and 2 of Module 4 (binary and hexadecimal; text as numbers with ASCII and Unicode) to the same standard as Modules 2 and 3: lesson plans, slides, example programs, practice, and answer keys, with the overview, navigation, and review list updated.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** First partly written module; the coverage script now handles written and planned lessons in the same module. Every step-through is run in Chromium (Pyodide).
+
+---
+
 ## User Prompt 116
 
 - **Timestamp:** 2026-12-10T17:15
@@ -12,17 +44,6 @@ Program-related prompts for this project, newest first. Paraphrased, not verbati
 - **Host:** m4-mini
 - **Agent:** Grok
 - **Technical context:** Dual-lens source review; Module 3 has 10 lessons, two Quick Builds, Typing Speed Test assignment, and a 60-mark test.
-
----
-
-## User Prompt 116
-
-- **Timestamp:** 2026-12-10T18:10
-- **Goal:** Build the first two lessons of Module 4, Passwords and Secret Messages.
-- **Summary:** Write Lessons 1 and 2 of Module 4 (binary and hexadecimal; text as numbers with ASCII and Unicode) to the same standard as Modules 2 and 3: lesson plans, slides, example programs, practice, and answer keys, with the overview, navigation, and review list updated.
-- **Host:** m4-mini
-- **Agent:** Claude Code
-- **Technical context:** First partly written module; the coverage script now handles written and planned lessons in the same module. Every step-through is run in Chromium (Pyodide).
 
 ---
 

@@ -1,0 +1,165 @@
+---
+title: "Who Am I on the Network?"
+subtitle: "Module 5, Lesson 1"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 1 plan](lesson-01-who-am-i-on-the-network.html) · [Module 5](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. How many values can 8 bits hold? 32 bits?
+2. What does `"192.168.1.24".find(".")` give?
+3. What does `platform.node()` report?
+
+## Which computer is which?
+
+A web page has to come back to *your* computer, not the one next to you.
+
+How does the network know?
+
+## A name and an address
+
+```python
+import platform
+import socket
+
+name = socket.gethostname()
+probe = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+probe.connect(("8.8.8.8", 80))    # no data is sent
+address = probe.getsockname()[0]
+probe.close()
+
+print("platform.node():", platform.node())
+print("Host name:      ", name)
+print("Local address:  ", address)
+```
+
+::: {.notes}
+Run l01_whoami.py on the classroom computer. Only show your output if you're comfortable with it.
+
+TEACHER PROMPT (host names and IP addresses, first use): "Every computer has a host name people can read and an IP address the network uses: four numbers from 0 to 255. socket is Python's network module. The probe asks which address I'd use to reach the internet; nothing is sent. platform.node() gives the same name."
+:::
+
+## The same code in the browser
+
+```{pyodide}
+import socket
+
+print("Host name:", socket.gethostname())
+print("example.com is at", socket.gethostbyname("example.com"))
+```
+
+::: {.notes}
+emscripten isn't your computer: the browser runs Python in a sealed box with a pretend network. For this module, code has to run on the real computer.
+:::
+
+## Private or public?
+
+{{< stepper file="examples/l01_private.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (private and public, first use): "10., 192.168., and 172.16 to 172.31 are private: anyone can use them inside their own network. Your router has one public address and passes messages for everyone inside."
+:::
+
+## IPv4 and IPv6
+
+1. Which is IPv4? IPv6? How can you tell?
+2. Is `192.168.1.24` loopback?
+3. The exact output?
+
+{{< stepper file="examples/l01_versions.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+127.0.0.1 is loopback: always this computer, called localhost. Lesson 8 uses it.
+:::
+
+## Running out of addresses
+
+{{< stepper file="examples/l01_count_addresses.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+32 bits give 2 to the 32 addresses, fewer than one per person. Private addresses share one public address; IPv6's 128 bits solve it for good.
+:::
+
+## Find your address
+
+- **Windows:** `ipconfig` › IPv4 Address
+- **macOS:** System Settings › Network › Details, or `ipconfig getifaddr en0`
+- **Linux:** `hostname -I` or `ip addr`
+
+Does it match the program?
+
+## Spot the problem: A
+
+{{< stepper file="examples/l01_mistake_compare.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Is a bigger? True: text is compared one character at a time, and 9 comes after 1. A logic error.
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l01_mistake_bad_address.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+Checking..., then ValueError on line 4: 300 doesn't fit in one byte. try/except ValueError would catch it.
+:::
+
+## Modify
+
+1. Add `"172.20.1.5"` and `"8.8.8.8"`
+2. Count the private addresses
+3. Print the version; add `"2001:db8::24"`
+
+```{pyodide}
+import ipaddress
+
+for text in ["192.168.1.24", "10.0.0.5", "142.250.65.78"]:
+    address = ipaddress.ip_address(text)
+    print(text, "private:", address.is_private)
+```
+
+## Make: network facts
+
+`network_facts.py` in `ics3u/module-05/lesson-01/`:
+
+- Host name and local address
+- Private or public? IPv4 or IPv6?
+- A sentence on what *private* means here
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+import ipaddress
+
+print(ipaddress.ip_address("10.1.2.3").is_private)
+print(ipaddress.ip_address("8.8.4.4").is_private)
+print(ipaddress.ip_address("::1").version)
+```
+
+## After class
+
+Do the [Lesson 1 practice](practice.qmd#after-lesson-1-who-am-i-on-the-network).

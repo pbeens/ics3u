@@ -1,0 +1,151 @@
+---
+title: "Why Simple Ciphers Fail"
+subtitle: "Module 4, Lesson 9"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 9 plan](lesson-09-why-simple-ciphers-fail.html) · [Module 4](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. `ord("a")`, `ord("z")`? What does `chr(ord("z") + 1)` give?
+2. Can you get a password back from its hash? Why not?
+3. What does `17 % 5` give?
+
+## A secret message
+
+`phhw dw qrrq`
+
+Caesar sent messages like this 2,000 years ago. Can you read it?
+
+## Shift one letter
+
+{{< stepper file="examples/l09_shift_letter.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (% to wrap around): "Subtract ord("a"): a is 0, z is 25. Add the shift, then % 26 wraps like a clock: 28 % 26 is 2. Add ord("a") back and chr() makes a letter."
+:::
+
+## The whole message
+
+{{< stepper file="examples/l09_caesar.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Decoding is encoding with the opposite shift. Spaces go through the else unchanged.
+:::
+
+## Try every key
+
+1. How many lines?
+2. Which shift gives a word?
+3. How long for a computer? A person?
+
+{{< stepper file="examples/l09_brute_force.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT: "The key is the shift. Only 26 keys, so a computer tries them all in under a millisecond. Lesson 7: security comes from the number of possibilities."
+:::
+
+## Frequency analysis
+
+What do you know about English letters?
+
+{{< stepper file="examples/l09_frequency.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT: "al-Kindi described this over 1,100 years ago. It breaks any cipher that always swaps a letter for the same letter, if the message is long enough." Ask when it would fail: a very short message.
+:::
+
+## Spot the problem: A
+
+{{< stepper file="examples/l09_mistake_wrap.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+def, then {|}: no wraparound, the Lesson 2 bug. Fix with the three steps and % 26.
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l09_mistake_case.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+kl, then el: H is treated as if it were small, so it lands on e. Fix: an elif ch.isupper() branch using ord("A").
+:::
+
+## Real encryption
+
+- **AES**: bits, not letters; 2²⁵⁶ keys (a 78-digit number)
+- **Public key**: one key to lock, another to unlock
+- **Post-quantum**: new ciphers for quantum computers
+- Hash = one-way · Encryption = two-way, with a key
+
+::: {.notes}
+TEACHER PROMPT (D2.1): "AES protects your Wi-Fi and every https site. Public-key cryptography lets you agree on a key with a stranger: your browser does it for the padlock. Quantum computers could break today's public-key systems, so researchers are building post-quantum cryptography. Today's practice has a short research task."
+:::
+
+## Modify
+
+1. Encode a message with shift 7; swap and break
+2. Shift 26? Shift 52?
+3. Shift 3, then 5: one shift that does both?
+
+```{pyodide}
+def encode(message, shift):
+    result = ""
+    for ch in message:
+        if ch.islower():
+            position = (ord(ch) - ord("a") + shift) % 26
+            result += chr(position + ord("a"))
+        else:
+            result += ch
+    return result
+
+
+secret = encode("meet at noon", 3)
+print(secret)
+print(encode(secret, -3))
+```
+
+## Make: Caesar cipher
+
+`caesar.py` in `ics3u/module-04/lesson-09/`:
+
+- `encode()` and `decode()`; `decode()` calls `encode()`
+- Capitals stay capitals; punctuation unchanged
+- Menu: encode, decode, break, quit
+- Test: `Meet at Noon!`, shift 3 → `Phhw dw Qrrq!`
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+print((25 + 3) % 26)
+print(chr(ord("a") + (25 + 3) % 26))
+```
+
+## After class
+
+Do the [Lesson 9 practice](practice.qmd#after-lesson-9-why-simple-ciphers-fail), including the research task.

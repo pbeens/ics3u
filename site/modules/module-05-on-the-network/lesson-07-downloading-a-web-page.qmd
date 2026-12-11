@@ -1,0 +1,201 @@
+---
+title: "Lesson 7: Downloading a Web Page"
+subtitle: "Module 5 — On the Network"
+format: live-html
+engine: markdown
+expectations: [A1.2, A3.1, A4.1, A4.4]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A1.2, A3.1, A4.1, A4.4 · [Module 5 overview](index.qmd) · **Previous:** [Lesson 6](lesson-06-keep-a-log.qmd) · **Next:** [Lesson 8](lesson-08-be-the-server.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-07-downloading-a-web-page-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-7-downloading-a-web-page){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: Web Address Splitter](quick-build-web-address-splitter.qmd){.btn .btn-sm .btn-soft} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** a web page is just bytes sent from a server. `urllib.request` downloads them, and timing the download gives a speed. Speeds are sold in **megabits per second** (Mbps), but files are measured in **bytes**: 8 bits each, so a 2.5 MB page is 20 megabits. A **web address** (URL) has parts: the **scheme** (`https`), the **site** (host name), sometimes a **port**, and the **path** to the page. They can be split by hand with Module 4's `.find()` and slices, or with `urllib.parse`.
+- **Students will:** download a page on the classroom computer and work out the speed; convert bytes to megabits; split a URL by hand; split it with `urlparse()`; turn a path into a list of folders; find a speed that forgot the 8 bits in a byte and a site name that loses its last letter.
+- **Students make:** the [Web Address Splitter Quick Build](quick-build-web-address-splitter.qmd): start in class, finish for next class.
+- **Prepare:** run `l07_download_speed.py` on the classroom computer before class. A small page gives a low, unreliable speed (most of the time is the connection, not the data); that's a discussion point, not a problem.
+- **After class:** [Lesson 7 practice](practice.qmd#after-lesson-7-downloading-a-web-page), and finish the Quick Build.
+- **Where it fits:** Module 2 converted megabits and megabytes; Module 4 found the real site in a link. Today does both on real downloads. Lesson 8 reverses the direction: students become the server.
+
+## Learning Goals
+
+- Download a web page with `urllib.request`, and calculate a download speed in Mbps.
+- Convert between bytes and megabits, and explain why speeds and file sizes use different units.
+- Split a web address into its parts, by hand and with `urllib.parse`.
+
+## Success Criteria
+
+Students can say:
+
+- I can work out how long a 50 MB file takes on a 100 Mbps connection.
+- I can name the scheme, site, port, and path of any web address.
+- I can explain why my measured speed is lower than the speed my internet plan promises.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Last lesson: what's the difference between opening a file with `"w"` and `"a"`?
+2. Module 2: how many bits in a byte? How many megabits in 1 megabyte?
+3. Module 4: for `url = "https://example.ca/news"`, what does `url.find("//")` give?
+
+Then pose the problem: "Your plan says *up to 100 Mbps*. A speed-test website says 85. Your game download says 10 MB/s. Are these the same? And how does a speed test measure anything?"
+
+## Teach: Download and Measure (15 min)
+
+On the classroom computer, open and run `l07_download_speed.py`. Read it with the class first.
+
+```python
+# Runs on your own computer only: the browser can't download pages this way.
+import time
+import urllib.request
+
+URL = "https://www.python.org/"
+start = time.perf_counter()
+with urllib.request.urlopen(URL, timeout=10) as response:
+    data = response.read()
+seconds = time.perf_counter() - start
+megabits = len(data) * 8 / 1_000_000
+print(f"Downloaded {len(data):,} bytes in {seconds:.2f} s")
+print(f"Speed: {megabits / seconds:.1f} Mbps")
+```
+
+Sample output (yours will differ):
+
+```text
+Downloaded 51,203 bytes in 0.31 s
+Speed: 1.3 Mbps
+```
+
+::: {.callout-tip title="Teacher prompt: downloading (first use)"}
+- "`urllib.request.urlopen()` asks a web server for a page, exactly as your browser does, and `.read()` gives the page as **bytes**: the raw data before it's turned into text."
+- "Speed is size divided by time. But the page is in bytes and speeds are sold in megabits, so multiply by 8, then divide by a million."
+- "Why so slow? A small page is mostly waiting: the DNS lookup and the connection from Lessons 3 and 4. Real speed tests download big files, many at once, so the waiting is a tiny part of the time."
+:::
+
+Then the arithmetic on its own. Predict, then step.
+
+{{< stepper file="examples/l07_megabits.py" >}}
+
+"So a 2.5 MB file in 0.8 seconds is 25 Mbps. A game launcher showing *3.1 MB/s* means about 25 Mbps: same speed, different unit."
+
+## Predict, Then Step: Splitting a Web Address (10 min)
+
+Read this **without running it**, then answer in tracing notebooks (draw the index boxes if it helps):
+
+1. What does `url.find("//")` give? What is `start`?
+2. What does `url.find("/", start)` find?
+3. Write the exact output. Why `start - 3` on line 4?
+
+{{< stepper file="examples/l07_split_by_hand.py" >}}
+
+::: {.callout-tip title="Teacher prompt: parts of a URL (first use)"}
+"A **URL** has parts. The **scheme**, `https`, says how to talk to the server (the `s` means encrypted). The **site**, or host name, is what DNS looks up. The **path**, `/news/today.html`, says which page on that site. Module 4's link checker found the site the same way."
+:::
+
+## Investigate (25 min)
+
+### `urlparse` (10 min)
+
+Predict, then step.
+
+{{< stepper file="examples/l07_urlparse.py" >}}
+
+1. Which parts did the hand-made version miss? (The port and the query.)
+2. What's a **port**? (Lesson 8.) What's the **query**, after the `?`?
+3. Why use `urlparse` instead of slices in a real program? When is doing it by hand still useful?
+
+### A path is a list of folders (5 min)
+
+Predict, then step.
+
+{{< stepper file="examples/l07_path_list.py" >}}
+
+"Why is the first element an empty string? Because the path starts with `/`, and there's nothing before it. `[-1]` is the page itself."
+
+### Spot the problem (10 min)
+
+Predict what will happen, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l07_mistake_bytes.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l07_mistake_no_path.py" >}}
+
+1. Program A: 5 MB in 2 seconds. Is 2.5 Mbps right? What's missing? Fix line 3.
+2. Program B: where did the `a` go? What does `url.find("/", start)` give when there's no `/`? (Module 4: −1.) What does a slice that stops at −1 do?
+3. Fix Program B so it works with and without a path. (Check for −1 first.)
+
+## Modify (5 min)
+
+Predict each change, then run it.
+
+1. How long would a 50 MB game update take at 25 Mbps?
+2. Print the speed in megabytes per second too.
+3. Your plan promises 100 Mbps. What percentage of that is 85 Mbps?
+
+```{pyodide}
+size_bytes = 2_500_000
+seconds = 0.8
+megabits = size_bytes * 8 / 1_000_000
+print(megabits, "megabits")
+print(megabits / seconds, "Mbps")
+```
+
+## Make: Web Address Splitter (10 min, then homework)
+
+Students start the [Web Address Splitter Quick Build](quick-build-web-address-splitter.qmd), saved as `web_address_splitter.py` in `ics3u/module-05/lesson-07/`. In class: a function that returns the scheme, site, and path of a web address, by hand. The no-path case, the HTTPS check, the comparison with `urlparse`, and the test table are homework.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+from urllib.parse import urlparse
+
+p = urlparse("http://games.example.com/top/list.html")
+print(p.scheme == "https", p.hostname)
+print(p.path.split("/")[-1])
+```
+
+## After the Lesson
+
+- Students do the [Lesson 7 practice](practice.qmd#after-lesson-7-downloading-a-web-page) and finish the Quick Build.
+- Read the exit tickets. `True` on line 1 means the student didn't notice the address is `http`, not `https`: worth a word on why that matters (Module 4).
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab. `l07_download_speed.py` needs a real network.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Mbps vs MB/s.** Internet plans use megabits per second; download managers and game launchers often use megabytes per second. Divide Mbps by 8 for MB/s. This trips up adults too, and it's a Module 2 callback.
+- **Up to.** Plans promise speeds *up to* a number. Wi-Fi, distance from the router, other users, and the server's own speed all reduce what you get. That's part of the assignment's *what I'd check next* guide.
+- **Be polite to servers.** One download per run, small pages only. Some sites refuse Python's default request; `python.org` and `example.com` accept it. School proxies may block it even when the browser works.
+- **The sample folder generator.** The overview planned to read the download code of the course's sample folder generator here. Its `--download` option isn't built yet (see the task list); until then, `l07_download_speed.py` is the program to read.
+- **Extension:** students who finish early can find a page's title with `data.decode("utf-8")` and `.find("<title>")`, a Module 4 callback. (`html.parser` does it properly.)
+- **A1.2** (how data is represented) is bits and bytes in the speed calculation, and the page as bytes before it becomes text. **A3.1** is `urllib.request` and `urllib.parse`. **A4.1** is Spot the Problem: a missing factor of 8 and a slice that stops at −1, both logic errors. **A4.4** (tracing) is the predict-then-step work.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 6](lesson-06-keep-a-log.qmd) · [Lesson 7 slides](lesson-07-downloading-a-web-page-slides.qmd) · [Module 5 overview](index.qmd) · [Practice](practice.qmd#after-lesson-7-downloading-a-web-page) · [Quick Build](quick-build-web-address-splitter.qmd) · [Lesson 8 →](lesson-08-be-the-server.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

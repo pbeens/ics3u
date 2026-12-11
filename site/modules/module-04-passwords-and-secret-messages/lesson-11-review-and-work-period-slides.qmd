@@ -1,0 +1,127 @@
+---
+title: "Review and Assignment Work Period"
+subtitle: "Module 4, Lesson 11"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 11 plan](lesson-11-review-and-work-period.html) · [Module 4](index.html)"
+engine: markdown
+---
+
+## Predict-Off
+
+- Teams of three or four, one whiteboard
+- 60 seconds: write the **exact** output
+- A point per exactly correct line; a bonus for naming an error's kind
+
+::: {.notes}
+"Exact means exact: spaces, capitals, and quotation marks count. Draw the index boxes for the string questions." After each reveal, one team explains the trickiest part before you do.
+:::
+
+## Round 1
+
+{{< stepper file="examples/l11_review_1.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+eyb ard: indexes 1 to 3, then the last three. eybo means the stop index was included.
+:::
+
+## Round 2
+
+{{< stepper file="examples/l11_review_2.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+lower() first, then replace(): password99. count("s") is on the original: 2.
+:::
+
+## Round 3
+
+{{< stepper file="examples/l11_review_3.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+3 0.
+:::
+
+## Round 4
+
+{{< stepper file="examples/l11_review_4.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+0b1010 0xa 18: int("12", 16) is 1 × 16 + 2.
+:::
+
+## Round 5
+
+{{< stepper file="examples/l11_review_5.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+y is 24, plus 4 is 28, 28 % 26 is 2: c. So 1 c.
+:::
+
+## Round 6
+
+{{< stepper file="examples/l11_review_6.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+2, then IndexError on line 3: AB12 has indexes 0 to 3.
+:::
+
+## Lightning round
+
+1. Values in a byte? Why is a hex digit 4 bits?
+2. ASCII or Unicode? Why can an emoji take 4 bytes?
+3. Why doesn't `name.upper()` change `name`?
+4. Local or global: what's the difference?
+5. The five parts of a test plan?
+6. Why is a long passphrase stronger?
+7. Hashing or encryption? Why salt?
+8. Four kinds of malware, and how each gets in
+
+## On the test
+
+- Binary, hex, bits and bytes
+- ASCII, Unicode, `ord()`, `chr()`
+- Indexes, slices, `IndexError`
+- String methods, `in`, the `is` methods
+- Functions: parameters, `return`, local and global
+- Modules, `import`, test plans
+- Counting possibilities; `secrets`
+- Hashes, salt, breaches
+- Caesar cipher, `%`, brute force, frequency
+- Malware and a protection plan
+
+::: {.notes}
+Students rate themselves 1–3 on each topic and circle the two they'll review first.
+:::
+
+## Work period: Password Toolkit
+
+- [ ] Part A: six answers in `password_tools.py`
+- [ ] Part B: every TODO done, with docstrings; `password_app.py` imports the tools
+- [ ] Part C: a test plan of 10+ tests, expected first
+- [ ] Part D: a protection plan with eight or more parts
+- [ ] Saved in `module-04/assignment/`; `password_tools.py` in `toolkit/`
+
+## Before you go
+
+In your tracing notebook:
+
+"The topic I'm least sure of is ___, and I'll review it by ___."

@@ -1,0 +1,170 @@
+---
+title: "When the Network Fails"
+subtitle: "Module 5, Lesson 5"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 5 plan](lesson-05-when-the-network-fails.html) · [Module 5](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. Why does `lowest` start at `times[0]`?
+2. `try: n = int(input())` / `except ValueError: print("Not a number")`: typing `abc`?
+3. What does `sum([]) / len([])` do?
+
+## Useless when you need it
+
+A troubleshooting tool that crashes when the network is broken...
+
+## Exceptions you can plan for
+
+```python
+for site in ["example.com", "no-such-site.invalid", "10.255.255.1"]:
+    try:
+        start = time.perf_counter()
+        connection = socket.create_connection((site, 443), timeout=2)
+        connection.close()
+        print(f"{site}: {(time.perf_counter() - start) * 1000:.1f} ms")
+    except socket.gaierror:
+        print(f"{site}: no such site. Check the spelling.")
+    except TimeoutError:
+        print(f"{site}: no answer. The site or your connection may be down.")
+    except OSError:
+        print(f"{site}: couldn't connect. Are you online?")
+```
+
+::: {.notes}
+Run l05_safe_timer.py on the classroom computer.
+
+TEACHER PROMPT (several except blocks, first use): "An exception says something went wrong; uncaught, it crashes the program. Python checks except blocks in order and runs the first match. gaierror: the lookup failed. TimeoutError: no answer. OSError catches almost anything else, so it goes last. Say what happened and what to do."
+:::
+
+## An empty list
+
+{{< stepper file="examples/l05_average_safe.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+ZeroDivisionError: an empty list is what you get if every site failed.
+:::
+
+## Which except runs?
+
+1. `"25"`: any `except`?
+2. `"abc"`: which line raises it? Which block?
+3. `"0"`: which block? The exact output?
+
+{{< stepper file="examples/l05_which_except.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+:::
+
+## Roots of negatives
+
+{{< stepper file="examples/l05_sqrt_negative.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Division by zero and roots of negatives: the two classic maths exceptions.
+:::
+
+## A full range of test cases
+
+{{< stepper file="examples/l05_test_cases.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (full range of tests, first use): "Normal: 25.5. Boundary: 0 and -3. Bad: fast and nothing. Bugs hide at the boundaries and in the bad cases."
+:::
+
+## Spot the problem: A
+
+{{< stepper file="examples/l05_mistake_wrong_except.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+No output, then ZeroDivisionError on line 3: the except catches ValueError, the wrong kind. Fix line 4: except ZeroDivisionError.
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l05_mistake_too_much.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Skipped a bad value, Total: 20. The try wraps the whole loop, so one bad value ends it. Put the try inside the loop.
+:::
+
+## Plan your tests
+
+For Lesson 3's site lookup:
+
+- A normal site
+- A misspelled site
+- A site that doesn't exist (`.invalid`)
+- The network off
+
+Expected message for each.
+
+## Modify
+
+1. Test `"0.0"` and `" 12 "`
+2. Over 10,000 ms → `-1`; test `10000` and `10000.5`
+3. Print `OK` or `rejected`
+
+```{pyodide}
+def parse_ms(text):
+    try:
+        ms = float(text)
+    except ValueError:
+        return -1
+    if ms < 0:
+        return -1
+    return ms
+
+
+for test in ["25.5", "0", "-3", "fast", ""]:
+    print(repr(test), parse_ms(test))
+```
+
+## Make: safe lookup
+
+`safe_lookup.py` in `ics3u/module-05/lesson-05/`:
+
+- `look_up(site)` returns the address or `"failed"`; never crashes
+- Add a misspelled site and a `.invalid` site
+- Count failures; more than half → check your connection
+- Run your test plan; paste the results
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+for x in [2, 0]:
+    try:
+        print(10 // x)
+    except ZeroDivisionError:
+        print("zero")
+print("done")
+```
+
+## After class
+
+Do the [Lesson 5 practice](practice.qmd#after-lesson-5-when-the-network-fails).

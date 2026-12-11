@@ -7,7 +7,7 @@
 
 **Sources:** Quarto source under `site/` and teacher-only files under `answer-keys/module-01-about-this-computer/`. This is a materials review, not a live-site crawl.
 
-**Later additions (same date):** Modules 2 and 3 have since been written. Their source reviews are in [Module 2](#module-2) and [Module 3](#module-3). The original verdict and Module 1 sections below are unchanged.
+**Later additions (same date):** Modules 2–5 have since been written. Their source reviews are in [Module 2](#module-2), [Module 3](#module-3), [Module 4](#module-4), and [Module 5](#module-5). The original verdict and Module 1 sections below are unchanged.
 
 ---
 
@@ -758,5 +758,353 @@ Suggested next writes from the original list still apply. Add: fix the Lesson 2 
 
 Reviewed in source: Module 3 overview; Lessons 1–10 plans (At a Glance through After / Teacher Notes); slide-deck headings for the same lessons; Practice headings; both Quick Builds; assignment and `examples/m03_typing_test_skeleton.py`; Module 3 test (all three parts) and the file list under `answer-keys/module-03-benchmark-lab/`; home-page Module 3 panel; Scope and Sequence Module 3 block; Expectation Coverage rows that list Module 3 lessons.
 
-Not reviewed in this pass: live rendering of Module 3 steppers (see `tasks.md`: 66 steppers run in Chromium); Module 4 lesson files; World lesson pages beyond the planned table.
+Not reviewed in this pass: live rendering of Module 3 steppers (see `tasks.md`: 66 steppers run in Chromium); World lesson pages beyond the planned table.
+
+---
+
+# Module 4
+
+**Date:** 10 December 2026 (after a two-hour wait while the module was finished)  
+**Auditor:** Grok, same dual lens (pedagogy + first-time teacher)  
+**Scope:** Module 4 lesson plans 1–11, slide-deck structure, Practice (Lessons 1–10), both Quick Builds, assignment and two skeleton files, Module 4 test and the presence of matching answer keys, Module 4 overview, home-page Module 4 panel, Scope and Sequence Module 4 summary, and the Module 4 column of Expectation Coverage.  
+**Out of scope:** a live-site crawl (72 new/changed steppers in Chromium are recorded in `tasks.md`).
+
+This section adds Module 4 to the audit. It does not revise the original verdict or the Module 1 write-up.
+
+---
+
+## Verdict (Module 4)
+
+Module 4 is a finished, teachable unit at the same standard as Modules 1–3: 11 lessons, 15 hours, two Quick Builds, a four-part assignment with two skeleton files, a work period, and a 60-mark test that is half code-reading. `tasks.md` reports every labelled clock adds to 75.
+
+The spiral holds. Students who met `def` in Module 3 now write functions that return from a loop, put them in a module they `import`, and prove the module with a test plan. Binary and hex land as the reason colour codes and MAC addresses look the way they do; `ord()` and `chr()` become a Caesar cipher that students then break. Ethics are written into the materials: never a real password, cracking only on made-up strings and class Caesar messages, hashes not encryption, SHA-256 as a demo with bcrypt/Argon2 named.
+
+The year around it is still a plan. Skill Builders, quizzes, and the World lesson *Security as a Career* remain promised. A Sunday-night teacher can now teach Modules 1–4 in sequence. Module 5 is the first unit that will fail on a locked-down lab.
+
+---
+
+## What a first-time teacher actually does
+
+### Home and overview
+
+The home page Module 4 panel is **Ready**, with 11 lesson rows, Quick Build buttons on Lessons 4 and 5, an assignment row, and a test row. Like Modules 2 and 3, it starts **closed**. Navbar “4. Passwords and Secret Messages” no longer says in progress.
+
+The overview matches the earlier modules. Teacher notes a first-timer needs are already there: never ask for real passwords; hashing is one-way; imports need two files side by side on the classroom computer (step-through boxes cannot import student files); cracking stays on made-up passwords and class Caesar messages.
+
+The Skill Builder is still **planned**.
+
+### Lessons 1–2 — Binary, hex, text as numbers
+
+Lesson 1: everything is binary; hex is how people write it; this site’s teal `#0f766e`; `uuid.getnode()` for a MAC address (real on the classroom computer, made-up in the browser). Clock includes a 5-minute Spot the Problem and still adds to 75.
+
+Lesson 2: `ord()`, `chr()`, ASCII, Unicode, why an emoji is four bytes, `"Zebra" < "apple"`, and the “letter after z” bug that Lesson 9’s cipher will fix. SMS hook: 160 characters, or 70 with an emoji.
+
+### Lessons 3–5 — Strings, methods, functions
+
+Lesson 3: indexes and slices; a password shown as stars except the last two; strings are immutable (`TypeError` if you try to change a character). Colour-code split of `0f766e`.
+
+Lesson 4: methods, `in`, `"-5".isdigit()`, the discarded-result bug (no error message). Make is the Username Maker Quick Build: first initial + six cleaned letters of the last name + two-digit year (`alovela29`, `gobrien28`).
+
+Lesson 5: `return` inside a loop, functions calling functions, local versus global (the course avoids the `global` keyword). Make is the File Name Cleaner: `keep_char()` and `clean_name()`, tested on at least five names. This is Module 3 Lesson 8’s `def` grown into decision-making functions.
+
+Typical clock: Review 5 + Teach 15 + Predict 10 + Investigate 25 + Modify 5 + Make 10 + Check 5 = 75.
+
+### Lesson 6 — Password Strength Checker
+
+Small functions become a module. `password_tools.py` imported by `check_password.py`. A test plan in code; at least six written tests. Assignment introduced here. Imports run only on the classroom computer with both files in one folder.
+
+Scoring in this lesson is out of 5. The assignment’s `score()` is out of 6 (it adds a small-letter point). Say that aloud when you introduce Part B, or students will “fix” the assignment to match Lesson 6.
+
+### Lesson 7 — How Long to Crack?
+
+Length beats complexity, counted with `**`. Python times how fast it can guess a PIN; crack time is estimated at 10 billion guesses per second against a stolen hash. Passphrases with `secrets`. Make: a table of crack times for lengths 4–16.
+
+Scope and Sequence still says the crack-time estimator uses “the Module 3 benchmark.” The shipped lesson uses a guess-speed program instead (`tasks.md` notes the change). Align the Scope sentence.
+
+### Lessons 8–10 — Hashes, ciphers, malware
+
+Lesson 8: `hashlib`, salt, login demo with three tries. Have I Been Pwned on the projector with a class address, never a student’s. SHA-256 caveat is in the teacher notes.
+
+Lesson 9: Caesar with `%` wraparound; brute force (26 keys); frequency analysis (al-Kindi); D2.1 research task in practice. Class messages only.
+
+Lesson 10: malware table, double extensions, link-reading, eight-part protection plan (C2.2). Screenshots only; no real malware or live phishing sites. OS tabs for showing file extensions. Make starts assignment Part D.
+
+### Lesson 11 — Review and work period
+
+Predict-Off, test check-in, 40 minutes of conferencing. Hand-in: `password_tools.py` and `password_app.py` in the assignment folder, plus toolkit copy of `password_tools.py`.
+
+### Practice, Quick Builds, assignment, test
+
+**Practice** is one long page, After Lesson 1–10. Lesson 9 includes a short cryptography research task. Lesson 8’s spot-the-mistake error object is `'_sha2.SHA256Type'` in the browser and `'_hashlib.HASH'` in Thonny; the answer key says so.
+
+**Username Maker** and **File Name Cleaner** are Growing Success Quick Builds, started in a 10-minute Make.
+
+**Password Toolkit:** Part A traces `describe_password()` (including a weak 3-of-3 and a strong 1-of-3). Part B completes two skeletons: a module (`score`, `character_pool`, `crack_seconds`, `make_passphrase` with `secrets`) and a menu app that imports it. Part C: at least ten tests, expected first. Part D: home system protection plan, eight specific steps. Never type a real password. Staged dates live on the assignment page.
+
+**Test:** 75 minutes, 60 marks (tracing 30, concepts 16, write 14). Keys complete, including run samples in `answer-keys/.../solutions/`. Off the site.
+
+---
+
+## Alignment with the course’s own rules
+
+| Rule | Module 4 status |
+|---|---|
+| Read before write | Held. |
+| Start deep | Held. Binary via this site’s colour and a MAC address; passwords via made-up examples students actually use. |
+| One new idea at a time | Held. Binary then text codes then indexes then methods then `return` in a loop then a module. |
+| Spiral, not silos | Held. Functions deepen from Module 3; test plans return from Module 2; `%` wraparound reuses Lesson 2’s “next letter” bug. |
+| Practical first | Held. Username maker, file-name cleaner, crack table, login demo, protection plan. |
+| Teacher prompts at first use | Held (indexes, slices, immutable strings, methods, `in`, `return` in a loop, modules, `secrets`, hashing, salt, `%`, malware, `endswith`). |
+| PRIMM + Review + Check | Held; clocks add to 75. |
+| Skill Builder per module | **Not built.** Now through four Ready modules. |
+| Two Quick Builds | Built. |
+| Work period before the test | Built (Lesson 11). |
+| Toolkit thread | `password_tools.py` is the student’s first reusable module. Later toolkit files are written to import from each other the same way. |
+| Never real passwords | Held on overview, assignment warning, Lesson 8, and practice banner. |
+| Canadian spelling | Held. |
+| No answer keys on the site | Held. |
+
+---
+
+## Expectation tagging (Module 4)
+
+Overview and coverage list A1.2, A3.1, A3.2, A4.1, A4.4, B1.1, B2.3, B4.4, C2.2, D2.1. A4.1 and A4.4 are tagged here (the Module 2 under-tag of A4.4 is partly repaired). B2.3 lands on Lesson 6, which is the right home. A4.2 (conventions) is still silent despite docstrings, module layout, and two named files. Coverage: 35 of 57 taught after this module.
+
+---
+
+## Pedagogy (what to keep)
+
+Length-beats-complexity with a table of years is the right way to change what students believe about passwords.
+
+A module they wrote, imported, and tested is B2.3 as a craft, not a vocabulary word.
+
+Hash versus encryption is kept simple and then used: Lesson 8 stores fingerprints; Lesson 9 sends a secret you can get back.
+
+The Caesar they write is the Caesar they break. Twenty-six keys after millions in Lesson 7 makes brute force *feel* different.
+
+The protection plan is C2.2 with eight named habits, not a poster of “be careful.”
+
+---
+
+## First-time teacher risks (Module 4, priority order)
+
+1. **Imports fail in the browser.** Lesson 6 and the assignment need both files in one folder on the classroom computer. Download them in Prepare, as the plan says.
+2. **Score out of 5 in Lesson 6, out of 6 on the assignment.** Tell students the extra point is the small-letter check.
+3. **Never a real password**, including in test plans and screenshots. Repeat it the day you introduce the assignment.
+4. **Have I Been Pwned** is a projector demo with a class address.
+5. **Scope still names the Module 3 benchmark** for crack time; the lesson uses a guess-speed program.
+6. **Two assignment files** plus a toolkit copy of one of them. Put the names on the overview.
+7. **Skill Builder and quizzes still vapour**, now through four Ready modules.
+8. **World *Security as a Career*** is still a planned row.
+9. **Author review** is still open in `tasks.md`.
+
+---
+
+## What is already excellent in Module 4 (do not dilute)
+
+- This site’s own colour as the first hex to decode.
+- `"Zebra" < "apple"` and the letter after `z` as bugs that later lessons pay off.
+- A test plan that catches a case-sensitivity bug in the student’s own scorer.
+- `secrets` for passphrases, not `random`.
+- Salt shown as two identical passwords hashing differently.
+- Malware and phishing as screenshots and string methods, not live samples.
+- Complete teacher-only keys, including sample solutions.
+
+---
+
+## How this updates the original later-module remarks
+
+The original audit asked Module 4 to keep cracking on student-made passwords and class Caesar messages only. The shipped notes, assignment warning, and Lesson 9 practice do that.
+
+The original “build one Skill Builder before Module 4 ships” did not happen. Practice and exit tickets are still carrying retrieval.
+
+`tasks.md` records that Module 3’s Lesson 2 / 3 / 5 / 8 clocks, flagged in the Module 3 write-up, were later made to add to 75.
+
+---
+
+## Method notes (Module 4)
+
+Reviewed in source: Module 4 overview; Lessons 1–11 plans (At a Glance through clocks and teacher notes); both Quick Builds; assignment and both skeletons; Module 4 test header and Part 1 start; answer-key file list including `solutions/`; home-page Module 4 panel; Scope and Sequence Module 4 block; Expectation Coverage rows that list Module 4 lessons.
+
+Not reviewed in this pass: live rendering of Module 4 steppers (see `tasks.md`); World lesson pages beyond the planned table.
+
+---
+
+# Module 5
+
+**Date:** 10 December 2026 (same wait as Module 4)  
+**Auditor:** Grok, same dual lens  
+**Scope:** Module 5 lesson plans 1–10, slide-deck structure, Practice (Lessons 1–9), both Quick Builds, assignment and skeleton, Module 5 test and matching answer keys, Module 5 overview, home-page Module 5 panel, Scope and Sequence Module 5 summary, and the Module 5 column of Expectation Coverage.  
+**Out of scope:** a live-site crawl (73 steppers in Chromium are recorded in `tasks.md`).
+
+This section adds Module 5 to the audit. It does not revise the original verdict or the Module 1 write-up.
+
+---
+
+## Verdict (Module 5)
+
+Module 5 is a finished, teachable unit: 10 lessons, 14 hours, two Quick Builds, a four-part assignment with a skeleton, a work period, and a 60-mark test that is half code-reading. Labelled clocks add to 75. Lists are written here for the first time, as the thing you split an IP address into.
+
+This is the first module that **needs an open computer on a real network**. The overview says so, Before You Begin already said so, and Lesson 1’s Prepare is “if `l01_whoami.py` fails, talk to IT.” Browser boxes cannot open sockets; real-network programs are shown as code with made-up sample output. That is honest, and it is the constraint a department head has to solve before this unit, not during Lesson 8.
+
+The spiral holds: Module 2’s test plans return for network failures; Module 3’s timing returns as response time; Module 4’s functions return as `time_site()` and `summarize()`. Module 6 is written to open the CSV log this module produces.
+
+Skill Builders, quizzes, and the World lesson *Computer Science + Another Field* remain promised. A Sunday-night teacher can now teach Modules 1–5 if the lab will let Python talk to the network.
+
+---
+
+## What a first-time teacher actually does
+
+### Home and overview
+
+The home page Module 5 panel is **Ready**, 10 lesson rows, Quick Builds on Lessons 4 and 7, assignment row, test row, starts **closed**. Navbar “5. On the Network” no longer says planned.
+
+Overview notes a first-timer needs: check the requirements table with IT; local only (no sockets in the browser); Lesson 8 can be `localhost` if the network forbids servers; no `ping` as admin; netsim slows down when a whole class registers; be a good network citizen (small loops, no scanning). The Skill Builder is still **planned**.
+
+### Lesson 1 — Who Am I on the Network?
+
+Host name, local IP, private versus public, IPv4 versus IPv6. Classroom program versus browser `emscripten`. Do not project a real machine’s output if it reveals a private address you would rather keep. Make: `network_facts.py`, first piece of the assignment.
+
+### Lesson 2 — Lists, Properly
+
+Split an IP into four numbers, show each in binary, hit `IndexError` on purpose. “Most languages call this an array” (A1.5). Lists change; Module 4’s strings did not.
+
+### Lesson 3 — Names to Numbers (DNS)
+
+A list of sites becomes a list of addresses. Parallel lists, linear search (faster searches wait for Module 6). `nslookup` OS tabs. Real lookups are classroom-only.
+
+### Lesson 4 — How Far Away Is That Server?
+
+`socket.create_connection()` as a timing probe that does not need admin rights. Fastest/slowest/average with a loop; `lowest` starts at `times[0]`; `min()`/`max()` after the loop, not instead of it. Make: Speed Log Summary Quick Build.
+
+### Lesson 5 — When the Network Fails
+
+`except` order: `gaierror`, `TimeoutError`, `OSError`. Normal / boundary / bad cases (A4.5). Division by zero and square root of a negative as extra exception work (B3.3). Make: a lookup that never crashes.
+
+### Lesson 6 — Keep a Log
+
+`"w"` versus `"a"`, CSV, timestamps, `newline=""`, heading only once. File writing works in the step-through boxes. Assignment introduced. Toolkit file `network_log.csv` starts here.
+
+### Lesson 7 — Downloading a Web Page
+
+`urllib`, bytes to megabits, `urlparse` versus splitting by hand. The overview’s plan to read the sample-folder generator’s `--download` code is not built; the teacher note points at `l07_download_speed.py` instead. Make: Web Address Splitter Quick Build (`split_url()` returns three values; no-path case is `/`).
+
+### Lesson 8 — Be the Server
+
+`python -m http.server`, ports, firewalls. **Ask IT first.** If classmates cannot reach each other, every student serves `http://localhost:8000/` and the class watches one teacher server. Starter page downloads as HTML (`_quarto.yml` copies `examples/*.html`). Start the server in a folder that holds only that page. No scanning other computers. Make: `port_check.py` on *this* computer’s ports.
+
+The original audit’s watch on Lesson 8 is closed: localhost fallback is on the overview and in At a Glance, not buried in notes.
+
+### Lesson 9 — How the Internet Works
+
+Packets, routers, reassembly, netsim, Mermaid data-flow diagram (B2.4), per-hop delay, distributed computing (D2.1). Netsim: stagger the start or play in pairs. Make: a diagram of the Lesson 7 download’s trip.
+
+### Lesson 10 — Review and work period
+
+Predict-Off, test check-in, 40 minutes. Hand-in: `network_check.py` and `network_log.csv` in the assignment folder, plus copies in `toolkit/`.
+
+### Practice, Quick Builds, assignment, test
+
+**Practice** After Lesson 1–9. Lessons 8 and 9 have no spot-the-mistake section. Lesson 6 `FileNotFoundError` is `[Errno 44]` in the browser and `[Errno 2]` in Thonny.
+
+**Speed Log Summary:** own loop for fastest/slowest/days below target; average 66.29, fastest day 7, slowest day 6, two days below 25.
+
+**Web Address Splitter:** `.find()` and slices, then check against `urlparse`; HTTPS or not; five test addresses.
+
+**Is It Me or the Wi-Fi?** Needs a real network. Part A traces `summarize()` including every-site-failed (index `-1` is the last site). Part B: `is_private`, `time_site` with three `except`s, own-loop summarize, append-mode log. Part C: at least eight tests (private/public, misspelling, `.invalid`, every site failed, log kept across two runs). Part D: a family guide, five checks in order. School networks may block Python’s connections even when the browser works.
+
+**Test:** 75 minutes, 60 marks (tracing 30, concepts 16, write 14). Keys complete, with sample solutions. Off the site.
+
+---
+
+## Alignment with the course’s own rules
+
+| Rule | Module 5 status |
+|---|---|
+| Read before write | Held. |
+| Start deep | Held. This computer’s address, then “is it me or the Wi-Fi?” |
+| One new idea at a time | Held. Address, then lists, then DNS, then timing, then exceptions, then files, then download, then serving, then packets. |
+| Spiral, not silos | Held. Lists written; linear search previewed; files written for Module 6 to read. |
+| Practical first | Held. A troubleshooting tool a family could use. |
+| Teacher prompts at first use | Held (host names, private/public, lists and bounds, `.append()`, DNS, parallel lists, linear search, several `except`s, files and modes, CSV, megabits, URLs, ports, firewalls, packets, data-flow diagrams). |
+| PRIMM + Review + Check | Held; clocks add to 75. |
+| Skill Builder per module | **Not built.** Now through five Ready modules. |
+| Two Quick Builds | Built. |
+| Work period before the test | Built (Lesson 10). |
+| Toolkit thread | `network_check.py` and `network_log.csv`; Module 6 analyzes the log. |
+| Open-computers constraint | Named on the overview, Lesson 1 Prepare, Lesson 8 At a Glance, and the assignment. |
+| Canadian spelling | Held. |
+| No answer keys on the site | Held. No real host names, addresses, or MACs published. |
+
+Scope and Sequence’s Module 5 expectation list omits A4.1 and A4.4, which the overview and lesson tags include. Align them.
+
+---
+
+## Expectation tagging (Module 5)
+
+Overview lists A1.2, A1.5, A1.6, A2.3, A3.1, A3.2, A4.1, A4.4, A4.5, B1.1, B2.4, B3.3, D2.1. A1.5/A1.6 land on Lesson 2, which is the right first-write of lists. A4.5 returns on Lesson 5. B2.4 is a data-flow diagram in Lesson 9, a different representation from Module 3’s program flow chart, which is fair. A4.2 is still silent. Coverage: 37 of 57 taught after this module.
+
+---
+
+## Pedagogy (what to keep)
+
+Lists as octets of an IP address, not as a grocery list.
+
+`min()`/`max()` only after students have written the loop, with the `times[0]` trap made visible.
+
+Every-site-failed as the assignment’s reading problem: `-1` as a sentinel, then as a list index.
+
+Exceptions in a fixed order, each with a suggestion a person could act on.
+
+A CSV they append to, which Module 6 will open: files have a reason.
+
+Localhost as a designed fallback, not an apology.
+
+Netsim slowing down when the class joins at once: the course using its own constraint as the lesson.
+
+---
+
+## First-time teacher risks (Module 5, priority order)
+
+1. **Talk to IT before the unit starts.** Python sockets, DNS, and student servers are the three things a managed lab will block. If they fail, Modules 1–4 still taught a course; this module does not.
+2. **Lesson 8 may be localhost-only.** Plan that as the default, and treat classmate-to-classmate as a bonus if IT allows it.
+3. **Do not project real host names or addresses.** Made-up sample output is already in the files.
+4. **Netsim class load.** Stagger logins or play in pairs; a school copy is MIT-licensed.
+5. **Assignment needs the network on the due date.** Have a `.invalid` site and an unplugged-cable test ready so Part C can finish if the WAN is down.
+6. **Two files at hand-in** (`network_check.py` and `network_log.csv`) plus toolkit copies.
+7. **Practice Lessons 8 and 9 have no spot-the-mistake.** Fine if the Make is the retrieval; say so, or add one each.
+8. **Sample-folder `--download` is still unbuilt**; Lesson 7 points at `l07_download_speed.py` instead.
+9. **Skill Builder and quizzes still vapour**, now through five Ready modules. World *Computer Science + Another Field* is still a planned row.
+10. **Author review** is still open in `tasks.md`.
+
+---
+
+## What is already excellent in Module 5 (do not dilute)
+
+- Browser `emscripten` as the “where does my code run?” callback.
+- Private versus public addresses before students ever see a public one.
+- Own-loop fastest/slowest before `min()`/`max()`.
+- Three `except`s in order, each with a human suggestion.
+- Localhost fallback written as the lesson, not a footnote.
+- No published real addresses.
+- A family troubleshooting guide as Part D.
+- Complete teacher-only keys, including sample solutions.
+
+---
+
+## How this updates the original later-module remarks
+
+The original audit asked that Lesson 8’s localhost fallback live on At a Glance, not only in notes. It does, on both the overview and the lesson plan.
+
+The original watch on netsim is in the overview and in Lesson 9 Prepare (stagger, pairs, or host a copy).
+
+Open computers are no longer a red box the teacher can postpone: Module 5 is the unit that uses them. Modules 1–4 still run if files persist and Python is installed, as Before You Begin already said.
+
+---
+
+## Method notes (Module 5)
+
+Reviewed in source: Module 5 overview; Lessons 1–10 plans (At a Glance through clocks and teacher notes); both Quick Builds; assignment and `examples/m05_network_check_skeleton.py`; Module 5 test header; answer-key file list including `solutions/`; home-page Module 5 panel; Scope and Sequence Module 5 block; Expectation Coverage rows that list Module 5 lessons.
+
+Not reviewed in this pass: live rendering of Module 5 steppers (see `tasks.md`: 73 steppers run in Chromium); Module 6 lesson files; World lesson pages beyond the planned table.
 )

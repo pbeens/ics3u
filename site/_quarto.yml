@@ -7,6 +7,7 @@ project:
   resources:
     - .nojekyll
     - "modules/*/examples/*.py"
+    - "modules/*/examples/*.html"
     - "tools/*.py"
 
 lang: en-CA
@@ -52,9 +53,9 @@ website:
           - href: modules/module-03-benchmark-lab/index.qmd
             text: "3. Benchmark Lab"
           - href: modules/module-04-passwords-and-secret-messages/index.qmd
-            text: "4. Passwords and Secret Messages (in progress)"
+            text: "4. Passwords and Secret Messages"
           - href: modules/module-05-on-the-network/index.qmd
-            text: "5. On the Network (planned)"
+            text: "5. On the Network"
           - href: modules/module-06-data-detective/index.qmd
             text: "6. Data Detective (planned)"
           - href: modules/module-07-software-project/index.qmd
@@ -278,18 +279,123 @@ website:
               text: "Lesson 1 plan"
             - href: modules/module-04-passwords-and-secret-messages/lesson-02-text-is-numbers-too.qmd
               text: "Lesson 2 plan"
+            - href: modules/module-04-passwords-and-secret-messages/lesson-03-strings-up-close.qmd
+              text: "Lesson 3 plan"
+            - href: modules/module-04-passwords-and-secret-messages/lesson-04-string-methods.qmd
+              text: "Lesson 4 plan"
+            - href: modules/module-04-passwords-and-secret-messages/lesson-05-writing-functions.qmd
+              text: "Lesson 5 plan"
+            - href: modules/module-04-passwords-and-secret-messages/lesson-06-password-strength-checker.qmd
+              text: "Lesson 6 plan"
+            - href: modules/module-04-passwords-and-secret-messages/lesson-07-how-long-to-crack.qmd
+              text: "Lesson 7 plan"
+            - href: modules/module-04-passwords-and-secret-messages/lesson-08-how-websites-store-passwords.qmd
+              text: "Lesson 8 plan"
+            - href: modules/module-04-passwords-and-secret-messages/lesson-09-why-simple-ciphers-fail.qmd
+              text: "Lesson 9 plan"
+            - href: modules/module-04-passwords-and-secret-messages/lesson-10-malware-and-a-protection-plan.qmd
+              text: "Lesson 10 plan"
+            - href: modules/module-04-passwords-and-secret-messages/lesson-11-review-and-work-period.qmd
+              text: "Lesson 11 plan"
         - section: "For the class"
           contents:
             - href: modules/module-04-passwords-and-secret-messages/lesson-01-everything-is-a-number-slides.qmd
               text: "Lesson 1 slides"
             - href: modules/module-04-passwords-and-secret-messages/lesson-02-text-is-numbers-too-slides.qmd
               text: "Lesson 2 slides"
+            - href: modules/module-04-passwords-and-secret-messages/lesson-03-strings-up-close-slides.qmd
+              text: "Lesson 3 slides"
+            - href: modules/module-04-passwords-and-secret-messages/lesson-04-string-methods-slides.qmd
+              text: "Lesson 4 slides"
+            - href: modules/module-04-passwords-and-secret-messages/lesson-05-writing-functions-slides.qmd
+              text: "Lesson 5 slides"
+            - href: modules/module-04-passwords-and-secret-messages/lesson-06-password-strength-checker-slides.qmd
+              text: "Lesson 6 slides"
+            - href: modules/module-04-passwords-and-secret-messages/lesson-07-how-long-to-crack-slides.qmd
+              text: "Lesson 7 slides"
+            - href: modules/module-04-passwords-and-secret-messages/lesson-08-how-websites-store-passwords-slides.qmd
+              text: "Lesson 8 slides"
+            - href: modules/module-04-passwords-and-secret-messages/lesson-09-why-simple-ciphers-fail-slides.qmd
+              text: "Lesson 9 slides"
+            - href: modules/module-04-passwords-and-secret-messages/lesson-10-malware-and-a-protection-plan-slides.qmd
+              text: "Lesson 10 slides"
+            - href: modules/module-04-passwords-and-secret-messages/lesson-11-review-and-work-period-slides.qmd
+              text: "Lesson 11 slides"
         - section: "For students"
           contents:
             - href: course-folder.qmd
               text: "Set Up Your Course Folder"
             - href: modules/module-04-passwords-and-secret-messages/practice.qmd
               text: "Practice"
+            - href: modules/module-04-passwords-and-secret-messages/quick-build-username-maker.qmd
+              text: "Quick Build: Username Maker"
+            - href: modules/module-04-passwords-and-secret-messages/quick-build-file-name-cleaner.qmd
+              text: "Quick Build: File Name Cleaner"
+            - href: modules/module-04-passwords-and-secret-messages/assignment.qmd
+              text: "Assignment: Password Toolkit"
+    - id: module-05
+      title: "Module 5: On the Network"
+      style: floating
+      collapse-level: 2
+      contents:
+        - href: modules/module-05-on-the-network/index.qmd
+          text: "Module 5 overview"
+        - section: "For teachers"
+          contents:
+            - href: modules/module-05-on-the-network/lesson-01-who-am-i-on-the-network.qmd
+              text: "Lesson 1 plan"
+            - href: modules/module-05-on-the-network/lesson-02-lists-properly.qmd
+              text: "Lesson 2 plan"
+            - href: modules/module-05-on-the-network/lesson-03-names-to-numbers-dns.qmd
+              text: "Lesson 3 plan"
+            - href: modules/module-05-on-the-network/lesson-04-how-far-away-is-that-server.qmd
+              text: "Lesson 4 plan"
+            - href: modules/module-05-on-the-network/lesson-05-when-the-network-fails.qmd
+              text: "Lesson 5 plan"
+            - href: modules/module-05-on-the-network/lesson-06-keep-a-log.qmd
+              text: "Lesson 6 plan"
+            - href: modules/module-05-on-the-network/lesson-07-downloading-a-web-page.qmd
+              text: "Lesson 7 plan"
+            - href: modules/module-05-on-the-network/lesson-08-be-the-server.qmd
+              text: "Lesson 8 plan"
+            - href: modules/module-05-on-the-network/lesson-09-how-the-internet-works.qmd
+              text: "Lesson 9 plan"
+            - href: modules/module-05-on-the-network/lesson-10-review-and-work-period.qmd
+              text: "Lesson 10 plan"
+        - section: "For the class"
+          contents:
+            - href: modules/module-05-on-the-network/lesson-01-who-am-i-on-the-network-slides.qmd
+              text: "Lesson 1 slides"
+            - href: modules/module-05-on-the-network/lesson-02-lists-properly-slides.qmd
+              text: "Lesson 2 slides"
+            - href: modules/module-05-on-the-network/lesson-03-names-to-numbers-dns-slides.qmd
+              text: "Lesson 3 slides"
+            - href: modules/module-05-on-the-network/lesson-04-how-far-away-is-that-server-slides.qmd
+              text: "Lesson 4 slides"
+            - href: modules/module-05-on-the-network/lesson-05-when-the-network-fails-slides.qmd
+              text: "Lesson 5 slides"
+            - href: modules/module-05-on-the-network/lesson-06-keep-a-log-slides.qmd
+              text: "Lesson 6 slides"
+            - href: modules/module-05-on-the-network/lesson-07-downloading-a-web-page-slides.qmd
+              text: "Lesson 7 slides"
+            - href: modules/module-05-on-the-network/lesson-08-be-the-server-slides.qmd
+              text: "Lesson 8 slides"
+            - href: modules/module-05-on-the-network/lesson-09-how-the-internet-works-slides.qmd
+              text: "Lesson 9 slides"
+            - href: modules/module-05-on-the-network/lesson-10-review-and-work-period-slides.qmd
+              text: "Lesson 10 slides"
+        - section: "For students"
+          contents:
+            - href: course-folder.qmd
+              text: "Set Up Your Course Folder"
+            - href: modules/module-05-on-the-network/practice.qmd
+              text: "Practice"
+            - href: modules/module-05-on-the-network/quick-build-speed-log-summary.qmd
+              text: "Quick Build: Speed Log Summary"
+            - href: modules/module-05-on-the-network/quick-build-web-address-splitter.qmd
+              text: "Quick Build: Web Address Splitter"
+            - href: modules/module-05-on-the-network/assignment.qmd
+              text: "Assignment: Is It Me or the Wi-Fi?"
   page-footer:
     center: "ICS3U · Ontario Curriculum (2008) · [MIT License](https://github.com/pbeens/ics3u/blob/main/LICENSE)"
 

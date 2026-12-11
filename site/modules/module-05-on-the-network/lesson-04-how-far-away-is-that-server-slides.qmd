@@ -1,0 +1,160 @@
+---
+title: "How Far Away Is That Server?"
+subtitle: "Module 5, Lesson 4"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 4 plan](lesson-04-how-far-away-is-that-server.html) · [Module 5](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. What does DNS do?
+2. What's the bug in `results = results.append(site)`?
+3. How do you time code with `time.perf_counter()`?
+
+## Is it the website, or is it you?
+
+Time a few sites. If they're *all* slow, it's probably you.
+
+## Timing connections
+
+```python
+sites = ["example.com", "wikipedia.org", "python.org"]
+times = []
+for site in sites:
+    start = time.perf_counter()
+    connection = socket.create_connection((site, 443), timeout=3)
+    connection.close()
+    ms = (time.perf_counter() - start) * 1000
+    times.append(ms)
+    print(f"{site:<16}{ms:6.1f} ms")
+print(f"Average: {sum(times) / len(times):.1f} ms")
+```
+
+::: {.notes}
+Run l04_response_timer.py on the classroom computer two or three times.
+
+TEACHER PROMPT (response time, first use): "create_connection opens a connection, the browser's first step. Port 443 is secure web. We time the answer: response time, or latency, in milliseconds. Under 50 feels instant; over 200, games lag. Distance and busy networks both matter."
+:::
+
+## Total and average
+
+{{< stepper file="examples/l04_total_average.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+An accumulator from Module 3. Divide once, after the loop.
+:::
+
+## Fastest and slowest
+
+1. `lowest` and `highest` before the loop?
+2. Trace table: `t`, `lowest`, `highest`
+3. The exact output?
+
+{{< stepper file="examples/l04_lowest_highest.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (lowest and highest, first use): "Start with the first element as the best guess; anything that beats it becomes the new best. times[0] is a real value, so the answer is always in the list."
+:::
+
+## Which site was fastest?
+
+{{< stepper file="examples/l04_which_site.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+best is an index, so we can look up the site in the parallel list.
+:::
+
+## Python's own tools
+
+{{< stepper file="examples/l04_builtins.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+sorted() gives a new list; times is unchanged.
+:::
+
+## Counting the slow ones
+
+{{< stepper file="examples/l04_count_slow.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+:::
+
+## Spot the problem: A
+
+{{< stepper file="examples/l04_mistake_start_zero.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Fastest: 0. Nothing is below 0, and 0 isn't in the list. Fix: lowest = times[0].
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l04_mistake_average_inside.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Three lines: the print is inside the loop. Unindent it so it runs once.
+:::
+
+## Modify
+
+1. `LIMIT = 25`
+2. Also count those under 20 ms
+3. Build a list `slow_times`
+
+```{pyodide}
+LIMIT = 30
+times = [31.5, 18.0, 44.25, 26.25]
+slow = 0
+for t in times:
+    if t > LIMIT:
+        slow += 1
+print(slow, "of", len(times), "over", LIMIT, "ms")
+```
+
+## Make: Speed Log Summary
+
+Start the [Quick Build](quick-build-speed-log-summary.qmd): `speed_log_summary.py` in `ics3u/module-05/lesson-04/`.
+
+- In class: count, total, average
+- Homework: fastest, slowest, below target, stretch
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+speeds = [50, 120, 85, 20]
+best = speeds[0]
+for s in speeds:
+    if s > best:
+        best = s
+print(best, sum(speeds) / len(speeds))
+```
+
+## After class
+
+Do the [Lesson 4 practice](practice.qmd#after-lesson-4-how-far-away-is-that-server) and finish the Quick Build.

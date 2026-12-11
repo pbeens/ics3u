@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-CA" xml:lang="en-CA"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Module 5 Assignment: Is It Me or the Wi-Fi? – ICS3U</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../images/logo.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-70e6ac4c2bf3d0217192f470ddb3b698.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-9785a595f2983b58490fed32fee35998.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-70e6ac4c2bf3d0217192f470ddb3b698.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
+<link href="../../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
+<script src="../../site_libs/quarto-contrib/stepper-1.0.0/stepper.js"></script>
+<link href="../../site_libs/quarto-contrib/stepper-1.0.0/stepper.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="module" src="../../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="../../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="Module 5 Assignment: Is It Me or the Wi-Fi? – ICS3U">
+<meta property="og:description" content="Module 5 — On the Network · For students">
+<meta property="og:image" content="https://peter.beens.ca/ics3u/modules/module-05-on-the-network/images/social-preview.png">
+<meta property="og:site_name" content="ICS3U">
+<meta name="twitter:title" content="Module 5 Assignment: Is It Me or the Wi-Fi? – ICS3U">
+<meta name="twitter:description" content="Module 5 — On the Network · For students">
+<meta name="twitter:image" content="https://peter.beens.ca/ics3u/modules/module-05-on-the-network/images/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../images/logo.svg" alt="" class="navbar-logo light-content">
+    <img src="../../images/logo.svg" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">ICS3U</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-getting-started" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Getting Started</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-getting-started">    
+        <li>
+    <a class="dropdown-item" href="../../before-you-begin.html">
+ <span class="dropdown-text">Before You Begin</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../how-a-lesson-works.html">
+ <span class="dropdown-text">How a Lesson Works</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../scope-and-sequence.html">
+ <span class="dropdown-text">Scope and Sequence</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../expectation-coverage.html">
+ <span class="dropdown-text">Expectation Coverage</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">For students</li>
+        <li>
+    <a class="dropdown-item" href="../../course-folder.html">
+ <span class="dropdown-text">Set Up Your Course Folder</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-modules" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Modules</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-modules">    
+        <li>
+    <a class="dropdown-item" href="../../modules/module-01-about-this-computer/index.html">
+ <span class="dropdown-text">1. About This Computer</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/module-02-spec-checker/index.html">
+ <span class="dropdown-text">2. Spec Checker</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/module-03-benchmark-lab/index.html">
+ <span class="dropdown-text">3. Benchmark Lab</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/module-04-passwords-and-secret-messages/index.html">
+ <span class="dropdown-text">4. Passwords and Secret Messages</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/module-05-on-the-network/index.html">
+ <span class="dropdown-text">5. On the Network</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/module-06-data-detective/index.html">
+ <span class="dropdown-text">6. Data Detective (planned)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/module-07-software-project/index.html">
+ <span class="dropdown-text">7. Software Development Project (planned)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../../modules/computer-science-in-the-world/index.html">
+ <span class="dropdown-text">Computer Science in the World (planned)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://buymeacoffee.com/pbeens"> 
+<span class="menu-text">☕ Buy me a coffee</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../course-folder.html">For students</a></li><li class="breadcrumb-item"><a href="../../modules/module-05-on-the-network/assignment.html">Assignment: Is It Me or the Wi-Fi?</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 5 overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">For teachers</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-01-who-am-i-on-the-network.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 1 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-02-lists-properly.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 2 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-03-names-to-numbers-dns.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 3 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-04-how-far-away-is-that-server.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 4 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-05-when-the-network-fails.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 5 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-06-keep-a-log.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 6 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-07-downloading-a-web-page.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 7 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-08-be-the-server.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 8 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-09-how-the-internet-works.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 9 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-10-review-and-work-period.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 10 plan</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">For the class</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-01-who-am-i-on-the-network-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 1 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-02-lists-properly-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 2 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-03-names-to-numbers-dns-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 3 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-04-how-far-away-is-that-server-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 4 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-05-when-the-network-fails-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 5 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-06-keep-a-log-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 6 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-07-downloading-a-web-page-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 7 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-08-be-the-server-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 8 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-09-how-the-internet-works-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 9 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-10-review-and-work-period-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 10 slides</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">For students</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../course-folder.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Set Up Your Course Folder</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/practice.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Practice</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/quick-build-speed-log-summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quick Build: Speed Log Summary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/quick-build-web-address-splitter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quick Build: Web Address Splitter</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/assignment.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Assignment: Is It Me or the Wi-Fi?</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-job" id="toc-the-job" class="nav-link active" data-scroll-target="#the-job">The Job</a></li>
+  <li><a href="#part-a-read" id="toc-part-a-read" class="nav-link" data-scroll-target="#part-a-read">Part A: Read</a></li>
+  <li><a href="#part-b-write" id="toc-part-b-write" class="nav-link" data-scroll-target="#part-b-write">Part B: Write</a></li>
+  <li><a href="#part-c-test-plan" id="toc-part-c-test-plan" class="nav-link" data-scroll-target="#part-c-test-plan">Part C: Test Plan</a></li>
+  <li><a href="#part-d-what-id-check-next" id="toc-part-d-what-id-check-next" class="nav-link" data-scroll-target="#part-d-what-id-check-next">Part D: What I’d Check Next</a></li>
+  <li><a href="#success-criteria" id="toc-success-criteria" class="nav-link" data-scroll-target="#success-criteria">Success Criteria</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/pbeens/ics3u/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../course-folder.html">For students</a></li><li class="breadcrumb-item"><a href="../../modules/module-05-on-the-network/assignment.html">Assignment: Is It Me or the Wi-Fi?</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Module 5 Assignment: Is It Me or the Wi-Fi?</h1>
+<p class="subtitle lead">Module 5 — On the Network · For students</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>For students.</strong> Covers all of Module 5 (Lessons 1–9). Work on your classroom computer (Thonny, IDLE, or VS Code): this program uses the real network, so it can’t run in the browser. Download the skeleton, <a href="examples/m05_network_check_skeleton.py" download="network_check.py">network_check.py</a>, and save it in <code>ics3u/module-05/assignment/</code> in your <a href="../../course-folder.html">course folder</a>, with exactly that name. Answer Part A in its comments, and complete it in Part B. Hand it in with <code>network_log.csv</code>, your Part C test plan, and your Part D guide. When it works, copy <code>network_check.py</code> and <code>network_log.csv</code> into <code>ics3u/toolkit/</code>. · <a href="../../modules/module-05-on-the-network/index.html">Module 5 overview</a></p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>When to do each part.</strong> Lesson 6 introduces the assignment. Every TODO in Part B uses Lessons 1 to 6, so start Parts A and B then, and add a function at a time. Part C: write each expected result before you test. Part D after Lesson 9. Finish everything in the work period (Lesson 10).</p>
+</div>
+</div>
+</div>
+<section id="the-job" class="level2">
+<h2 class="anchored" data-anchor-id="the-job">The Job</h2>
+<p>When the internet seems slow, someone at home always asks: <em>is it me, or the Wi-Fi?</em> You’ll build a program that answers it. It reports this computer’s address, times a connection to several sites, summarizes the results, and keeps a log so you can compare one day with the next. It must never crash, whatever the network does. Then you’ll write a guide that someone at home could follow when the internet stops working.</p>
+</section>
+<section id="part-a-read" class="level2">
+<h2 class="anchored" data-anchor-id="part-a-read">Part A: Read</h2>
+<p>This function summarizes a list of response times. A time of <code>-1</code> means the site failed. Read it <strong>without running it</strong>, then answer the questions in <strong>Part A of <code>network_check.py</code></strong>. Use the line numbers shown.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="kw">def</span> summarize(sites, times):</span>
+<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a>    fastest <span class="op">=</span> <span class="op">-</span><span class="dv">1</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a>    failed <span class="op">=</span> []</span>
+<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a>    total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a>    count <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(sites)):</span>
+<span id="cb1-7"><a href="#cb1-7" aria-label="7"></a>        <span class="cf">if</span> times[i] <span class="op">&lt;</span> <span class="dv">0</span>:</span>
+<span id="cb1-8"><a href="#cb1-8" aria-label="8"></a>            failed.append(sites[i])</span>
+<span id="cb1-9"><a href="#cb1-9" aria-label="9"></a>        <span class="cf">else</span>:</span>
+<span id="cb1-10"><a href="#cb1-10" aria-label="10"></a>            total <span class="op">+=</span> times[i]</span>
+<span id="cb1-11"><a href="#cb1-11" aria-label="11"></a>            count <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-label="12"></a>            <span class="cf">if</span> fastest <span class="op">==</span> <span class="op">-</span><span class="dv">1</span> <span class="kw">or</span> times[i] <span class="op">&lt;</span> times[fastest]:</span>
+<span id="cb1-13"><a href="#cb1-13" aria-label="13"></a>                fastest <span class="op">=</span> i</span>
+<span id="cb1-14"><a href="#cb1-14" aria-label="14"></a>    <span class="bu">print</span>(<span class="st">"Fastest:"</span>, sites[fastest], times[fastest])</span>
+<span id="cb1-15"><a href="#cb1-15" aria-label="15"></a>    <span class="bu">print</span>(<span class="st">"Average:"</span>, total <span class="op">/</span> count)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-label="16"></a>    <span class="bu">print</span>(<span class="st">"Failed:"</span>, failed)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-label="17"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-label="18"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-label="19"></a>summarize([<span class="st">"a.ca"</span>, <span class="st">"b.com"</span>, <span class="st">"c.org"</span>, <span class="st">"d.net"</span>], [<span class="fl">42.0</span>, <span class="op">-</span><span class="dv">1</span>, <span class="fl">18.5</span>, <span class="fl">30.5</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ol type="1">
+<li>Does <code>fastest</code> hold a time or an index? What does <code>-1</code> mean on line 2? Why does line 12 check <code>fastest == -1</code> first?</li>
+<li>Trace the loop in a table with columns <code>i</code>, <code>times[i]</code>, <code>total</code>, <code>count</code>, and <code>fastest</code>.</li>
+<li>Write the exact output of lines 14, 15, and 16.</li>
+<li>Why does line 15 divide by <code>count</code>, not <code>len(sites)</code>? What would it print with <code>len(sites)</code>, and why is that wrong?</li>
+<li>What happens if every site fails, as in <code>summarize(["a.ca", "b.com"], [-1, -1])</code>? Write what line 14 prints, and what happens on line 15. (Remember what index <code>-1</code> means for a list.)</li>
+<li>Suppose <code>fastest</code> started at <code>0</code> and line 12 were just <code>if times[i] &lt; times[fastest]:</code>. Give a list of times where that gives the wrong answer, and explain why. (Lesson 4 had the same trap.)</li>
+</ol>
+<p>When you’ve written your answers, check them by stepping through. For questions 4 to 6, change the program on your classroom computer.</p>
+<div class="stepper" data-file="m05_assignment_read.py"><pre class="stepper-source" hidden="">def summarize(sites, times):
+    fastest = -1
+    failed = []
+    total = 0
+    count = 0
+    for i in range(len(sites)):
+        if times[i] &lt; 0:
+            failed.append(sites[i])
+        else:
+            total += times[i]
+            count += 1
+            if fastest == -1 or times[i] &lt; times[fastest]:
+                fastest = i
+    print("Fastest:", sites[fastest], times[fastest])
+    print("Average:", total / count)
+    print("Failed:", failed)
+
+
+summarize(["a.ca", "b.com", "c.org", "d.net"], [42.0, -1, 18.5, 30.5])</pre></div>
+</section>
+<section id="part-b-write" class="level2">
+<h2 class="anchored" data-anchor-id="part-b-write">Part B: Write</h2>
+<p>The skeleton has one function marked <strong>DONE</strong>: don’t change it. Complete every <strong>TODO</strong>:</p>
+<ol type="1">
+<li>Add your name and the date to the header comment.</li>
+<li><strong><code>is_private(address)</code></strong>: return <code>True</code> if the address is private. Use the <code>ipaddress</code> module.</li>
+<li><strong>The main program</strong>: say whether this computer’s address is private, then time every site in <code>SITES</code> with <code>time_site()</code> and append each result to <code>times</code>.</li>
+<li><strong><code>time_site(site)</code></strong>: return how many milliseconds a connection to <code>site</code> on <code>PORT</code> takes, or <code>-1</code> if it fails. Use a timeout of <code>TIMEOUT</code> seconds. Catch <code>socket.gaierror</code>, <code>TimeoutError</code>, and <code>OSError</code> (in that order), and for each one print a plain-language message and a suggestion, such as <em>Couldn’t find example.cm. Check the spelling, or check that DNS is working.</em></li>
+<li><strong><code>summarize(sites, times)</code></strong>: print the fastest and slowest sites with their times, the average time, and the sites that failed. Use <strong>your own loop</strong>, not <code>min()</code> or <code>max()</code>. If every site failed, print a message that says so (and suggests checking the Wi-Fi) instead of crashing.</li>
+<li><strong><code>log_run(sites, times)</code></strong>: add one row per site to <code>network_log.csv</code>: the date and time (such as <code>2026-12-14 09:05</code>), the site, and its time. Use <strong>append</strong> mode, so every run is kept.</li>
+<li>Add one site of your own to <code>SITES</code>.</li>
+<li>Every function keeps a docstring that says what it takes and what it returns.</li>
+</ol>
+<p>Lessons 4, 5, and 6 have programs that do each part on its own (<code>response_timer.py</code>, <code>safe_timer.py</code>, and <code>log_run.py</code>). Use them, but make the code fit this program.</p>
+<p>Example of the style (your messages and layout can be different; your times and address will be different):</p>
+<pre class="text"><code>=== Is It Me or the Wi-Fi? ===
+This computer: lab-pc-07 at 10.0.0.42
+That's a private address: only this network can reach it.
+example.com: 21.4 ms
+wikipedia.org: 18.9 ms
+python.org: 33.0 ms
+Couldn't find no-such-site.invalid. Check the spelling, or check that DNS is working.
+cbc.ca: 24.6 ms
+
+Fastest: wikipedia.org 18.9 ms
+Slowest: python.org 33.0 ms
+Average: 24.5 ms
+Failed: ['no-such-site.invalid']
+Saved to network_log.csv</code></pre>
+</section>
+<section id="part-c-test-plan" class="level2">
+<h2 class="anchored" data-anchor-id="part-c-test-plan">Part C: Test Plan</h2>
+<p>Write a <strong>test plan</strong> with <strong>at least 8 tests</strong>, as a table in a document or as a comment at the bottom of <code>network_check.py</code>. Every row needs all five parts:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th>Input</th>
+<th>Expected</th>
+<th>Actual</th>
+<th>Pass or fail</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A private address</td>
+<td><code>is_private("192.168.1.24")</code></td>
+<td><code>True</code></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Fill in the <strong>Expected</strong> column <em>before</em> you run the test. Times change every run, so for a timing test, write what kind of result you expect (<em>a number between 1 and 500</em>), not an exact number. Your tests must include:</p>
+<ol type="1">
+<li>At least 2 tests of <code>is_private()</code>: one private and one public address.</li>
+<li>A misspelled site (such as <code>example.cm</code>) and a site that can never exist (any name ending in <code>.invalid</code>).</li>
+<li>At least 2 tests of <code>summarize()</code> with lists you make up, so you know the answer: one normal, and one where <strong>every</strong> site failed.</li>
+<li>A test that runs the program twice and checks that <code>network_log.csv</code> has both runs.</li>
+<li>If your teacher allows it, a run with the network turned off. What happens to each site?</li>
+<li>If a test fails, don’t change the expected value to match. Find out whether the program or your expected value is wrong, fix it, and add a sentence saying which it was.</li>
+</ol>
+</section>
+<section id="part-d-what-id-check-next" class="level2">
+<h2 class="anchored" data-anchor-id="part-d-what-id-check-next">Part D: What I’d Check Next</h2>
+<p>Write a one-page guide for someone at home: <strong>what to check, in order, when the internet stops working</strong>. Use what you learned in this module, but write it so that a family member who has never programmed could follow it. It must have:</p>
+<ol type="1">
+<li><strong>At least five checks, in a sensible order</strong>, from the closest and simplest (is Wi-Fi on? is this computer the only one with a problem?) to the furthest (is the router getting an address? is DNS working? is the site itself down?).</li>
+<li>For each check: <em>what to do</em>, <em>what it tells you</em>, and <em>what to try next</em>.</li>
+<li>At least four of these terms explained in plain words: <em>IP address</em>, <em>private address</em>, <em>router</em>, <em>DNS</em>, <em>packet</em>, <em>response time</em>, <em>timeout</em>, <em>port</em>, <em>firewall</em>.</li>
+<li>One paragraph on how your <code>network_check.py</code> and its log could help: what would a slow log, or one failed site, tell you?</li>
+</ol>
+</section>
+<section id="success-criteria" class="level2">
+<h2 class="anchored" data-anchor-id="success-criteria">Success Criteria</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Level 1–2</th>
+<th>Level 3</th>
+<th>Level 4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Knowledge</strong> (Part A)</td>
+<td>Some outputs correct</td>
+<td>All outputs correct; the trace is complete; the every-site-failed case explained</td>
+<td>Correct and clear, including why index <code>-1</code> gives the last site and a well-chosen list of times in question 6</td>
+</tr>
+<tr class="even">
+<td><strong>Application</strong> (Part B)</td>
+<td>Runs, but some TODOs missing, or crashes on a bad site</td>
+<td>Every TODO done: private check, times in a list, own-loop fastest and slowest, average, failed sites, the log in append mode; never crashes, even when every site fails</td>
+<td>Also well designed: helpful messages for each kind of failure, results shown neatly, no repeated code</td>
+</tr>
+<tr class="odd">
+<td><strong>Thinking</strong> (Parts C and D)</td>
+<td>Fewer than 8 tests, or expected values copied from the output; a guide in random order</td>
+<td>8+ tests with expected values written first, including broken sites and every site failing; five checks in a sensible order, each with what to do, what it tells you, and what next</td>
+<td>Failures investigated and explained; a guide clearly fitted to the home network, which uses the log as evidence</td>
+</tr>
+<tr class="even">
+<td><strong>Communication</strong></td>
+<td>Few comments or docstrings; terms used vaguely</td>
+<td>Header comments, docstrings, clear names; four terms explained correctly</td>
+<td>Clear, consistent messages and docstrings; a guide someone at home could actually follow</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="previous-and-next" class="level2 unlisted">
+<h2 class="unlisted anchored" data-anchor-id="previous-and-next">Previous and Next</h2>
+<p><a href="../../modules/module-05-on-the-network/practice.html">← Practice</a> · <a href="../../modules/module-05-on-the-network/index.html">Module 5 overview</a></p>
+</section>
+<section id="feedback" class="level2 unlisted">
+<h2 class="unlisted anchored" data-anchor-id="feedback">Feedback</h2>
+<div class="feedback-section">
+<p>Found a mistake, a code example that doesn't run, or an idea that would make this lesson better? Feedback from teachers and students is always appreciated.</p>
+<p><a href="https://github.com/pbeens/ics3u/issues/new?template=feedback.yml&amp;title=%5BModule%205%20Assignment%3A%20Is%20It%20Me%20or%20the%20Wi-Fi%3F%5D%20&amp;page=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-05-on-the-network%2Fassignment.html" target="_blank" rel="noopener"><strong>Report an error or suggest a change</strong></a> opens a short form on GitHub with this lesson already filled in. Please don't post answers to worksheets, quizzes, or tests: issues are public.</p>
+<p>No GitHub account? <a href="https://docs.google.com/forms/d/e/1FAIpQLScI9qD_mr02kj8sqVdfarnlmPOxlr66rbpZL0aRaIlB37XQiQ/viewform?usp=pp_url&amp;entry.1446477366=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-05-on-the-network%2Fassignment.html" target="_blank" rel="noopener"><strong>Send feedback privately</strong></a> with a Google Form instead. This page's address is filled in for you, and only the author sees your response.</p>
+</div>
+
+
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W119
+</script>
+<div id="exercise-loading-indicator" class="exercise-loading-indicator d-none d-flex align-items-center gap-2">
+<div id="exercise-loading-status" class="d-flex gap-2">
+
+</div>
+<div class="spinner-grow spinner-grow-sm">
+
+</div>
+</div>
+<script type="vfs-file">
+W10=
+</script>
+</section>
+
+</main> <!-- /main -->
+<script>
+/*
+  Feedback links: open the GitHub feedback form with this page's title and
+  address filled in. Rewrites Quarto's "Report an issue" link in the margin
+  and adds a line at the end of the page, which also links the Google Form
+  (for people without a GitHub account) with this page's address filled in.
+*/
+(function () {
+  var main = document.querySelector("main#quarto-document-content");
+  if (!main) return; // slides and other formats
+  var heading = document.querySelector("h1.title");
+  var pageTitle = (heading ? heading.textContent : document.title).trim();
+  var url = "https://github.com/pbeens/ics3u/issues/new?template=feedback.yml" +
+    "&title=" + encodeURIComponent("[" + pageTitle + "] ") +
+    "&page=" + encodeURIComponent(window.location.href.split("#")[0]);
+  var label = "Report an error or suggest a change";
+  var formUrl = "https://docs.google.com/forms/d/e/1FAIpQLScI9qD_mr02kj8sqVdfarnlmPOxlr66rbpZL0aRaIlB37XQiQ/viewform?usp=pp_url&entry.1446477366=" +
+    encodeURIComponent(window.location.href.split("#")[0]);
+
+  function rewrite(a) {
+    a.href = url;
+    a.setAttribute("data-original-href", url);
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.innerHTML = '<i class="bi bi-github"></i>' + label + ' (GitHub)';
+    addPrivate(a);
+  }
+  // Beside each GitHub link, add the private Google Form option.
+  function addPrivate(a) {
+    var li = a.closest("li");
+    if (!li || (li.nextElementSibling && li.nextElementSibling.classList.contains("feedback-private"))) return;
+    var item = document.createElement("li");
+    item.className = "feedback-private";
+    item.innerHTML = '<a class="' + a.className + '" target="_blank" rel="noopener" href="' + formUrl +
+      '"><i class="bi bi-envelope"></i>Send feedback privately (no account)</a>';
+    li.parentNode.insertBefore(item, li.nextSibling);
+  }
+  function rewriteAll() {
+    document.querySelectorAll('a[href$="/issues/new"], a[href*="/issues/new?template=feedback.yml"]').forEach(rewrite);
+  }
+  // Quarto copies the margin links after this script runs, so repeat on load
+  // and catch any copy at click time.
+  rewriteAll();
+  window.addEventListener("load", rewriteAll);
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href$="/issues/new"]');
+    if (a) rewrite(a);
+  }, true);
+
+  if (document.querySelector(".feedback-section")) return; // page has its own Feedback section
+  var note = document.createElement("p");
+  note.className = "feedback-link small text-muted";
+  note.style.marginTop = "3rem";
+  note.innerHTML = 'Found a mistake or have an idea? <a target="_blank" rel="noopener" href="' +
+    url + '">' + label + '</a> on GitHub, or <a target="_blank" rel="noopener" href="' +
+    formUrl + '">send it privately</a> (no account needed). Feedback is always appreciated.';
+  main.appendChild(note);
+})();
+</script>
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W119
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../modules/module-05-on-the-network";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "../..";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/peter\.beens\.ca\/ics3u\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            // default icon
+            link.classList.add("external");
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>ICS3U · Ontario Curriculum (2008) · <a href="https://github.com/pbeens/ics3u/blob/main/LICENSE">MIT License</a></p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/pbeens/ics3u/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,185 @@
+---
+title: "Lesson 5: Writing Functions"
+subtitle: "Module 4 — Passwords and Secret Messages"
+format: live-html
+engine: markdown
+expectations: [A3.2, A4.1, A4.4]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A3.2, A4.1, A4.4 · [Module 4 overview](index.qmd) · **Previous:** [Lesson 4](lesson-04-string-methods.qmd) · **Next:** [Lesson 6](lesson-06-password-strength-checker.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-05-writing-functions-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-5-writing-functions){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: File Name Cleaner](quick-build-file-name-cleaner.qmd){.btn .btn-sm .btn-soft} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** a good function does one job, takes what it needs as **parameters**, and hands back its answer with **`return`**. `return` ends the function at once, even in the middle of a loop, which makes yes-or-no functions like `has_digit()` short. Small functions can call each other to build bigger ones. Variables inside a function are **local**; constants defined at the top are **global** and can be read anywhere.
+- **Students will:** trace functions that return from inside a loop; trace one function calling another; sort out which variables are local and which are global; find an early `return` that gives the wrong answer half the time, a local variable used outside its function, and a function that forgets to `return`.
+- **Students make:** the [File Name Cleaner Quick Build](quick-build-file-name-cleaner.qmd): start in class, finish for next class.
+- **Prepare:** a screenshot of a messy downloads folder (`Essay FINAL (2).docx`, `IMG_2041 copy.jpg`) makes a good opening picture.
+- **After class:** [Lesson 5 practice](practice.qmd#after-lesson-5-writing-functions), and finish the Quick Build.
+- **Where it fits:** Module 3 Lesson 8 introduced `def`, parameters, `return`, and local variables. Today students write functions that make decisions, which is exactly what Lesson 6's password checker is made of.
+
+## Learning Goals
+
+- Write functions that take parameters and return a value, including `True` or `False`.
+- Trace a function that returns from inside a loop, and one that calls another function.
+- Explain the difference between local and global variables.
+
+## Success Criteria
+
+Students can say:
+
+- I can explain why `return False` goes *after* the loop in `has_digit()`, not in an `else`.
+- I can trace a function call inside another function call.
+- I can say which variables in a program are local and which are global.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Last lesson: what does `"Tiger42!".count("i")` give? What does `"7".isdigit()` give?
+2. Module 3: in your own words, what does `return` do?
+3. Module 3: what does a function with no `return` give back?
+
+Then pose the problem: "Lesson 4's counting loop is useful, but we'll need it in the checker, in the toolkit, and in the assignment. Copying it three times means fixing every bug three times. Wrap it in a name, and write it once."
+
+## Teach: Returning from a Loop (15 min)
+
+Predict both lines, then step. Watch where the function stops for `"tiger42"`.
+
+{{< stepper file="examples/l05_has_digit.py" >}}
+
+::: {.callout-tip title="Teacher prompt: return inside a loop (first use)"}
+- "`return` ends the function **immediately**, even in the middle of a loop. As soon as `has_digit()` finds a digit, it knows the answer, so it returns `True` and stops looking."
+- "`return False` is after the loop. We only reach it if the loop finished without finding a digit. You can't say *no digits* until you've checked every character."
+- "A function that answers yes or no should be named like a question: `has_digit`, `is_valid`, `long_enough`."
+:::
+
+Now a function that returns a count. Predict, then step.
+
+{{< stepper file="examples/l05_count_upper.py" >}}
+
+"`count_upper("abc") + 1`: the call *becomes* its return value, 0, and then Python adds 1. A function call can go anywhere a value can."
+
+## Predict, Then Step: Functions Calling Functions (10 min)
+
+Read this **without running it**, then answer in tracing notebooks:
+
+1. Why does `has_upper()` work? What is `"Tiger".lower()`, and is it different from `"Tiger"`?
+2. When `mixed_case("tiger")` runs, which functions are called, in what order?
+3. Write the exact output.
+
+{{< stepper file="examples/l05_calls.py" >}}
+
+::: {.callout-tip title="Teacher prompt: functions calling functions"}
+"`mixed_case()` doesn't do the work itself; it asks two smaller functions and combines their answers. Watch the stepper jump into `has_upper()`, come back with a value, then jump into `has_lower()`. This is how big programs are built: small functions you've tested, put together."
+:::
+
+## Investigate (25 min)
+
+### Local and global (8 min)
+
+Predict all four values, then step. Most people get the last line wrong.
+
+{{< stepper file="examples/l05_scope.py" >}}
+
+1. Which variables are **global** (made outside any function)? Which are **local**?
+2. `long_enough()` uses `MIN_LENGTH` but never makes it. Where does it come from?
+3. `add_one()` sets `count = 1`. Why is the global `count` still 0?
+
+::: {.callout-tip title="Teacher prompt: global constants (first use)"}
+"A function can **read** a global variable, which is why constants like `MIN_LENGTH` go at the top, in capitals, where every function can use them. But a line like `count = 1` inside a function makes a brand-new **local** `count`; it doesn't touch the global one. To get a value out of a function, `return` it. That's the rule this course follows: parameters in, `return` out, constants at the top."
+:::
+
+### Spot the problem (12 min)
+
+Predict what will happen, then step through each.
+
+**Program A**: test it with both words.
+
+{{< stepper file="examples/l05_mistake_early.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l05_mistake_scope.py" >}}
+
+1. Program A: why is `"up7"` wrong? How many characters does the loop look at before it returns? Fix it.
+2. Program B: `tag` was made on line 2. Why does line 7 say it isn't defined? Fix it without making `tag` global.
+3. Which is a logic error and which is a run-time error? Which one would a test plan catch, and which would Python catch?
+
+### Plan the File Name Cleaner (5 min)
+
+Show a messy name: `My Essay FINAL (2).docx`. In pairs, students write the clean version they want (`my-essay-final-2.docx`) and list the steps, one per line, in plain English. Then ask: "Which step could be its own small function?" (Deciding whether to keep one character: `keep_char(ch)`.)
+
+## Modify (5 min)
+
+Predict each change, then run it.
+
+1. Add a function `has_symbol(text)` that returns `True` if any character is not a letter or digit. (Hint: `ch.isalnum()`.)
+2. Call it on `"Tiger42"` and `"Tiger42!"`.
+3. Write `count_digits(text)`, which returns how many digits a string has, and print `count_digits("2026 is 10 away")`.
+
+```{pyodide}
+def has_digit(text):
+    for ch in text:
+        if ch.isdigit():
+            return True
+    return False
+
+
+print(has_digit("tiger"))
+print(has_digit("tiger42"))
+```
+
+## Make: File Name Cleaner (10 min, then homework)
+
+Students start the [File Name Cleaner Quick Build](quick-build-file-name-cleaner.qmd), saved as `file_name_cleaner.py` in `ics3u/module-04/lesson-05/`. In class: write `keep_char(ch)` and a first `clean_name(filename)` that makes the name lowercase and turns spaces into hyphens. Removing other characters, the test table of 5 or more names, and the stretch are homework.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+def f(a, b):
+    return a * 2 + b
+
+
+print(f(3, 1))
+print(f(f(1, 0), 5))
+```
+
+## After the Lesson
+
+- Students do the [Lesson 5 practice](practice.qmd#after-lesson-5-writing-functions) and finish the Quick Build.
+- Read the exit tickets. Line 2 is the test: the inner call gives 2, then `f(2, 5)` gives 9. Students who wrote 7 again, or 11, need to trace the inner call first. Start Lesson 6 with a two-minute trace of one.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **The early `else: return False`** (Program A) is the most common bug in yes-or-no functions, in first-year university courses too. It passes any test where the answer depends on the first character. That makes it a good argument for testing with the digit at the *end*, which Lesson 6's test plan will do.
+- **`global`** exists in Python, but this course doesn't teach it as a tool: functions get values through parameters and give them back with `return`. Mention the keyword only if a student finds it, and explain why we avoid it (any function could change the value, so bugs are hard to find).
+- **`has_upper()` with `.lower()`** is a neat trick, but the loop version from Lesson 4 is clearer for most students. Both appear in the toolkit; let students choose.
+- **Program B's fix** is `tag = make_tag("Python")` before printing, or `print(make_tag("Python"))`.
+- **A3.2** (write subprograms with parameter passing and appropriate scope) is the centre of this lesson: parameters, `return`, local variables, and global constants. **A4.1** is Spot the Problem: an early-return logic error and a `NameError` from scope. **A4.4** (tracing) is the predict-then-step work, especially following one function into another.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 4](lesson-04-string-methods.qmd) · [Lesson 5 slides](lesson-05-writing-functions-slides.qmd) · [Module 4 overview](index.qmd) · [Practice](practice.qmd#after-lesson-5-writing-functions) · [Quick Build](quick-build-file-name-cleaner.qmd) · [Lesson 6 →](lesson-06-password-strength-checker.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

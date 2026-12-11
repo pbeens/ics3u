@@ -1,0 +1,153 @@
+---
+title: "Strings Up Close"
+subtitle: "Module 4, Lesson 3"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 3 plan](lesson-03-strings-up-close.html) · [Module 4](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. What does `ord("B")` give? What does `chr(99)` give?
+2. Why is `"Zebra" < "apple"` `True`?
+3. What does `for i in range(4): print(i)` print? What's the last number?
+
+## Ends in 42
+
+Your bank shows your card as `**** 4821`.
+
+How does a program get the *last four characters* of a string?
+
+## Every character has a position
+
+{{< stepper file="examples/l03_index.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (indexes, first use): "Every character has a position number, its index. Counting starts at 0. A 6-letter word has indexes 0 to 5; the last index is always len(word) - 1. Negative indexes count from the end: word[-1] is the last character." Draw python in boxes, 0 to 5 above and -6 to -1 below, and leave it up.
+:::
+
+## Slices
+
+{{< stepper file="examples/l03_slice.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (slices, first use): "code[start:stop] gives the characters from start up to, but not including, stop: the same rule as range(). Leave out the start and it begins at 0; leave out the stop and it goes to the end. A slice has stop - start characters."
+:::
+
+## Hide the password
+
+1. What is `len(secret) - 2`?
+2. What does `"*" * 5` give?
+3. What does `secret[-2:]` give?
+
+{{< stepper file="examples/l03_hide_password.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+That's how a phone shows the last digits of a card. The program only ever prints the safe part.
+:::
+
+## Looping by position
+
+{{< stepper file="examples/l03_loop_index.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+range(len(word)) gives exactly the indexes 0 to len - 1. Ask: how would you print only the even positions?
+:::
+
+## Backwards, two ways
+
+{{< stepper file="examples/l03_reverse.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT: "backwards = ch + backwards puts each character on the front. We build a new string; we don't change the old one. word[::-1] is a slice with a step of -1: recognize it, but trace the loop."
+:::
+
+## Colour codes
+
+`0f766e` is really three numbers.
+
+{{< stepper file="examples/l03_colour_split.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+int(text, 16) reads hexadecimal, from Lesson 1. Ask: what would ff0000 print? (255 0 0)
+:::
+
+## Spot the problem: A
+
+{{< stepper file="examples/l03_mistake_index.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+t, then IndexError on line 3: "cat" has indexes 0, 1, 2.
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l03_mistake_change.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+Before: cat, then TypeError on line 3. TEACHER PROMPT (immutable, first use): "Strings can't be changed in place. Build a new one: word = "b" + word[1:]."
+:::
+
+## Modify
+
+1. Show the last **four** characters
+2. Show the first character too: `t****42`
+3. Try `secret = "ab"`. Sensible?
+
+```{pyodide}
+secret = "tiger42"    # a made-up password
+hidden = "*" * (len(secret) - 2) + secret[-2:]
+print("You typed:", hidden)
+```
+
+## Make: password mask
+
+`password_mask.py` in `ics3u/module-04/lesson-03/`:
+
+- Ask for a made-up password
+- Stars except the last two characters
+- Length, first and last characters, backwards
+- Stretch: fewer than 4 characters → all stars
+
+**Never type a real password.**
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+s = "network"
+print(s[0], s[-1])
+print(s[1:4])
+print(len(s[3:]))
+```
+
+## After class
+
+Do the [Lesson 3 practice](practice.qmd#after-lesson-3-strings-up-close).

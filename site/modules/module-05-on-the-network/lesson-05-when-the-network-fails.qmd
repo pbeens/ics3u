@@ -1,0 +1,221 @@
+---
+title: "Lesson 5: When the Network Fails"
+subtitle: "Module 5 — On the Network"
+format: live-html
+engine: markdown
+expectations: [A3.2, A4.1, A4.5, B3.3]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A3.2, A4.1, A4.5, B3.3 · [Module 5 overview](index.qmd) · **Previous:** [Lesson 4](lesson-04-how-far-away-is-that-server.qmd) · **Next:** [Lesson 6](lesson-06-keep-a-log.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-05-when-the-network-fails-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-5-when-the-network-fails){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** networks fail all the time: a typo in a site name, a server that doesn't answer, Wi-Fi that drops. Each failure raises an **exception**, and a program that doesn't catch it crashes. `try`/`except`, from Module 2, catches them, and several `except` blocks give each kind of failure its own plain-language message. The same tool handles everyday maths exceptions like **dividing by zero** and the **square root of a negative**. A program is only as good as its tests: a **full range of test cases** includes normal, boundary, and bad input.
+- **Students will:** run a timer that survives a typo and a server that doesn't answer; trace an average that would divide by zero; trace a square root of a negative; trace a loop with two `except` blocks; test a function with good, boundary, and bad input; find an `except` that catches the wrong exception and a `try` that's too big.
+- **Students make:** `safe_lookup.py`: Lesson 3's site lookup, now crash-proof, with a test plan of good, misspelled, and offline cases.
+- **Prepare:** run `l05_safe_timer.py` on the classroom computer before class. Know how students can turn Wi-Fi off (or unplug the cable) for one test; if that's not allowed, a site that doesn't exist and an address that doesn't answer are enough.
+- **After class:** [Lesson 5 practice](practice.qmd#after-lesson-5-when-the-network-fails).
+- **Where it fits:** Module 2 caught `ValueError` from `int()`. Lessons 3 and 4 crash on a bad site. Today fixes that. The assignment's rule is *never crash*.
+
+## Learning Goals
+
+- Use `try` with several `except` blocks to handle different exceptions.
+- Design algorithms that detect and handle exceptions such as division by zero, the root of a negative, and network failures.
+- Validate a function with a full range of test cases: normal, boundary, and bad.
+
+## Success Criteria
+
+Students can say:
+
+- I can predict which `except` block runs for a given input.
+- I can make a program handle an empty list, a typo, and no network without crashing, and tell the user what to do.
+- I can choose test cases that include normal values, boundaries, and bad input.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Last lesson: why does `lowest` start at `times[0]`?
+2. Module 2: what does this print when the user types `abc`? `try: n = int(input())` / `except ValueError: print("Not a number")`
+3. What does `sum([]) / len([])` do?
+
+Then pose the problem: "Lesson 3's lookup crashes on a typo. Lesson 4's timer crashes when a site is down. A troubleshooting tool that crashes when the network is broken is useless at exactly the moment you need it."
+
+## Teach: Exceptions You Can Plan For (15 min)
+
+On the classroom computer, open and run `l05_safe_timer.py`. Read it with the class first.
+
+```python
+# Runs on your own computer only: the browser can't open network connections.
+import socket
+import time
+
+for site in ["example.com", "no-such-site.invalid", "10.255.255.1"]:
+    try:
+        start = time.perf_counter()
+        connection = socket.create_connection((site, 443), timeout=2)
+        connection.close()
+        print(f"{site}: {(time.perf_counter() - start) * 1000:.1f} ms")
+    except socket.gaierror:
+        print(f"{site}: no such site. Check the spelling.")
+    except TimeoutError:
+        print(f"{site}: no answer. The site or your connection may be down.")
+    except OSError:
+        print(f"{site}: couldn't connect. Are you online?")
+```
+
+Sample output (your time will differ):
+
+```text
+example.com: 21.4 ms
+no-such-site.invalid: no such site. Check the spelling.
+10.255.255.1: no answer. The site or your connection may be down.
+```
+
+::: {.callout-tip title="Teacher prompt: several except blocks (first use)"}
+- "An **exception** is Python's way of saying *something went wrong here*. If nothing catches it, the program crashes. `try` says *attempt this*; each `except` says *if this kind of problem happens, do this instead*."
+- "Python checks the `except` blocks **in order** and runs the first one that matches. `socket.gaierror` means the name lookup failed (DNS, Lesson 3). `TimeoutError` means no answer in time. `OSError` catches almost any other network problem, so it goes **last**: put it first and it would catch everything."
+- "A good message says what happened *and* what to do. *Check the spelling* is more useful than *Error*."
+:::
+
+Now the same idea with no network. Predict both lines, then step.
+
+{{< stepper file="examples/l05_average_safe.py" >}}
+
+"Dividing by zero raises `ZeroDivisionError`. An empty list is exactly what you get if every site failed, so a troubleshooting tool must handle it."
+
+## Predict, Then Step: Which except Runs? (10 min)
+
+Read this **without running it**, then answer in tracing notebooks:
+
+1. For `"25"`, does any `except` run?
+2. For `"abc"`, which line raises the exception? Which block catches it?
+3. For `"0"`, which block runs? Write the exact output.
+
+{{< stepper file="examples/l05_which_except.py" >}}
+
+Then one more from maths. Predict, then step.
+
+{{< stepper file="examples/l05_sqrt_negative.py" >}}
+
+"A negative number has no real square root, so `math.sqrt(-4)` raises `ValueError`. Division by zero and roots of negatives are the two classic exceptions to plan for in maths code."
+
+## Investigate (25 min)
+
+### A full range of test cases (10 min)
+
+Predict, then step.
+
+{{< stepper file="examples/l05_test_cases.py" >}}
+
+::: {.callout-tip title="Teacher prompt: a full range of test cases (first use)"}
+"To trust a function, test three kinds of input. **Normal**: a typical value, `25.5`. **Boundary**: the edge of what's allowed, `0` (allowed) and `-3` (just outside). **Bad**: input that isn't a number at all, `fast`, and nothing, `""`. Most bugs hide at the boundaries and in the bad cases, because that's where the programmer stopped thinking."
+:::
+
+1. Which test is normal, which are boundaries, and which are bad?
+2. Why does `parse_ms()` return `-1` for a problem instead of printing? (So the caller decides what to do; and Lesson 4's lists can mark a failed site with -1.)
+3. Add a test you think is missing. (`"1e3"`, `" 12 "`, `"0.0"`...)
+
+### Spot the problem (10 min)
+
+Predict what will happen, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l05_mistake_wrong_except.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l05_mistake_too_much.py" >}}
+
+1. Program A: it has a `try`. Why does it still crash? Fix line 4.
+2. Program B: no crash, but the total is wrong. Why is `30` never added? Move the `try` so one bad value skips only itself.
+3. Which test case would catch Program B? (A bad value in the *middle* of the list.)
+
+### Plan your tests (5 min)
+
+In pairs, students write a test table for Lesson 3's site lookup before they make it safe: at least one normal site, one misspelled site, one site that doesn't exist, and one run with the network off. For each, the expected message.
+
+## Modify (5 min)
+
+Predict each change, then run it.
+
+1. Add the tests `"0.0"` and `" 12 "`. Is the result what you expected?
+2. Change `parse_ms()` so anything over 10,000 ms also returns `-1` (a boundary). Add tests at `10000` and `10000.5`.
+3. Make the loop print `OK` or `rejected` instead of the number.
+
+```{pyodide}
+def parse_ms(text):
+    try:
+        ms = float(text)
+    except ValueError:
+        return -1
+    if ms < 0:
+        return -1
+    return ms
+
+
+for test in ["25.5", "0", "-3", "fast", ""]:
+    print(repr(test), parse_ms(test))
+```
+
+## Make: Safe Lookup (10 min)
+
+On the classroom computer, students save `safe_lookup.py` in `ics3u/module-05/lesson-05/`, starting from their Lesson 3 `site_lookup.py`. It:
+
+1. Puts the lookup in a function `look_up(site)` that returns the address, or `"failed"`, and never crashes: it catches `socket.gaierror` and `OSError` with a plain-language message and a suggestion.
+2. Adds a misspelled site and a site that doesn't exist (ending in `.invalid`) to the list.
+3. Counts how many lookups failed, and prints *Most lookups failed: check your connection* if more than half did.
+
+Students run their test plan from the Investigate section, including one run with the network off if allowed, and paste the table with actual results as a comment.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+for x in [2, 0]:
+    try:
+        print(10 // x)
+    except ZeroDivisionError:
+        print("zero")
+print("done")
+```
+
+## After the Lesson
+
+- Students do the [Lesson 5 practice](practice.qmd#after-lesson-5-when-the-network-fails).
+- Read the exit tickets. Students who stopped after `zero`, without `done`, think a caught exception still ends the program. Students who wrote `5.0` mixed up `//` and `/`.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab. `l05_safe_timer.py` needs a real network.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Error messages differ by system.** The `gaierror` text is `[Errno 8] nodename nor servname provided` on macOS, `[Errno 11001] getaddrinfo failed` on Windows, and `[Errno -2] Name or service not known` on Linux. That's a good reason to print your own message instead of Python's.
+- **`10.255.255.1`** is a private address that usually doesn't exist on a school network, so connecting to it waits for the timeout. On some networks it's refused at once instead (`OSError`); either way the program doesn't crash.
+- **`except Exception`** catches nearly everything. Students will find it online. The course prefers named exceptions so each gets the right message, and so real bugs (like a `NameError`) aren't hidden.
+- **Turning Wi-Fi off** is the most convincing test, and the one most likely to be blocked on managed computers. A site ending in `.invalid` never exists, by internet rules, so it's always a safe failing test.
+- **A3.2** (write subprograms with parameters and scope) is `average()`, `parse_ms()`, and `look_up()`. **A4.1** is Spot the Problem: the wrong exception (run-time) and a `try` that's too big (logic). **A4.5** (validate a program with a full range of test cases) is the test-case program and the test plan. **B3.3** (design algorithms to detect, intercept, and handle exceptions, with division by zero and roots of negatives as the Ministry's examples) is the centre of the lesson.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 4](lesson-04-how-far-away-is-that-server.qmd) · [Lesson 5 slides](lesson-05-when-the-network-fails-slides.qmd) · [Module 5 overview](index.qmd) · [Practice](practice.qmd#after-lesson-5-when-the-network-fails) · [Lesson 6 →](lesson-06-keep-a-log.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

@@ -1,0 +1,204 @@
+---
+title: "Lesson 4: String Methods"
+subtitle: "Module 4 — Passwords and Secret Messages"
+format: live-html
+engine: markdown
+expectations: [A3.1, A4.1, A4.4]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A3.1, A4.1, A4.4 · [Module 4 overview](index.qmd) · **Previous:** [Lesson 3](lesson-03-strings-up-close.qmd) · **Next:** [Lesson 5](lesson-05-writing-functions.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-04-string-methods-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-4-string-methods){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: Username Maker](quick-build-username-maker.qmd){.btn .btn-sm .btn-soft} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** strings come with built-in tools called **methods**, used with a dot: `text.upper()`, `text.count("a")`, `text.replace("a", "o")`. Some methods answer a yes-or-no question (`ch.isdigit()`, `ch.isupper()`), and `in` asks whether one string is inside another. Methods never change the original string; they give back a new one.
+- **Students will:** read and predict the results of common methods; count the capitals, small letters, digits, and symbols in a made-up password; find out why `"-5".isdigit()` is `False`; meet the two classic method mistakes: forgetting to keep the result, and calling a method that doesn't exist.
+- **Students make:** the [Username Maker Quick Build](quick-build-username-maker.qmd): start in class, finish for next class.
+- **Prepare:** nothing beyond opening the slides. The school's own username pattern (if it has one) is a good opening example.
+- **After class:** [Lesson 4 practice](practice.qmd#after-lesson-4-string-methods), and finish the Quick Build.
+- **Where it fits:** Lesson 3 took strings apart by position. Today's methods do the common jobs in one step. The character-counting loop is the heart of the password checker in Lessons 5 and 6.
+
+## Learning Goals
+
+- Use string methods (`upper`, `lower`, `strip`, `count`, `replace`, `find`) and the test methods (`isdigit`, `isalpha`, `isupper`, `islower`).
+- Use `in` to check whether one string contains another.
+- Explain why a method's result must be stored, and recognize an `AttributeError`.
+
+## Success Criteria
+
+Students can say:
+
+- I can predict what `"banana".replace("a", "o")` and `"banana".count("a")` give.
+- I can count the kinds of characters in a string with a loop and the `is` methods.
+- I can explain why `name.upper()` on its own line doesn't change `name`.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Last lesson: for `word = "school"`, what are `word[0]`, `word[-1]`, and `word[1:4]`?
+2. Last lesson: why does `word[0] = "S"` fail?
+3. Module 1: what does `input().strip()` do?
+
+Then pose the problem: "A sign-up page says *Your password needs a capital letter, a digit, and a symbol*. How does it check? It could compare every character with a list of 26 capital letters... or it could ask Python."
+
+## Teach: Methods (15 min)
+
+Predict each line, then step.
+
+{{< stepper file="examples/l04_count_replace.py" >}}
+
+::: {.callout-tip title="Teacher prompt: methods (first use)"}
+- "A **method** is a function that belongs to a value. You call it with a dot: `text.upper()`. You've already used one: `.strip()` in Module 1."
+- "Methods **give back a new string**. `text` is still `"banana"` after every line. Strings can't change, remember?"
+- "`.find()` gives the index of the first match, or −1 if there isn't one. `.count()` says how many times."
+:::
+
+Now the yes-or-no methods. Predict all five before stepping.
+
+{{< stepper file="examples/l04_tests.py" >}}
+
+::: {.callout-tip title="Teacher prompt: test methods"}
+"Methods that start with `is` answer a question with `True` or `False`. `isdigit` asks *is every character a digit?* `isupper` asks *are all the letters capitals?* `"abc123".isalpha()` is `False` because the digits aren't letters. These are how a sign-up page checks your password."
+:::
+
+## Predict, Then Step: What's in a Password? (10 min)
+
+Read this **without running it**, then answer in tracing notebooks:
+
+1. How many times does the loop run?
+2. Which branch does `!` go into? Why?
+3. Write the exact output.
+
+{{< stepper file="examples/l04_char_types.py" >}}
+
+"This loop is most of a password checker. In two lessons it'll be inside a function that gives a password a score."
+
+## Investigate (25 min)
+
+### `in` (5 min)
+
+Predict, then step.
+
+{{< stepper file="examples/l04_in.py" >}}
+
+::: {.callout-tip title="Teacher prompt: in (first use with strings)"}
+"`in` asks whether one string appears inside another. `"pass" in "mypassword"` is `True`. A sign-up page uses this to reject passwords that contain your username or the word *password*."
+:::
+
+### What counts as a digit? (7 min)
+
+Most people get two of these wrong. Predict, then step.
+
+{{< stepper file="examples/l04_digits_only.py" >}}
+
+1. Why is `"17.5".isdigit()` `False`? Why is `"-5"`?
+2. Why might an empty string be a problem?
+3. When is `.isdigit()` a good check before `int()`? When isn't it?
+
+### Making a username (5 min)
+
+Predict, then step.
+
+{{< stepper file="examples/l04_username.py" >}}
+
+1. Why `.strip()` before `[0]`? What would `first[0]` be without it?
+2. Why is `.lower()` applied to the whole thing at the end?
+3. What would this make for `last = "O'Brien"`? Is that a good username?
+
+That last question is the start of today's Quick Build.
+
+### Spot the problem (8 min)
+
+Predict what will happen, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l04_mistake_unchanged.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l04_mistake_attribute.py" >}}
+
+1. Program A: no error, but the wrong output. What does line 2 do with the capital `ADA` it makes? Fix it.
+2. Program B: what does the error say strings don't have? What should line 3 be?
+3. Which one is a logic error and which is a run-time error?
+
+## Modify (5 min)
+
+Predict each change, then run it.
+
+1. Change the password to `"purple ocean lamp"`. What are the counts? Which branch do the spaces go into?
+2. Add a count of spaces, with its own `elif`, before the `else`.
+3. After the loop, print `Strong` if every count except spaces is at least 1, and `Weak` otherwise.
+
+```{pyodide}
+password = "Tiger42!"    # a made-up password
+upper = 0
+lower = 0
+digits = 0
+other = 0
+for ch in password:
+    if ch.isupper():
+        upper += 1
+    elif ch.islower():
+        lower += 1
+    elif ch.isdigit():
+        digits += 1
+    else:
+        other += 1
+print("Upper:", upper, "Lower:", lower, "Digits:", digits, "Other:", other)
+```
+
+## Make: Username Maker (10 min, then homework)
+
+Students start the [Username Maker Quick Build](quick-build-username-maker.qmd), saved as `username_maker.py` in `ics3u/module-04/lesson-04/`. In class: ask for a first name, a last name, and a graduation year, and print a username from the first initial and the first six letters of the last name. Removing spaces, hyphens, and apostrophes, the input checks, and the test table are homework.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+word = "Level 10"
+print(word.lower())
+print(word.count("e"))
+print(word.replace(" ", "_"))
+print("10" in word)
+```
+
+## After the Lesson
+
+- Students do the [Lesson 4 practice](practice.qmd#after-lesson-4-string-methods) and finish the Quick Build.
+- Read the exit tickets. Line 2 is `2`: `Level` has two small `e`s, and `.count()` is case-sensitive. Students who wrote `Level 10` on line 3 think `.replace()` changes nothing, or forgot it gives back a new string; students who wrote `False` on line 4 think `in` works only for single characters. Start Lesson 5 with one of these.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Keep the result.** `name.upper()` on its own line is the most common string bug in student code. Program A shows it with no error message, which is exactly why it's hard to find. Have students say "the method gives back a new string" every time.
+- **`isdigit()` and negative numbers.** `"-5".isdigit()` is `False`, so `.isdigit()` alone can't check for any whole number. It's fine for things that are never negative, like a graduation year or a PIN. For any whole number, use Module 2's `try`/`except` around `int()`.
+- **`isupper()` on a whole string** ignores non-letters: `"ABC1".isupper()` is `True`. On a single character it's the clearest; that's how the password loop uses it.
+- **Names are hard.** Names with apostrophes, hyphens, spaces, accents, or one word only all exist in any class. The Quick Build asks students to handle the first three; accented letters pass `.isalpha()` already. Treat it as a design discussion, not a trick: real systems get this wrong all the time.
+- **A3.1** (use existing subprograms, with "substring" as the Ministry's example) is the string methods. **A4.1** is Spot the Problem: a logic error from a discarded result and an `AttributeError`. **A4.4** (tracing) is the predict-then-step work, especially the counting loop.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 3](lesson-03-strings-up-close.qmd) · [Lesson 4 slides](lesson-04-string-methods-slides.qmd) · [Module 4 overview](index.qmd) · [Practice](practice.qmd#after-lesson-4-string-methods) · [Quick Build](quick-build-username-maker.qmd) · [Lesson 5 →](lesson-05-writing-functions.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

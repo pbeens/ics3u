@@ -1,0 +1,70 @@
+---
+title: "Quick Build: Speed Log Summary"
+subtitle: "Module 5 — On the Network · For students"
+expectations: [A1.6, A2.3]
+---
+
+::: {.callout-note appearance="simple"}
+**For students.** After [Lesson 4](lesson-04-how-far-away-is-that-server-slides.qmd). Start in class, finish for next class. Work on your classroom computer (Thonny, IDLE, or VS Code). **Hand in:** `speed_log_summary.py`, saved in `ics3u/module-05/lesson-04/` in your [course folder](../../course-folder.qmd). · [Module 5 overview](index.qmd)
+:::
+
+## The Job
+
+Internet providers promise a speed, but what do you actually get? Someone ran a speed test every evening for a week. Write a program that summarizes their results:
+
+```python
+SPEEDS = [48.5, 102.0, 87.25, 12.0, 95.5, 8.75, 110.0]    # Mbps, one per day
+TARGET = 25    # the slowest speed that's good enough for video calls
+```
+
+Here's an example of the style. Your layout and messages can be different.
+
+```text
+Tests: 7
+Average: 66.29 Mbps
+Fastest: 110.0 Mbps (day 7)
+Slowest: 8.75 Mbps (day 6)
+Below 25 Mbps: 2 (days 4, 6)
+```
+
+## Your Program Must
+
+1. Start with a comment giving your name, the date, and what the program does.
+2. Use the list `SPEEDS` and the constant `TARGET` above.
+3. Find the **count**, **total**, and **average** with a loop (you may check them with `len()` and `sum()`).
+4. Find the **fastest** and **slowest** speeds, and the day each happened, with your own loop: not `min()` or `max()`. Day 1 is index 0.
+5. Count how many speeds are below `TARGET`, and build a list of their day numbers with `.append()`.
+6. Print the results clearly, with sensible rounding.
+
+## Plan It First
+
+In your tracing notebook, work out every number in the example output **by hand**, before you write any code. Then change one speed in `SPEEDS` in your head (make day 1 the slowest) and say which outputs change.
+
+## Stretch
+
+- Let the user type the speeds instead: ask for one at a time, `.append()` each to an empty list, and stop when they press Enter on a blank line. Use `try`/`except` (Module 2) so a typo like `fast` gets a message, not a crash.
+- If the list is empty, say *No tests yet.* instead of crashing on the average.
+
+## Check Before You Hand In
+
+- [ ] It runs on the classroom computer with no errors.
+- [ ] Your hand-worked numbers match the program's output.
+- [ ] Fastest and slowest come from your own loop, with the right day numbers.
+- [ ] The below-target days are built with `.append()`.
+- [ ] Header comment at the top; output pasted as a comment at the bottom.
+
+## Success Criteria
+
+| | Level 1–2 | Level 3 | Level 4 |
+|---|---|---|---|
+| **Application** | Some results right, or `min()`/`max()` used instead of a loop | Count, average, fastest and slowest with their days, and the below-target count and days, all correct, with loops | Also the stretch: typed speeds with error handling, and an empty list handled |
+| **Thinking** | Results not checked by hand | Every number worked out by hand first and compared | Explains in a comment one way the summary could mislead (for example, one bad evening pulling down the average) |
+| **Communication** | Missing header comment or unclear output | Header comment; clear output and names | Clear, consistent names, output, and comments throughout |
+
+## Previous and Next {.unlisted}
+
+[← Lesson 4 practice](practice.qmd#after-lesson-4-how-far-away-is-that-server) · [Module 5 overview](index.qmd) · [Lesson 5 →](lesson-05-when-the-network-fails.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

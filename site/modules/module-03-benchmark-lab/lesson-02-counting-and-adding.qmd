@@ -153,7 +153,7 @@ for n in range(1, 6):
 print("Total:", total)
 ```
 
-## Make: Loop or Formula? (5 min, then homework)
+## Make: Loop or Formula? (10 min, then homework)
 
 Students save `loop_vs_formula.py` in `ics3u/module-03/lesson-02/`. It times both methods for *n* = 1,000, 1,000,000, and 10,000,000, and prints a small table of results. A comment at the bottom answers: "How does the loop's time change as *n* grows? And the formula's?"
 

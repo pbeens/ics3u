@@ -3,17 +3,13 @@ title: "Module 4: Passwords and Secret Messages"
 subtitle: "About 15 hours · For teachers"
 ---
 
-::: {.callout-note appearance="simple"}
-**In progress.** Lessons 1 and 2 are written, with slides and practice. The rest of the module is planned below.
-:::
-
 **The big idea:** students learn how computers store text, and how to keep it safe. They start with binary and hexadecimal, discover that every character is a number, then build tools for everyday security: a password strength checker, a password generator, a crack-time estimator, and a Caesar cipher they then learn to break.
 
 **Why students care:** every student has passwords, and most reuse them. This module shows, with their own programs, why length matters, how websites store passwords, and how to protect a home computer.
 
-**Expectations:** A1.2, A3.1, A3.2, A4.1, A4.4, B1.1, B2.3, B4.4, C2.2, D2.1
+**Expectations:** A1.2, A3.1, A3.2, A4.1, A4.4, B1.1, B2.3, B4.4, C2.2, D2.1 (across the whole module)
 
-## Lessons Written So Far
+## Lessons
 
 ::: {.lesson-list}
 
@@ -43,53 +39,178 @@ subtitle: "About 15 hours · For teachers"
 :::
 :::
 
+::: {.lesson-row}
+[3]{.lesson-num}
+
+::: {.lesson-text}
+[Strings Up Close]{.lesson-title}
+[Indexes and slices: show a password as stars, except the last two characters.]{.lesson-hook}
 :::
 
-Each lesson plan's **Code for This Lesson** section has the `.py` files and notebooks.
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-03-strings-up-close.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-03-strings-up-close-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-3-strings-up-close){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[4]{.lesson-num}
+
+::: {.lesson-text}
+[String Methods]{.lesson-title}
+[Count the capitals, digits, and symbols in a password.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-04-string-methods.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-04-string-methods-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-4-string-methods){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: Username Maker](quick-build-username-maker.qmd){.btn .btn-sm .btn-soft}
+:::
+:::
+
+::: {.lesson-row}
+[5]{.lesson-num}
+
+::: {.lesson-text}
+[Writing Functions]{.lesson-title}
+[has_digit() and friends: return from a loop, local and global.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-05-writing-functions.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-05-writing-functions-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-5-writing-functions){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: File Name Cleaner](quick-build-file-name-cleaner.qmd){.btn .btn-sm .btn-soft}
+:::
+:::
+
+::: {.lesson-row}
+[6]{.lesson-num}
+
+::: {.lesson-text}
+[Password Strength Checker]{.lesson-title}
+[Your own module, imported, and proved with a test plan.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-06-password-strength-checker.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-06-password-strength-checker-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-6-password-strength-checker){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[7]{.lesson-num}
+
+::: {.lesson-text}
+[How Long to Crack?]{.lesson-title}
+[Count the guesses: why length beats symbols, and passphrases with secrets.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-07-how-long-to-crack.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-07-how-long-to-crack-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-7-how-long-to-crack){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[8]{.lesson-num}
+
+::: {.lesson-text}
+[How Websites Store Passwords]{.lesson-title}
+[Hashes, salt, breaches, and why reusing a password is risky.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-08-how-websites-store-passwords.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-08-how-websites-store-passwords-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-8-how-websites-store-passwords){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[9]{.lesson-num}
+
+::: {.lesson-text}
+[Why Simple Ciphers Fail]{.lesson-title}
+[A Caesar cipher with %, broken two ways; what real encryption does.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-09-why-simple-ciphers-fail.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-09-why-simple-ciphers-fail-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-9-why-simple-ciphers-fail){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[10]{.lesson-num}
+
+::: {.lesson-text}
+[Malware and a Protection Plan]{.lesson-title}
+[Viruses, worms, Trojans, and fake links; a plan for a computer at home.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-10-malware-and-a-protection-plan.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-10-malware-and-a-protection-plan-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-10-malware-and-a-protection-plan){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[11]{.lesson-num}
+
+::: {.lesson-text}
+[Review and Assignment Work Period]{.lesson-title}
+[A predict-off review game, then work time.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-11-review-and-work-period.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-11-review-and-work-period-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row .lesson-assignment}
+[<i class="bi bi-clipboard-check" aria-hidden="true"></i>]{.lesson-num}
+
+::: {.lesson-text}
+[Module assignment: Password Toolkit]{.lesson-title}
+[Students hand it in after Lesson 11.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-clipboard-check" aria-hidden="true"></i> Assignment](assignment.qmd){.btn .btn-sm .btn-primary}
+:::
+:::
+
+::: {.lesson-row}
+[12]{.lesson-num}
+
+::: {.lesson-text}
+[Module 4 test]{.lesson-title}
+[In the `answer-keys` folder of the course's GitHub repository (not on this site).]{.lesson-hook}
+:::
+:::
+
+:::
+
+Each lesson plan's **Code for This Lesson** section has the `.py` files and notebooks. Students find the same files at the end of each lesson's section on the Practice page.
 
 ## Anchor Programs
 
 - **Binary and hex converter:** `bin()`, `hex()`, `int(text, 2)`; where hex shows up (colour codes, MAC addresses, error codes).
 - **What's in a message?** Prints the Unicode number of every character, including emoji.
 - **Password strength checker:** length, upper and lower case, digits, symbols, and common passwords.
-- **How long to crack?** Uses the Module 3 benchmark's guesses per second to estimate brute-force time.
+- **How long to crack?** Times how fast Python can guess a PIN, then estimates brute-force time for any password at 10 billion guesses per second.
 - **Caesar cipher (short activity):** encode, decode, and break by trying every shift, to show why simple ciphers aren't secure.
 
-## Planned Lessons
+## Assignment
 
-| Lesson | Focus | Students read, then build |
-|---|---|---|
-| 1. Everything Is a Number | Binary and hexadecimal; why storage sizes are powers of two; where hex appears on a real computer (A1.2, A3.1, A4.1, A4.4) | A binary and hex converter; decode a web colour and a MAC address |
-| 2. Text Is Numbers Too | `ord()`, `chr()`; ASCII and Unicode; how many bytes an emoji takes (A1.2, A3.1, A4.1, A4.4) | Print the code of every character in a message |
-| 3. Strings Up Close | Indexing, slicing, `len()`, looping through a string | Show a password with all but the last two characters hidden |
-| 4. String Methods | `.isdigit()`, `.isupper()`, `.count()`, `.replace()`, `in` (A3.1) | Count the character types in a password; Make: the **Username Maker** Quick Build |
-| 5. Writing Functions | Parameters, return values, local and global scope (A3.2) | `has_digit(password)` and friends; Make: the **File Name Cleaner** Quick Build |
-| 6. Password Strength Checker | Combining functions; putting them in your own module and importing it (B2.3); testing with a test plan (B4.4) | A checker that explains its score, built on `password_tools.py` |
-| 7. How Long to Crack a Password? | Combinations (`characters ** length`); guesses per second from Module 3; why length beats complexity | A crack-time estimator; passphrases with the `secrets` module |
-| 8. How Websites Store Passwords | Hashing with `hashlib`; data breaches; why reuse is risky | Compare the hashes of two nearly identical passwords |
-| 9. Why Simple Ciphers Fail | The Caesar cipher as a short activity: modulo wrap-around; breaking it by brute force and letter frequency; why real encryption is different; cryptography as a research area (B1.1, D2.1) | Encode a class message, then crack one by trying all 26 shifts |
-| 10. Malware and a Protection Plan | Viruses, worms, Trojans, spyware, adware, macros; updates, backups, and accounts (C2.2) | A protection plan for a real computer at home |
-| 11. Review and assignment work period | A short review of Lessons 1–10, then class time for the assignment | Finish the Password Toolkit |
-| 12. Module 4 test | Includes a code-reading and tracing section | |
-
-## Assignment (Planned): Password Toolkit
-
-Students build `password_tools.py`, a module of their own functions (strength check, generator, crack-time estimate), and a short program that uses it. They hand in the code, a test plan, and a **system protection plan** for a real computer at home: what threats it faces and the specific steps (updates, accounts, backups, antivirus, browser habits) that protect it.
+[**Password Toolkit**](assignment.qmd). Students read and trace a `describe_password()` function, then complete two skeleton files: `password_tools.py`, a module of their own functions (a strength score, a character pool, a crack-time estimate, and a passphrase made with `secrets`), and `password_app.py`, a menu program that imports it. They hand in the code, a **test plan** of at least 10 tests with expected results worked out first, and a **home system protection plan** for a real computer or phone: at least eight specific steps (updates, antivirus, accounts, 3-2-1 backups, passwords and multi-factor authentication, downloads, links, macros), each with how often and what it protects against. Started after Lesson 6; finished in the Lesson 11 work period.
 
 **Adds to the toolkit:** `password_tools.py`: the student's first module of their own reusable functions; later toolkit files import from each other the same way.
 
-## Practising the Basics (Planned)
+## Practising the Basics
 
-- **Skill Builder:** indexing, slicing, string methods, `ord()` and `chr()`, binary and hex conversions, and writing functions with parameters and return values. Includes Module 3 loop tracing.
+- **Skill Builder (planned):** indexing, slicing, string methods, `ord()` and `chr()`, binary and hex conversions, and writing functions with parameters and return values. Includes Module 3 loop tracing.
 - **Quick Builds** (small graded programs; each is the Make product of a lesson, so it needs no extra period):
-  - **Username Maker** (Lesson 4): builds a school-style username from a first and last name (slicing, `.lower()`).
-  - **File Name Cleaner** (Lesson 5): turns `My Essay FINAL (2).docx` into `my-essay-final-2.docx`, as a function.
-- **Warm-ups** in every lesson include a question from an earlier module.
+  - [**Username Maker**](quick-build-username-maker.qmd) (Lesson 4): builds a school-style username from a first name, a last name, and a graduation year (slicing, string methods, input checks).
+  - [**File Name Cleaner**](quick-build-file-name-cleaner.qmd) (Lesson 5): turns `My Essay FINAL (2).docx` into `my-essay-final-2.docx`, as a function.
+- **Warm-ups** in every lesson include a question from an earlier lesson or module.
+
+Until the Skill Builder is ready, use the [Practice](practice.qmd) page and the exit tickets for retrieval practice.
 
 ## Notes for Teachers
 
 - **Never ask for real passwords.** Use made-up examples throughout, and say so out loud.
 - **Hashing, not encryption.** Keep the distinction simple: you can't get a password back from its hash, so websites compare hashes.
+- **Imports need files side by side.** Lesson 6 and the assignment import a module, which only works on the classroom computer with both files in one folder; step-through boxes and runnable cells can't import student files.
 - **Ethics:** cracking is shown only on the student's own made-up passwords and the class's Caesar messages. A short discussion of the law and responsible disclosure fits here.
 
 ## How Module 4 Fits

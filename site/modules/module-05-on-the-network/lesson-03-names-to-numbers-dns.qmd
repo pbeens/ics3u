@@ -1,0 +1,222 @@
+---
+title: "Lesson 3: Names to Numbers: DNS"
+subtitle: "Module 5 — On the Network"
+format: live-html
+engine: markdown
+expectations: [A1.6, A2.3, A3.1, A4.1, A4.4]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A1.6, A2.3, A3.1, A4.1, A4.4 · [Module 5 overview](index.qmd) · **Previous:** [Lesson 2](lesson-02-lists-properly.qmd) · **Next:** [Lesson 4](lesson-04-how-far-away-is-that-server.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-03-names-to-numbers-dns-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-3-names-to-numbers-dns){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** people remember names (`python.org`); networks deliver to numbers. The **Domain Name System** (DNS) is the internet's phone book: your computer asks a DNS server for a name's IP address before it connects. In Python, `socket.gethostbyname()` does the lookup. A program that looks up many sites builds a list of results with `.append()`, and two lists side by side, **parallel lists**, keep each site with its address. Finding one site in a list is a **linear search**.
+- **Students will:** look up real websites on the classroom computer; build a list of results in a loop; read two parallel lists together with one index; search a list by hand and with `in` and `.index()`; find an `.append()` whose result was kept by mistake, and a list that's emptied inside its own loop.
+- **Students make:** `site_lookup.py`, which looks up a list of their favourite sites, prints a table of names and addresses, and searches it.
+- **Prepare:** run `l03_lookup.py` on the classroom computer before class. If DNS lookups are blocked for Python, students can still do everything else with the made-up addresses; check with IT. Have the `nslookup` command ready (see the OS tabs).
+- **After class:** [Lesson 3 practice](practice.qmd#after-lesson-3-names-to-numbers-dns).
+- **Where it fits:** Lesson 2 built lists; today they hold real results. Lesson 4 times a connection to each site, and Lesson 5 makes a typo in a site name stop crashing the program.
+
+## Learning Goals
+
+- Explain what DNS does and why it's needed.
+- Build a list of results with `.append()` in a loop, and use parallel lists with one index.
+- Search a list with a loop, and with `in` and `.index()`.
+
+## Success Criteria
+
+Students can say:
+
+- I can explain what happens before my browser can connect to `python.org`.
+- I can write a loop that builds a list of results.
+- I can find a site's address in two parallel lists, and say what my program does if the site isn't there.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Last lesson: what does `"10.0.42.7".split(".")` give? What is its last index?
+2. Last lesson: what's wrong with `total = total + part` when `part` came from `.split()`?
+3. Lesson 1: why does `socket.gethostname()` say `emscripten` in the browser?
+
+Then pose the problem: "Your computer needs an IP address to send anything. But you typed `python.org`, not a number. Where does the number come from?"
+
+## Teach: The Internet's Phone Book (15 min)
+
+On the classroom computer, open and run `l03_lookup.py`. Read it with the class first.
+
+```python
+# Runs on your own computer only: the browser can't look up real addresses.
+import socket
+
+sites = ["example.com", "wikipedia.org", "python.org"]
+addresses = []
+for site in sites:
+    addresses.append(socket.gethostbyname(site))
+for i in range(len(sites)):
+    print(f"{sites[i]:<16}{addresses[i]}")
+```
+
+It prints each site with an IP address. Big sites may give different addresses in different places or at different times: they have many servers.
+
+::: {.callout-tip title="Teacher prompt: DNS (first use)"}
+- "Before your browser can connect to `python.org`, your computer asks a **DNS server**, usually one run by your school or internet provider, *what's the address for this name?* That's the **Domain Name System**: the internet's phone book."
+- "`socket.gethostbyname()` asks that question from Python. It's a function someone else wrote; we just call it, like `len()`."
+- "If the DNS server is down, every website seems broken even though your connection works. That's one of the first things the assignment will check."
+:::
+
+Then the same pattern with no network, so it can run in the browser. Predict, then step.
+
+{{< stepper file="examples/l03_build_list.py" >}}
+
+"Same shape: start with an empty list, loop, append one result each time. The results line up with the sites: element 1 of `lengths` belongs to element 1 of `sites`."
+
+## Predict, Then Step: Parallel Lists (10 min)
+
+Read this **without running it**, then answer in tracing notebooks:
+
+1. What does `i` count from and to?
+2. What is `addresses[i]` when `sites[i]` is `games.example.com`?
+3. Write the exact output (the `:<20` pads the name to 20 characters).
+
+{{< stepper file="examples/l03_parallel.py" >}}
+
+::: {.callout-tip title="Teacher prompt: parallel lists (first use)"}
+"Two lists, the same length, where the elements at the same index belong together: that's called **parallel lists**. Loop over the *index*, `range(len(sites))`, not over the elements, so you can reach both lists at once. Keep them the same length: if you append to one, append to the other."
+:::
+
+## Investigate (25 min)
+
+### Linear search (10 min)
+
+Predict, then step. How many times does the `if` run?
+
+{{< stepper file="examples/l03_search.py" >}}
+
+1. What's `found` before the loop? Why start it with `"not found"`?
+2. Change `wanted` in your head to `"maps.example.com"`. What's printed?
+3. The loop keeps going after it finds a match. When would that waste time? How could `break` (Module 3) help?
+
+::: {.callout-tip title="Teacher prompt: linear search (first use)"}
+"Checking every element in order until you find the one you want is called a **linear search**. It's simple, and for a short list it's all you need. Its weakness is size: a list of a million sites can take a million checks. Module 6 looks at faster ways for sorted lists."
+:::
+
+### `in` and `.index()` (5 min)
+
+Predict, then step.
+
+{{< stepper file="examples/l03_in_index.py" >}}
+
+"`in` and `.index()` are linear searches someone has already written. `.index()` gives the position of the first match. What would `.index("maps.example.com")` do? (The practice finds out.)"
+
+### Spot the problem (10 min)
+
+Predict what will happen, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l03_mistake_append.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l03_mistake_reset.py" >}}
+
+1. Program A: what does `.append()` give back? (Watch `results` after the first pass.) Fix line 3.
+2. Program B: no error, but only one site is found. Which line empties the list every time round? Where should it be?
+3. Which is a run-time error and which is a logic error? Which would a test with three good sites catch?
+
+## Modify (5 min)
+
+Predict each change, then run it.
+
+1. Search for `school.example.ca` instead.
+2. Search for a site that isn't in the list. Is the message clear?
+3. Count how many addresses start with `10.` (Lesson 1: private), using `.startswith()` in a loop.
+
+```{pyodide}
+sites = ["school.example.ca", "games.example.com", "news.example.org"]
+addresses = ["10.20.0.15", "203.0.113.50", "198.51.100.7"]
+wanted = "news.example.org"
+found = "not found"
+for i in range(len(sites)):
+    if sites[i] == wanted:
+        found = addresses[i]
+print(wanted, "is at", found)
+```
+
+## Make: Site Lookup (10 min)
+
+On the classroom computer, students save `site_lookup.py` in `ics3u/module-05/lesson-03/`. It:
+
+1. Has a list of at least five websites the student uses (school-appropriate).
+2. Looks each one up with `socket.gethostbyname()` and builds a parallel list of addresses with `.append()`.
+3. Prints a table of names and addresses, lined up.
+4. Asks for a site name and finds its address with a linear search written as a loop, or prints *not in my list*.
+
+Students paste a run as a comment. A misspelled site crashes the program for now; that's Lesson 5's job. Before they start, students can check one lookup with the operating system's own tool:
+
+::: {.panel-tabset group="os"}
+
+## <i class="bi bi-windows"></i> Windows
+
+In Command Prompt or PowerShell: `nslookup python.org`
+
+## <i class="bi bi-apple"></i> macOS
+
+In Terminal: `nslookup python.org`
+
+## <i class="bi bi-ubuntu"></i> Linux
+
+In a terminal: `nslookup python.org` (or `host python.org`)
+
+:::
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+names = []
+for word in ["dns", "ip", "tcp"]:
+    names.append(word.upper())
+print(names, len(names))
+print(names.index("IP"))
+```
+
+## After the Lesson
+
+- Students do the [Lesson 3 practice](practice.qmd#after-lesson-3-names-to-numbers-dns).
+- Read the exit tickets. `2` on line 2 means the student counted from 1. Lists printed without quotation marks (`[DNS, IP, TCP]`) are a detail worth pointing out: Python shows the quotes to say these are strings.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab. `l03_lookup.py` needs a real network.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Made-up sites.** The step-through programs use names ending in `.example.ca`, `.example.com`, and `.example.org`, which are reserved for examples, and addresses from ranges reserved for documentation. Nothing in the browser touches a real network.
+- **DNS caching.** Lookups are often answered from a cache on the computer or router, so the second lookup of a site is much faster. Students timing lookups may notice; it's a good extension question.
+- **School DNS filters** may return a block-page address for some sites. That's DNS doing its job for the school, and a good discussion.
+- **Linear search** is named in A2.3's examples. Students write it by hand first, then meet `in` and `.index()` as tools that do the same work.
+- **A1.6** (write programs that declare, initialize, modify, and access arrays) is building and reading the lists. **A2.3** (algorithms with nested structures, including linear search) is the search loop with an `if` inside. **A3.1** is `socket.gethostbyname()`, `in`, and `.index()`. **A4.1** is Spot the Problem. **A4.4** (tracing) is the predict-then-step work.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 2](lesson-02-lists-properly.qmd) · [Lesson 3 slides](lesson-03-names-to-numbers-dns-slides.qmd) · [Module 5 overview](index.qmd) · [Practice](practice.qmd#after-lesson-3-names-to-numbers-dns) · [Lesson 4 →](lesson-04-how-far-away-is-that-server.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

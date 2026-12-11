@@ -1,0 +1,117 @@
+# password_tools.py: my password toolkit (Module 4 Assignment)
+# Name:
+# Date:
+#
+# ===== Part A: Read =====
+# Answer the Part A questions here, in comments.
+# 1.
+# 2.
+# 3.
+# 4.
+# 5.
+# 6.
+#
+# ===== Part B: Write =====
+# Complete every TODO, then delete the word TODO.
+# Don't change the functions marked DONE.
+# This file is a module: it holds functions and doesn't run anything
+# by itself. password_app.py imports it.
+
+import secrets
+
+COMMON = ["password", "123456", "qwerty", "letmein", "iloveyou",
+          "admin", "welcome", "monkey", "dragon", "football"]
+GUESSES_PER_SECOND = 10_000_000_000
+WORDS = ["apple", "river", "candle", "orbit", "maple", "tiger", "violin",
+         "ladder", "comet", "garden", "pencil", "harbour", "lemon", "rocket",
+         "canyon", "button", "forest", "island", "marble", "puzzle"]
+
+
+def has_digit(text):
+    """
+    DONE. Return True if text contains a digit.
+    """
+    for ch in text:
+        if ch.isdigit():
+            return True
+    return False
+
+
+def has_upper(text):
+    """
+    DONE. Return True if text contains a capital letter.
+    """
+    for ch in text:
+        if ch.isupper():
+            return True
+    return False
+
+
+def has_lower(text):
+    """
+    DONE. Return True if text contains a small letter.
+    """
+    for ch in text:
+        if ch.islower():
+            return True
+    return False
+
+
+def has_symbol(text):
+    """
+    DONE. Return True if text contains anything that isn't a letter or digit.
+    """
+    for ch in text:
+        if not ch.isalnum():
+            return True
+    return False
+
+
+def score(password):
+    """
+    TODO: Return a strength score from 0 to 6.
+    0 if the password is in COMMON (ignoring capitals).
+    Otherwise one point each for: 8 or more characters; 12 or more
+    characters; a digit; a capital letter; a small letter; a symbol.
+    """
+    return 0
+
+
+def character_pool(password):
+    """
+    TODO: Return how many different characters an attacker must try for
+    each position: add 10 if it has a digit, 26 for capitals, 26 for small
+    letters, and 32 for symbols.
+    """
+    return 0
+
+
+def crack_seconds(password):
+    """
+    TODO: Return the seconds needed to try every password of this length
+    and character pool, at GUESSES_PER_SECOND.
+    """
+    return 0
+
+
+def describe_time(seconds):
+    """
+    DONE. Return a number of seconds in friendly units.
+    """
+    if seconds < 60:
+        return f"{seconds:.1f} seconds"
+    elif seconds < 3600:
+        return f"{seconds / 60:.1f} minutes"
+    elif seconds < 86400:
+        return f"{seconds / 3600:.1f} hours"
+    elif seconds < 31_536_000:
+        return f"{seconds / 86400:.1f} days"
+    return f"{seconds / 31_536_000:,.0f} years"
+
+
+def make_passphrase(count):
+    """
+    TODO: Return count random words from WORDS joined with hyphens, such
+    as "maple-rocket-island-comet". Use secrets.choice(), not random.
+    """
+    return ""

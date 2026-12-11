@@ -1,0 +1,66 @@
+---
+title: "Quick Build: Web Address Splitter"
+subtitle: "Module 5 — On the Network · For students"
+expectations: [A3.1, A3.2]
+---
+
+::: {.callout-note appearance="simple"}
+**For students.** After [Lesson 7](lesson-07-downloading-a-web-page-slides.qmd). Start in class, finish for next class. Work on your classroom computer (Thonny, IDLE, or VS Code). **Hand in:** `web_address_splitter.py`, saved in `ics3u/module-05/lesson-07/` in your [course folder](../../course-folder.qmd). · [Module 5 overview](index.qmd)
+:::
+
+## The Job
+
+Write a function that splits a web address into its **scheme**, **site**, and **path** by hand, using `.find()` and slices, then check it against Python's `urlparse()`. Test it on at least five addresses.
+
+Here's an example of the style. Your layout and messages can be different.
+
+```text
+https://www.example.ca/news/today.html
+  scheme: https   site: www.example.ca   path: /news/today.html
+  Secure (HTTPS). Matches urlparse: True
+http://example.com
+  scheme: http   site: example.com   path: /
+  Not secure: anyone on the network could read it. Matches urlparse: True
+```
+
+## Your Program Must
+
+1. Start with a comment giving your name, the date, and what the program does.
+2. Have a function `split_url(url)` that **returns** three values, the scheme, the site, and the path, found with `.find()` and slices (not `urlparse`). Return them with `return scheme, site, path`, and receive them with `scheme, site, path = split_url(url)`.
+3. Handle an address with **no path** (`https://example.ca`): the path should be `/`, and the site must keep its last letter.
+4. Say for each address whether it's secure (`https`) or not.
+5. Compare your site with `urlparse(url).hostname` and print whether they match.
+6. Test at least five addresses in a list, with a loop: include one with no path, one with `http`, and one with a long path.
+
+## Plan It First
+
+In your tracing notebook, write each test address and the scheme, site, and path you **expect**, before you write any code. For `https://example.ca`, work out what `url.find("/", 8)` gives, and decide what your function should do about it.
+
+## Stretch
+
+- Handle a port: for `http://192.168.1.24:8000/index.html`, return the site without `:8000`, and print the port.
+- Print the path as a list of folders (Lesson 7), without the empty first element.
+
+## Check Before You Hand In
+
+- [ ] It runs on the classroom computer with no errors.
+- [ ] `split_url()` returns three values and doesn't print; it doesn't use `urlparse`.
+- [ ] An address with no path gives `/` and the full site name.
+- [ ] Five or more tests, each with a secure-or-not message and a match check.
+- [ ] Header comment at the top; your expected results and the actual output pasted as a comment at the bottom.
+
+## Success Criteria
+
+| | Level 1–2 | Level 3 | Level 4 |
+|---|---|---|---|
+| **Application** | Splits some addresses; the no-path case or the match check is wrong | `split_url()` returns the right three parts for every test, including no path; HTTPS checked; matches `urlparse` | Also the stretch: ports handled, and the path shown as a list of folders |
+| **Thinking** | Tested only with addresses that have a path | Expected results written first for five or more addresses, including the tricky ones | Explains in a comment an address that would still fool the function, and why `urlparse` is safer |
+| **Communication** | Missing header comment or unclear output | Header comment; clear names and output | `split_url()` has a docstring; names, output, and comments are clear and consistent |
+
+## Previous and Next {.unlisted}
+
+[← Lesson 7 practice](practice.qmd#after-lesson-7-downloading-a-web-page) · [Module 5 overview](index.qmd) · [Lesson 8 →](lesson-08-be-the-server.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

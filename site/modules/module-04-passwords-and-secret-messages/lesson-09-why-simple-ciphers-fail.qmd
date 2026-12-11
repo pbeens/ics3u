@@ -1,0 +1,197 @@
+---
+title: "Lesson 9: Why Simple Ciphers Fail"
+subtitle: "Module 4 — Passwords and Secret Messages"
+format: live-html
+engine: markdown
+expectations: [A1.2, A4.1, A4.4, B1.1, D2.1]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A1.2, A4.1, A4.4, B1.1, D2.1 · [Module 4 overview](index.qmd) · **Previous:** [Lesson 8](lesson-08-how-websites-store-passwords.qmd) · **Next:** [Lesson 10](lesson-10-malware-and-a-protection-plan.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-09-why-simple-ciphers-fail-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-9-why-simple-ciphers-fail){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-clipboard-check" aria-hidden="true"></i> Assignment](assignment.qmd){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** the **Caesar cipher** shifts every letter along the alphabet: with a shift of 3, `a` becomes `d`. In code, that's Lesson 2's character codes plus `%` to wrap from `z` back to `a`. It's easy to write and just as easy to break: there are only 26 shifts to try (**brute force**), and the most common letter in English is `e` (**frequency analysis**). Real encryption uses keys so large that brute force would take longer than the age of the universe, and cryptography is still an active area of research.
+- **Students will:** shift one letter with `ord()`, `chr()`, and `%`; trace a Caesar cipher function that encodes and decodes; break a secret message by trying all 26 shifts; break a longer one by counting letters; fix a cipher that doesn't wrap and one that mangles capitals; learn what real encryption does differently.
+- **Students make:** `caesar.py`, with `encode()` and `decode()` functions and a menu, which can also break a message by brute force.
+- **Prepare:** a secret message on the board, encoded with a shift of your choice (one is in the slides). Optional: a cipher wheel made of two paper circles.
+- **After class:** [Lesson 9 practice](practice.qmd#after-lesson-9-why-simple-ciphers-fail), which includes a short research task on modern cryptography.
+- **Where it fits:** Lesson 2's "next letter" program printed `{` after `z`; today fixes it. Lesson 7's brute force had millions of possibilities; this one has 26. Lesson 8's hashing is one-way; a cipher is two-way, which is the difference between storing a password and sending a secret.
+
+## Learning Goals
+
+- Write a Caesar cipher with `ord()`, `chr()`, and `%`.
+- Break a Caesar cipher by brute force and by frequency analysis.
+- Explain why modern encryption is safe from these attacks, and name an area of current cryptography research.
+
+## Success Criteria
+
+Students can say:
+
+- I can explain what `% 26` does, and why the cipher needs it.
+- I can break a Caesar message two ways, and explain why both work.
+- I can explain the difference between hashing and encryption.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Lesson 2: what are `ord("a")` and `ord("z")`? What does `chr(ord("z") + 1)` give?
+2. Last lesson: can you get a password back from its hash? Why not?
+3. Module 2: what does `17 % 5` give? What does `% 2` tell you about a number?
+
+Then put the secret message on the board: `phhw dw qrrq`. "Julius Caesar sent messages like this 2,000 years ago. Can you read it? By the end of the lesson, your program will read it for you."
+
+## Teach: Shift One Letter (15 min)
+
+Predict both lines, then step.
+
+{{< stepper file="examples/l09_shift_letter.py" >}}
+
+::: {.callout-tip title="Teacher prompt: wrapping around with % (first use for this)"}
+- "Subtract `ord("a")` and every small letter becomes a position: `a` is 0, `z` is 25. Now the alphabet is just numbers 0 to 25."
+- "Add the shift, then `% 26`. Anything from 26 up wraps back to the start, like a clock: 25 + 3 is 28, and 28 % 26 is 2. Position 2 is `c`."
+- "Add `ord("a")` back, and `chr()` turns it into a letter. Three steps: letter to position, shift and wrap, position to letter."
+:::
+
+Now the whole message. Predict both lines, then step.
+
+{{< stepper file="examples/l09_caesar.py" >}}
+
+"Decoding is encoding with the opposite shift. One function does both. Spaces aren't small letters, so the `else` keeps them as they are."
+
+## Predict, Then Step: Try Every Key (10 min)
+
+Read this **without running it**, then answer in tracing notebooks:
+
+1. How many lines will it print?
+2. What shift gives a real word? What's the word?
+3. How long would this take a computer? A person?
+
+{{< stepper file="examples/l09_brute_force.py" >}}
+
+::: {.callout-tip title="Teacher prompt: brute force against a cipher"}
+"The **key** is the shift. A Caesar cipher has only 26 possible keys, and one of them is 0, so trying them all takes a computer less than a millisecond. Remember Lesson 7: security comes from the number of possibilities. Twenty-six isn't a lot."
+:::
+
+## Investigate (25 min)
+
+### Frequency analysis (8 min)
+
+Ask: "What if you didn't want to read 26 lines? What do you know about English?" (Some letters are much more common than others; `e` is the most common.) Predict, then step.
+
+{{< stepper file="examples/l09_frequency.py" >}}
+
+1. What's the most common letter in the secret? If it stands for `e`, what's the shift?
+2. Why the `% 26` on the shift line? (Try a letter that comes *before* `e`.)
+3. When would this fail? (B1.1: think of an extreme case, such as a very short message.)
+
+::: {.callout-tip title="Teacher prompt: frequency analysis"}
+"This trick was described by the Arab scholar al-Kindi more than 1,100 years ago. It breaks *any* cipher that always swaps a letter for the same other letter, even if the swaps are random and not a shift. It needs a long enough message: 10 or so words usually do."
+:::
+
+### Spot the problem (10 min)
+
+Predict what will happen, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l09_mistake_wrap.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l09_mistake_case.py" >}}
+
+1. Program A: what comes after `z` in the code table? Fix it with the three steps from the Teach section.
+2. Program B: why does `Hi` give `el` and not `Kl`? What is `ord("H") - ord("a")`?
+3. Fix Program B so capitals stay capitals. (One way: an `elif ch.isupper():` with `ord("A")`.)
+
+### Real encryption (7 min)
+
+::: {.callout-tip title="Teacher prompt: what real encryption does (D2.1)"}
+- "Real ciphers like **AES**, which protects your Wi-Fi and every `https` website, work on bits, not letters, and use a key of 128 or 256 bits. Lesson 7: 2²⁵⁶ possible keys is a number with 78 digits. Every computer on Earth trying keys since the Big Bang wouldn't make a dent."
+- "**Public-key** cryptography solves the problem Caesar had: how do you agree on a key with someone you've never met? You publish one key for locking, keep another for unlocking. Your browser does this every time you see the padlock."
+- "Research is still going. **Quantum computers** could break today's public-key systems, so researchers are designing **post-quantum** cryptography, and governments have started switching. Today's practice has a short research task on it."
+- "Remember the difference: a **hash** is one-way (Lesson 8, for storing passwords); **encryption** is two-way with a key (for sending secrets)."
+:::
+
+## Modify (5 min)
+
+Predict each change, then run it.
+
+1. Encode your own short message with a shift of 7. Swap with a neighbour and break theirs.
+2. What does a shift of 26 do? A shift of 52? Why?
+3. Encode with 3, then encode the result with 5. What single shift gives the same message? Does using two shifts make it any safer?
+
+```{pyodide}
+def encode(message, shift):
+    result = ""
+    for ch in message:
+        if ch.islower():
+            position = (ord(ch) - ord("a") + shift) % 26
+            result += chr(position + ord("a"))
+        else:
+            result += ch
+    return result
+
+
+secret = encode("meet at noon", 3)
+print(secret)
+print(encode(secret, -3))
+```
+
+## Make: Caesar Cipher (10 min)
+
+On the classroom computer, students save `caesar.py` in `ics3u/module-04/lesson-09/`. It:
+
+1. Has `encode(message, shift)` and `decode(message, shift)` functions. `decode()` calls `encode()`.
+2. Keeps capitals as capitals, and leaves spaces, digits, and punctuation alone.
+3. Has a menu: encode, decode, break (print all 26 shifts), or quit.
+
+Students test it with `Meet at Noon!` and a shift of 3 (expected: `Phhw dw Qrrq!`), then break a message from a neighbour, and paste the outputs as comments.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+print((25 + 3) % 26)
+print(chr(ord("a") + (25 + 3) % 26))
+```
+
+## After the Lesson
+
+- Students do the [Lesson 9 practice](practice.qmd#after-lesson-9-why-simple-ciphers-fail), including the cryptography research task.
+- Read the exit tickets. `28` on line 1 means `%` was ignored; `{` or `}` on line 2 means the wrap wasn't applied before `chr()`.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **`%` with negative numbers.** In Python, `-3 % 26` is 23, so decoding with a negative shift wraps correctly. Some other languages give −3, which breaks the cipher. Mention it if a student is also learning another language.
+- **Don't oversell the Caesar cipher.** It's here to show *why* simple ciphers fail, not as a way to keep secrets. Students should leave knowing that home-made encryption is a bad idea and that real encryption is a solved, tested problem.
+- **Frequency analysis** works poorly on short messages and on text without many `e`s. The program's guess may be wrong for a student's own message; that's a good B1.1 discussion about examples and extreme cases.
+- **The research task** (in the practice) is short: one modern cryptography topic, three facts, one source. It addresses D2.1. Suggested topics: post-quantum cryptography, end-to-end encryption in messaging apps, passkeys, the Enigma machine and early computing.
+- **A1.2** (how text is represented) is the cipher working on character codes. **A4.1** is Spot the Problem: no wraparound and broken capitals, both logic errors. **A4.4** (tracing) is the predict-then-step work. **B1.1** (problem-solving strategies) is brute force (trial and error) and frequency analysis (examples, extreme cases). **D2.1** (emerging areas of research, with cryptography as the Ministry's first example) is the real-encryption discussion and the research task.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 8](lesson-08-how-websites-store-passwords.qmd) · [Lesson 9 slides](lesson-09-why-simple-ciphers-fail-slides.qmd) · [Module 4 overview](index.qmd) · [Practice](practice.qmd#after-lesson-9-why-simple-ciphers-fail) · [Lesson 10 →](lesson-10-malware-and-a-protection-plan.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

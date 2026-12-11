@@ -1,0 +1,144 @@
+---
+title: "Writing Functions"
+subtitle: "Module 4, Lesson 5"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 5 plan](lesson-05-writing-functions.html) · [Module 4](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. `"Tiger42!".count("i")`? `"7".isdigit()`?
+2. In your own words, what does `return` do?
+3. What does a function with no `return` give back?
+
+## Write it once
+
+The counting loop is needed in the checker, the toolkit, and the assignment.
+
+Copy it three times, and you fix every bug three times.
+
+## Returning from a loop
+
+{{< stepper file="examples/l05_has_digit.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (return inside a loop, first use): "return ends the function immediately, even mid-loop. As soon as it finds a digit, it knows the answer. return False is after the loop: you can't say no digits until you've checked every character. Name yes-or-no functions like questions."
+:::
+
+## Returning a count
+
+{{< stepper file="examples/l05_count_upper.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+The call becomes its return value, 0, then Python adds 1. A function call can go anywhere a value can.
+:::
+
+## Functions calling functions
+
+1. What is `"Tiger".lower()`? Is it different from `"Tiger"`?
+2. Which functions run, in what order?
+3. The exact output?
+
+{{< stepper file="examples/l05_calls.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT: "mixed_case asks two smaller functions and combines their answers. Big programs are small, tested functions put together."
+:::
+
+## Local and global
+
+{{< stepper file="examples/l05_scope.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (global constants, first use): "A function can read a global, which is why constants go at the top in capitals. But count = 1 inside a function makes a new local count; the global one stays 0. Parameters in, return out, constants at the top."
+:::
+
+## Spot the problem: A
+
+Try both words.
+
+{{< stepper file="examples/l05_mistake_early.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+True, then False: the function returns after looking at only the first character. Fix: remove the else, and put return False after the loop. A logic error that only some tests catch.
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l05_mistake_scope.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+No output, then NameError on line 7: tag was local to make_tag. Fix: tag = make_tag("Python"), then print(tag).
+:::
+
+## Plan: file name cleaner
+
+`My Essay FINAL (2).docx` → `my-essay-final-2.docx`
+
+- In pairs: list the steps in plain English
+- Which step could be its own small function?
+
+## Modify
+
+1. Write `has_symbol(text)` (hint: `ch.isalnum()`)
+2. Try it on `"Tiger42"` and `"Tiger42!"`
+3. Write `count_digits(text)`
+
+```{pyodide}
+def has_digit(text):
+    for ch in text:
+        if ch.isdigit():
+            return True
+    return False
+
+
+print(has_digit("tiger"))
+print(has_digit("tiger42"))
+```
+
+## Make: File Name Cleaner
+
+Start the [Quick Build](quick-build-file-name-cleaner.qmd): `file_name_cleaner.py` in `ics3u/module-04/lesson-05/`.
+
+- In class: `keep_char(ch)` and a first `clean_name()`: lowercase, spaces to hyphens
+- Homework: drop other characters, test 5+ names, stretch
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+def f(a, b):
+    return a * 2 + b
+
+
+print(f(3, 1))
+print(f(f(1, 0), 5))
+```
+
+## After class
+
+Do the [Lesson 5 practice](practice.qmd#after-lesson-5-writing-functions) and finish the Quick Build.

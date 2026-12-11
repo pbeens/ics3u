@@ -1,0 +1,133 @@
+---
+title: "Module 5 Assignment: Is It Me or the Wi-Fi?"
+subtitle: "Module 5 — On the Network · For students"
+format: live-html
+engine: markdown
+expectations: [A1.6, A2.3, A3.1, A3.2, A4.5, B3.3]
+---
+
+::: {.callout-note appearance="simple"}
+**For students.** Covers all of Module 5 (Lessons 1–9). Work on your classroom computer (Thonny, IDLE, or VS Code): this program uses the real network, so it can't run in the browser. Download the skeleton, [network_check.py](examples/m05_network_check_skeleton.py){download="network_check.py"}, and save it in `ics3u/module-05/assignment/` in your [course folder](../../course-folder.qmd), with exactly that name. Answer Part A in its comments, and complete it in Part B. Hand it in with `network_log.csv`, your Part C test plan, and your Part D guide. When it works, copy `network_check.py` and `network_log.csv` into `ics3u/toolkit/`. · [Module 5 overview](index.qmd)
+:::
+
+::: {.callout-tip appearance="simple"}
+**When to do each part.** Lesson 6 introduces the assignment. Every TODO in Part B uses Lessons 1 to 6, so start Parts A and B then, and add a function at a time. Part C: write each expected result before you test. Part D after Lesson 9. Finish everything in the work period (Lesson 10).
+:::
+
+## The Job
+
+When the internet seems slow, someone at home always asks: *is it me, or the Wi-Fi?* You'll build a program that answers it. It reports this computer's address, times a connection to several sites, summarizes the results, and keeps a log so you can compare one day with the next. It must never crash, whatever the network does. Then you'll write a guide that someone at home could follow when the internet stops working.
+
+## Part A: Read
+
+This function summarizes a list of response times. A time of `-1` means the site failed. Read it **without running it**, then answer the questions in **Part A of `network_check.py`**. Use the line numbers shown.
+
+```{.python .number-lines}
+def summarize(sites, times):
+    fastest = -1
+    failed = []
+    total = 0
+    count = 0
+    for i in range(len(sites)):
+        if times[i] < 0:
+            failed.append(sites[i])
+        else:
+            total += times[i]
+            count += 1
+            if fastest == -1 or times[i] < times[fastest]:
+                fastest = i
+    print("Fastest:", sites[fastest], times[fastest])
+    print("Average:", total / count)
+    print("Failed:", failed)
+
+
+summarize(["a.ca", "b.com", "c.org", "d.net"], [42.0, -1, 18.5, 30.5])
+```
+
+1. Does `fastest` hold a time or an index? What does `-1` mean on line 2? Why does line 12 check `fastest == -1` first?
+2. Trace the loop in a table with columns `i`, `times[i]`, `total`, `count`, and `fastest`.
+3. Write the exact output of lines 14, 15, and 16.
+4. Why does line 15 divide by `count`, not `len(sites)`? What would it print with `len(sites)`, and why is that wrong?
+5. What happens if every site fails, as in `summarize(["a.ca", "b.com"], [-1, -1])`? Write what line 14 prints, and what happens on line 15. (Remember what index `-1` means for a list.)
+6. Suppose `fastest` started at `0` and line 12 were just `if times[i] < times[fastest]:`. Give a list of times where that gives the wrong answer, and explain why. (Lesson 4 had the same trap.)
+
+When you've written your answers, check them by stepping through. For questions 4 to 6, change the program on your classroom computer.
+
+{{< stepper file="examples/m05_assignment_read.py" >}}
+
+## Part B: Write
+
+The skeleton has one function marked **DONE**: don't change it. Complete every **TODO**:
+
+1. Add your name and the date to the header comment.
+2. **`is_private(address)`**: return `True` if the address is private. Use the `ipaddress` module.
+3. **The main program**: say whether this computer's address is private, then time every site in `SITES` with `time_site()` and append each result to `times`.
+4. **`time_site(site)`**: return how many milliseconds a connection to `site` on `PORT` takes, or `-1` if it fails. Use a timeout of `TIMEOUT` seconds. Catch `socket.gaierror`, `TimeoutError`, and `OSError` (in that order), and for each one print a plain-language message and a suggestion, such as *Couldn't find example.cm. Check the spelling, or check that DNS is working.*
+5. **`summarize(sites, times)`**: print the fastest and slowest sites with their times, the average time, and the sites that failed. Use **your own loop**, not `min()` or `max()`. If every site failed, print a message that says so (and suggests checking the Wi-Fi) instead of crashing.
+6. **`log_run(sites, times)`**: add one row per site to `network_log.csv`: the date and time (such as `2026-12-14 09:05`), the site, and its time. Use **append** mode, so every run is kept.
+7. Add one site of your own to `SITES`.
+8. Every function keeps a docstring that says what it takes and what it returns.
+
+Lessons 4, 5, and 6 have programs that do each part on its own (`response_timer.py`, `safe_timer.py`, and `log_run.py`). Use them, but make the code fit this program.
+
+Example of the style (your messages and layout can be different; your times and address will be different):
+
+```text
+=== Is It Me or the Wi-Fi? ===
+This computer: lab-pc-07 at 10.0.0.42
+That's a private address: only this network can reach it.
+example.com: 21.4 ms
+wikipedia.org: 18.9 ms
+python.org: 33.0 ms
+Couldn't find no-such-site.invalid. Check the spelling, or check that DNS is working.
+cbc.ca: 24.6 ms
+
+Fastest: wikipedia.org 18.9 ms
+Slowest: python.org 33.0 ms
+Average: 24.5 ms
+Failed: ['no-such-site.invalid']
+Saved to network_log.csv
+```
+
+## Part C: Test Plan
+
+Write a **test plan** with **at least 8 tests**, as a table in a document or as a comment at the bottom of `network_check.py`. Every row needs all five parts:
+
+| Scenario | Input | Expected | Actual | Pass or fail |
+|---|---|---|---|---|
+| A private address | `is_private("192.168.1.24")` | `True` | | |
+
+Fill in the **Expected** column *before* you run the test. Times change every run, so for a timing test, write what kind of result you expect (*a number between 1 and 500*), not an exact number. Your tests must include:
+
+1. At least 2 tests of `is_private()`: one private and one public address.
+2. A misspelled site (such as `example.cm`) and a site that can never exist (any name ending in `.invalid`).
+3. At least 2 tests of `summarize()` with lists you make up, so you know the answer: one normal, and one where **every** site failed.
+4. A test that runs the program twice and checks that `network_log.csv` has both runs.
+5. If your teacher allows it, a run with the network turned off. What happens to each site?
+6. If a test fails, don't change the expected value to match. Find out whether the program or your expected value is wrong, fix it, and add a sentence saying which it was.
+
+## Part D: What I'd Check Next
+
+Write a one-page guide for someone at home: **what to check, in order, when the internet stops working**. Use what you learned in this module, but write it so that a family member who has never programmed could follow it. It must have:
+
+1. **At least five checks, in a sensible order**, from the closest and simplest (is Wi-Fi on? is this computer the only one with a problem?) to the furthest (is the router getting an address? is DNS working? is the site itself down?).
+2. For each check: *what to do*, *what it tells you*, and *what to try next*.
+3. At least four of these terms explained in plain words: *IP address*, *private address*, *router*, *DNS*, *packet*, *response time*, *timeout*, *port*, *firewall*.
+4. One paragraph on how your `network_check.py` and its log could help: what would a slow log, or one failed site, tell you?
+
+## Success Criteria
+
+| | Level 1–2 | Level 3 | Level 4 |
+|---|---|---|---|
+| **Knowledge** (Part A) | Some outputs correct | All outputs correct; the trace is complete; the every-site-failed case explained | Correct and clear, including why index `-1` gives the last site and a well-chosen list of times in question 6 |
+| **Application** (Part B) | Runs, but some TODOs missing, or crashes on a bad site | Every TODO done: private check, times in a list, own-loop fastest and slowest, average, failed sites, the log in append mode; never crashes, even when every site fails | Also well designed: helpful messages for each kind of failure, results shown neatly, no repeated code |
+| **Thinking** (Parts C and D) | Fewer than 8 tests, or expected values copied from the output; a guide in random order | 8+ tests with expected values written first, including broken sites and every site failing; five checks in a sensible order, each with what to do, what it tells you, and what next | Failures investigated and explained; a guide clearly fitted to the home network, which uses the log as evidence |
+| **Communication** | Few comments or docstrings; terms used vaguely | Header comments, docstrings, clear names; four terms explained correctly | Clear, consistent messages and docstrings; a guide someone at home could actually follow |
+
+## Previous and Next {.unlisted}
+
+[← Practice](practice.qmd) · [Module 5 overview](index.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

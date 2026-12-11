@@ -1,0 +1,127 @@
+---
+title: "Review and Assignment Work Period"
+subtitle: "Module 5, Lesson 10"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 10 plan](lesson-10-review-and-work-period.html) · [Module 5](index.html)"
+engine: markdown
+---
+
+## Predict-Off
+
+- Teams of three or four, one whiteboard
+- 60 seconds: write the **exact** output
+- A point per exactly correct line; a bonus for naming an error's kind
+
+::: {.notes}
+"Exact means exact: square brackets, quotation marks, and decimal points count. A trace table is allowed, and for Round 3 it's a good idea." After each reveal, one team explains the trickiest part before you do.
+:::
+
+## Round 1
+
+{{< stepper file="examples/l10_review_1.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+20 4 5: parts[1] is the text 20; 40 // 8 is 5.
+:::
+
+## Round 2
+
+{{< stepper file="examples/l10_review_2.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+['a', 'c']: only the first character is appended.
+:::
+
+## Round 3
+
+{{< stepper file="examples/l10_review_3.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+15 26.666666666666668.
+:::
+
+## Round 4
+
+{{< stepper file="examples/l10_review_4.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+3.0, zero, bad.
+:::
+
+## Round 5
+
+{{< stepper file="examples/l10_review_5.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+shop.example.ca 8443 /cart.
+:::
+
+## Round 6
+
+{{< stepper file="examples/l10_review_6.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+12.0, then IndexError on line 3: indexes 0 and 1 only.
+:::
+
+## Lightning round
+
+1. Private or public address?
+2. A list's bounds? Outside them?
+3. What does DNS do? If it fails?
+4. Why does `lowest` start at the first element?
+5. Why `except OSError` last?
+6. `"w"` or `"a"`?
+7. Megabits in 2 MB? Why does it matter?
+8. A port? A firewall?
+
+## On the test
+
+- IP addresses, private and public, `ipaddress`
+- Lists: elements, indexes, bounds; `.split()`, `.append()`
+- DNS; parallel lists; linear search
+- Count, total, average, lowest, highest
+- `try` and several `except` blocks; test cases
+- Files: `"w"`, `"a"`, CSV, timestamps
+- Bytes and megabits; parts of a URL
+- Servers, ports, firewalls
+- Packets, routers, data flow diagrams
+- A short basics section: write a short list program
+
+::: {.notes}
+Students rate themselves 1–3 on each topic and circle the two they'll review first.
+:::
+
+## Work period: Is It Me or the Wi-Fi?
+
+- [ ] Part A: six answers in `network_check.py`
+- [ ] Part B: every TODO; private check, times list, own-loop summary, log, never crashes
+- [ ] Part C: a test plan of 8+ tests, including broken sites
+- [ ] Part D: a *what I'd check next* guide, five checks
+- [ ] Saved in `module-05/assignment/`; copies in `toolkit/`
+
+## Before you go
+
+In your tracing notebook:
+
+"The topic I'm least sure of is ___, and I'll review it by ___."

@@ -779,12 +779,12 @@ Students find out how fast the computer really is. [Module overview →](modules
 
 ```{=html}
 <details class="mod-panel">
-<summary><span class="mod-badge">In progress</span><span class="mod-title">Module 4: Passwords and Secret Messages</span><span class="mod-meta">about 15 hours · 2 of 11 lessons</span><i class="bi bi-chevron-down mod-chev" aria-hidden="true"></i></summary>
+<summary><span class="mod-badge mod-ready">Ready</span><span class="mod-title">Module 4: Passwords and Secret Messages</span><span class="mod-meta">about 15 hours · 11 lessons · assignment</span><i class="bi bi-chevron-down mod-chev" aria-hidden="true"></i></summary>
 ```
 
 ::: {.mod-body}
 
-Students learn how computers store text, and how to keep it safe. Lessons 1 and 2 are ready; the rest are on the way. [Module overview →](modules/module-04-passwords-and-secret-messages/index.qmd)
+Students learn how computers store text, and how to keep it safe. [Module overview →](modules/module-04-passwords-and-secret-messages/index.qmd)
 
 ::: {.lesson-list}
 
@@ -814,6 +814,136 @@ Students learn how computers store text, and how to keep it safe. Lessons 1 and 
 :::
 :::
 
+::: {.lesson-row}
+[3]{.lesson-num}
+
+::: {.lesson-text}
+[Strings Up Close]{.lesson-title}
+[Indexes and slices: show a password as stars, except the last two characters.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-04-passwords-and-secret-messages/lesson-03-strings-up-close.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-04-passwords-and-secret-messages/lesson-03-strings-up-close-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-04-passwords-and-secret-messages/practice.qmd#after-lesson-3-strings-up-close){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[4]{.lesson-num}
+
+::: {.lesson-text}
+[String Methods]{.lesson-title}
+[Count the capitals, digits, and symbols in a password.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-04-passwords-and-secret-messages/lesson-04-string-methods.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-04-passwords-and-secret-messages/lesson-04-string-methods-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-04-passwords-and-secret-messages/practice.qmd#after-lesson-4-string-methods){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: Username Maker](modules/module-04-passwords-and-secret-messages/quick-build-username-maker.qmd){.btn .btn-sm .btn-soft}
+:::
+:::
+
+::: {.lesson-row}
+[5]{.lesson-num}
+
+::: {.lesson-text}
+[Writing Functions]{.lesson-title}
+[has_digit() and friends: return from a loop, local and global.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-04-passwords-and-secret-messages/lesson-05-writing-functions.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-04-passwords-and-secret-messages/lesson-05-writing-functions-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-04-passwords-and-secret-messages/practice.qmd#after-lesson-5-writing-functions){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: File Name Cleaner](modules/module-04-passwords-and-secret-messages/quick-build-file-name-cleaner.qmd){.btn .btn-sm .btn-soft}
+:::
+:::
+
+::: {.lesson-row}
+[6]{.lesson-num}
+
+::: {.lesson-text}
+[Password Strength Checker]{.lesson-title}
+[Your own module, imported, and proved with a test plan.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-04-passwords-and-secret-messages/lesson-06-password-strength-checker.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-04-passwords-and-secret-messages/lesson-06-password-strength-checker-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-04-passwords-and-secret-messages/practice.qmd#after-lesson-6-password-strength-checker){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[7]{.lesson-num}
+
+::: {.lesson-text}
+[How Long to Crack?]{.lesson-title}
+[Count the guesses: why length beats symbols, and passphrases with secrets.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-04-passwords-and-secret-messages/lesson-07-how-long-to-crack.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-04-passwords-and-secret-messages/lesson-07-how-long-to-crack-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-04-passwords-and-secret-messages/practice.qmd#after-lesson-7-how-long-to-crack){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[8]{.lesson-num}
+
+::: {.lesson-text}
+[How Websites Store Passwords]{.lesson-title}
+[Hashes, salt, breaches, and why reusing a password is risky.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-04-passwords-and-secret-messages/lesson-08-how-websites-store-passwords.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-04-passwords-and-secret-messages/lesson-08-how-websites-store-passwords-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-04-passwords-and-secret-messages/practice.qmd#after-lesson-8-how-websites-store-passwords){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[9]{.lesson-num}
+
+::: {.lesson-text}
+[Why Simple Ciphers Fail]{.lesson-title}
+[A Caesar cipher with %, broken two ways; what real encryption does.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-04-passwords-and-secret-messages/lesson-09-why-simple-ciphers-fail.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-04-passwords-and-secret-messages/lesson-09-why-simple-ciphers-fail-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-04-passwords-and-secret-messages/practice.qmd#after-lesson-9-why-simple-ciphers-fail){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[10]{.lesson-num}
+
+::: {.lesson-text}
+[Malware and a Protection Plan]{.lesson-title}
+[Viruses, worms, Trojans, and fake links; a plan for a computer at home.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-04-passwords-and-secret-messages/lesson-10-malware-and-a-protection-plan.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-04-passwords-and-secret-messages/lesson-10-malware-and-a-protection-plan-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-04-passwords-and-secret-messages/practice.qmd#after-lesson-10-malware-and-a-protection-plan){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[11]{.lesson-num}
+
+::: {.lesson-text}
+[Review and Assignment Work Period]{.lesson-title}
+[A predict-off review game, then work time.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-04-passwords-and-secret-messages/lesson-11-review-and-work-period.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-04-passwords-and-secret-messages/lesson-11-review-and-work-period-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row .lesson-assignment}
+[<i class="bi bi-clipboard-check" aria-hidden="true"></i>]{.lesson-num}
+
+::: {.lesson-text}
+[Module assignment: Password Toolkit]{.lesson-title}
+[Students hand it in after Lesson 11.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-clipboard-check" aria-hidden="true"></i> Assignment](modules/module-04-passwords-and-secret-messages/assignment.qmd){.btn .btn-sm .btn-primary}
+:::
+:::
+
 :::
 
 :::
@@ -824,12 +954,159 @@ Students learn how computers store text, and how to keep it safe. Lessons 1 and 
 
 ```{=html}
 <details class="mod-panel">
-<summary><span class="mod-badge">Planned</span><span class="mod-title">Module 5: On the Network</span><span class="mod-meta">about 14 hours · overview ready</span><i class="bi bi-chevron-down mod-chev" aria-hidden="true"></i></summary>
+<summary><span class="mod-badge mod-ready">Ready</span><span class="mod-title">Module 5: On the Network</span><span class="mod-meta">about 14 hours · 10 lessons · assignment</span><i class="bi bi-chevron-down mod-chev" aria-hidden="true"></i></summary>
 ```
 
 ::: {.mod-body}
 
-Students find out how their computer talks to the rest of the world. Lessons are on the way. [Read the module overview →](modules/module-05-on-the-network/index.qmd)
+Students find out how their computer talks to the rest of the world, and build a tool that answers "Is it me or the Wi-Fi?" [Module overview →](modules/module-05-on-the-network/index.qmd)
+
+::: {.lesson-list}
+
+::: {.lesson-row}
+[1]{.lesson-num}
+
+::: {.lesson-text}
+[Who Am I on the Network?]{.lesson-title}
+[Your computer's name and address, and why the browser says it's called emscripten.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-05-on-the-network/lesson-01-who-am-i-on-the-network.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-05-on-the-network/lesson-01-who-am-i-on-the-network-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-05-on-the-network/practice.qmd#after-lesson-1-who-am-i-on-the-network){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[2]{.lesson-num}
+
+::: {.lesson-text}
+[Lists, Properly]{.lesson-title}
+[Split an IP address into a list, and find the edges of a list the hard way.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-05-on-the-network/lesson-02-lists-properly.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-05-on-the-network/lesson-02-lists-properly-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-05-on-the-network/practice.qmd#after-lesson-2-lists-properly){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[3]{.lesson-num}
+
+::: {.lesson-text}
+[Names to Numbers (DNS)]{.lesson-title}
+[Turn a list of websites into a list of addresses.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-05-on-the-network/lesson-03-names-to-numbers-dns.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-05-on-the-network/lesson-03-names-to-numbers-dns-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-05-on-the-network/practice.qmd#after-lesson-3-names-to-numbers-dns){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[4]{.lesson-num}
+
+::: {.lesson-text}
+[How Far Away Is That Server?]{.lesson-title}
+[Time real servers, then find the fastest, slowest, and average by hand.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-05-on-the-network/lesson-04-how-far-away-is-that-server.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-05-on-the-network/lesson-04-how-far-away-is-that-server-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-05-on-the-network/practice.qmd#after-lesson-4-how-far-away-is-that-server){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: Speed Log Summary](modules/module-05-on-the-network/quick-build-speed-log-summary.qmd){.btn .btn-sm .btn-soft}
+:::
+:::
+
+::: {.lesson-row}
+[5]{.lesson-num}
+
+::: {.lesson-text}
+[When the Network Fails]{.lesson-title}
+[Typos, timeouts, and unplugged cables: a timer that never crashes.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-05-on-the-network/lesson-05-when-the-network-fails.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-05-on-the-network/lesson-05-when-the-network-fails-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-05-on-the-network/practice.qmd#after-lesson-5-when-the-network-fails){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[6]{.lesson-num}
+
+::: {.lesson-text}
+[Keep a Log]{.lesson-title}
+[Save every test run to a CSV file, so tomorrow can be compared with today.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-05-on-the-network/lesson-06-keep-a-log.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-05-on-the-network/lesson-06-keep-a-log-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-05-on-the-network/practice.qmd#after-lesson-6-keep-a-log){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[7]{.lesson-num}
+
+::: {.lesson-text}
+[Downloading a Web Page]{.lesson-title}
+[Measure your connection in megabits per second, and take a web address apart.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-05-on-the-network/lesson-07-downloading-a-web-page.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-05-on-the-network/lesson-07-downloading-a-web-page-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-05-on-the-network/practice.qmd#after-lesson-7-downloading-a-web-page){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: Web Address Splitter](modules/module-05-on-the-network/quick-build-web-address-splitter.qmd){.btn .btn-sm .btn-soft}
+:::
+:::
+
+::: {.lesson-row}
+[8]{.lesson-num}
+
+::: {.lesson-text}
+[Be the Server]{.lesson-title}
+[Serve a web page from your own computer, and meet ports and firewalls.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-05-on-the-network/lesson-08-be-the-server.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-05-on-the-network/lesson-08-be-the-server-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-05-on-the-network/practice.qmd#after-lesson-8-be-the-server){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[9]{.lesson-num}
+
+::: {.lesson-text}
+[How the Internet Works]{.lesson-title}
+[Packets, routers, and the trip a web request takes, by hand and on paper.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-05-on-the-network/lesson-09-how-the-internet-works.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-05-on-the-network/lesson-09-how-the-internet-works-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](modules/module-05-on-the-network/practice.qmd#after-lesson-9-how-the-internet-works){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[10]{.lesson-num}
+
+::: {.lesson-text}
+[Review and Assignment Work Period]{.lesson-title}
+[A Predict-Off review game, then time to finish the assignment.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-05-on-the-network/lesson-10-review-and-work-period.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-05-on-the-network/lesson-10-review-and-work-period-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row .lesson-assignment}
+[<i class="bi bi-clipboard-check" aria-hidden="true"></i>]{.lesson-num}
+
+::: {.lesson-text}
+[Module assignment: Is It Me or the Wi-Fi?]{.lesson-title}
+[Students hand it in after Lesson 10.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-clipboard-check" aria-hidden="true"></i> Assignment](modules/module-05-on-the-network/assignment.qmd){.btn .btn-sm .btn-primary}
+:::
+:::
+
+:::
 
 :::
 

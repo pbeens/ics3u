@@ -1,0 +1,202 @@
+---
+title: "Lesson 3: Strings Up Close"
+subtitle: "Module 4 — Passwords and Secret Messages"
+format: live-html
+engine: markdown
+expectations: [A3.1, A4.1, A4.4]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A3.1, A4.1, A4.4 · [Module 4 overview](index.qmd) · **Previous:** [Lesson 2](lesson-02-text-is-numbers-too.qmd) · **Next:** [Lesson 4](lesson-04-string-methods.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-03-strings-up-close-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-3-strings-up-close){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** a string is a row of characters, and every character has a position number, its **index**, starting at 0. An index picks out one character; a **slice** picks out a piece. Strings can't be changed in place: to "change" one, you build a new one.
+- **Students will:** pick out characters with positive and negative indexes; cut strings into pieces with slices; loop over indexes with `range(len(...))`; reverse a word; split a colour code like `0f766e` into its red, green, and blue parts; meet `IndexError` and the "strings can't be changed" `TypeError`.
+- **Students make:** `password_mask.py`, which shows a made-up password as stars except for its last two characters, the way a website or phone does.
+- **Prepare:** nothing beyond opening the slides. A sign-in screen that shows `•••••42` or a card number shown as `**** 4821` makes a good opening picture.
+- **After class:** [Lesson 3 practice](practice.qmd#after-lesson-3-strings-up-close).
+- **Where it fits:** Lesson 2 showed that each character is a number. Today students take strings apart by position. Lesson 4 adds string methods, and the password checker in Lesson 6 loops over every character of a password.
+
+## Learning Goals
+
+- Use indexes and slices to read characters and pieces of a string.
+- Loop over a string by position with `range(len(...))`.
+- Recognize and correct an index that's out of range, and an attempt to change a string in place.
+
+## Success Criteria
+
+Students can say:
+
+- I can predict what `word[0]`, `word[-1]`, and `word[2:5]` give for any word.
+- I can explain why the last index of a 6-letter word is 5.
+- I can explain why `word[0] = "b"` fails, and build the new string another way.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Last lesson: what does `ord("B")` give? What does `chr(99)` give?
+2. Last lesson: why is `"Zebra" < "apple"` `True`?
+3. Module 3: what does `for i in range(4): print(i)` print? What's the last number?
+
+Then pose the problem: "A sign-in screen shows your password as dots. Your bank shows your card number as `**** 4821`. To do that, a program needs the *last four characters* of a string. How does it get them?"
+
+## Teach: Every Character Has a Position (15 min)
+
+Predict each line, then step.
+
+{{< stepper file="examples/l03_index.py" >}}
+
+::: {.callout-tip title="Teacher prompt: indexes (first use)"}
+- "Every character in a string has a position number, its **index**. Counting starts at **0**, not 1, so `word[0]` is the first character."
+- "A 6-letter word has indexes 0 to 5. The last index is always `len(word) - 1`. Students who get this wrong today will get it wrong all year, so say it twice."
+- "**Negative** indexes count from the end: `word[-1]` is the last character, `word[-2]` the one before it. Python is one of the few languages with this, and it's handy."
+- Draw `python` on the board in boxes with 0 to 5 above and −6 to −1 below. Leave it up for the whole lesson.
+:::
+
+Now slices. Predict, then step.
+
+{{< stepper file="examples/l03_slice.py" >}}
+
+::: {.callout-tip title="Teacher prompt: slices (first use)"}
+- "A **slice** `code[start:stop]` gives the characters from `start` up to, but **not including**, `stop`. Same rule as `range()`: the stop number is where you stop, not the last one you get."
+- "Leave out the start and it begins at 0. Leave out the stop and it goes to the end. `code[:5]` is the first five characters; `code[6:]` is everything from index 6."
+- "The number of characters in a slice is `stop - start`. `code[3:5]` has 2."
+- Indexing and slicing are A3.1's "substring" example: Python's built-in way of getting part of a string.
+:::
+
+## Predict, Then Step: Hide the Password (10 min)
+
+Read this **without running it**, then answer in tracing notebooks:
+
+1. What is `len(secret)`? What is `len(secret) - 2`?
+2. What does `"*" * 5` give? (Module 1: multiplying a string repeats it.)
+3. What does `secret[-2:]` give?
+4. Write the exact output.
+
+{{< stepper file="examples/l03_hide_password.py" >}}
+
+"That's how a phone shows the last digits of a card, and how a website says *ends in 42*. The program only ever prints the safe part."
+
+## Investigate (25 min)
+
+### Looping by position (8 min)
+
+Module 3's `for ch in word:` gives each character. Sometimes you need the position too. Predict, then step.
+
+{{< stepper file="examples/l03_loop_index.py" >}}
+
+1. What values does `i` take? Why does `range(len(word))` give exactly the right indexes?
+2. Change the loop in your head so it prints only the characters at even positions. What would you add?
+
+Then reversing a word, two ways. Predict both lines.
+
+{{< stepper file="examples/l03_reverse.py" >}}
+
+::: {.callout-tip title="Teacher prompt: building a new string"}
+"Look at `backwards = ch + backwards`. Each new character goes on the *front*. We don't change `backwards`; we build a new string and give it the old name. The second line, `word[::-1]`, is a slice with a step of −1: it reads the string from the end. You'll see it in code online; the loop shows *why* it works."
+:::
+
+### Strings in the wild: colour codes (7 min)
+
+Ask: "Remember the hex colour codes from Lesson 1? `0f766e` is the course's teal. It's really three numbers glued together." Predict, then step.
+
+{{< stepper file="examples/l03_colour_split.py" >}}
+
+1. Which slice gives the red part? Why `0:2` and not `0:1`?
+2. What does the `16` do in `int(colour[0:2], 16)`? (Lesson 1: it reads the text as hexadecimal.)
+3. A colour of `ff0000` would print what?
+
+### Spot the problem (10 min)
+
+Predict what will happen, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l03_mistake_index.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l03_mistake_change.py" >}}
+
+1. Program A: what are the indexes of `"cat"`? Which line asks for one that isn't there?
+2. Program B: what does the error message say a string doesn't support?
+3. Fix Program B so it prints `After: bat`, without changing `word` in place. (One answer: `word = "b" + word[1:]`.)
+
+::: {.callout-tip title="Teacher prompt: strings can't be changed (first use)"}
+"Strings are **immutable**: once made, they can't be changed. Every string operation gives you a *new* string. That sounds like a nuisance, but it's why two variables can safely share a string: nothing can change it behind their backs. When you want a changed string, build a new one from slices and give it a name."
+:::
+
+## Modify (5 min)
+
+Predict each change, then run it.
+
+1. Show the last **four** characters instead of the last two.
+2. Show the first character too, so `tiger42` prints `t****42`.
+3. Change `secret` to `"ab"`. What happens? Is that a sensible thing to show?
+
+```{pyodide}
+secret = "tiger42"    # a made-up password
+hidden = "*" * (len(secret) - 2) + secret[-2:]
+print("You typed:", hidden)
+```
+
+## Make: Password Mask (10 min)
+
+On the classroom computer, students save `password_mask.py` in `ics3u/module-04/lesson-03/`. It:
+
+1. Asks the user to make up a password. **Never type a real password**: make one up.
+2. Prints it as stars except for the last two characters.
+3. Prints its length, its first and last characters, and the password backwards.
+4. Stretch: if the password has fewer than 4 characters, prints all stars instead, since showing two of three characters gives most of it away.
+
+Students test it with three made-up passwords, including one of 3 characters, and paste the outputs as comments.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+s = "network"
+print(s[0], s[-1])
+print(s[1:4])
+print(len(s[3:]))
+```
+
+## After the Lesson
+
+- Students do the [Lesson 3 practice](practice.qmd#after-lesson-3-strings-up-close).
+- Read the exit tickets. `netw` on line 2 means the student included the stop index; `5` or `3` on line 3 usually means they counted from 1. Start Lesson 4 with the boxes-and-indexes picture again.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Off by one.** The 0-based index and the not-included stop are the two biggest sources of bugs in this module. Keep the boxes on the board, and have students check every slice by counting `stop - start`.
+- **Slices don't fail.** `word[3]` on a 3-letter word is an `IndexError`, but `word[3:10]` is just `""` or whatever is there. Students find this surprising; it's worth showing if someone asks.
+- **`[::-1]`** is a slice with a step. Teach it as a phrase to recognize, not as a topic. The loop version is the one to trace.
+- **Masking isn't security.** Hiding characters on screen stops someone looking over your shoulder; it doesn't protect the password where it's stored. Lesson 8 shows how websites store passwords safely.
+- **A3.1** (use existing subprograms, with "substring" as the Ministry's example) is indexing, slicing, `len()`, and `int(text, 16)`. **A4.1** is Spot the Problem: an `IndexError` and the `TypeError` from changing a string in place. **A4.4** (tracing) is the predict-then-step work, especially the index loop.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 2](lesson-02-text-is-numbers-too.qmd) · [Lesson 3 slides](lesson-03-strings-up-close-slides.qmd) · [Module 4 overview](index.qmd) · [Practice](practice.qmd#after-lesson-3-strings-up-close) · [Lesson 4 →](lesson-04-string-methods.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

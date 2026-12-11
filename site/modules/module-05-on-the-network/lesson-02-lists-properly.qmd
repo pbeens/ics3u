@@ -1,0 +1,189 @@
+---
+title: "Lesson 2: Lists, Properly"
+subtitle: "Module 5 — On the Network"
+format: live-html
+engine: markdown
+expectations: [A1.2, A1.5, A1.6, A4.1, A4.4]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A1.2, A1.5, A1.6, A4.1, A4.4 · [Module 5 overview](index.qmd) · **Previous:** [Lesson 1](lesson-01-who-am-i-on-the-network.qmd) · **Next:** [Lesson 3](lesson-03-names-to-numbers-dns.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-02-lists-properly-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-2-lists-properly){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** a **list** holds many values under one name. Each value is an **element**, found by its **index**, from 0 to `len - 1`: those are the list's **bounds**, and stepping outside them is an `IndexError`. `.split()` turns text into a list, and `.append()` adds to the end. Unlike strings, lists **can** be changed in place. In other languages, this structure is called a one-dimensional **array**.
+- **Students will:** read, index, and change a list of speeds; split an IP address into its four parts; show each part in binary; build a list with `.append()`; compare a list (changeable) with a string (not); find an index past the end and text that won't add up.
+- **Students make:** `ip_explainer.py`, which splits any IP address into a list of four numbers and shows each in decimal and binary, with a check that there are exactly four parts.
+- **Prepare:** nothing beyond opening the slides. Students' Lesson 1 output (their own local address) makes a good example.
+- **After class:** [Lesson 2 practice](practice.qmd#after-lesson-2-lists-properly).
+- **Where it fits:** students have used lists since Module 3 (`random.choice()`, a list of counts) and indexes since Module 4 (strings). Today makes them precise. Every lesson after this one builds a list of results: lookups, times, log rows.
+
+## Learning Goals
+
+- Describe a list in terms of elements, indexes, and bounds.
+- Create a list, read and change its elements, and add to it with `.append()`.
+- Split text into a list with `.split()`, and convert its elements to numbers.
+
+## Success Criteria
+
+Students can say:
+
+- I can say what index the last element of any list has, and what happens if I go past it.
+- I can split `"192.168.1.24"` into a list and add its first two parts as numbers.
+- I can explain why `letters[0] = "b"` works on a list but not on a string.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Last lesson: is `192.168.0.10` private or public? Why?
+2. Module 4: for `word = "network"`, what are `word[0]`, `word[-1]`, and `len(word)`?
+3. Module 4: what is `200` in binary? (Hint: 128 + 64 + 8.)
+
+Then pose the problem: "An IP address is four numbers glued together with dots. To show each one in binary, the program needs them separately. How do we cut a string into pieces, and where do we keep the pieces?"
+
+## Teach: Lists (15 min)
+
+Predict each line, then step.
+
+{{< stepper file="examples/l02_list_basics.py" >}}
+
+::: {.callout-tip title="Teacher prompt: lists, elements, indexes, bounds (first use)"}
+- "A **list** is a row of values in square brackets. Each value is an **element**. Its position is its **index**, from 0, exactly like the characters of a string."
+- "A list of 4 elements has indexes 0 to 3. Those are its **bounds**. Index 4 is out of bounds: Python stops with an `IndexError`."
+- "Most languages call this an **array**. Python's lists are a flexible kind of array: they can grow, and hold any type."
+- "Line 4 is new: `speeds[3] = 15.5` **changes** an element. You couldn't do that to a string in Module 4."
+:::
+
+Now turn an address into a list. Predict all four lines; most people miss one.
+
+{{< stepper file="examples/l02_split_ip.py" >}}
+
+::: {.callout-tip title="Teacher prompt: split (first use)"}
+"`.split(".")` cuts the string at every dot and gives back a **list of strings**. The parts are still text: `"192" + "168"` glues them together. To do arithmetic, convert each element with `int()`."
+:::
+
+## Predict, Then Step: An Address in Binary (10 min)
+
+Read this **without running it**, then answer in tracing notebooks:
+
+1. How many times does the loop run? What is `part` the first time?
+2. What does `:08b` do? (Module 4.)
+3. Write the binary for `1` and `24`.
+
+{{< stepper file="examples/l02_ip_binary.py" >}}
+
+"So an IPv4 address is 32 bits: four bytes, written as four decimal numbers so people can read them."
+
+## Investigate (25 min)
+
+### Building a list (7 min)
+
+Predict, then step.
+
+{{< stepper file="examples/l02_append.py" >}}
+
+::: {.callout-tip title="Teacher prompt: append (first use)"}
+"Start with an empty list, `[]`, and `.append()` adds one element to the end each time round the loop. This *start empty, append in a loop* pattern is how almost every list in this module gets built: lookups, response times, log rows."
+:::
+
+1. What does `octets` hold after the first pass? After the loop?
+2. Why does `octets[2] * 2` give 84 and not `"4242"`?
+
+### Lists change; strings don't (8 min)
+
+Predict, then step.
+
+{{< stepper file="examples/l02_lists_change.py" >}}
+
+1. Why does `letters[0] = "b"` work here, when `word[0] = "b"` failed in Module 4?
+2. After `word.upper()`, why is `word` still `cat`?
+3. `"".join(letters)` glues a list of strings into one. What would `".".join(["10", "0", "0", "5"])` give?
+
+### Spot the problem (10 min)
+
+Predict what will happen, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l02_mistake_bounds.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l02_mistake_text_sum.py" >}}
+
+1. Program A: what are the bounds of `parts`? Fix line 3 two ways (with a number, and with a negative index).
+2. Program B: what type is `part`? Fix line 4.
+3. Which one would also fail for an address with only three parts? Why?
+
+## Modify (5 min)
+
+Predict each change, then run it.
+
+1. Use your own computer's local address from Lesson 1.
+2. Print the address in hex too, with `:02x`, on the same line.
+3. After the loop, print all 32 bits on one line, with no dots.
+
+```{pyodide}
+address = "192.168.1.24"
+for part in address.split("."):
+    number = int(part)
+    print(f"{number:>3}  {number:08b}")
+```
+
+## Make: IP Explainer (10 min)
+
+On the classroom computer, students save `ip_explainer.py` in `ics3u/module-05/lesson-02/`. It:
+
+1. Asks for an IP address and splits it into a list.
+2. Checks that the list has exactly four elements and that each is digits only (Module 4's `.isdigit()`), with a friendly message if not.
+3. Builds a list of four numbers with `.append()`, checks each is from 0 to 255, then prints each in decimal and binary, lined up.
+4. Prints the first and last elements, using indexes.
+
+Students test it with their own address, `10.0.0.5`, `192.168.1`, and `192.168.1.300`, and paste the outputs as comments.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+parts = "172.16.5.9".split(".")
+print(len(parts), parts[-1])
+print(int(parts[2]) * 2)
+```
+
+## After the Lesson
+
+- Students do the [Lesson 2 practice](practice.qmd#after-lesson-2-lists-properly).
+- Read the exit tickets. `55` on line 2 means `int()` was skipped in the student's head (`"5" * 2`); a wrong count on line 1 usually means they counted dots, not parts.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Lists or arrays?** The Ministry's wording is *one-dimensional arrays*. Python's list is the standard way to meet that expectation; say the word *array* aloud so students recognize it in other languages. Python also has an `array` module, which isn't needed here.
+- **`.join()`** is taught as a phrase to recognize. Students can build the same string with a loop and `+`, which some find clearer.
+- **The address check** in the Make is deliberately done by hand. Lesson 1's `ipaddress` module does it in one line; mention that real programs use it, and that writing the check yourself is how you learn what it does.
+- **A1.2** (how data is represented) is the address as four bytes in binary. **A1.5** (describe arrays: elements, indexes, bounds) is the Teach section. **A1.6** (write programs that declare, initialize, modify, and access arrays) is the list programs and the Make. **A4.1** is Spot the Problem: an index out of bounds and adding text to a number. **A4.4** (tracing) is the predict-then-step work.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 1](lesson-01-who-am-i-on-the-network.qmd) · [Lesson 2 slides](lesson-02-lists-properly-slides.qmd) · [Module 5 overview](index.qmd) · [Practice](practice.qmd#after-lesson-2-lists-properly) · [Lesson 3 →](lesson-03-names-to-numbers-dns.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

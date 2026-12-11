@@ -1,0 +1,219 @@
+---
+title: "Lesson 8: Be the Server"
+subtitle: "Module 5 — On the Network"
+format: live-html
+engine: markdown
+expectations: [A3.1, A4.1, A4.4, B3.3]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A3.1, A4.1, A4.4, B3.3 · [Module 5 overview](index.qmd) · **Previous:** [Lesson 7](lesson-07-downloading-a-web-page.qmd) · **Next:** [Lesson 9](lesson-09-how-the-internet-works.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-08-be-the-server-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-8-be-the-server){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** a **server** is just a program that waits for requests and answers them. Python has one built in: `python -m http.server` turns any folder into a website. A computer can run many servers at once, each listening on its own numbered **port**: web servers use 80 and 443, and ours uses 8000. A **firewall** decides which ports other computers may reach.
+- **Students will:** read a table of well-known ports; find the port in a web address, including the default when none is given; serve a page from their own computer and visit it; visit a classmate's page by IP address; check whether a port is answering, catching the error when it isn't; find a port that's never found because it's text.
+- **Students make:** a small web page about a hobby (no personal information), served from their own computer, and `port_check.py`, which reports which of a list of ports on their computer are answering.
+- **Prepare:** **ask IT first.** Many school networks block student computers from reaching each other, and some forbid running a server at all. **If computers can't reach each other, run everything on one computer with `localhost`**: each student serves and visits their own page at `http://localhost:8000/`, and the class looks at one teacher-run server on the projector. Everything in the lesson works that way; only the *visit a classmate* step changes. Try `python -m http.server 8000` on a classroom computer before class.
+- **After class:** [Lesson 8 practice](practice.qmd#after-lesson-8-be-the-server).
+- **Where it fits:** Lessons 3 to 7 were the client, asking servers for things. Today students are the server. Lesson 1's `localhost` and Lesson 7's ports come together, and Lesson 9 follows a request across the internet.
+
+## Learning Goals
+
+- Explain what a server and a port are, and what a firewall does.
+- Run a web server with Python and visit it from a browser.
+- Detect and handle a failed connection to a port.
+
+## Success Criteria
+
+Students can say:
+
+- I can start a web server on port 8000, visit it, and stop it.
+- I can find the port in any web address, including when it isn't written.
+- I can explain why my server should only share a folder with nothing private in it.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Last lesson: what are the scheme, site, and path of `https://example.ca/a/b.html`?
+2. Lesson 1: what does `127.0.0.1` (`localhost`) always mean?
+3. Lesson 5: which exception means *nothing answered in time*?
+
+Then pose the problem: "All module, our programs asked servers for things. What *is* a server? Could your classroom computer be one?"
+
+## Teach: Ports (15 min)
+
+Predict, then step.
+
+{{< stepper file="examples/l08_ports.py" >}}
+
+::: {.callout-tip title="Teacher prompt: servers and ports (first use)"}
+- "A **server** is a program that waits for requests and answers them. Any computer can run one, and many at once."
+- "So how does a message reach the right program? Each server listens on a numbered **port**, from 0 to 65,535. The IP address gets the message to the computer; the port gets it to the program. Like a building's street address and an apartment number."
+- "Some numbers are agreed on: web servers use **80** (`http`) and **443** (`https`), DNS uses 53. Numbers over 1024, like 8000, are free for anyone's programs."
+:::
+
+Now start a server on the classroom computer, in front of the class. First make a folder with only `index.html` in it (download the [starter page](examples/l08_index.html){download="index.html"}, which saves as `index.html`). Open a terminal in that folder and type:
+
+::: {.panel-tabset group="os"}
+
+## <i class="bi bi-windows"></i> Windows
+
+`py -m http.server 8000` (or `python -m http.server 8000`)
+
+## <i class="bi bi-apple"></i> macOS
+
+`python3 -m http.server 8000`
+
+## <i class="bi bi-ubuntu"></i> Linux
+
+`python3 -m http.server 8000`
+
+:::
+
+Then open `http://localhost:8000/` in a browser. The page appears, and the terminal shows a line for every request. Press **Ctrl+C** in the terminal to stop the server.
+
+::: {.callout-tip title="Teacher prompt: running a server"}
+"`-m http.server` runs a module that comes with Python as a program. It shares **every file in the folder it starts in**, with anyone who can reach your computer. That's why we start it in a folder with nothing but our page. Never start it in your home folder."
+:::
+
+## Predict, Then Step: Which Port? (10 min)
+
+Read this **without running it**, then answer in tracing notebooks:
+
+1. Which address has a port written in it?
+2. What does `p.port` give when there's no port in the address? (`None` means *nothing*.)
+3. Write the exact output.
+
+{{< stepper file="examples/l08_find_port.py" >}}
+
+"Your browser does exactly this: if you don't type a port, it uses 443 for `https` and 80 for `http`. `is None` is how Python checks for *no value*."
+
+## Investigate (25 min)
+
+### Serve your own page (12 min)
+
+Each student:
+
+1. Makes a folder `ics3u/module-05/lesson-08/site/` with the [starter page](examples/l08_index.html){download="index.html"} saved as `index.html`, changed to say something about a hobby or interest. **No personal information**: no full names, photos, or addresses.
+2. Opens a terminal in that folder and starts the server on port 8000 (see the tabs above).
+3. Visits `http://localhost:8000/`, and watches the request appear in the terminal.
+4. **If computers can reach each other:** finds their IP address (Lesson 1), and gives it to a neighbour, who visits `http://THEIR-ADDRESS:8000/`. Did it work? Who appears in whose terminal? **If not:** visits the teacher's server on the projector by its address, or stays on `localhost`.
+
+Ask: "Why might a classmate's page not load even though yours works?" (A firewall on their computer or the network is blocking port 8000.)
+
+::: {.callout-tip title="Teacher prompt: firewalls (first use)"}
+"A **firewall** is a set of rules about which connections are allowed in or out. Your computer has one, and so does the school network. When you start a server, your computer may ask whether to allow it: that's the firewall. Blocking incoming connections by default is one of the most important protections from Module 4's protection plan: a worm can't get in through a port nobody's allowed to reach."
+:::
+
+### Is anyone there? (8 min)
+
+With their server still running, students run `l08_check_port.py` on the classroom computer. Read it first: which exception does it expect if nothing is listening?
+
+```python
+# Runs on your own computer only. Start a server first: python -m http.server 8000
+import socket
+
+PORT = 8000
+try:
+    socket.create_connection(("localhost", PORT), timeout=1).close()
+    print("Something is answering on port", PORT)
+except ConnectionRefusedError:
+    print("Nothing is answering on port", PORT, "- is the server running?")
+except OSError:
+    print("Couldn't check port", PORT)
+```
+
+Then stop the server (Ctrl+C) and run it again. "*Refused* is different from *no answer* (Lesson 5's `TimeoutError`): the computer is there, but no program is listening on that port, so it says no straight away."
+
+### Spot the problem (5 min)
+
+Predict, then step.
+
+{{< stepper file="examples/l08_mistake_port_text.py" >}}
+
+1. Is `8000` in the list? Why does Python say `False`?
+2. Fix line 2. When would this bug really happen? (When the port comes from `input()`.)
+
+## Modify (5 min)
+
+Predict each change, then run it.
+
+1. Add `"https://example.ca:8443/"`. What port?
+2. Add `"ftp://files.example.com/"`. What does the program assume? Is that right? (FTP uses port 21.)
+3. Print `default` or `written` next to each port.
+
+```{pyodide}
+from urllib.parse import urlparse
+
+for url in ["http://192.168.1.24:8000/", "https://example.ca/", "http://localhost/"]:
+    p = urlparse(url)
+    port = p.port
+    if port is None:
+        if p.scheme == "https":
+            port = 443
+        else:
+            port = 80
+    print(p.hostname, port)
+```
+
+## Make: Port Check (10 min)
+
+On the classroom computer, students save `port_check.py` in `ics3u/module-05/lesson-08/`. It:
+
+1. Has a list of ports to check on `localhost`: at least `[80, 443, 8000, 8001]`.
+2. Uses a function `is_open(port)` that returns `True` or `False`, catching `ConnectionRefusedError` and `OSError`.
+3. Builds a list of open ports with `.append()` and prints it.
+
+Students run it with their server on port 8000, then start a second server on 8001 in another terminal (`-m http.server 8001`) and run it again. They paste both outputs as comments, then **stop both servers**. **Check only your own computer**: checking other people's computers for open ports without permission is called *port scanning*, and it's against school rules and often the law.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+from urllib.parse import urlparse
+
+p = urlparse("http://10.0.0.7:5000/hello")
+print(p.hostname, p.port, p.path)
+```
+
+## After the Lesson
+
+- Students do the [Lesson 8 practice](practice.qmd#after-lesson-8-be-the-server).
+- Make sure every server is stopped before students leave.
+- Read the exit tickets. `10.0.0.7:5000` as the host name means the student hasn't separated the site and port; `80` means they used the default without reading the address.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab. `l08_check_port.py` and the server need a real computer. The [starter page](examples/l08_index.html){download="index.html"} saves as `index.html`: put it in an empty folder.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Localhost is a complete lesson.** If the network blocks student-to-student connections, every activity still works on one computer: serve and visit `localhost:8000`, check ports on `localhost`, and discuss what the firewall is stopping. Students can visit a teacher-run server only if the network allows that one connection.
+- **The firewall prompt.** On Windows, starting a server can show *Windows Defender Firewall has blocked some features*. Students on managed computers may not be allowed to click Allow; choose Cancel, and use `localhost`, which the firewall doesn't block.
+- **Python's server isn't for real websites.** `http.server` is fine for a class demonstration and for testing your own pages. It isn't built to be secure on the open internet, and its own documentation says so.
+- **Port numbers in use.** If port 8000 is busy (`OSError: [Errno 48] Address already in use` or similar), use 8001. That error is itself a good example of a port being taken.
+- **Port scanning.** The Make checks only `localhost`. Make the ethics explicit: the same code pointed at someone else's computer, without permission, is a scan.
+- **A3.1** (use existing subprograms) is `http.server` and `urlparse`. **A4.1** is Spot the Problem: a port stored as text (logic). **A4.4** (tracing) is the predict-then-step work. **B3.3** (design algorithms to detect, intercept, and handle exceptions) is the port check, which treats *refused* and *no answer* differently.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 7](lesson-07-downloading-a-web-page.qmd) · [Lesson 8 slides](lesson-08-be-the-server-slides.qmd) · [Module 5 overview](index.qmd) · [Practice](practice.qmd#after-lesson-8-be-the-server) · [Lesson 9 →](lesson-09-how-the-internet-works.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

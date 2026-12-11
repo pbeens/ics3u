@@ -1,0 +1,227 @@
+---
+title: "Lesson 6: Keep a Log"
+subtitle: "Module 5 — On the Network"
+format: live-html
+engine: markdown
+expectations: [A1.6, A3.1, A4.1, A4.4]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A1.6, A3.1, A4.1, A4.4 · [Module 5 overview](index.qmd) · **Previous:** [Lesson 5](lesson-05-when-the-network-fails.qmd) · **Next:** [Lesson 7](lesson-07-downloading-a-web-page.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-06-keep-a-log-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-6-keep-a-log){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-clipboard-check" aria-hidden="true"></i> Assignment](assignment.qmd){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** a program forgets everything when it ends. To compare today's network with yesterday's, it has to **write a file**. `open()` with mode `"w"` starts a file fresh; mode `"a"` **appends**, adding to the end and keeping what's there. A **CSV** file stores a table as lines of comma-separated values that any spreadsheet can open, and the `csv` module writes and reads them. `datetime` adds a timestamp to each row.
+- **Students will:** write a file and read it back; append to a log three times; write a CSV log with a heading row; read a CSV back into a list of numbers; stamp each row with the date and time; find a log that's wiped on every pass, and a number written where text was expected.
+- **Students make:** `log_run.py`, which times a few sites and appends each result to `network_log.csv`. They run it on several days: Module 6 analyzes the log.
+- **Prepare:** know where Python saves files on the classroom computer: in the folder of the program you run (in Thonny, the folder of the saved file). Have a spreadsheet program ready to open a CSV file (Excel, Google Sheets, LibreOffice Calc, or Numbers). Introduce the [assignment](assignment.qmd) at the end of the lesson.
+- **After class:** [Lesson 6 practice](practice.qmd#after-lesson-6-keep-a-log). Students run `log_run.py` once a day, at different times, until Module 6.
+- **Where it fits:** Lessons 3 to 5 built lists of results that vanish when the program ends. Today they're saved. The assignment appends every run to `network_log.csv`, and Module 6 analyzes it.
+
+## Learning Goals
+
+- Write text to a file and read it back, and explain the difference between modes `"w"` and `"a"`.
+- Write and read a CSV file with the `csv` module.
+- Add a timestamp to each row with `datetime`.
+
+## Success Criteria
+
+Students can say:
+
+- I can explain why a log must be opened with `"a"`, not `"w"`.
+- I can write a list of results to a CSV file with a heading row, and open it in a spreadsheet.
+- I can read a CSV file back into a list of numbers.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Last lesson: why does `except OSError` go after `except TimeoutError`?
+2. Last lesson: name a normal, a boundary, and a bad test case for a function that checks a percentage.
+3. Lesson 4: in what units is response time measured?
+
+Then pose the problem: "Your internet is slow *some* evenings. To prove it to your internet provider, you need evidence over days. But every time your program ends, its lists are gone. Where can a program keep things?"
+
+## Teach: Writing and Reading Files (15 min)
+
+Predict the output, then step. Files written in the step-through box live only in the browser's memory.
+
+{{< stepper file="examples/l06_write_read.py" >}}
+
+::: {.callout-tip title="Teacher prompt: files (first use)"}
+- "`open("log.txt", "w")` opens a file for **writing**; if it doesn't exist, Python creates it, and if it does, Python **empties it first**."
+- "`with ... as file:` closes the file automatically when the indented block ends, even if something goes wrong. Always use it."
+- "`file.write()` writes exactly what you give it. It doesn't add a new line: `\n` is the new-line character, so we add it ourselves."
+- "`open("log.txt")` with no mode opens for **reading**. `.read()` gives the whole file as one string."
+:::
+
+Now three separate writes. Predict how many lines the file has at the end.
+
+{{< stepper file="examples/l06_append.py" >}}
+
+"Mode `"a"`, **append**, adds to the end and keeps what's there. That's what a log needs: every run adds, nothing is lost. A `for` loop over an open file gives one line at a time."
+
+## Predict, Then Step: A CSV Log (10 min)
+
+Read this **without running it**, then answer in tracing notebooks:
+
+1. How many rows does the file get, counting the heading?
+2. What separates the values in each row?
+3. Write the exact output.
+
+{{< stepper file="examples/l06_csv_log.py" >}}
+
+::: {.callout-tip title="Teacher prompt: CSV (first use)"}
+"**CSV** means *comma-separated values*: each line is a row, and commas separate the columns. It's plain text, so any program can read it, and any spreadsheet opens it as a table. `csv.writer` handles the commas for you, even when a value contains one. Open files for CSV with `newline=""`: it stops blank lines appearing between rows on Windows."
+:::
+
+## Investigate (25 min)
+
+### Reading a CSV back (8 min)
+
+Predict, then step.
+
+{{< stepper file="examples/l06_read_csv.py" >}}
+
+1. What does `next(reader)` do? What would go wrong without it?
+2. What type is `row[1]`? Why `float()`?
+3. Where have you seen the *start empty, append in a loop* pattern before?
+
+### Timestamps (7 min)
+
+Run this a few times. Then answer.
+
+```{pyodide}
+import datetime
+
+now = datetime.datetime.now()
+print(now)
+print(now.strftime("%Y-%m-%d %H:%M"))
+```
+
+::: {.callout-tip title="Teacher prompt: datetime (first use)"}
+"`datetime.datetime.now()` is the current date and time. `.strftime()` formats it with codes: `%Y` year, `%m` month, `%d` day, `%H` hour (24-hour clock), `%M` minute. Year first, `2026-12-14 09:05`, so that sorting the text also sorts the times. In the browser, the time comes from your computer's clock."
+:::
+
+1. Why put the year first?
+2. Add `%A` to the format. What does it give?
+3. Why would the time of day matter for a network log? (Evenings are busier.)
+
+### Spot the problem (10 min)
+
+Predict what will happen, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l06_mistake_overwrite.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l06_mistake_number.py" >}}
+
+1. Program A: three days were written. Why is only one left? Fix it two ways (change the mode, or move the `with` line).
+2. Program B: what does `write()` need? Fix line 3 two ways.
+3. Program B's error happened after `Speed: ` was written. Is it in the file? (Yes: everything before the error was written. Partial files are a real problem.)
+
+## Modify (5 min)
+
+Predict each change, then run it.
+
+1. Add a Thursday line in append mode.
+2. Read the file and print only the speeds, as numbers, with their total.
+3. Change the first `"w"` to `"a"`, and run the cell twice. What happens? Why does the browser keep the file between runs?
+
+```{pyodide}
+with open("log.txt", "w") as file:
+    file.write("Monday 31.5\n")
+with open("log.txt", "a") as file:
+    file.write("Tuesday 18.0\n")
+
+for line in open("log.txt"):
+    print(line.strip().split())
+```
+
+## Make: Network Log (10 min)
+
+On the classroom computer, students save `log_run.py` in `ics3u/module-05/lesson-06/`. Start from this program (in [Code for This Lesson](#code-for-this-lesson)):
+
+```python
+# Runs on your own computer only: times real connections and adds them to a log.
+import csv
+import datetime
+import socket
+import time
+
+sites = ["example.com", "python.org"]
+stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+with open("network_log.csv", "a", newline="") as file:
+    writer = csv.writer(file)
+    for site in sites:
+        try:
+            start = time.perf_counter()
+            socket.create_connection((site, 443), timeout=3).close()
+            ms = round((time.perf_counter() - start) * 1000, 1)
+        except OSError:
+            ms = -1
+        writer.writerow([stamp, site, ms])
+        print(stamp, site, ms)
+```
+
+Students:
+
+1. Use their own list of at least three sites.
+2. Add a heading row (`time`, `site`, `ms`) only if the file doesn't exist yet. (Hint: `import os` and `os.path.exists("network_log.csv")`, checked before opening.)
+3. Run it three times, then open `network_log.csv` in a spreadsheet and check that every run is there.
+
+For homework, students run it once a day, at different times of day, until Module 6. At the end of class, introduce the [assignment](assignment.qmd): it writes the same log.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+with open("t.txt", "w") as f:
+    f.write("a\n")
+with open("t.txt", "a") as f:
+    f.write("b\n")
+with open("t.txt", "w") as f:
+    f.write("c\n")
+print(open("t.txt").read().split())
+```
+
+## After the Lesson
+
+- Students do the [Lesson 6 practice](practice.qmd#after-lesson-6-keep-a-log), and run `log_run.py` once a day.
+- Read the exit tickets. `['a', 'b', 'c']` means the student thinks every write adds; the last `"w"` empties the file. That's the most important idea of the lesson, so start Lesson 7 with it.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab. These programs create small files (`log.txt`, `network_log.csv`) in the folder you run them from. `l06_log_run.py` needs a real network.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Where did my file go?** The most common question. Python writes to the *current folder*, which in Thonny is the folder of the saved program, and in IDLE or VS Code can be somewhere else. If a file seems to vanish, print `os.getcwd()`.
+- **The browser's files.** Step-through boxes and runnable cells write to a pretend file system in the browser's memory. It's gone when the page is reloaded. That's another "where does my code run?" moment.
+- **Spreadsheets and `-1`.** The log marks failures as `-1`, so a spreadsheet average would be wrong. Module 6 handles it; mention it if a student averages the column now.
+- **Keep the log.** Students should keep `network_log.csv` in `ics3u/module-05/` (and copy it to `ics3u/toolkit/` with the assignment). Module 6 asks for it. Students who lose it can use a classmate's or a sample.
+- **A1.6** (write programs that declare, initialize, modify, and access arrays) is building lists from a file and rows to write. **A3.1** (use existing subprograms) is `open()`, `csv`, and `datetime`. **A4.1** is Spot the Problem: an overwritten log (logic) and writing a number (`TypeError`). **A4.4** (tracing) is the predict-then-step work.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 5](lesson-05-when-the-network-fails.qmd) · [Lesson 6 slides](lesson-06-keep-a-log-slides.qmd) · [Module 5 overview](index.qmd) · [Practice](practice.qmd#after-lesson-6-keep-a-log) · [Lesson 7 →](lesson-07-downloading-a-web-page.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

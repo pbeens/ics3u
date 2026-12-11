@@ -80,9 +80,9 @@ Put the prime check inside another loop. Read this **without running it**, then 
 
 {{< stepper file="examples/l03_primes_up_to.py" >}}
 
-## Investigate (25 min)
+## Investigate (20 min)
 
-### The suite (10 min)
+### The suite (8 min)
 
 Read the suite. Name the three tests. Which do you predict is slowest? Run it here, then on the classroom computer.
 
@@ -128,7 +128,7 @@ print(f"{'Primes':<10}{prime_time:>8.3f} s  ({primes} found)")
 "`break` leaves the loop immediately. Once we've found one divisor, the number isn't prime, so there's no point checking the rest. A smarter algorithm, again, beats a faster computer."
 :::
 
-### Fair tests: the median (7 min)
+### Fair tests: the median (6 min)
 
 Predict, then step.
 
@@ -140,7 +140,7 @@ Predict, then step.
 - "Fair also means: close other programs, use the same test on every computer, and change only one thing at a time. That's good science."
 :::
 
-### Spot the problem (8 min)
+### Spot the problem (6 min)
 
 Predict, then step.
 

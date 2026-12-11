@@ -1,0 +1,205 @@
+---
+title: "Lesson 4: How Far Away Is That Server?"
+subtitle: "Module 5 — On the Network"
+format: live-html
+engine: markdown
+expectations: [A1.6, A2.3, A4.1, A4.4]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A1.6, A2.3, A4.1, A4.4 · [Module 5 overview](index.qmd) · **Previous:** [Lesson 3](lesson-03-names-to-numbers-dns.qmd) · **Next:** [Lesson 5](lesson-05-when-the-network-fails.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-04-how-far-away-is-that-server-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-4-how-far-away-is-that-server){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Quick Build: Speed Log Summary](quick-build-speed-log-summary.qmd){.btn .btn-sm .btn-soft} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** how long a server takes to answer, its **response time** or **latency**, measured in milliseconds, says a lot about a connection. Timing a connection to each site in a list gives a list of numbers, and four classic algorithms summarize any list: **count**, **total** (and average), **lowest**, and **highest**. Python has `min()`, `max()`, and `sum()`, but writing them yourself shows how they work and lets you find *which* site was fastest.
+- **Students will:** time real connections on the classroom computer; trace a total-and-average loop; trace a lowest-and-highest loop and find out why it starts at the first element; find the fastest site's name with an index; compare with `min()`, `max()`, `sum()`, and `sorted()`; find a lowest that starts at 0 and an average printed inside the loop.
+- **Students make:** the [Speed Log Summary Quick Build](quick-build-speed-log-summary.qmd): start in class, finish for next class.
+- **Prepare:** run `l04_response_timer.py` on the classroom computer before class. Times vary with the network, so a projector run is a good conversation starter. If outside connections are blocked, use the step-through programs only.
+- **After class:** [Lesson 4 practice](practice.qmd#after-lesson-4-how-far-away-is-that-server), and finish the Quick Build.
+- **Where it fits:** Module 3 timed loops with `time.perf_counter()`; Lesson 3 built lists of results. Today they combine. Lesson 5 makes the timer survive a site that doesn't answer, and the assignment reports the fastest, slowest, and average.
+
+## Learning Goals
+
+- Time a network connection, and explain what response time measures.
+- Write loops that count, total, average, and find the lowest and highest values in a list.
+- Find the position of the lowest value, to report *which* element it was.
+
+## Success Criteria
+
+Students can say:
+
+- I can explain why `lowest` starts at `times[0]` and not at 0.
+- I can find the average of a list, and say where the division goes.
+- I can report the name of the fastest site, not just its time.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Last lesson: what does DNS do?
+2. Last lesson: what's the bug in `results = results.append(site)`?
+3. Module 3: how do you time a block of code with `time.perf_counter()`?
+
+Then pose the problem: "A web page feels slow. Is the website slow, or is it you? Time a few sites. If they're *all* slow, it's probably you."
+
+## Teach: Timing Connections (15 min)
+
+On the classroom computer, open and run `l04_response_timer.py`. Read it with the class first.
+
+```python
+# Runs on your own computer only: the browser can't open network connections.
+import socket
+import time
+
+sites = ["example.com", "wikipedia.org", "python.org"]
+times = []
+for site in sites:
+    start = time.perf_counter()
+    connection = socket.create_connection((site, 443), timeout=3)
+    connection.close()
+    ms = (time.perf_counter() - start) * 1000
+    times.append(ms)
+    print(f"{site:<16}{ms:6.1f} ms")
+print(f"Average: {sum(times) / len(times):.1f} ms")
+```
+
+Run it two or three times. The numbers change every time.
+
+::: {.callout-tip title="Teacher prompt: response time (first use)"}
+- "`socket.create_connection()` opens a connection to a server, the same first step your browser takes. Port `443` is the door for secure websites; Lesson 8 explains ports."
+- "We time how long it takes to get an answer. That's **response time**, or **latency**, in **milliseconds**: thousandths of a second. Under 50 ms feels instant; over 200 ms, games lag."
+- "Distance matters: a signal in a cable takes about 5 ms per 1,000 km each way. So does how busy the network is, which is why the numbers change."
+:::
+
+Now the summary, without the network. Predict, then step.
+
+{{< stepper file="examples/l04_total_average.py" >}}
+
+"An **accumulator**, from Module 3: start at 0, add each element. The average divides by `len(times)` *after* the loop, once."
+
+## Predict, Then Step: Fastest and Slowest (10 min)
+
+Read this **without running it**, then answer in tracing notebooks:
+
+1. What are `lowest` and `highest` before the loop?
+2. Make a trace table: `t`, `lowest`, `highest`, one row per pass.
+3. Write the exact output.
+
+{{< stepper file="examples/l04_lowest_highest.py" >}}
+
+::: {.callout-tip title="Teacher prompt: lowest and highest (first use)"}
+"Start with the first element as your best guess, then look at each one: if it beats the best so far, it becomes the new best. Starting with `times[0]` matters: it's a real value from the list, so the answer is always one of the list's elements."
+:::
+
+## Investigate (25 min)
+
+### Which site was fastest? (8 min)
+
+Predict, then step.
+
+{{< stepper file="examples/l04_which_site.py" >}}
+
+1. What does `best` hold: a time, or an index?
+2. Why keep the index instead of the time? (So you can look up the site in the parallel list.)
+3. What changes to find the *slowest* site?
+
+### Python's own tools (7 min)
+
+Predict, then step. Watch the last line carefully.
+
+{{< stepper file="examples/l04_builtins.py" >}}
+
+1. What do `min()`, `max()`, and `sum()` do? Why didn't we start with them?
+2. Did `sorted()` change `times`? How can you tell?
+
+Then predict, and step through one more count.
+
+{{< stepper file="examples/l04_count_slow.py" >}}
+
+### Spot the problem (10 min)
+
+Predict what will happen, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l04_mistake_start_zero.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l04_mistake_average_inside.py" >}}
+
+1. Program A: why is the fastest time 0? Is 0 in the list? Fix line 2.
+2. Program B: how many lines does it print? Which line is in the wrong place? Fix it.
+3. Both are logic errors. Which test values would show each one? (Program A: any list of positive times. Program B: any list with more than one time.)
+
+## Modify (5 min)
+
+Predict each change, then run it.
+
+1. Change `LIMIT` to 25. How many are over now?
+2. Also count how many are **under** 20 ms.
+3. Print the slow times themselves, by building a list `slow_times` with `.append()`.
+
+```{pyodide}
+LIMIT = 30
+times = [31.5, 18.0, 44.25, 26.25]
+slow = 0
+for t in times:
+    if t > LIMIT:
+        slow += 1
+print(slow, "of", len(times), "over", LIMIT, "ms")
+```
+
+## Make: Speed Log Summary (10 min, then homework)
+
+Students start the [Speed Log Summary Quick Build](quick-build-speed-log-summary.qmd), saved as `speed_log_summary.py` in `ics3u/module-05/lesson-04/`. In class: the count, total, and average of a list of download speeds. The fastest, slowest, below-target count, and the stretch are homework.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+speeds = [50, 120, 85, 20]
+best = speeds[0]
+for s in speeds:
+    if s > best:
+        best = s
+print(best, sum(speeds) / len(speeds))
+```
+
+## After the Lesson
+
+- Students do the [Lesson 4 practice](practice.qmd#after-lesson-4-how-far-away-is-that-server) and finish the Quick Build.
+- Read the exit tickets. `120 68.75` is right. `68` means integer division was assumed (`/` always gives a decimal); `50` for the first value means the student traced only the first pass.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab. `l04_response_timer.py` needs a real network.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Connection time isn't ping.** `socket.create_connection()` measures how long a TCP connection takes to open, which is close to one round trip. `ping` uses a different protocol (ICMP) that often needs administrator rights and is sometimes blocked. The numbers are similar; the course uses connections because they work for everyone.
+- **The first connection is slower.** It includes the DNS lookup (Lesson 3). Run the timer twice and the second run is often faster, thanks to DNS caching. Good evidence for a fair test (Module 3): repeat and take the median.
+- **Be a good network citizen.** Short lists, a few runs. No loops that hammer a site thousands of times.
+- **`min()` and `max()`** are fine in students' own programs, but the Quick Build and assignment ask for the loop at least once, because A2.3 names finding the highest and lowest as algorithms to write.
+- **A1.6** (write programs that access and modify arrays) is reading the lists by index. **A2.3** (algorithms with nested structures: count, total, highest, lowest) is the centre of the lesson: loops with an `if` inside. **A4.1** is Spot the Problem: two logic errors. **A4.4** (tracing) is the trace table for the lowest-and-highest loop.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 3](lesson-03-names-to-numbers-dns.qmd) · [Lesson 4 slides](lesson-04-how-far-away-is-that-server-slides.qmd) · [Module 5 overview](index.qmd) · [Practice](practice.qmd#after-lesson-4-how-far-away-is-that-server) · [Quick Build](quick-build-speed-log-summary.qmd) · [Lesson 5 →](lesson-05-when-the-network-fails.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

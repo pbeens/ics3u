@@ -1,0 +1,233 @@
+---
+title: "Lesson 1: Who Am I on the Network?"
+subtitle: "Module 5 — On the Network"
+format: live-html
+engine: markdown
+expectations: [A1.2, A3.1, A4.1, A4.4]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A1.2, A3.1, A4.1, A4.4 · [Module 5 overview](index.qmd) · **Previous:** [Module 4, Lesson 11](../module-04-passwords-and-secret-messages/lesson-11-review-and-work-period.qmd) · **Next:** [Lesson 2](lesson-02-lists-properly.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-01-who-am-i-on-the-network-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-1-who-am-i-on-the-network){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** every computer on a network has a **host name** and an **IP address**, a number that says where to send its messages. The address at home or school is usually **private** (`192.168...` or `10...`): it works only inside that network, and a router shares one public address among everyone. IPv4 addresses are 32 bits, and the world ran out of them; IPv6 addresses are 128 bits.
+- **Students will:** run a program on the classroom computer that reports its host name and local IP address; run the same calls in the browser and get a fake answer; use the `ipaddress` module to tell private from public addresses and IPv4 from IPv6; find the address in the operating system's settings; find a text comparison that gets addresses wrong and an address that can't exist.
+- **Students make:** `network_facts.py`, which reports the computer's host name, local address, and whether it's private: the first piece of the module's assignment.
+- **Prepare:** run `l01_whoami.py` (in [Code for This Lesson](#code-for-this-lesson)) on the classroom computer before class. If it fails, check the [requirements table](../../before-you-begin.qmd#what-students-programs-need) with IT. **Don't show your own computer's output on the projector if it reveals anything you'd rather keep private**; the sample output below is made up.
+- **After class:** [Lesson 1 practice](practice.qmd#after-lesson-1-who-am-i-on-the-network).
+- **Where it fits:** Module 1 found out about the computer itself; Module 4 turned numbers into binary. Today the computer has an address, and Lesson 2 splits it into a list and shows each part in binary.
+
+## Learning Goals
+
+- Explain what a host name and an IP address are, and the difference between private and public addresses.
+- Use the `socket` and `ipaddress` modules to find and describe an address.
+- Explain why IPv6 was needed, using powers of two.
+
+## Success Criteria
+
+Students can say:
+
+- I can find my computer's local IP address with a program and in the settings.
+- I can explain why my address at school starts with `10` or `192.168`, and why that's fine even though thousands of other networks use the same numbers.
+- I can explain why comparing addresses as text gives the wrong answer.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Module 4: how many values can 8 bits hold? 32 bits? (Write it as a power of 2.)
+2. Module 4: what does `"192.168.1.24".find(".")` give?
+3. Module 1: what does `platform.node()` report?
+
+Then pose the problem: "When you load a web page, the page has to come back to *your* computer and not the one next to you. How does the network know which computer is which?"
+
+## Teach: A Name and an Address (15 min)
+
+On the classroom computer, open and run `l01_whoami.py`. Read it with the class first: which line finds the name? Which finds the address?
+
+```python
+# Runs on your own computer only: the browser can't see your network.
+import platform
+import socket
+
+name = socket.gethostname()
+probe = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+probe.connect(("8.8.8.8", 80))    # no data is sent; this just picks a route
+address = probe.getsockname()[0]
+probe.close()
+
+print("platform.node():", platform.node())
+print("Host name:      ", name)
+print("Local address:  ", address)
+```
+
+Sample output (made up; every computer's is different):
+
+```text
+platform.node(): LAB-PC-14
+Host name:       LAB-PC-14
+Local address:   10.20.4.117
+```
+
+::: {.callout-tip title="Teacher prompt: host names and IP addresses (first use)"}
+- "Every computer on a network has a **host name**, a name people can read, and an **IP address**, four numbers from 0 to 255 separated by dots. The address is what the network actually uses to deliver messages, like a street address."
+- "`socket` is Python's module for network connections. Lines 6 to 9 ask: *if I wanted to reach the internet, which of my addresses would I use?* Nothing is sent."
+- "`platform.node()` from Module 1 gives the same name. Two modules, one fact."
+:::
+
+Now run the same calls in the browser.
+
+```{pyodide}
+import socket
+
+print("Host name:", socket.gethostname())
+print("example.com is at", socket.gethostbyname("example.com"))
+```
+
+"`emscripten` isn't your computer. The browser runs Python in a sealed box with a pretend network, so it makes up an answer. Remember Module 1: *where does my code run?* For this module, the answer has to be your real computer."
+
+Then predict and step through the `ipaddress` module.
+
+{{< stepper file="examples/l01_private.py" >}}
+
+::: {.callout-tip title="Teacher prompt: private and public addresses (first use)"}
+"Addresses that start with `10.`, `192.168.`, or `172.16` to `172.31` are **private**: anyone can use them inside their own network, so thousands of homes all have a `192.168.1.24`. Your router has one **public** address and passes messages back and forth for everyone inside. That's why your computer's address at school isn't the address websites see."
+:::
+
+## Predict, Then Step: IPv4 and IPv6 (10 min)
+
+Read this **without running it**, then answer in tracing notebooks:
+
+1. Which address is IPv4 and which is IPv6? How can you tell by looking?
+2. Is `192.168.1.24` loopback? What do you think *loopback* means?
+3. Write the exact output.
+
+{{< stepper file="examples/l01_versions.py" >}}
+
+"`127.0.0.1` is **loopback**: an address that always means *this computer*. Its name is `localhost`. We'll use it in Lesson 8 to run a web server."
+
+## Investigate (25 min)
+
+### Running out of addresses (8 min)
+
+Predict, then step.
+
+{{< stepper file="examples/l01_count_addresses.py" >}}
+
+1. IPv4 addresses are 32 bits. Why is the count `2 ** 32`?
+2. Compare it with the number of people. Each person has a phone, a laptop, a game console... What's the problem?
+3. How do private addresses help? How does IPv6 solve it for good?
+
+### Find your address in the settings (7 min)
+
+Students find their computer's IP address without Python and check that it matches the program's.
+
+::: {.panel-tabset group="os"}
+
+## <i class="bi bi-windows"></i> Windows
+
+Open **Command Prompt** or **PowerShell** and type `ipconfig`. Look for **IPv4 Address** under the adapter you're using (Wi-Fi or Ethernet).
+
+## <i class="bi bi-apple"></i> macOS
+
+Open **System Settings** › **Network**, choose Wi-Fi or Ethernet, and click **Details**; or in Terminal type `ipconfig getifaddr en0`.
+
+## <i class="bi bi-ubuntu"></i> Linux
+
+In a terminal, type `hostname -I` or `ip addr`.
+
+:::
+
+"Do you see an IPv6 address too? Most computers have both."
+
+### Spot the problem (10 min)
+
+Predict what will happen, then step through each.
+
+**Program A**
+
+{{< stepper file="examples/l01_mistake_compare.py" >}}
+
+**Program B**
+
+{{< stepper file="examples/l01_mistake_bad_address.py" >}}
+
+1. Program A: which address is really bigger? Why does Python say `9.0.0.1` is? (Module 4: text is compared one character at a time.)
+2. Program B: why can't `300` be part of an IPv4 address? (Each part is one byte.)
+3. Which is a logic error and which is a run-time error? How could Program B check first? (Module 2: `try`/`except ValueError`.)
+
+## Modify (5 min)
+
+Predict each change, then run it.
+
+1. Add `"172.20.1.5"` and `"8.8.8.8"` to the list.
+2. Count how many addresses are private, and print the count after the loop.
+3. Print `IPv6` or `IPv4` for each address, using `.version`. Add `"2001:db8::24"`. (`2001:db8::` addresses are reserved for examples, so Python treats them as private.)
+
+```{pyodide}
+import ipaddress
+
+for text in ["192.168.1.24", "10.0.0.5", "142.250.65.78"]:
+    address = ipaddress.ip_address(text)
+    print(text, "private:", address.is_private)
+```
+
+## Make: Network Facts (10 min)
+
+On the classroom computer, students save `network_facts.py` in `ics3u/module-05/lesson-01/`. It:
+
+1. Prints the host name and local IP address (start from `l01_whoami.py`).
+2. Uses `ipaddress` to say whether the address is private, and whether it's IPv4 or IPv6.
+3. Prints a sentence explaining what *private* means for this computer.
+
+Students paste their output as a comment, and keep the file: the assignment's first section does the same job. Students who finish early add it to their Module 1 `report_card.py`.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+import ipaddress
+
+print(ipaddress.ip_address("10.1.2.3").is_private)
+print(ipaddress.ip_address("8.8.4.4").is_private)
+print(ipaddress.ip_address("::1").version)
+```
+
+## After the Lesson
+
+- Students do the [Lesson 1 practice](practice.qmd#after-lesson-1-who-am-i-on-the-network).
+- Read the exit tickets. `True` on line 2 means the student thinks every address is private; `4` on line 3 means they didn't spot the colons of an IPv6 address.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab. `l01_whoami.py` needs a real computer on a real network; in Colab it reports Google's computer, not yours.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Privacy.** A private address like `10.20.4.117` reveals almost nothing outside the school. A *public* address (what websites see, shown by sites like *whatismyip*) can reveal a rough location: students shouldn't post theirs. Host names sometimes include a person's name (`Sams-MacBook`); if so, students can blank it out in what they hand in.
+- **The probe trick.** Connecting a UDP socket sends no data; it only makes the operating system choose an outgoing address. It fails with `OSError` when there's no network at all. The assignment's skeleton handles that for students.
+- **Several addresses.** A computer with Wi-Fi and Ethernet, or a VPN, has several addresses. The program reports the one used to reach the internet. If `ipconfig` shows a different one, that's a good discussion, not an error.
+- **`2001:db8::`** is the IPv6 range reserved for documentation, and `ipaddress` counts it as private, along with the IPv4 documentation ranges (`192.0.2.x`, `198.51.100.x`, `203.0.113.x`) that later lessons use for made-up sites.
+- **A1.2** (how data is represented) is the address as four bytes and the 32-bit and 128-bit counts. **A3.1** (use existing subprograms) is `socket` and `ipaddress`. **A4.1** is Spot the Problem: a text comparison (logic) and an impossible address (`ValueError`). **A4.4** (tracing) is the predict-then-step work.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Module 5 overview](index.qmd) · [Lesson 1 slides](lesson-01-who-am-i-on-the-network-slides.qmd) · [Practice](practice.qmd#after-lesson-1-who-am-i-on-the-network) · [Lesson 2 →](lesson-02-lists-properly.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

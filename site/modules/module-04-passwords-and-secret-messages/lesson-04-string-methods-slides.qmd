@@ -1,0 +1,160 @@
+---
+title: "String Methods"
+subtitle: "Module 4, Lesson 4"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 4 plan](lesson-04-string-methods.html) · [Module 4](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. For `word = "school"`: `word[0]`, `word[-1]`, `word[1:4]`?
+2. Why does `word[0] = "S"` fail?
+3. What does `input().strip()` do?
+
+## How does a sign-up page check?
+
+*Your password needs a capital letter, a digit, and a symbol.*
+
+Compare every character with a list of 26 capitals... or ask Python?
+
+## Methods
+
+{{< stepper file="examples/l04_count_replace.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (methods, first use): "A method is a function that belongs to a value, called with a dot. You've used .strip() already. Methods give back a new string: text is still banana after every line. .find() gives the index of the first match, or -1."
+:::
+
+## Yes-or-no methods
+
+{{< stepper file="examples/l04_tests.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT: "Methods that start with is answer True or False. abc123 isn't all letters, so isalpha is False. This is how a sign-up page checks your password."
+:::
+
+## What's in a password?
+
+1. How many times does the loop run?
+2. Which branch does `!` go into?
+3. The exact output?
+
+{{< stepper file="examples/l04_char_types.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+This loop is most of a password checker. In two lessons it goes inside a function.
+:::
+
+## `in`
+
+{{< stepper file="examples/l04_in.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (in, first use with strings): "in asks whether one string appears inside another. Sign-up pages use it to reject passwords that contain your username or the word password."
+:::
+
+## What counts as a digit?
+
+{{< stepper file="examples/l04_digits_only.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+The decimal point and the minus sign aren't digits, and an empty string has no digits at all. isdigit() is fine for a year or a PIN, not for any number.
+:::
+
+## Making a username
+
+{{< stepper file="examples/l04_username.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Ask: why strip before [0]? What would O'Brien give? That's the start of the Quick Build.
+:::
+
+## Spot the problem: A
+
+{{< stepper file="examples/l04_mistake_unchanged.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Hello, ada: line 2 makes ADA and throws it away. Fix: name = name.upper(). A logic error, with no message.
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l04_mistake_attribute.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+Checking..., then AttributeError on line 3: strings have no length() method. Use len(password).
+:::
+
+## Modify
+
+1. Try `"purple ocean lamp"`. Where do spaces go?
+2. Count spaces with their own `elif`
+3. After the loop: `Strong` if every count but spaces is at least 1
+
+```{pyodide}
+password = "Tiger42!"    # a made-up password
+upper = 0
+lower = 0
+digits = 0
+other = 0
+for ch in password:
+    if ch.isupper():
+        upper += 1
+    elif ch.islower():
+        lower += 1
+    elif ch.isdigit():
+        digits += 1
+    else:
+        other += 1
+print("Upper:", upper, "Lower:", lower, "Digits:", digits, "Other:", other)
+```
+
+## Make: Username Maker
+
+Start the [Quick Build](quick-build-username-maker.qmd): `username_maker.py` in `ics3u/module-04/lesson-04/`.
+
+- In class: first initial + first six letters of the last name
+- Homework: remove spaces, hyphens, apostrophes; check the input; test table
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+word = "Level 10"
+print(word.lower())
+print(word.count("e"))
+print(word.replace(" ", "_"))
+print("10" in word)
+```
+
+## After class
+
+Do the [Lesson 4 practice](practice.qmd#after-lesson-4-string-methods) and finish the Quick Build.

@@ -1,0 +1,2287 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-CA" xml:lang="en-CA"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Module 5 Practice – ICS3U</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../images/logo.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-70e6ac4c2bf3d0217192f470ddb3b698.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-9785a595f2983b58490fed32fee35998.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-70e6ac4c2bf3d0217192f470ddb3b698.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
+<link href="../../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
+<script src="../../site_libs/quarto-contrib/stepper-1.0.0/stepper.js"></script>
+<link href="../../site_libs/quarto-contrib/stepper-1.0.0/stepper.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="module" src="../../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="../../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="Module 5 Practice – ICS3U">
+<meta property="og:description" content="Module 5 — On the Network · For students">
+<meta property="og:image" content="https://peter.beens.ca/ics3u/modules/module-05-on-the-network/images/social-preview.png">
+<meta property="og:site_name" content="ICS3U">
+<meta name="twitter:title" content="Module 5 Practice – ICS3U">
+<meta name="twitter:description" content="Module 5 — On the Network · For students">
+<meta name="twitter:image" content="https://peter.beens.ca/ics3u/modules/module-05-on-the-network/images/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../images/logo.svg" alt="" class="navbar-logo light-content">
+    <img src="../../images/logo.svg" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">ICS3U</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-getting-started" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Getting Started</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-getting-started">    
+        <li>
+    <a class="dropdown-item" href="../../before-you-begin.html">
+ <span class="dropdown-text">Before You Begin</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../how-a-lesson-works.html">
+ <span class="dropdown-text">How a Lesson Works</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../scope-and-sequence.html">
+ <span class="dropdown-text">Scope and Sequence</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../expectation-coverage.html">
+ <span class="dropdown-text">Expectation Coverage</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">For students</li>
+        <li>
+    <a class="dropdown-item" href="../../course-folder.html">
+ <span class="dropdown-text">Set Up Your Course Folder</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-modules" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Modules</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-modules">    
+        <li>
+    <a class="dropdown-item" href="../../modules/module-01-about-this-computer/index.html">
+ <span class="dropdown-text">1. About This Computer</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/module-02-spec-checker/index.html">
+ <span class="dropdown-text">2. Spec Checker</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/module-03-benchmark-lab/index.html">
+ <span class="dropdown-text">3. Benchmark Lab</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/module-04-passwords-and-secret-messages/index.html">
+ <span class="dropdown-text">4. Passwords and Secret Messages</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/module-05-on-the-network/index.html">
+ <span class="dropdown-text">5. On the Network</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/module-06-data-detective/index.html">
+ <span class="dropdown-text">6. Data Detective (planned)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../modules/module-07-software-project/index.html">
+ <span class="dropdown-text">7. Software Development Project (planned)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../../modules/computer-science-in-the-world/index.html">
+ <span class="dropdown-text">Computer Science in the World (planned)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://buymeacoffee.com/pbeens"> 
+<span class="menu-text">☕ Buy me a coffee</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../course-folder.html">For students</a></li><li class="breadcrumb-item"><a href="../../modules/module-05-on-the-network/practice.html">Practice</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 5 overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">For teachers</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-01-who-am-i-on-the-network.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 1 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-02-lists-properly.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 2 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-03-names-to-numbers-dns.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 3 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-04-how-far-away-is-that-server.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 4 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-05-when-the-network-fails.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 5 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-06-keep-a-log.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 6 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-07-downloading-a-web-page.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 7 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-08-be-the-server.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 8 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-09-how-the-internet-works.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 9 plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-10-review-and-work-period.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 10 plan</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">For the class</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-01-who-am-i-on-the-network-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 1 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-02-lists-properly-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 2 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-03-names-to-numbers-dns-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 3 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-04-how-far-away-is-that-server-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 4 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-05-when-the-network-fails-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 5 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-06-keep-a-log-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 6 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-07-downloading-a-web-page-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 7 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-08-be-the-server-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 8 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-09-how-the-internet-works-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 9 slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/lesson-10-review-and-work-period-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 10 slides</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">For students</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../course-folder.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Set Up Your Course Folder</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/practice.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Practice</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/quick-build-speed-log-summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quick Build: Speed Log Summary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/quick-build-web-address-splitter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quick Build: Web Address Splitter</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/module-05-on-the-network/assignment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Assignment: Is It Me or the Wi-Fi?</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#after-lesson-1-who-am-i-on-the-network" id="toc-after-lesson-1-who-am-i-on-the-network" class="nav-link active" data-scroll-target="#after-lesson-1-who-am-i-on-the-network">After Lesson 1: Who Am I on the Network?</a>
+  <ul class="collapse">
+  <li><a href="#read-and-predict" id="toc-read-and-predict" class="nav-link" data-scroll-target="#read-and-predict">Read and predict</a></li>
+  <li><a href="#spot-the-mistake" id="toc-spot-the-mistake" class="nav-link" data-scroll-target="#spot-the-mistake">Spot the mistake</a></li>
+  <li><a href="#modify" id="toc-modify" class="nav-link" data-scroll-target="#modify">Modify</a></li>
+  <li><a href="#make" id="toc-make" class="nav-link" data-scroll-target="#make">Make</a></li>
+  <li><a href="#code-files" id="toc-code-files" class="nav-link" data-scroll-target="#code-files">Code files</a></li>
+  </ul></li>
+  <li><a href="#after-lesson-2-lists-properly" id="toc-after-lesson-2-lists-properly" class="nav-link" data-scroll-target="#after-lesson-2-lists-properly">After Lesson 2: Lists, Properly</a>
+  <ul class="collapse">
+  <li><a href="#read-and-predict-1" id="toc-read-and-predict-1" class="nav-link" data-scroll-target="#read-and-predict-1">Read and predict</a></li>
+  <li><a href="#spot-the-mistake-1" id="toc-spot-the-mistake-1" class="nav-link" data-scroll-target="#spot-the-mistake-1">Spot the mistake</a></li>
+  <li><a href="#modify-1" id="toc-modify-1" class="nav-link" data-scroll-target="#modify-1">Modify</a></li>
+  <li><a href="#make-1" id="toc-make-1" class="nav-link" data-scroll-target="#make-1">Make</a></li>
+  <li><a href="#code-files-1" id="toc-code-files-1" class="nav-link" data-scroll-target="#code-files-1">Code files</a></li>
+  </ul></li>
+  <li><a href="#after-lesson-3-names-to-numbers-dns" id="toc-after-lesson-3-names-to-numbers-dns" class="nav-link" data-scroll-target="#after-lesson-3-names-to-numbers-dns">After Lesson 3: Names to Numbers (DNS)</a>
+  <ul class="collapse">
+  <li><a href="#read-and-predict-2" id="toc-read-and-predict-2" class="nav-link" data-scroll-target="#read-and-predict-2">Read and predict</a></li>
+  <li><a href="#spot-the-mistake-2" id="toc-spot-the-mistake-2" class="nav-link" data-scroll-target="#spot-the-mistake-2">Spot the mistake</a></li>
+  <li><a href="#modify-2" id="toc-modify-2" class="nav-link" data-scroll-target="#modify-2">Modify</a></li>
+  <li><a href="#make-2" id="toc-make-2" class="nav-link" data-scroll-target="#make-2">Make</a></li>
+  <li><a href="#code-files-2" id="toc-code-files-2" class="nav-link" data-scroll-target="#code-files-2">Code files</a></li>
+  </ul></li>
+  <li><a href="#after-lesson-4-how-far-away-is-that-server" id="toc-after-lesson-4-how-far-away-is-that-server" class="nav-link" data-scroll-target="#after-lesson-4-how-far-away-is-that-server">After Lesson 4: How Far Away Is That Server?</a>
+  <ul class="collapse">
+  <li><a href="#read-and-predict-3" id="toc-read-and-predict-3" class="nav-link" data-scroll-target="#read-and-predict-3">Read and predict</a></li>
+  <li><a href="#spot-the-mistake-3" id="toc-spot-the-mistake-3" class="nav-link" data-scroll-target="#spot-the-mistake-3">Spot the mistake</a></li>
+  <li><a href="#modify-3" id="toc-modify-3" class="nav-link" data-scroll-target="#modify-3">Modify</a></li>
+  <li><a href="#make-3" id="toc-make-3" class="nav-link" data-scroll-target="#make-3">Make</a></li>
+  <li><a href="#code-files-3" id="toc-code-files-3" class="nav-link" data-scroll-target="#code-files-3">Code files</a></li>
+  </ul></li>
+  <li><a href="#after-lesson-5-when-the-network-fails" id="toc-after-lesson-5-when-the-network-fails" class="nav-link" data-scroll-target="#after-lesson-5-when-the-network-fails">After Lesson 5: When the Network Fails</a>
+  <ul class="collapse">
+  <li><a href="#read-and-predict-4" id="toc-read-and-predict-4" class="nav-link" data-scroll-target="#read-and-predict-4">Read and predict</a></li>
+  <li><a href="#spot-the-mistake-4" id="toc-spot-the-mistake-4" class="nav-link" data-scroll-target="#spot-the-mistake-4">Spot the mistake</a></li>
+  <li><a href="#modify-4" id="toc-modify-4" class="nav-link" data-scroll-target="#modify-4">Modify</a></li>
+  <li><a href="#make-4" id="toc-make-4" class="nav-link" data-scroll-target="#make-4">Make</a></li>
+  <li><a href="#code-files-4" id="toc-code-files-4" class="nav-link" data-scroll-target="#code-files-4">Code files</a></li>
+  </ul></li>
+  <li><a href="#after-lesson-6-keep-a-log" id="toc-after-lesson-6-keep-a-log" class="nav-link" data-scroll-target="#after-lesson-6-keep-a-log">After Lesson 6: Keep a Log</a>
+  <ul class="collapse">
+  <li><a href="#read-and-predict-5" id="toc-read-and-predict-5" class="nav-link" data-scroll-target="#read-and-predict-5">Read and predict</a></li>
+  <li><a href="#spot-the-mistake-5" id="toc-spot-the-mistake-5" class="nav-link" data-scroll-target="#spot-the-mistake-5">Spot the mistake</a></li>
+  <li><a href="#modify-5" id="toc-modify-5" class="nav-link" data-scroll-target="#modify-5">Modify</a></li>
+  <li><a href="#make-5" id="toc-make-5" class="nav-link" data-scroll-target="#make-5">Make</a></li>
+  <li><a href="#code-files-5" id="toc-code-files-5" class="nav-link" data-scroll-target="#code-files-5">Code files</a></li>
+  </ul></li>
+  <li><a href="#after-lesson-7-downloading-a-web-page" id="toc-after-lesson-7-downloading-a-web-page" class="nav-link" data-scroll-target="#after-lesson-7-downloading-a-web-page">After Lesson 7: Downloading a Web Page</a>
+  <ul class="collapse">
+  <li><a href="#read-and-predict-6" id="toc-read-and-predict-6" class="nav-link" data-scroll-target="#read-and-predict-6">Read and predict</a></li>
+  <li><a href="#spot-the-mistake-6" id="toc-spot-the-mistake-6" class="nav-link" data-scroll-target="#spot-the-mistake-6">Spot the mistake</a></li>
+  <li><a href="#modify-6" id="toc-modify-6" class="nav-link" data-scroll-target="#modify-6">Modify</a></li>
+  <li><a href="#make-6" id="toc-make-6" class="nav-link" data-scroll-target="#make-6">Make</a></li>
+  <li><a href="#code-files-6" id="toc-code-files-6" class="nav-link" data-scroll-target="#code-files-6">Code files</a></li>
+  </ul></li>
+  <li><a href="#after-lesson-8-be-the-server" id="toc-after-lesson-8-be-the-server" class="nav-link" data-scroll-target="#after-lesson-8-be-the-server">After Lesson 8: Be the Server</a>
+  <ul class="collapse">
+  <li><a href="#read-and-predict-7" id="toc-read-and-predict-7" class="nav-link" data-scroll-target="#read-and-predict-7">Read and predict</a></li>
+  <li><a href="#modify-7" id="toc-modify-7" class="nav-link" data-scroll-target="#modify-7">Modify</a></li>
+  <li><a href="#make-7" id="toc-make-7" class="nav-link" data-scroll-target="#make-7">Make</a></li>
+  <li><a href="#code-files-7" id="toc-code-files-7" class="nav-link" data-scroll-target="#code-files-7">Code files</a></li>
+  </ul></li>
+  <li><a href="#after-lesson-9-how-the-internet-works" id="toc-after-lesson-9-how-the-internet-works" class="nav-link" data-scroll-target="#after-lesson-9-how-the-internet-works">After Lesson 9: How the Internet Works</a>
+  <ul class="collapse">
+  <li><a href="#read-and-predict-8" id="toc-read-and-predict-8" class="nav-link" data-scroll-target="#read-and-predict-8">Read and predict</a></li>
+  <li><a href="#modify-8" id="toc-modify-8" class="nav-link" data-scroll-target="#modify-8">Modify</a></li>
+  <li><a href="#make-8" id="toc-make-8" class="nav-link" data-scroll-target="#make-8">Make</a></li>
+  <li><a href="#code-files-8" id="toc-code-files-8" class="nav-link" data-scroll-target="#code-files-8">Code files</a></li>
+  </ul></li>
+  <li><a href="#next" id="toc-next" class="nav-link" data-scroll-target="#next">Next</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/pbeens/ics3u/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../course-folder.html">For students</a></li><li class="breadcrumb-item"><a href="../../modules/module-05-on-the-network/practice.html">Practice</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Module 5 Practice</h1>
+<p class="subtitle lead">Module 5 — On the Network · For students</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>For students.</strong> Do each lesson’s practice after that lesson. Read first: predict before you run anything. Write your answers in your <strong>tracing notebook</strong> (paper). The prediction box beside the code isn’t saved. If your teacher asks you to hand something in, put your written answers in a comment at the top of your <code>.py</code> file. · <a href="../../modules/module-05-on-the-network/index.html">Module 5 overview</a></p>
+<p>Save every file in your <a href="../../course-folder.html">course folder</a>, in the folder for that lesson (<code>ics3u/module-05/lesson-01/</code>, and so on).</p>
+<p>The programs on this page run in your browser, so they use made-up sites and addresses. The programs that really use the network run in Thonny, IDLE, or VS Code.</p>
+</div>
+</div>
+</div>
+<section id="after-lesson-1-who-am-i-on-the-network" class="level2">
+<h2 class="anchored" data-anchor-id="after-lesson-1-who-am-i-on-the-network">After Lesson 1: Who Am I on the Network?</h2>
+<section id="read-and-predict" class="level3">
+<h3 class="anchored" data-anchor-id="read-and-predict">Read and predict</h3>
+<p>Read this program <strong>without running it</strong>. Write the exact output in your tracing notebook, then type your prediction in the box and press <strong>Step</strong>.</p>
+<ol type="1">
+<li>Which of the four addresses are private? How can you tell from the first number?</li>
+<li>How many times does <code>count</code> go up?</li>
+<li>Write the exact output.</li>
+</ol>
+<div class="stepper" data-file="l01_practice_read.py"><pre class="stepper-source" hidden="">import ipaddress
+
+count = 0
+for text in ["172.16.0.9", "1.1.1.1", "192.168.0.1", "24.48.1.2"]:
+    if ipaddress.ip_address(text).is_private:
+        count += 1
+print(count, "private addresses")</pre></div>
+</section>
+<section id="spot-the-mistake" class="level3">
+<h3 class="anchored" data-anchor-id="spot-the-mistake">Spot the mistake</h3>
+<p>This program has a mistake. Predict what it prints before it stops, then the error message. Then press <strong>Step</strong>.</p>
+<ol type="1">
+<li>Line 4 uses <code>address.version</code>; line 5 uses <code>address.is_private()</code>. What’s different?</li>
+<li>What kind of error happens on line 5?</li>
+<li>Fix it by deleting two characters.</li>
+</ol>
+<div class="stepper" data-file="l01_practice_mistake.py"><pre class="stepper-source" hidden="">import ipaddress
+
+address = ipaddress.ip_address("192.168.1.24")
+print("Version", address.version)
+print("Private:", address.is_private())</pre></div>
+</section>
+<section id="modify" class="level3">
+<h3 class="anchored" data-anchor-id="modify">Modify</h3>
+<p>Make each change, predict the new output, then run it.</p>
+<ol type="1">
+<li>Add <code>"10.20.30.40"</code> and <code>"8.8.8.8"</code> to the list.</li>
+<li>Print <code>private</code> or <code>public</code> beside each address, instead of <code>True</code> or <code>False</code>.</li>
+<li>Add an IPv6 address, <code>"2001:db8::1"</code>, and print its version too.</li>
+</ol>
+<div>
+<div id="pyodide-1" class="exercise-cell">
+
+</div>
+<script type="pyodide-1-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiaW1wb3J0IGlwYWRkcmVzc1xuXG5mb3IgdGV4dCBpbiBbXCIxOTIuMTY4LjEuMjRcIiwgXCIxNDIuMjUwLjY1Ljc4XCJdOlxuICAgIGFkZHJlc3MgPSBpcGFkZHJlc3MuaXBfYWRkcmVzcyh0ZXh0KVxuICAgIHByaW50KHRleHQsIGFkZHJlc3MuaXNfcHJpdmF0ZSkifQ==
+</script>
+</div>
+</section>
+<section id="make" class="level3">
+<h3 class="anchored" data-anchor-id="make">Make</h3>
+<p>Write <code>address_report.py</code>: ask the user for an IP address, then print its version and whether it’s private. Test it with your own computer’s address from Lesson 1 and with <code>1.1.1.1</code>. (What happens if you type <code>hello</code>? You’ll fix that in Lesson 5.)</p>
+</section>
+<section id="code-files" class="level3">
+<h3 class="anchored" data-anchor-id="code-files">Code files</h3>
+<p>Lesson 1’s programs, including the ones above. Download a <code>.py</code> file for Thonny, IDLE, or VS Code, or open the notebook in Callysto or Colab.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Program</th>
+<th>Python file</th>
+<th>Notebook</th>
+<th>Open notebook in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Browser name</td>
+<td><a href="examples/l01_browser_name.py" download="l01_browser_name.py"><code>l01_browser_name.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-01-browser-name.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-01-browser-name.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-01-browser-name.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Count addresses</td>
+<td><a href="examples/l01_count_addresses.py" download="l01_count_addresses.py"><code>l01_count_addresses.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-01-count-addresses.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-01-count-addresses.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-01-count-addresses.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Mistake: bad address</td>
+<td><a href="examples/l01_mistake_bad_address.py" download="l01_mistake_bad_address.py"><code>l01_mistake_bad_address.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-01-mistake-bad-address.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-01-mistake-bad-address.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-01-mistake-bad-address.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Mistake: compare</td>
+<td><a href="examples/l01_mistake_compare.py" download="l01_mistake_compare.py"><code>l01_mistake_compare.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-01-mistake-compare.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-01-mistake-compare.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-01-mistake-compare.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Practice mistake</td>
+<td><a href="examples/l01_practice_mistake.py" download="l01_practice_mistake.py"><code>l01_practice_mistake.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-01-practice-mistake.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-01-practice-mistake.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-01-practice-mistake.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Practice read</td>
+<td><a href="examples/l01_practice_read.py" download="l01_practice_read.py"><code>l01_practice_read.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-01-practice-read.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-01-practice-read.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-01-practice-read.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Private</td>
+<td><a href="examples/l01_private.py" download="l01_private.py"><code>l01_private.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-01-private.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-01-private.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-01-private.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Versions</td>
+<td><a href="examples/l01_versions.py" download="l01_versions.py"><code>l01_versions.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-01-versions.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-01-versions.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-01-versions.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Whoami</td>
+<td><a href="examples/l01_whoami.py" download="l01_whoami.py"><code>l01_whoami.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-01-whoami.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-01-whoami.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-01-whoami.ipynb">Colab</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="after-lesson-2-lists-properly" class="level2">
+<h2 class="anchored" data-anchor-id="after-lesson-2-lists-properly">After Lesson 2: Lists, Properly</h2>
+<section id="read-and-predict-1" class="level3">
+<h3 class="anchored" data-anchor-id="read-and-predict-1">Read and predict</h3>
+<p>Read this program <strong>without running it</strong>. Trace <code>part</code> and <code>ones</code> in a table, then press <strong>Step</strong>.</p>
+<ol type="1">
+<li>What does <code>mask</code> hold after line 1? Is each element a number or text?</li>
+<li>How many <code>1</code>s are in <code>255</code> written in binary? In <code>0</code>?</li>
+<li>Write the exact output.</li>
+</ol>
+<div class="stepper" data-file="l02_practice_read.py"><pre class="stepper-source" hidden="">mask = "255.255.255.0".split(".")
+ones = 0
+for part in mask:
+    ones += f"{int(part):08b}".count("1")
+print(mask)
+print(ones)</pre></div>
+</section>
+<section id="spot-the-mistake-1" class="level3">
+<h3 class="anchored" data-anchor-id="spot-the-mistake-1">Spot the mistake</h3>
+<p>This program has a mistake. Predict what it prints before it stops, then the error message. Then press <strong>Step</strong>.</p>
+<ol type="1">
+<li>What indexes does <code>range(1, len(octets) + 1)</code> give?</li>
+<li>What are the list’s bounds? Which index is outside them?</li>
+<li>Which element never gets printed? Fix the <code>range()</code> so all four print.</li>
+</ol>
+<div class="stepper" data-file="l02_practice_mistake.py"><pre class="stepper-source" hidden="">octets = [192, 168, 1, 24]
+for i in range(1, len(octets) + 1):
+    print(octets[i])</pre></div>
+</section>
+<section id="modify-1" class="level3">
+<h3 class="anchored" data-anchor-id="modify-1">Modify</h3>
+<p>Make each change, predict the new output, then run it.</p>
+<ol type="1">
+<li>Change the address to <code>10.0.0.5</code>.</li>
+<li>Print only the last element, using a negative index.</li>
+<li>Use <code>.append()</code> to build a list of the four parts as numbers, then print its sum.</li>
+</ol>
+<div>
+<div id="pyodide-2" class="exercise-cell">
+
+</div>
+<script type="pyodide-2-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiYWRkcmVzcyA9IFwiMTkyLjE2OC4xLjI0XCJcbnBhcnRzID0gYWRkcmVzcy5zcGxpdChcIi5cIilcbnByaW50KHBhcnRzKVxucHJpbnQobGVuKHBhcnRzKSwgcGFydHNbMF0pIn0=
+</script>
+</div>
+</section>
+<section id="make-1" class="level3">
+<h3 class="anchored" data-anchor-id="make-1">Make</h3>
+<p>Write <code>octet_check.py</code>: ask for an IPv4 address, split it, and print <em>Looks like IPv4</em> if it has exactly four parts and every part is a number from 0 to 255. Otherwise print what’s wrong.</p>
+</section>
+<section id="code-files-1" class="level3">
+<h3 class="anchored" data-anchor-id="code-files-1">Code files</h3>
+<p>Lesson 2’s programs, including the ones above.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Program</th>
+<th>Python file</th>
+<th>Notebook</th>
+<th>Open notebook in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Append</td>
+<td><a href="examples/l02_append.py" download="l02_append.py"><code>l02_append.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-02-append.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-02-append.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-02-append.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Ip binary</td>
+<td><a href="examples/l02_ip_binary.py" download="l02_ip_binary.py"><code>l02_ip_binary.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-02-ip-binary.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-02-ip-binary.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-02-ip-binary.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>List basics</td>
+<td><a href="examples/l02_list_basics.py" download="l02_list_basics.py"><code>l02_list_basics.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-02-list-basics.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-02-list-basics.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-02-list-basics.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Lists change</td>
+<td><a href="examples/l02_lists_change.py" download="l02_lists_change.py"><code>l02_lists_change.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-02-lists-change.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-02-lists-change.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-02-lists-change.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Mistake: bounds</td>
+<td><a href="examples/l02_mistake_bounds.py" download="l02_mistake_bounds.py"><code>l02_mistake_bounds.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-02-mistake-bounds.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-02-mistake-bounds.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-02-mistake-bounds.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Mistake: text sum</td>
+<td><a href="examples/l02_mistake_text_sum.py" download="l02_mistake_text_sum.py"><code>l02_mistake_text_sum.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-02-mistake-text-sum.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-02-mistake-text-sum.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-02-mistake-text-sum.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Practice mistake</td>
+<td><a href="examples/l02_practice_mistake.py" download="l02_practice_mistake.py"><code>l02_practice_mistake.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-02-practice-mistake.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-02-practice-mistake.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-02-practice-mistake.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Practice read</td>
+<td><a href="examples/l02_practice_read.py" download="l02_practice_read.py"><code>l02_practice_read.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-02-practice-read.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-02-practice-read.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-02-practice-read.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Split ip</td>
+<td><a href="examples/l02_split_ip.py" download="l02_split_ip.py"><code>l02_split_ip.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-02-split-ip.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-02-split-ip.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-02-split-ip.ipynb">Colab</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="after-lesson-3-names-to-numbers-dns" class="level2">
+<h2 class="anchored" data-anchor-id="after-lesson-3-names-to-numbers-dns">After Lesson 3: Names to Numbers (DNS)</h2>
+<section id="read-and-predict-2" class="level3">
+<h3 class="anchored" data-anchor-id="read-and-predict-2">Read and predict</h3>
+<p>Read this program <strong>without running it</strong>. Write the exact output, then press <strong>Step</strong>.</p>
+<ol type="1">
+<li>What does <code>canadian</code> hold before the loop starts?</li>
+<li>Which sites pass the <code>if</code>?</li>
+<li>Write the exact output.</li>
+</ol>
+<div class="stepper" data-file="l03_practice_read.py"><pre class="stepper-source" hidden="">sites = ["a.ca", "bb.com", "ccc.org", "dd.ca"]
+canadian = []
+for site in sites:
+    if site.endswith(".ca"):
+        canadian.append(site)
+print(canadian)
+print(len(canadian), len(sites))</pre></div>
+</section>
+<section id="spot-the-mistake-2" class="level3">
+<h3 class="anchored" data-anchor-id="spot-the-mistake-2">Spot the mistake</h3>
+<p>This program has a mistake. Predict what it prints before it stops, then the error message. Then press <strong>Step</strong>.</p>
+<ol type="1">
+<li>What does <code>.index()</code> return for <code>a.ca</code>?</li>
+<li>What does <code>.index()</code> do when the element isn’t in the list?</li>
+<li>Fix it so the program checks with <code>in</code> first and prints <em>not found</em>.</li>
+</ol>
+<div class="stepper" data-file="l03_practice_mistake.py"><pre class="stepper-source" hidden="">sites = ["a.ca", "bb.com"]
+print(sites.index("a.ca"))
+print(sites.index("cc.org"))</pre></div>
+</section>
+<section id="modify-2" class="level3">
+<h3 class="anchored" data-anchor-id="modify-2">Modify</h3>
+<p>Make each change, predict the new output, then run it.</p>
+<ol type="1">
+<li>Search for <code>games.example.com</code> instead.</li>
+<li>Search for a site that isn’t in the list. What prints?</li>
+<li>Count how many addresses start with <code>198.51.100</code>, and print the count.</li>
+</ol>
+<div>
+<div id="pyodide-3" class="exercise-cell">
+
+</div>
+<script type="pyodide-3-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoic2l0ZXMgPSBbXCJzY2hvb2wuZXhhbXBsZS5jYVwiLCBcIm5ld3MuZXhhbXBsZS5vcmdcIiwgXCJnYW1lcy5leGFtcGxlLmNvbVwiXVxuYWRkcmVzc2VzID0gW1wiMTkyLjAuMi4xMFwiLCBcIjE5OC41MS4xMDAuN1wiLCBcIjIwMy4wLjExMy40MlwiXVxuXG53YW50ZWQgPSBcIm5ld3MuZXhhbXBsZS5vcmdcIlxuZm91bmQgPSBGYWxzZVxuZm9yIGkgaW4gcmFuZ2UobGVuKHNpdGVzKSk6XG4gICAgaWYgc2l0ZXNbaV0gPT0gd2FudGVkOlxuICAgICAgICBwcmludCh3YW50ZWQsIFwiaXMgYXRcIiwgYWRkcmVzc2VzW2ldKVxuICAgICAgICBmb3VuZCA9IFRydWVcbmlmIG5vdCBmb3VuZDpcbiAgICBwcmludCh3YW50ZWQsIFwibm90IGZvdW5kXCIpIn0=
+</script>
+</div>
+</section>
+<section id="make-2" class="level3">
+<h3 class="anchored" data-anchor-id="make-2">Make</h3>
+<p>Write <code>lookup_three.py</code>: build a list of three sites you use, look up each one with <code>socket.gethostbyname()</code>, and append each address to a second list. Then print the two lists side by side.</p>
+</section>
+<section id="code-files-2" class="level3">
+<h3 class="anchored" data-anchor-id="code-files-2">Code files</h3>
+<p>Lesson 3’s programs, including the ones above.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Program</th>
+<th>Python file</th>
+<th>Notebook</th>
+<th>Open notebook in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Build list</td>
+<td><a href="examples/l03_build_list.py" download="l03_build_list.py"><code>l03_build_list.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-03-build-list.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-03-build-list.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-03-build-list.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>In index</td>
+<td><a href="examples/l03_in_index.py" download="l03_in_index.py"><code>l03_in_index.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-03-in-index.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-03-in-index.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-03-in-index.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Lookup</td>
+<td><a href="examples/l03_lookup.py" download="l03_lookup.py"><code>l03_lookup.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-03-lookup.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-03-lookup.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-03-lookup.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Mistake: append</td>
+<td><a href="examples/l03_mistake_append.py" download="l03_mistake_append.py"><code>l03_mistake_append.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-03-mistake-append.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-03-mistake-append.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-03-mistake-append.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Mistake: reset</td>
+<td><a href="examples/l03_mistake_reset.py" download="l03_mistake_reset.py"><code>l03_mistake_reset.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-03-mistake-reset.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-03-mistake-reset.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-03-mistake-reset.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Parallel</td>
+<td><a href="examples/l03_parallel.py" download="l03_parallel.py"><code>l03_parallel.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-03-parallel.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-03-parallel.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-03-parallel.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Practice mistake</td>
+<td><a href="examples/l03_practice_mistake.py" download="l03_practice_mistake.py"><code>l03_practice_mistake.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-03-practice-mistake.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-03-practice-mistake.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-03-practice-mistake.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Practice read</td>
+<td><a href="examples/l03_practice_read.py" download="l03_practice_read.py"><code>l03_practice_read.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-03-practice-read.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-03-practice-read.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-03-practice-read.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Search</td>
+<td><a href="examples/l03_search.py" download="l03_search.py"><code>l03_search.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-03-search.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-03-search.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-03-search.ipynb">Colab</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="after-lesson-4-how-far-away-is-that-server" class="level2">
+<h2 class="anchored" data-anchor-id="after-lesson-4-how-far-away-is-that-server">After Lesson 4: How Far Away Is That Server?</h2>
+<section id="read-and-predict-3" class="level3">
+<h3 class="anchored" data-anchor-id="read-and-predict-3">Read and predict</h3>
+<p>Read this program <strong>without running it</strong>. Trace <code>p</code>, <code>total</code>, and <code>over</code> in a table, then press <strong>Step</strong>.</p>
+<ol type="1">
+<li>How many pings are over 30 ms?</li>
+<li>What is <code>total</code> after the loop?</li>
+<li>Write the exact output, decimals included.</li>
+</ol>
+<div class="stepper" data-file="l04_practice_read.py"><pre class="stepper-source" hidden="">pings = [22, 35, 19, 40, 28]
+total = 0
+over = 0
+for p in pings:
+    total += p
+    if p &gt; 30:
+        over += 1
+print(total, total / len(pings), over)</pre></div>
+</section>
+<section id="spot-the-mistake-3" class="level3">
+<h3 class="anchored" data-anchor-id="spot-the-mistake-3">Spot the mistake</h3>
+<p>This program has a mistake. Predict what it prints before it stops, then the error message. Then press <strong>Step</strong>.</p>
+<ol type="1">
+<li>On line 4, what is <code>speeds</code>? What should it be?</li>
+<li>What kind of error happens?</li>
+<li>Fix line 4 by adding three characters.</li>
+</ol>
+<div class="stepper" data-file="l04_practice_mistake.py"><pre class="stepper-source" hidden="">speeds = [50.0, 120.0, 85.0]
+highest = speeds[0]
+for i in range(len(speeds)):
+    if speeds &gt; highest:
+        highest = speeds[i]
+print(highest)</pre></div>
+</section>
+<section id="modify-3" class="level3">
+<h3 class="anchored" data-anchor-id="modify-3">Modify</h3>
+<p>Make each change, predict the new output, then run it.</p>
+<ol type="1">
+<li>Add a fifth time, <code>9.5</code>. What changes?</li>
+<li>Find the slowest time too, with its own <code>if</code>.</li>
+<li>Print the average, rounded to one decimal place.</li>
+</ol>
+<div>
+<div id="pyodide-4" class="exercise-cell">
+
+</div>
+<script type="pyodide-4-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoidGltZXMgPSBbMjQuMCwgMTguMCwgNDQuMjUsIDMzLjc1XVxuXG5sb3dlc3QgPSB0aW1lc1swXVxuZm9yIHQgaW4gdGltZXM6XG4gICAgaWYgdCA8IGxvd2VzdDpcbiAgICAgICAgbG93ZXN0ID0gdFxucHJpbnQoXCJGYXN0ZXN0OlwiLCBsb3dlc3QpIn0=
+</script>
+</div>
+</section>
+<section id="make-3" class="level3">
+<h3 class="anchored" data-anchor-id="make-3">Make</h3>
+<p>Finish the <a href="../../modules/module-05-on-the-network/quick-build-speed-log-summary.html">Speed Log Summary</a> Quick Build.</p>
+</section>
+<section id="code-files-3" class="level3">
+<h3 class="anchored" data-anchor-id="code-files-3">Code files</h3>
+<p>Lesson 4’s programs, including the ones above.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Program</th>
+<th>Python file</th>
+<th>Notebook</th>
+<th>Open notebook in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Builtins</td>
+<td><a href="examples/l04_builtins.py" download="l04_builtins.py"><code>l04_builtins.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-04-builtins.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-04-builtins.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-04-builtins.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Count slow</td>
+<td><a href="examples/l04_count_slow.py" download="l04_count_slow.py"><code>l04_count_slow.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-04-count-slow.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-04-count-slow.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-04-count-slow.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Lowest highest</td>
+<td><a href="examples/l04_lowest_highest.py" download="l04_lowest_highest.py"><code>l04_lowest_highest.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-04-lowest-highest.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-04-lowest-highest.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-04-lowest-highest.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Mistake: average inside</td>
+<td><a href="examples/l04_mistake_average_inside.py" download="l04_mistake_average_inside.py"><code>l04_mistake_average_inside.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-04-mistake-average-inside.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-04-mistake-average-inside.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-04-mistake-average-inside.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Mistake: start zero</td>
+<td><a href="examples/l04_mistake_start_zero.py" download="l04_mistake_start_zero.py"><code>l04_mistake_start_zero.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-04-mistake-start-zero.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-04-mistake-start-zero.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-04-mistake-start-zero.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Practice mistake</td>
+<td><a href="examples/l04_practice_mistake.py" download="l04_practice_mistake.py"><code>l04_practice_mistake.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-04-practice-mistake.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-04-practice-mistake.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-04-practice-mistake.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Practice read</td>
+<td><a href="examples/l04_practice_read.py" download="l04_practice_read.py"><code>l04_practice_read.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-04-practice-read.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-04-practice-read.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-04-practice-read.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Response timer</td>
+<td><a href="examples/l04_response_timer.py" download="l04_response_timer.py"><code>l04_response_timer.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-04-response-timer.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-04-response-timer.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-04-response-timer.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Total average</td>
+<td><a href="examples/l04_total_average.py" download="l04_total_average.py"><code>l04_total_average.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-04-total-average.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-04-total-average.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-04-total-average.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Which site</td>
+<td><a href="examples/l04_which_site.py" download="l04_which_site.py"><code>l04_which_site.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-04-which-site.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-04-which-site.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-04-which-site.ipynb">Colab</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="after-lesson-5-when-the-network-fails" class="level2">
+<h2 class="anchored" data-anchor-id="after-lesson-5-when-the-network-fails">After Lesson 5: When the Network Fails</h2>
+<section id="read-and-predict-4" class="level3">
+<h3 class="anchored" data-anchor-id="read-and-predict-4">Read and predict</h3>
+<p>Read this program <strong>without running it</strong>. Write the exact output, then press <strong>Step</strong>.</p>
+<ol type="1">
+<li>Which values cause a <code>ValueError</code>?</li>
+<li>What does <code>good</code> hold at the end?</li>
+<li>Write the exact output.</li>
+</ol>
+<div class="stepper" data-file="l05_practice_read.py"><pre class="stepper-source" hidden="">values = ["12", "x", "30", "-"]
+good = []
+for v in values:
+    try:
+        good.append(int(v))
+    except ValueError:
+        print("Skipped", v)
+print(good, sum(good))</pre></div>
+</section>
+<section id="spot-the-mistake-4" class="level3">
+<h3 class="anchored" data-anchor-id="spot-the-mistake-4">Spot the mistake</h3>
+<p>This program has a mistake. Predict what it prints before it stops, then the error message. Then press <strong>Step</strong>.</p>
+<ol type="1">
+<li>What happens when <code>s</code> is 0?</li>
+<li>Why doesn’t the <code>except</code> catch it?</li>
+<li>Fix it so a speed of 0 prints <em>bad speed</em>.</li>
+</ol>
+<div class="stepper" data-file="l05_practice_mistake.py"><pre class="stepper-source" hidden="">speeds = [50, 0, 25]
+for s in speeds:
+    try:
+        print(100 / s)
+    except ValueError:
+        print("bad speed")</pre></div>
+</section>
+<section id="modify-4" class="level3">
+<h3 class="anchored" data-anchor-id="modify-4">Modify</h3>
+<p>Make each change, predict the new output, then run it.</p>
+<ol type="1">
+<li>Add <code>"abc"</code> to the list. What happens?</li>
+<li>Add an <code>except ValueError</code> block that prints <em>not a number</em>.</li>
+<li>Add <code>"-4"</code> to the list. Should a negative ping be allowed? Print <em>can’t be negative</em> for it.</li>
+</ol>
+<div>
+<div id="pyodide-5" class="exercise-cell">
+
+</div>
+<script type="pyodide-5-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZm9yIHRleHQgaW4gW1wiMjBcIiwgXCIwXCIsIFwiNVwiXTpcbiAgICB0cnk6XG4gICAgICAgIG1zID0gZmxvYXQodGV4dClcbiAgICAgICAgcHJpbnQoMTAwIC8gbXMpXG4gICAgZXhjZXB0IFplcm9EaXZpc2lvbkVycm9yOlxuICAgICAgICBwcmludChcImNhbid0IGRpdmlkZSBieSB6ZXJvXCIpIn0=
+</script>
+</div>
+</section>
+<section id="make-4" class="level3">
+<h3 class="anchored" data-anchor-id="make-4">Make</h3>
+<p>Go back to your <code>address_report.py</code> from Lesson 1. Add <code>try</code> and <code>except ValueError</code> so typing <code>hello</code> prints a friendly message instead of crashing. Write three test cases (good, bad, and boundary) as comments at the top.</p>
+</section>
+<section id="code-files-4" class="level3">
+<h3 class="anchored" data-anchor-id="code-files-4">Code files</h3>
+<p>Lesson 5’s programs, including the ones above.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Program</th>
+<th>Python file</th>
+<th>Notebook</th>
+<th>Open notebook in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Average safe</td>
+<td><a href="examples/l05_average_safe.py" download="l05_average_safe.py"><code>l05_average_safe.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-05-average-safe.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-05-average-safe.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-05-average-safe.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Mistake: too much</td>
+<td><a href="examples/l05_mistake_too_much.py" download="l05_mistake_too_much.py"><code>l05_mistake_too_much.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-05-mistake-too-much.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-05-mistake-too-much.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-05-mistake-too-much.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Mistake: wrong except</td>
+<td><a href="examples/l05_mistake_wrong_except.py" download="l05_mistake_wrong_except.py"><code>l05_mistake_wrong_except.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-05-mistake-wrong-except.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-05-mistake-wrong-except.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-05-mistake-wrong-except.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Practice mistake</td>
+<td><a href="examples/l05_practice_mistake.py" download="l05_practice_mistake.py"><code>l05_practice_mistake.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-05-practice-mistake.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-05-practice-mistake.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-05-practice-mistake.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Practice read</td>
+<td><a href="examples/l05_practice_read.py" download="l05_practice_read.py"><code>l05_practice_read.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-05-practice-read.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-05-practice-read.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-05-practice-read.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Safe timer</td>
+<td><a href="examples/l05_safe_timer.py" download="l05_safe_timer.py"><code>l05_safe_timer.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-05-safe-timer.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-05-safe-timer.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-05-safe-timer.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Sqrt negative</td>
+<td><a href="examples/l05_sqrt_negative.py" download="l05_sqrt_negative.py"><code>l05_sqrt_negative.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-05-sqrt-negative.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-05-sqrt-negative.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-05-sqrt-negative.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Test cases</td>
+<td><a href="examples/l05_test_cases.py" download="l05_test_cases.py"><code>l05_test_cases.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-05-test-cases.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-05-test-cases.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-05-test-cases.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Which except</td>
+<td><a href="examples/l05_which_except.py" download="l05_which_except.py"><code>l05_which_except.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-05-which-except.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-05-which-except.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-05-which-except.ipynb">Colab</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="after-lesson-6-keep-a-log" class="level2">
+<h2 class="anchored" data-anchor-id="after-lesson-6-keep-a-log">After Lesson 6: Keep a Log</h2>
+<section id="read-and-predict-5" class="level3">
+<h3 class="anchored" data-anchor-id="read-and-predict-5">Read and predict</h3>
+<p>Read this program <strong>without running it</strong>. Write the exact output, then press <strong>Step</strong>.</p>
+<ol type="1">
+<li>What’s in <code>pings.txt</code> after the first block?</li>
+<li>What does each <code>line</code> hold when it’s read back? Why does <code>int()</code> still work?</li>
+<li>Write the exact output.</li>
+</ol>
+<div class="stepper" data-file="l06_practice_read.py"><pre class="stepper-source" hidden="">with open("pings.txt", "w") as file:
+    for ms in [20, 35, 25]:
+        file.write(str(ms) + "\n")
+
+total = 0
+for line in open("pings.txt"):
+    total += int(line)
+print(total)</pre></div>
+</section>
+<section id="spot-the-mistake-5" class="level3">
+<h3 class="anchored" data-anchor-id="spot-the-mistake-5">Spot the mistake</h3>
+<p>This program has a mistake. Predict what it prints before it stops, then the error message. Then press <strong>Step</strong>.</p>
+<ol type="1">
+<li>What file does line 1 create?</li>
+<li>What file does line 3 try to open?</li>
+<li>What kind of error happens? Fix it.</li>
+</ol>
+<div class="stepper" data-file="l06_practice_mistake.py"><pre class="stepper-source" hidden="">with open("notes.txt", "w") as file:
+    file.write("hello\n")
+print(open("note.txt").read())</pre></div>
+</section>
+<section id="modify-5" class="level3">
+<h3 class="anchored" data-anchor-id="modify-5">Modify</h3>
+<p>Make each change, predict the new output, then run it.</p>
+<ol type="1">
+<li>Change <code>"w"</code> to <code>"a"</code>, then run it three times. What happens?</li>
+<li>Add a third column, <code>site</code>, to every row.</li>
+<li>Read the file back and print only the times.</li>
+</ol>
+<div>
+<div id="pyodide-6" class="exercise-cell">
+
+</div>
+<script type="pyodide-6-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoid2l0aCBvcGVuKFwibG9nLmNzdlwiLCBcIndcIikgYXMgZmlsZTpcbiAgICBmaWxlLndyaXRlKFwiZGF5LG1zXFxuXCIpXG4gICAgZmlsZS53cml0ZShcIk1vbiwyNFxcblwiKVxuICAgIGZpbGUud3JpdGUoXCJUdWUsMzFcXG5cIilcblxucHJpbnQob3BlbihcImxvZy5jc3ZcIikucmVhZCgpKSJ9
+</script>
+</div>
+</section>
+<section id="make-5" class="level3">
+<h3 class="anchored" data-anchor-id="make-5">Make</h3>
+<p>Run <code>log_run.py</code> once a day for a week, at different times. Then write <code>read_log.py</code> to print the average and the slowest time from your log.</p>
+</section>
+<section id="code-files-5" class="level3">
+<h3 class="anchored" data-anchor-id="code-files-5">Code files</h3>
+<p>Lesson 6’s programs, including the ones above.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Program</th>
+<th>Python file</th>
+<th>Notebook</th>
+<th>Open notebook in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Append</td>
+<td><a href="examples/l06_append.py" download="l06_append.py"><code>l06_append.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-06-append.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-06-append.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-06-append.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Csv log</td>
+<td><a href="examples/l06_csv_log.py" download="l06_csv_log.py"><code>l06_csv_log.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-06-csv-log.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-06-csv-log.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-06-csv-log.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Log run</td>
+<td><a href="examples/l06_log_run.py" download="l06_log_run.py"><code>l06_log_run.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-06-log-run.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-06-log-run.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-06-log-run.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Mistake: number</td>
+<td><a href="examples/l06_mistake_number.py" download="l06_mistake_number.py"><code>l06_mistake_number.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-06-mistake-number.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-06-mistake-number.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-06-mistake-number.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Mistake: overwrite</td>
+<td><a href="examples/l06_mistake_overwrite.py" download="l06_mistake_overwrite.py"><code>l06_mistake_overwrite.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-06-mistake-overwrite.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-06-mistake-overwrite.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-06-mistake-overwrite.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Practice mistake</td>
+<td><a href="examples/l06_practice_mistake.py" download="l06_practice_mistake.py"><code>l06_practice_mistake.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-06-practice-mistake.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-06-practice-mistake.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-06-practice-mistake.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Practice read</td>
+<td><a href="examples/l06_practice_read.py" download="l06_practice_read.py"><code>l06_practice_read.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-06-practice-read.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-06-practice-read.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-06-practice-read.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Read csv</td>
+<td><a href="examples/l06_read_csv.py" download="l06_read_csv.py"><code>l06_read_csv.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-06-read-csv.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-06-read-csv.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-06-read-csv.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Timestamp</td>
+<td><a href="examples/l06_timestamp.py" download="l06_timestamp.py"><code>l06_timestamp.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-06-timestamp.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-06-timestamp.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-06-timestamp.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Write read</td>
+<td><a href="examples/l06_write_read.py" download="l06_write_read.py"><code>l06_write_read.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-06-write-read.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-06-write-read.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-06-write-read.ipynb">Colab</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="after-lesson-7-downloading-a-web-page" class="level2">
+<h2 class="anchored" data-anchor-id="after-lesson-7-downloading-a-web-page">After Lesson 7: Downloading a Web Page</h2>
+<section id="read-and-predict-6" class="level3">
+<h3 class="anchored" data-anchor-id="read-and-predict-6">Read and predict</h3>
+<p>Read this program <strong>without running it</strong>. Write the exact output, then press <strong>Step</strong>.</p>
+<ol type="1">
+<li>How many bits are in a byte?</li>
+<li>How many megabits is 1,000,000 bytes?</li>
+<li>Write the exact output, decimals included.</li>
+</ol>
+<div class="stepper" data-file="l07_practice_read.py"><pre class="stepper-source" hidden="">sizes = [1_000_000, 4_000_000, 250_000]
+for b in sizes:
+    print(b * 8 / 1_000_000, "megabits")</pre></div>
+</section>
+<section id="spot-the-mistake-6" class="level3">
+<h3 class="anchored" data-anchor-id="spot-the-mistake-6">Spot the mistake</h3>
+<p>This program has a mistake. Predict what it prints before it stops, then the error message. Then press <strong>Step</strong>.</p>
+<ol type="1">
+<li>What is <code>parts.path</code>?</li>
+<li>What list does <code>.split("/")</code> give? How many elements does it have?</li>
+<li>Fix line 5 so it prints the file name, <code>b.html</code>.</li>
+</ol>
+<div class="stepper" data-file="l07_practice_mistake.py"><pre class="stepper-source" hidden="">from urllib.parse import urlparse
+
+parts = urlparse("https://example.ca/a/b.html")
+print(parts.hostname)
+print(parts.path.split("/")[3])</pre></div>
+</section>
+<section id="modify-6" class="level3">
+<h3 class="anchored" data-anchor-id="modify-6">Modify</h3>
+<p>Make each change, predict the new output, then run it.</p>
+<ol type="1">
+<li>Try <code>http://games.example.com:8080/play</code>.</li>
+<li>Print <code>True</code> if the address uses <code>https</code>, and <code>False</code> if not.</li>
+<li>Print the last part of the path.</li>
+</ol>
+<div>
+<div id="pyodide-7" class="exercise-cell">
+
+</div>
+<script type="pyodide-7-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZnJvbSB1cmxsaWIucGFyc2UgaW1wb3J0IHVybHBhcnNlXG5cbnBhcnRzID0gdXJscGFyc2UoXCJodHRwczovL3d3dy5leGFtcGxlLmNhL25ld3MvdG9kYXkuaHRtbFwiKVxucHJpbnQocGFydHMuc2NoZW1lKVxucHJpbnQocGFydHMuaG9zdG5hbWUpXG5wcmludChwYXJ0cy5wYXRoKSJ9
+</script>
+</div>
+</section>
+<section id="make-6" class="level3">
+<h3 class="anchored" data-anchor-id="make-6">Make</h3>
+<p>Finish the <a href="../../modules/module-05-on-the-network/quick-build-web-address-splitter.html">Web Address Splitter</a> Quick Build.</p>
+</section>
+<section id="code-files-6" class="level3">
+<h3 class="anchored" data-anchor-id="code-files-6">Code files</h3>
+<p>Lesson 7’s programs, including the ones above.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Program</th>
+<th>Python file</th>
+<th>Notebook</th>
+<th>Open notebook in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Download speed</td>
+<td><a href="examples/l07_download_speed.py" download="l07_download_speed.py"><code>l07_download_speed.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-07-download-speed.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-07-download-speed.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-07-download-speed.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Megabits</td>
+<td><a href="examples/l07_megabits.py" download="l07_megabits.py"><code>l07_megabits.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-07-megabits.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-07-megabits.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-07-megabits.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Mistake: bytes</td>
+<td><a href="examples/l07_mistake_bytes.py" download="l07_mistake_bytes.py"><code>l07_mistake_bytes.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-07-mistake-bytes.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-07-mistake-bytes.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-07-mistake-bytes.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Mistake: no path</td>
+<td><a href="examples/l07_mistake_no_path.py" download="l07_mistake_no_path.py"><code>l07_mistake_no_path.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-07-mistake-no-path.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-07-mistake-no-path.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-07-mistake-no-path.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Path list</td>
+<td><a href="examples/l07_path_list.py" download="l07_path_list.py"><code>l07_path_list.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-07-path-list.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-07-path-list.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-07-path-list.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Practice mistake</td>
+<td><a href="examples/l07_practice_mistake.py" download="l07_practice_mistake.py"><code>l07_practice_mistake.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-07-practice-mistake.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-07-practice-mistake.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-07-practice-mistake.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Practice read</td>
+<td><a href="examples/l07_practice_read.py" download="l07_practice_read.py"><code>l07_practice_read.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-07-practice-read.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-07-practice-read.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-07-practice-read.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Split by hand</td>
+<td><a href="examples/l07_split_by_hand.py" download="l07_split_by_hand.py"><code>l07_split_by_hand.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-07-split-by-hand.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-07-split-by-hand.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-07-split-by-hand.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Urlparse</td>
+<td><a href="examples/l07_urlparse.py" download="l07_urlparse.py"><code>l07_urlparse.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-07-urlparse.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-07-urlparse.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-07-urlparse.ipynb">Colab</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="after-lesson-8-be-the-server" class="level2">
+<h2 class="anchored" data-anchor-id="after-lesson-8-be-the-server">After Lesson 8: Be the Server</h2>
+<section id="read-and-predict-7" class="level3">
+<h3 class="anchored" data-anchor-id="read-and-predict-7">Read and predict</h3>
+<p>Read this program <strong>without running it</strong>. Trace <code>port</code> in a table, then press <strong>Step</strong>.</p>
+<ol type="1">
+<li>Is 8000 in <code>used</code> at the start?</li>
+<li>How many times does the loop run?</li>
+<li>Write the exact output.</li>
+</ol>
+<div class="stepper" data-file="l08_practice_read.py"><pre class="stepper-source" hidden="">used = [80, 443, 8000]
+port = 8000
+while port in used:
+    port += 1
+print("Free port:", port)</pre></div>
+</section>
+<section id="modify-7" class="level3">
+<h3 class="anchored" data-anchor-id="modify-7">Modify</h3>
+<p>Make each change, predict the new output, then run it.</p>
+<ol type="1">
+<li>Change the address to <code>http://localhost:5000/</code>.</li>
+<li>Change the address to <code>https://192.168.1.24/index.html</code>. What does <code>parts.port</code> print? Which port will the browser really use?</li>
+<li>Print <em>safe</em> if the port is 80 or 443, and <em>check it</em> otherwise.</li>
+</ol>
+<div>
+<div id="pyodide-8" class="exercise-cell">
+
+</div>
+<script type="pyodide-8-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZnJvbSB1cmxsaWIucGFyc2UgaW1wb3J0IHVybHBhcnNlXG5cbnBhcnRzID0gdXJscGFyc2UoXCJodHRwOi8vMTkyLjE2OC4xLjI0OjgwMDAvaW5kZXguaHRtbFwiKVxucHJpbnQocGFydHMuaG9zdG5hbWUsIHBhcnRzLnBvcnQsIHBhcnRzLnBhdGgpIn0=
+</script>
+</div>
+</section>
+<section id="make-7" class="level3">
+<h3 class="anchored" data-anchor-id="make-7">Make</h3>
+<p>Change your Lesson 8 web page so it has a list of your three favourite sites, then serve it again with <code>python -m http.server</code> and open it from your own computer.</p>
+</section>
+<section id="code-files-7" class="level3">
+<h3 class="anchored" data-anchor-id="code-files-7">Code files</h3>
+<p>Lesson 8’s programs, including the ones above.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Program</th>
+<th>Python file</th>
+<th>Notebook</th>
+<th>Open notebook in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Check port</td>
+<td><a href="examples/l08_check_port.py" download="l08_check_port.py"><code>l08_check_port.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-08-check-port.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-08-check-port.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-08-check-port.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Find port</td>
+<td><a href="examples/l08_find_port.py" download="l08_find_port.py"><code>l08_find_port.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-08-find-port.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-08-find-port.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-08-find-port.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Mistake: port text</td>
+<td><a href="examples/l08_mistake_port_text.py" download="l08_mistake_port_text.py"><code>l08_mistake_port_text.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-08-mistake-port-text.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-08-mistake-port-text.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-08-mistake-port-text.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Ports</td>
+<td><a href="examples/l08_ports.py" download="l08_ports.py"><code>l08_ports.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-08-ports.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-08-ports.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-08-ports.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Practice read</td>
+<td><a href="examples/l08_practice_read.py" download="l08_practice_read.py"><code>l08_practice_read.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-08-practice-read.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-08-practice-read.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-08-practice-read.ipynb">Colab</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="after-lesson-9-how-the-internet-works" class="level2">
+<h2 class="anchored" data-anchor-id="after-lesson-9-how-the-internet-works">After Lesson 9: How the Internet Works</h2>
+<section id="read-and-predict-8" class="level3">
+<h3 class="anchored" data-anchor-id="read-and-predict-8">Read and predict</h3>
+<p>Read this program <strong>without running it</strong>. Trace <code>i</code> and <code>jumps</code> in a table, then press <strong>Step</strong>.</p>
+<ol type="1">
+<li>Why does the <code>range()</code> start at 1?</li>
+<li>What does <code>hops[i] - hops[i - 1]</code> work out?</li>
+<li>Write the exact output.</li>
+</ol>
+<div class="stepper" data-file="l09_practice_read.py"><pre class="stepper-source" hidden="">hops = [3.0, 8.0, 9.0, 30.0]
+jumps = []
+for i in range(1, len(hops)):
+    jumps.append(hops[i] - hops[i - 1])
+print(jumps)
+print(max(jumps))</pre></div>
+</section>
+<section id="modify-8" class="level3">
+<h3 class="anchored" data-anchor-id="modify-8">Modify</h3>
+<p>Make each change, predict the new output, then run it.</p>
+<ol type="1">
+<li>Change the message to <code>HELLO WORLD</code>.</li>
+<li>Change the packet size to 3.</li>
+<li>Print each packet with its number, like <code>1: MEET</code>.</li>
+</ol>
+<div>
+<div id="pyodide-9" class="exercise-cell">
+
+</div>
+<script type="pyodide-9-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibWVzc2FnZSA9IFwiTUVFVCBBVCBOT09OXCJcbnNpemUgPSA0XG5wYWNrZXRzID0gW11cbmZvciBzdGFydCBpbiByYW5nZSgwLCBsZW4obWVzc2FnZSksIHNpemUpOlxuICAgIHBhY2tldHMuYXBwZW5kKG1lc3NhZ2Vbc3RhcnQ6c3RhcnQgKyBzaXplXSlcbnByaW50KHBhY2tldHMpXG5wcmludChsZW4ocGFja2V0cyksIFwicGFja2V0c1wiKSJ9
+</script>
+</div>
+</section>
+<section id="make-8" class="level3">
+<h3 class="anchored" data-anchor-id="make-8">Make</h3>
+<p>Draw a data flow diagram for one thing you do online (sending a message, loading a video). Show at least four steps, and mark where a packet could be lost.</p>
+</section>
+<section id="code-files-8" class="level3">
+<h3 class="anchored" data-anchor-id="code-files-8">Code files</h3>
+<p>Lesson 9’s programs, including the ones above.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Program</th>
+<th>Python file</th>
+<th>Notebook</th>
+<th>Open notebook in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lost packet</td>
+<td><a href="examples/l09_lost_packet.py" download="l09_lost_packet.py"><code>l09_lost_packet.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-09-lost-packet.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-09-lost-packet.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-09-lost-packet.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Packets</td>
+<td><a href="examples/l09_packets.py" download="l09_packets.py"><code>l09_packets.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-09-packets.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-09-packets.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-09-packets.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Practice read</td>
+<td><a href="examples/l09_practice_read.py" download="l09_practice_read.py"><code>l09_practice_read.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-09-practice-read.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-09-practice-read.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-09-practice-read.ipynb">Colab</a></td>
+</tr>
+<tr class="even">
+<td>Reassemble</td>
+<td><a href="examples/l09_reassemble.py" download="l09_reassemble.py"><code>l09_reassemble.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-09-reassemble.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-09-reassemble.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-09-reassemble.ipynb">Colab</a></td>
+</tr>
+<tr class="odd">
+<td>Route</td>
+<td><a href="examples/l09_route.py" download="l09_route.py"><code>l09_route.py</code></a></td>
+<td><a href="https://github.com/pbeens/ics3u/blob/main/notebooks/05-09-route.ipynb">View or download</a></td>
+<td><a href="https://hub.callysto.ca/jupyter/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fpbeens%2Fics3u&amp;branch=main&amp;subPath=notebooks/05-09-route.ipynb&amp;depth=1">Callysto</a> | <a href="https://colab.research.google.com/github/pbeens/ics3u/blob/main/notebooks/05-09-route.ipynb">Colab</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="next" class="level2">
+<h2 class="anchored" data-anchor-id="next">Next</h2>
+<p>After Lesson 4, finish the <a href="../../modules/module-05-on-the-network/quick-build-speed-log-summary.html">Speed Log Summary</a>; after Lesson 7, the <a href="../../modules/module-05-on-the-network/quick-build-web-address-splitter.html">Web Address Splitter</a>. After Lesson 6, start the <a href="../../modules/module-05-on-the-network/assignment.html">Module 5 Assignment</a>.</p>
+</section>
+<section id="previous-and-next" class="level2 unlisted">
+<h2 class="unlisted anchored" data-anchor-id="previous-and-next">Previous and Next</h2>
+<p><a href="../../modules/module-05-on-the-network/index.html">← Module 5 overview</a> · <a href="../../modules/module-05-on-the-network/assignment.html">Assignment: Is It Me or the Wi-Fi? →</a></p>
+</section>
+<section id="feedback" class="level2 unlisted">
+<h2 class="unlisted anchored" data-anchor-id="feedback">Feedback</h2>
+<div class="feedback-section">
+<p>Found a mistake, a code example that doesn't run, or an idea that would make this lesson better? Feedback from teachers and students is always appreciated.</p>
+<p><a href="https://github.com/pbeens/ics3u/issues/new?template=feedback.yml&amp;title=%5BModule%205%20Practice%5D%20&amp;page=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-05-on-the-network%2Fpractice.html" rel="noopener" target="_blank"><strong>Report an error or suggest a change</strong></a> opens a short form on GitHub with this lesson already filled in. Please don't post answers to worksheets, quizzes, or tests: issues are public.</p>
+<p>No GitHub account? <a href="https://docs.google.com/forms/d/e/1FAIpQLScI9qD_mr02kj8sqVdfarnlmPOxlr66rbpZL0aRaIlB37XQiQ/viewform?usp=pp_url&amp;entry.1446477366=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-05-on-the-network%2Fpractice.html" rel="noopener" target="_blank"><strong>Send feedback privately</strong></a> with a Google Form instead. This page's address is filled in for you, and only the author sees your response.</p>
+</div>
+
+
+<script type="pyodide-data">
+eyJvcHRpb25zIjp7ImVudiI6eyJQTE9UTFlfUkVOREVSRVIiOiJwbG90bHlfbWltZXR5cGUifSwiaW5kZXhVUkwiOiJodHRwczovL2Nkbi5qc2RlbGl2ci5uZXQvcHlvZGlkZS92MC4yOC4xL2Z1bGwvIn0sInBhY2thZ2VzIjp7InBrZ3MiOlsicHlvZGlkZV9odHRwIiwibWljcm9waXAiLCJpcHl0aG9uIl19fQ==
+</script>
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3siY2VsbE5hbWUiOiJweW9kaWRlLTkiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF9weW9kaWRlX2VkaXRvcl85ID0ge1xuICBjb25zdCB7IFB5b2RpZGVFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuXG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwicHlvZGlkZS05LWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHB5b2RpZGUtOS1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBQeW9kaWRlRXhlcmNpc2VFZGl0b3IoXG4gICAgcHlvZGlkZU9qcy5weW9kaWRlUHJvbWlzZSxcbiAgICBibG9jay5jb2RlLFxuICAgIG9wdGlvbnNcbiAgKTtcblxuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbl9weW9kaWRlX3ZhbHVlXzkgPSBweW9kaWRlT2pzLnByb2Nlc3MoX3B5b2RpZGVfZWRpdG9yXzksIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJweW9kaWRlLTgiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF9weW9kaWRlX2VkaXRvcl84ID0ge1xuICBjb25zdCB7IFB5b2RpZGVFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuXG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwicHlvZGlkZS04LWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHB5b2RpZGUtOC1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBQeW9kaWRlRXhlcmNpc2VFZGl0b3IoXG4gICAgcHlvZGlkZU9qcy5weW9kaWRlUHJvbWlzZSxcbiAgICBibG9jay5jb2RlLFxuICAgIG9wdGlvbnNcbiAgKTtcblxuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbl9weW9kaWRlX3ZhbHVlXzggPSBweW9kaWRlT2pzLnByb2Nlc3MoX3B5b2RpZGVfZWRpdG9yXzgsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJweW9kaWRlLTciLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF9weW9kaWRlX2VkaXRvcl83ID0ge1xuICBjb25zdCB7IFB5b2RpZGVFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuXG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwicHlvZGlkZS03LWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHB5b2RpZGUtNy1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBQeW9kaWRlRXhlcmNpc2VFZGl0b3IoXG4gICAgcHlvZGlkZU9qcy5weW9kaWRlUHJvbWlzZSxcbiAgICBibG9jay5jb2RlLFxuICAgIG9wdGlvbnNcbiAgKTtcblxuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbl9weW9kaWRlX3ZhbHVlXzcgPSBweW9kaWRlT2pzLnByb2Nlc3MoX3B5b2RpZGVfZWRpdG9yXzcsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJweW9kaWRlLTYiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF9weW9kaWRlX2VkaXRvcl82ID0ge1xuICBjb25zdCB7IFB5b2RpZGVFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuXG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwicHlvZGlkZS02LWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHB5b2RpZGUtNi1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBQeW9kaWRlRXhlcmNpc2VFZGl0b3IoXG4gICAgcHlvZGlkZU9qcy5weW9kaWRlUHJvbWlzZSxcbiAgICBibG9jay5jb2RlLFxuICAgIG9wdGlvbnNcbiAgKTtcblxuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbl9weW9kaWRlX3ZhbHVlXzYgPSBweW9kaWRlT2pzLnByb2Nlc3MoX3B5b2RpZGVfZWRpdG9yXzYsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJweW9kaWRlLTUiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF9weW9kaWRlX2VkaXRvcl81ID0ge1xuICBjb25zdCB7IFB5b2RpZGVFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuXG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwicHlvZGlkZS01LWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHB5b2RpZGUtNS1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBQeW9kaWRlRXhlcmNpc2VFZGl0b3IoXG4gICAgcHlvZGlkZU9qcy5weW9kaWRlUHJvbWlzZSxcbiAgICBibG9jay5jb2RlLFxuICAgIG9wdGlvbnNcbiAgKTtcblxuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbl9weW9kaWRlX3ZhbHVlXzUgPSBweW9kaWRlT2pzLnByb2Nlc3MoX3B5b2RpZGVfZWRpdG9yXzUsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJweW9kaWRlLTQiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF9weW9kaWRlX2VkaXRvcl80ID0ge1xuICBjb25zdCB7IFB5b2RpZGVFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuXG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwicHlvZGlkZS00LWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHB5b2RpZGUtNC1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBQeW9kaWRlRXhlcmNpc2VFZGl0b3IoXG4gICAgcHlvZGlkZU9qcy5weW9kaWRlUHJvbWlzZSxcbiAgICBibG9jay5jb2RlLFxuICAgIG9wdGlvbnNcbiAgKTtcblxuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbl9weW9kaWRlX3ZhbHVlXzQgPSBweW9kaWRlT2pzLnByb2Nlc3MoX3B5b2RpZGVfZWRpdG9yXzQsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJweW9kaWRlLTMiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF9weW9kaWRlX2VkaXRvcl8zID0ge1xuICBjb25zdCB7IFB5b2RpZGVFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuXG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwicHlvZGlkZS0zLWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHB5b2RpZGUtMy1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBQeW9kaWRlRXhlcmNpc2VFZGl0b3IoXG4gICAgcHlvZGlkZU9qcy5weW9kaWRlUHJvbWlzZSxcbiAgICBibG9jay5jb2RlLFxuICAgIG9wdGlvbnNcbiAgKTtcblxuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbl9weW9kaWRlX3ZhbHVlXzMgPSBweW9kaWRlT2pzLnByb2Nlc3MoX3B5b2RpZGVfZWRpdG9yXzMsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJweW9kaWRlLTIiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF9weW9kaWRlX2VkaXRvcl8yID0ge1xuICBjb25zdCB7IFB5b2RpZGVFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuXG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwicHlvZGlkZS0yLWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHB5b2RpZGUtMi1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBQeW9kaWRlRXhlcmNpc2VFZGl0b3IoXG4gICAgcHlvZGlkZU9qcy5weW9kaWRlUHJvbWlzZSxcbiAgICBibG9jay5jb2RlLFxuICAgIG9wdGlvbnNcbiAgKTtcblxuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbl9weW9kaWRlX3ZhbHVlXzIgPSBweW9kaWRlT2pzLnByb2Nlc3MoX3B5b2RpZGVfZWRpdG9yXzIsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJweW9kaWRlLTEiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF9weW9kaWRlX2VkaXRvcl8xID0ge1xuICBjb25zdCB7IFB5b2RpZGVFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuXG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwicHlvZGlkZS0xLWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHB5b2RpZGUtMS1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBQeW9kaWRlRXhlcmNpc2VFZGl0b3IoXG4gICAgcHlvZGlkZU9qcy5weW9kaWRlUHJvbWlzZSxcbiAgICBibG9jay5jb2RlLFxuICAgIG9wdGlvbnNcbiAgKTtcblxuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbl9weW9kaWRlX3ZhbHVlXzEgPSBweW9kaWRlT2pzLnByb2Nlc3MoX3B5b2RpZGVfZWRpdG9yXzEsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJweW9kaWRlLXByZWx1ZGUiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJweW9kaWRlT2pzID0ge1xuICBjb25zdCB7XG4gICAgUHlvZGlkZUV2YWx1YXRvcixcbiAgICBQeW9kaWRlRW52aXJvbm1lbnRNYW5hZ2VyLFxuICAgIHNldHVwUHl0aG9uLFxuICAgIHN0YXJ0UHlvZGlkZVdvcmtlcixcbiAgICBiNjREZWNvZGUsXG4gICAgY29sbGFwc2VQYXRoLFxuICB9ID0gd2luZG93Ll9leGVyY2lzZV9vanNfcnVudGltZTtcblxuICBjb25zdCBzdGF0dXNDb250YWluZXIgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChcImV4ZXJjaXNlLWxvYWRpbmctc3RhdHVzXCIpO1xuICBjb25zdCBpbmRpY2F0b3JDb250YWluZXIgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChcImV4ZXJjaXNlLWxvYWRpbmctaW5kaWNhdG9yXCIpO1xuICBpbmRpY2F0b3JDb250YWluZXIuY2xhc3NMaXN0LnJlbW92ZShcImQtbm9uZVwiKTtcblxuICBsZXQgc3RhdHVzVGV4dCA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoXCJkaXZcIilcbiAgc3RhdHVzVGV4dC5jbGFzc0xpc3QgPSBcImV4ZXJjaXNlLWxvYWRpbmctZGV0YWlsc1wiO1xuICBzdGF0dXNUZXh0ID0gc3RhdHVzQ29udGFpbmVyLmFwcGVuZENoaWxkKHN0YXR1c1RleHQpO1xuICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYEluaXRpYWxpc2VgO1xuXG4gIC8vIEhvaXN0IGluZGljYXRvciBvdXQgZnJvbSBmaW5hbCBzbGlkZSB3aGVuIHJ1bm5pbmcgdW5kZXIgcmV2ZWFsXG4gIGNvbnN0IHJldmVhbFN0YXR1cyA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoXCIucmV2ZWFsIC5leGVyY2lzZS1sb2FkaW5nLWluZGljYXRvclwiKTtcbiAgaWYgKHJldmVhbFN0YXR1cykge1xuICAgIHJldmVhbFN0YXR1cy5yZW1vdmUoKTtcbiAgICBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKFwiLnJldmVhbCA+IC5zbGlkZXNcIikuYXBwZW5kQ2hpbGQocmV2ZWFsU3RhdHVzKTtcbiAgfVxuXG4gIC8vIE1ha2UgYW55IHJldmVhbCBzbGlkZXMgd2l0aCBsaXZlIGNlbGxzIHNjcm9sbGFibGVcbiAgZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbChcIi5yZXZlYWwgLmV4ZXJjaXNlLWNlbGxcIikuZm9yRWFjaCgoZWwpID0+IHtcbiAgICBlbC5jbG9zZXN0KCdzZWN0aW9uLnNsaWRlJykuY2xhc3NMaXN0LmFkZChcInNjcm9sbGFibGVcIik7XG4gIH0pXG5cbiAgLy8gUHlvZGlkZSBzdXBwbGVtZW50YWwgZGF0YSBhbmQgb3B0aW9uc1xuICBjb25zdCBkYXRhQ29udGVudCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoYHNjcmlwdFt0eXBlPVxcXCJweW9kaWRlLWRhdGFcXFwiXWApLnRleHRDb250ZW50O1xuICBjb25zdCBkYXRhID0gSlNPTi5wYXJzZShiNjREZWNvZGUoZGF0YUNvbnRlbnQpKTtcblxuICAvLyBHcmFiIGxpc3Qgb2YgcmVzb3VyY2VzIHRvIGJlIGRvd25sb2FkZWRcbiAgY29uc3QgZmlsZXNDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcInZmcy1maWxlXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgZmlsZXMgPSBKU09OLnBhcnNlKGI2NERlY29kZShmaWxlc0NvbnRlbnQpKTtcblxuICBsZXQgcHlvZGlkZVByb21pc2UgPSAoYXN5bmMgKCkgPT4ge1xuICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBgRG93bmxvYWRpbmcgUHlvZGlkZWA7XG4gICAgY29uc3QgcHlvZGlkZSA9IGF3YWl0IHN0YXJ0UHlvZGlkZVdvcmtlcihkYXRhLm9wdGlvbnMpO1xuXG4gICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBEb3dubG9hZGluZyBwYWNrYWdlOiBtaWNyb3BpcGA7XG4gICAgYXdhaXQgcHlvZGlkZS5sb2FkUGFja2FnZShcIm1pY3JvcGlwXCIpO1xuICAgIGNvbnN0IG1pY3JvcGlwID0gYXdhaXQgcHlvZGlkZS5weWltcG9ydChcIm1pY3JvcGlwXCIpO1xuICAgIGF3YWl0IGRhdGEucGFja2FnZXMucGtncy5tYXAoKHBrZykgPT4gKCkgPT4ge1xuICAgICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBEb3dubG9hZGluZyBwYWNrYWdlOiAke3BrZ31gO1xuICAgICAgcmV0dXJuIG1pY3JvcGlwLmluc3RhbGwocGtnKTtcbiAgICB9KS5yZWR1Y2UoKGN1ciwgbmV4dCkgPT4gY3VyLnRoZW4obmV4dCksIFByb21pc2UucmVzb2x2ZSgpKTtcbiAgICBhd2FpdCBtaWNyb3BpcC5kZXN0cm95KCk7XG5cbiAgICAvLyBEb3dubG9hZCBhbmQgaW5zdGFsbCByZXNvdXJjZXNcbiAgICBhd2FpdCBmaWxlcy5tYXAoKGZpbGUpID0+IGFzeW5jICgpID0+IHtcbiAgICAgIGNvbnN0IG5hbWUgPSBmaWxlLnN1YnN0cmluZyhmaWxlLmxhc3RJbmRleE9mKCcvJykgKyAxKTtcbiAgICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBgRG93bmxvYWRpbmcgcmVzb3VyY2U6ICR7bmFtZX1gO1xuICAgICAgY29uc3QgcmVzcG9uc2UgPSBhd2FpdCBmZXRjaChmaWxlKTtcbiAgICAgIGlmICghcmVzcG9uc2Uub2spIHtcbiAgICAgICAgdGhyb3cgbmV3IEVycm9yKGBDYW4ndCBkb3dubG9hZCBcXGAke2ZpbGV9XFxgLiBFcnJvciAke3Jlc3BvbnNlLnN0YXR1c306IFwiJHtyZXNwb25zZS5zdGF0dXNUZXh0fVwiLmApO1xuICAgICAgfVxuICAgICAgY29uc3QgZGF0YSA9IGF3YWl0IHJlc3BvbnNlLmFycmF5QnVmZmVyKCk7XG5cbiAgICAgIC8vIFN0b3JlIFVSTHMgaW4gdGhlIGN3ZCB3aXRob3V0IGFueSBzdWJkaXJlY3Rvcnkgc3RydWN0dXJlXG4gICAgICBpZiAoZmlsZS5pbmNsdWRlcyhcIjovL1wiKSkge1xuICAgICAgICBmaWxlID0gbmFtZTtcbiAgICAgIH1cblxuICAgICAgLy8gQ29sbGFwc2UgaGlnaGVyIGRpcmVjdG9yeSBzdHJ1Y3R1cmVcbiAgICAgIGZpbGUgPSBjb2xsYXBzZVBhdGgoZmlsZSk7XG5cbiAgICAgIC8vIENyZWF0ZSBkaXJlY3RvcnkgdHJlZSwgaWdub3JpbmcgXCJkaXJlY3RvcnkgZXhpc3RzXCIgVkZTIGVycm9yc1xuICAgICAgY29uc3QgcGFydHMgPSBmaWxlLnNwbGl0KCcvJykuc2xpY2UoMCwgLTEpO1xuICAgICAgbGV0IHBhdGggPSAnJztcbiAgICAgIHdoaWxlIChwYXJ0cy5sZW5ndGggPiAwKSB7XG4gICAgICAgIHBhdGggKz0gcGFydHMuc2hpZnQoKSArICcvJztcbiAgICAgICAgdHJ5IHtcbiAgICAgICAgICBhd2FpdCBweW9kaWRlLkZTLm1rZGlyKHBhdGgpO1xuICAgICAgICB9IGNhdGNoIChlKSB7XG4gICAgICAgICAgaWYgKGUubmFtZSAhPT0gXCJFcnJub0Vycm9yXCIpIHRocm93IGU7XG4gICAgICAgICAgaWYgKGUuZXJybm8gIT09IDIwKSB7XG4gICAgICAgICAgICBjb25zdCBlcnJvclRleHRQdHIgPSBhd2FpdCBweW9kaWRlLl9tb2R1bGUuX3N0cmVycm9yKGUuZXJybm8pO1xuICAgICAgICAgICAgY29uc3QgZXJyb3JUZXh0ID0gYXdhaXQgcHlvZGlkZS5fbW9kdWxlLlVURjhUb1N0cmluZyhlcnJvclRleHRQdHIpO1xuICAgICAgICAgICAgdGhyb3cgbmV3IEVycm9yKGBGaWxlc3lzdGVtIEVycm9yICR7ZS5lcnJub30gXCIke2Vycm9yVGV4dH1cIi5gKTtcbiAgICAgICAgICB9XG4gICAgICAgIH1cbiAgICAgIH1cblxuICAgICAgLy8gV3JpdGUgdGhpcyBmaWxlIHRvIHRoZSBWRlNcbiAgICAgIHRyeSB7XG4gICAgICAgIHJldHVybiBhd2FpdCBweW9kaWRlLkZTLndyaXRlRmlsZShmaWxlLCBuZXcgVWludDhBcnJheShkYXRhKSk7XG4gICAgICB9IGNhdGNoIChlKSB7XG4gICAgICAgIGlmIChlLm5hbWUgIT09IFwiRXJybm9FcnJvclwiKSB0aHJvdyBlO1xuICAgICAgICBjb25zdCBlcnJvclRleHRQdHIgPSBhd2FpdCBweW9kaWRlLl9tb2R1bGUuX3N0cmVycm9yKGUuZXJybm8pO1xuICAgICAgICBjb25zdCBlcnJvclRleHQgPSBhd2FpdCBweW9kaWRlLl9tb2R1bGUuVVRGOFRvU3RyaW5nKGVycm9yVGV4dFB0cik7XG4gICAgICAgIHRocm93IG5ldyBFcnJvcihgRmlsZXN5c3RlbSBFcnJvciAke2UuZXJybm99IFwiJHtlcnJvclRleHR9XCIuYCk7XG4gICAgICB9XG4gICAgfSkucmVkdWNlKChjdXIsIG5leHQpID0+IGN1ci50aGVuKG5leHQpLCBQcm9taXNlLnJlc29sdmUoKSk7XG5cbiAgICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYFB5b2RpZGUgZW52aXJvbm1lbnQgc2V0dXBgO1xuICAgIGF3YWl0IHNldHVwUHl0aG9uKHB5b2RpZGUpO1xuXG4gICAgc3RhdHVzVGV4dC5yZW1vdmUoKTtcbiAgICBpZiAoc3RhdHVzQ29udGFpbmVyLmNoaWxkcmVuLmxlbmd0aCA9PSAwKSB7XG4gICAgICBzdGF0dXNDb250YWluZXIucGFyZW50Tm9kZS5yZW1vdmUoKTtcbiAgICB9XG4gICAgcmV0dXJuIHB5b2RpZGU7XG4gIH0pKCkuY2F0Y2goKGVycikgPT4ge1xuICAgIHN0YXR1c1RleHQuc3R5bGUuY29sb3IgPSBcInZhcigtLWV4ZXJjaXNlLWVkaXRvci1obC1lciwgI0FEMDAwMClcIjtcbiAgICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gZXJyLm1lc3NhZ2U7XG4gICAgLy9pbmRpY2F0b3JDb250YWluZXIucXVlcnlTZWxlY3RvcihcIi5zcGlubmVyLWdyb3dcIikuY2xhc3NMaXN0LmFkZChcImQtbm9uZVwiKTtcbiAgICB0aHJvdyBlcnI7XG4gIH0pO1xuXG4gIC8vIEtlZXAgdHJhY2sgb2YgaW5pdGlhbCBPSlMgYmxvY2sgcmVuZGVyXG4gIGNvbnN0IHJlbmRlcmVkT2pzID0ge307XG5cbiAgY29uc3QgcHJvY2VzcyA9IGFzeW5jIChjb250ZXh0LCBpbnB1dHMpID0+IHtcbiAgICBjb25zdCBweW9kaWRlID0gYXdhaXQgcHlvZGlkZVByb21pc2U7XG4gICAgY29uc3QgZXZhbHVhdG9yID0gbmV3IFB5b2RpZGVFdmFsdWF0b3IocHlvZGlkZSwgY29udGV4dCk7XG4gICAgYXdhaXQgZXZhbHVhdG9yLnByb2Nlc3MoaW5wdXRzKTtcbiAgICByZXR1cm4gZXZhbHVhdG9yLmNvbnRhaW5lcjtcbiAgfVxuXG4gIHJldHVybiB7XG4gICAgcHlvZGlkZVByb21pc2UsXG4gICAgcmVuZGVyZWRPanMsXG4gICAgcHJvY2VzcyxcbiAgfTtcbn1cbiJ9XX0=
+</script>
+<div id="exercise-loading-indicator" class="exercise-loading-indicator d-none d-flex align-items-center gap-2">
+<div id="exercise-loading-status" class="d-flex gap-2">
+
+</div>
+<div class="spinner-grow spinner-grow-sm">
+
+</div>
+</div>
+<script type="vfs-file">
+W10=
+</script>
+</section>
+
+</main> <!-- /main -->
+<script>
+/*
+  Feedback links: open the GitHub feedback form with this page's title and
+  address filled in. Rewrites Quarto's "Report an issue" link in the margin
+  and adds a line at the end of the page, which also links the Google Form
+  (for people without a GitHub account) with this page's address filled in.
+*/
+(function () {
+  var main = document.querySelector("main#quarto-document-content");
+  if (!main) return; // slides and other formats
+  var heading = document.querySelector("h1.title");
+  var pageTitle = (heading ? heading.textContent : document.title).trim();
+  var url = "https://github.com/pbeens/ics3u/issues/new?template=feedback.yml" +
+    "&title=" + encodeURIComponent("[" + pageTitle + "] ") +
+    "&page=" + encodeURIComponent(window.location.href.split("#")[0]);
+  var label = "Report an error or suggest a change";
+  var formUrl = "https://docs.google.com/forms/d/e/1FAIpQLScI9qD_mr02kj8sqVdfarnlmPOxlr66rbpZL0aRaIlB37XQiQ/viewform?usp=pp_url&entry.1446477366=" +
+    encodeURIComponent(window.location.href.split("#")[0]);
+
+  function rewrite(a) {
+    a.href = url;
+    a.setAttribute("data-original-href", url);
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.innerHTML = '<i class="bi bi-github"></i>' + label + ' (GitHub)';
+    addPrivate(a);
+  }
+  // Beside each GitHub link, add the private Google Form option.
+  function addPrivate(a) {
+    var li = a.closest("li");
+    if (!li || (li.nextElementSibling && li.nextElementSibling.classList.contains("feedback-private"))) return;
+    var item = document.createElement("li");
+    item.className = "feedback-private";
+    item.innerHTML = '<a class="' + a.className + '" target="_blank" rel="noopener" href="' + formUrl +
+      '"><i class="bi bi-envelope"></i>Send feedback privately (no account)</a>';
+    li.parentNode.insertBefore(item, li.nextSibling);
+  }
+  function rewriteAll() {
+    document.querySelectorAll('a[href$="/issues/new"], a[href*="/issues/new?template=feedback.yml"]').forEach(rewrite);
+  }
+  // Quarto copies the margin links after this script runs, so repeat on load
+  // and catch any copy at click time.
+  rewriteAll();
+  window.addEventListener("load", rewriteAll);
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href$="/issues/new"]');
+    if (a) rewrite(a);
+  }, true);
+
+  if (document.querySelector(".feedback-section")) return; // page has its own Feedback section
+  var note = document.createElement("p");
+  note.className = "feedback-link small text-muted";
+  note.style.marginTop = "3rem";
+  note.innerHTML = 'Found a mistake or have an idea? <a target="_blank" rel="noopener" href="' +
+    url + '">' + label + '</a> on GitHub, or <a target="_blank" rel="noopener" href="' +
+    formUrl + '">send it privately</a> (no account needed). Feedback is always appreciated.';
+  main.appendChild(note);
+})();
+</script>
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W119
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../modules/module-05-on-the-network";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "../..";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/peter\.beens\.ca\/ics3u\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            // default icon
+            link.classList.add("external");
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>ICS3U · Ontario Curriculum (2008) · <a href="https://github.com/pbeens/ics3u/blob/main/LICENSE">MIT License</a></p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/pbeens/ics3u/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

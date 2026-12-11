@@ -88,9 +88,9 @@ Read this **without running it**, then answer in tracing notebooks:
 
 {{< stepper file="examples/l05_doubling.py" >}}
 
-## Investigate (25 min)
+## Investigate (20 min)
 
-### Ask until it's right (10 min)
+### Ask until it's right (8 min)
 
 The box types `lots`, then `-3`, then `8`. Predict, then step.
 
@@ -104,7 +104,7 @@ The box types `lots`, then `-3`, then `8`. Predict, then step.
 "This is **input validation**: keep asking until the answer makes sense. In Module 2 the program gave one friendly message and stopped. Now it gives the message and asks again. This is how real programs behave."
 :::
 
-### An infinite loop (8 min)
+### An infinite loop (6 min)
 
 Predict, then step. The box stops after 2,000 steps, so it can't run forever.
 
@@ -118,7 +118,7 @@ Predict, then step. The box stops after 2,000 steps, so it can't run forever.
 "An **infinite loop** is a loop whose condition never becomes false. It isn't a syntax error and Python won't warn you: the program just never finishes. Everyone writes one sooner or later. Know how to stop it, then look for the line that should change the condition."
 :::
 
-### A loop that never runs (7 min)
+### A loop that never runs (6 min)
 
 Predict, then step.
 

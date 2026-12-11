@@ -1,0 +1,154 @@
+---
+title: "Names to Numbers: DNS"
+subtitle: "Module 5, Lesson 3"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 3 plan](lesson-03-names-to-numbers-dns.html) · [Module 5](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook, without running anything:
+
+1. `"10.0.42.7".split(".")`? Its last index?
+2. What's wrong with `total = total + part` after `.split()`?
+3. Why does `socket.gethostname()` say `emscripten` in the browser?
+
+## Where does the number come from?
+
+You typed `python.org`, not a number.
+
+## The internet's phone book
+
+```python
+import socket
+
+sites = ["example.com", "wikipedia.org", "python.org"]
+addresses = []
+for site in sites:
+    addresses.append(socket.gethostbyname(site))
+for i in range(len(sites)):
+    print(f"{sites[i]:<16}{addresses[i]}")
+```
+
+::: {.notes}
+Run l03_lookup.py on the classroom computer.
+
+TEACHER PROMPT (DNS, first use): "Before connecting, your computer asks a DNS server for the address: the Domain Name System, the internet's phone book. gethostbyname asks from Python. If DNS is down, every site seems broken even though your connection works."
+:::
+
+## Building a list of results
+
+{{< stepper file="examples/l03_build_list.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Start empty, loop, append. Element 1 of lengths belongs to element 1 of sites.
+:::
+
+## Parallel lists
+
+1. What does `i` count from and to?
+2. `addresses[i]` when `sites[i]` is `games.example.com`?
+3. The exact output?
+
+{{< stepper file="examples/l03_parallel.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (parallel lists, first use): "Two lists the same length, where the same index belongs together. Loop over the index to reach both. Append to one, append to the other."
+:::
+
+## Linear search
+
+{{< stepper file="examples/l03_search.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+TEACHER PROMPT (linear search, first use): "Check every element in order: a linear search. Simple, and fine for short lists; a million elements can take a million checks." Ask how break would help.
+:::
+
+## `in` and `.index()`
+
+{{< stepper file="examples/l03_in_index.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+in and .index() are linear searches someone already wrote. Ask what .index() does for a missing site.
+:::
+
+## Spot the problem: A
+
+{{< stepper file="examples/l03_mistake_append.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+No output, then AttributeError on line 3 (second pass): append gives back None. Fix: results.append(site) on its own.
+:::
+
+## Spot the problem: B
+
+{{< stepper file="examples/l03_mistake_reset.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+['c.example']: line 3 empties the list every pass. Move found = [] above the loop. A logic error.
+:::
+
+## Modify
+
+1. Search for `school.example.ca`
+2. Search for a missing site
+3. Count addresses starting with `10.`
+
+```{pyodide}
+sites = ["school.example.ca", "games.example.com", "news.example.org"]
+addresses = ["10.20.0.15", "203.0.113.50", "198.51.100.7"]
+wanted = "news.example.org"
+found = "not found"
+for i in range(len(sites)):
+    if sites[i] == wanted:
+        found = addresses[i]
+print(wanted, "is at", found)
+```
+
+## Make: site lookup
+
+`site_lookup.py` in `ics3u/module-05/lesson-03/`:
+
+- Five or more sites you use
+- Look each up; build a parallel list with `.append()`
+- A lined-up table
+- Search by name with your own loop
+
+Check one with `nslookup python.org` first.
+
+## Exit ticket
+
+Write the exact output:
+
+```python
+names = []
+for word in ["dns", "ip", "tcp"]:
+    names.append(word.upper())
+print(names, len(names))
+print(names.index("IP"))
+```
+
+## After class
+
+Do the [Lesson 3 practice](practice.qmd#after-lesson-3-names-to-numbers-dns).

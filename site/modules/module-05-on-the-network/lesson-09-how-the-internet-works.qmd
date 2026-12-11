@@ -1,0 +1,198 @@
+---
+title: "Lesson 9: How the Internet Works"
+subtitle: "Module 5 — On the Network"
+format: live-html
+engine: markdown
+expectations: [A1.6, B1.1, B2.4, D2.1]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A1.6, B1.1, B2.4, D2.1 · [Module 5 overview](index.qmd) · **Previous:** [Lesson 8](lesson-08-be-the-server.qmd) · **Next:** [Lesson 10](lesson-10-review-and-work-period.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-09-how-the-internet-works-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-9-how-the-internet-works){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-clipboard-check" aria-hidden="true"></i> Assignment](assignment.qmd){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** nothing crosses the internet in one piece. Data is cut into **packets**, each with a number and an address; **routers** pass each packet one step closer to its destination, maybe by different paths; and the receiver puts them back in order, asking again for any that went missing. A **data flow diagram** shows the whole trip: who sends what to whom. Big websites spread the work over thousands of computers, which is **distributed computing**.
+- **Students will:** cut a message into packets with a loop and slices; put packets back in order using their numbers; find which packets need resending; play the netsim game, building packets by hand; draw a data flow diagram of loading a web page; find the slowest hop on a route.
+- **Students make:** a data flow diagram of the trip their Lesson 7 download took, from typing the address to seeing the result.
+- **Prepare:** try the [netsim](https://cs.uwaterloo.ca/~m2mazmud/netsim/) game yourself (about 10 minutes). It slows down when a whole class registers at once: stagger the start, or have students play in pairs. Have paper or a drawing tool ready (draw.io, Google Drawings) for the diagrams.
+- **After class:** [Lesson 9 practice](practice.qmd#after-lesson-9-how-the-internet-works). Students should finish the code for the [assignment](assignment.qmd) before Lesson 10.
+- **Where it fits:** Lessons 1 to 8 used the network from the edges: addresses, names, connections, servers. Today looks inside. The diagram skill is used again in the Module 7 project.
+
+## Learning Goals
+
+- Explain how packets and routers carry data across the internet.
+- Use lists and loops to split data into packets and put them back together.
+- Represent a web request with a data flow diagram, and explain what distributed computing is.
+
+## Success Criteria
+
+Students can say:
+
+- I can explain why a file is sent in packets, and what happens when one goes missing.
+- I can draw a data flow diagram of loading a web page, with the DNS lookup, the request, and the reply.
+- I can give an example of distributed computing and say why big websites need it.
+
+## Review (5 min)
+
+Without running anything, answer in tracing notebooks:
+
+1. Last lesson: what's a port? Which one does `https` use?
+2. Lesson 3: what does DNS do?
+3. Module 4: for `s = "NETWORK"`, what is `s[2:5]`?
+
+Then pose the problem: "Lesson 7 downloaded about 50,000 bytes from a server hundreds of kilometres away in a third of a second. It didn't travel in one piece, or by one road. How did it get here?"
+
+## Teach: Packets (15 min)
+
+Predict, then step.
+
+{{< stepper file="examples/l09_packets.py" >}}
+
+::: {.callout-tip title="Teacher prompt: packets (first use)"}
+- "Data is cut into small pieces called **packets**, typically about 1,500 bytes each. Each packet carries a label: where it's going, where it's from, and its **sequence number**: which piece it is."
+- "Why not send it in one piece? If something goes wrong, only one small packet has to be sent again. And many people's packets can share the same cables, taking turns."
+- "`range(0, len(message), SIZE)` steps through the message 4 characters at a time: a slice of each step is one packet."
+:::
+
+Packets can arrive out of order. Predict, then step.
+
+{{< stepper file="examples/l09_reassemble.py" >}}
+
+::: {.callout-tip title="Teacher prompt: routers (first use)"}
+"Between your computer and the server are **routers**: computers whose only job is to pass each packet one step closer to its address. Each router decides on its own, packet by packet, so packets from the same file can take different routes and arrive out of order. The sequence numbers let the receiver put them back. No single router knows the whole route, and that's why the internet keeps working when part of it breaks."
+:::
+
+## Predict, Then Step: A Lost Packet (10 min)
+
+Read this **without running it**, then answer in tracing notebooks:
+
+1. Which packet numbers are expected? Which arrived?
+2. How many times does the `if` run?
+3. Write the exact output.
+
+{{< stepper file="examples/l09_lost_packet.py" >}}
+
+"This is what your computer does all the time: notice a gap, ask for that packet again. Lots of resending is one reason a connection feels slow, even when the speed test looks fine."
+
+## Investigate (25 min)
+
+### netsim (10 min)
+
+Students play the first levels of [netsim](https://cs.uwaterloo.ca/~m2mazmud/netsim/), in pairs. In it, they build packets by hand and send them across a small network.
+
+Then ask: "What did you have to put in every packet? What happened when packets were lost? What did *flooding* a computer with packets do?" (That last one is a denial-of-service attack: it's illegal against real computers.)
+
+### A data flow diagram (8 min)
+
+::: {.callout-tip title="Teacher prompt: data flow diagrams (first use)"}
+"A **data flow diagram** shows where data goes, not the order of the code. Rectangles are **people or systems outside** the program, circles are **processes** that do something to the data, cylinders are **stores** where data is kept, and every arrow is labelled with *what data* moves. Module 3's flow chart showed *steps and decisions*; this shows *data*. Both are standard tools for planning a program."
+:::
+
+Show the diagram. Students trace one trip aloud: what does the browser send first, and to whom?
+
+```{mermaid}
+flowchart LR
+  U["You"] -- "types python.org" --> B(("Browser"))
+  B -- "site name" --> D(("DNS server"))
+  D -- "IP address" --> B
+  B -- "request, in packets" --> R(("Routers"))
+  R -- "request" --> W(("Web server"))
+  W -- "reads" --> F[("Page files")]
+  W -- "page, in packets" --> R
+  R -- "packets, any order" --> B
+  B -- "page on screen" --> U
+```
+
+1. Which arrows would Lesson 5's `socket.gaierror` break? (The DNS ones.)
+2. Where would Lesson 8's firewall sit?
+3. What's missing? (Encryption for `https`; caching; many more routers.)
+
+### Where's the delay? (7 min)
+
+Predict, then step.
+
+{{< stepper file="examples/l09_route.py" >}}
+
+1. The times are *totals* from home to each hop. What does `ms[i] - ms[i - 1]` work out?
+2. Why does the jump to Chicago take longest?
+3. Why does the loop start at 1, not 0?
+
+::: {.callout-tip title="Teacher prompt: distributed computing (D2.1)"}
+"The website at the end isn't one computer. A big site runs on thousands of servers in data centres around the world, and DNS sends you to a nearby one: that's why Lesson 3 gave different addresses in different places. Splitting one job across many computers that work together over a network is **distributed computing**, an active area of research: keeping copies in sync, surviving when some computers fail, and sharing work fairly. Video streaming, online games, search engines, and the AI models students use all depend on it."
+:::
+
+## Modify (5 min)
+
+Predict each change, then run it.
+
+1. Change `SIZE` to 3. How many packets now?
+2. Number each packet: print `0 MEET`, `1  AT `, and so on.
+3. Use your own message of at least 20 characters. Is the last packet full?
+
+```{pyodide}
+message = "MEET AT NOON"
+SIZE = 4
+packets = []
+for i in range(0, len(message), SIZE):
+    packets.append(message[i:i + SIZE])
+print(packets)
+print(len(packets), "packets")
+```
+
+## Make: Draw the Trip (10 min)
+
+Students draw a **data flow diagram** of the trip their Lesson 7 download took: on paper or in a drawing tool. It must have:
+
+1. At least one external entity (you), four processes or systems (browser, DNS, routers, web server), and one data store.
+2. Every arrow labelled with the data that moves.
+3. A note at the point where `http` and `https` differ, and where a firewall would check the traffic.
+
+Students who finish early add what happens when one packet is lost.
+
+## Check: Exit Ticket (5 min)
+
+Write the exact output:
+
+```python
+data = "ABCDEFG"
+packets = []
+for i in range(0, len(data), 3):
+    packets.append(data[i:i + 3])
+print(packets, len(packets))
+```
+
+## After the Lesson
+
+- Students do the [Lesson 9 practice](practice.qmd#after-lesson-9-how-the-internet-works), and bring their assignment code to Lesson 10.
+- Read the exit tickets. `['ABC', 'DEF']` means the student thinks a short last packet is dropped; slices stop at the end of the string without an error.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Simplified on purpose.** Real packets carry binary headers, real reassembly is done by TCP, and real routes have 10 to 20 hops. The programs model the ideas, not the details. Students who want the real thing can run `tracert python.org` (Windows) or `traceroute python.org` (macOS and Linux) at home; school networks often block it.
+- **netsim** is MIT-licensed, and a school can host its own copy if the public one is slow ([source](https://github.com/errorinn/netsim)). The denial-of-service level is a good moment for ethics: it's illegal to do to real systems.
+- **Data flow diagrams vs flow charts.** Students often draw a flow chart (steps and decisions) when asked for a data flow diagram. The test: if an arrow is labelled with *data*, it's a DFD; if it's labelled *yes* or *no*, it's a flow chart.
+- **A1.6** (write programs that access and modify arrays) is building and filling the packet lists. **B1.1** (problem-solving strategies, including divide and conquer) is cutting data into packets and tracing the diagram. **B2.4** (represent the structure of a program with industry-standard tools, including data flow diagrams) is the diagram and the Make. **D2.1** (emerging areas of research, with distributed computing as one example) is the distributed computing discussion.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 8](lesson-08-be-the-server.qmd) · [Lesson 9 slides](lesson-09-how-the-internet-works-slides.qmd) · [Module 5 overview](index.qmd) · [Practice](practice.qmd#after-lesson-9-how-the-internet-works) · [Lesson 10 →](lesson-10-review-and-work-period.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

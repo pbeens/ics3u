@@ -11,7 +11,7 @@ expectations: [A1.2, A3.1, A4.1, A4.4]
 :::
 
 ::: {.callout-note appearance="simple"}
-**Time:** 75 minutes · **Expectations:** A1.2, A3.1, A4.1, A4.4 · [Module 4 overview](index.qmd) · **Previous:** [Lesson 1](lesson-01-everything-is-a-number.qmd) · **Next:** Lesson 3, *Strings Up Close* (not yet written)
+**Time:** 75 minutes · **Expectations:** A1.2, A3.1, A4.1, A4.4 · [Module 4 overview](index.qmd) · **Previous:** [Lesson 1](lesson-01-everything-is-a-number.qmd) · **Next:** [Lesson 3](lesson-03-strings-up-close.qmd)
 
 ::: {.info-buttons}
 [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-02-text-is-numbers-too-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-pencil-square" aria-hidden="true"></i> Practice](practice.qmd#after-lesson-2-text-is-numbers-too){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
@@ -182,7 +182,7 @@ Every program in this lesson, ready to run outside the browser. Download the `.p
 
 ## Previous and Next {.unlisted}
 
-[← Lesson 1](lesson-01-everything-is-a-number.qmd) · [Lesson 2 slides](lesson-02-text-is-numbers-too-slides.qmd) · [Module 4 overview](index.qmd) · [Practice →](practice.qmd#after-lesson-2-text-is-numbers-too)
+[← Lesson 1](lesson-01-everything-is-a-number.qmd) · [Lesson 2 slides](lesson-02-text-is-numbers-too-slides.qmd) · [Module 4 overview](index.qmd) · [Practice](practice.qmd#after-lesson-2-text-is-numbers-too) · [Lesson 3 →](lesson-03-strings-up-close.qmd)
 
 ## Feedback {.unlisted}
 

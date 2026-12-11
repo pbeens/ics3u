@@ -1,0 +1,89 @@
+---
+title: "Quick Build: Username Maker"
+subtitle: "Module 4 — Passwords and Secret Messages · For students"
+expectations: [A3.1]
+---
+
+::: {.callout-note appearance="simple"}
+**For students.** After [Lesson 4](lesson-04-string-methods-slides.qmd). Start in class, finish for next class. Work on your classroom computer (Thonny, IDLE, or VS Code). **Hand in:** `username_maker.py`, saved in `ics3u/module-04/lesson-04/` in your [course folder](../../course-folder.qmd). · [Module 4 overview](index.qmd)
+:::
+
+## The Job
+
+Many schools and companies make usernames from people's names. Write a program that makes a username from a first name, a last name, and a graduation year:
+
+- the first letter of the first name,
+- then the first **six** letters of the last name, after removing spaces, hyphens, and apostrophes,
+- then the last two digits of the graduation year,
+- all in small letters.
+
+Here are three examples. Your messages can be different.
+
+```text
+First name: Ada
+Last name: Lovelace
+Graduation year: 2029
+Your username is: alovela29
+```
+
+```text
+First name:   grace
+Last name: O'Brien-Hopper
+Graduation year: 2028
+Your username is: gobrien28
+```
+
+```text
+First name: Sam
+Last name: Li
+Graduation year: twenty
+The year must be four digits, like 2029.
+```
+
+## Your Program Must
+
+1. Start with a comment giving your name, the date, and what the program does.
+2. Use `.strip()` so extra spaces typed before or after a name don't matter.
+3. Use `.replace()` to remove spaces, hyphens, and apostrophes from the last name.
+4. Use `.lower()` so the username is all small letters.
+5. Use slices (`[0]`, `[:6]`, `[-2:]`) to take the parts it needs. A last name shorter than six letters is used whole: no error.
+6. Check the input, with a friendly message if something's wrong:
+    - the year must be 4 digits (use `.isdigit()` and `len()`);
+    - after cleaning, the names must contain only letters (use `.isalpha()`).
+
+## Plan It First
+
+In your tracing notebook, fill in a table like this **before you write any code**. Work out the expected username for each row by hand.
+
+| First name | Last name | Year | Expected |
+|---|---|---|---|
+| Ada | Lovelace | 2029 | alovela29 |
+| grace | O'Brien-Hopper | 2028 | |
+| Sam | Li | 2027 | |
+| *(your name)* | | | |
+| Sam | Li | twenty | |
+| R2 | D2 | 2030 | |
+
+## Check Before You Hand In
+
+- [ ] It runs on the classroom computer with no errors.
+- [ ] A last name with two letters works, and one with a hyphen or apostrophe works.
+- [ ] Spaces before and after the names don't change the username.
+- [ ] A bad year and a name with a digit each give a friendly message, not an error.
+- [ ] Header comment at the top; your test table, with a column for the actual output, pasted as a comment at the bottom.
+
+## Success Criteria
+
+| | Level 1–2 | Level 3 | Level 4 |
+|---|---|---|---|
+| **Application** | Makes a username, but long, short, or punctuated names come out wrong | Correct usernames for every test, with `.strip()`, `.replace()`, `.lower()`, slices, and both input checks | Also something extra that's useful, such as asking again until the input is good, or making a different username if the first is already taken |
+| **Thinking** | Tested only with one easy name | Planned the test table first, including short and punctuated names and bad input | Explains in a comment one name the rules still handle badly, and how they could be changed |
+| **Communication** | Missing header comment or unclear messages | Header comment; clear messages and names | Clear, consistent names, messages, and comments throughout |
+
+## Previous and Next {.unlisted}
+
+[← Lesson 4 practice](practice.qmd#after-lesson-4-string-methods) · [Module 4 overview](index.qmd) · [Lesson 5 →](lesson-05-writing-functions.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

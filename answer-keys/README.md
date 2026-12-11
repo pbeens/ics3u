@@ -57,7 +57,35 @@ Answer keys and teacher-only material. This folder is in the public GitHub repos
 - [module-03-benchmark-lab/quick-build-study-timer-marking.md](module-03-benchmark-lab/quick-build-study-timer-marking.md) — marking notes and a sample solution for the Study Timer Quick Build.
 - [module-04-passwords-and-secret-messages/lesson-01-answers.md](module-04-passwords-and-secret-messages/lesson-01-answers.md) — answers for Module 4, Lesson 1.
 - [module-04-passwords-and-secret-messages/lesson-02-answers.md](module-04-passwords-and-secret-messages/lesson-02-answers.md) — answers for Module 4, Lesson 2.
-- [module-04-passwords-and-secret-messages/practice-answers.md](module-04-passwords-and-secret-messages/practice-answers.md) — answers for the Module 4 practice (Lessons 1–2 so far).
+- [module-04-passwords-and-secret-messages/lesson-03-answers.md](module-04-passwords-and-secret-messages/lesson-03-answers.md) — answers for Module 4, Lesson 3.
+- [module-04-passwords-and-secret-messages/lesson-04-answers.md](module-04-passwords-and-secret-messages/lesson-04-answers.md) — answers for Module 4, Lesson 4.
+- [module-04-passwords-and-secret-messages/lesson-05-answers.md](module-04-passwords-and-secret-messages/lesson-05-answers.md) — answers for Module 4, Lesson 5.
+- [module-04-passwords-and-secret-messages/lesson-06-answers.md](module-04-passwords-and-secret-messages/lesson-06-answers.md) — answers for Module 4, Lesson 6.
+- [module-04-passwords-and-secret-messages/lesson-07-answers.md](module-04-passwords-and-secret-messages/lesson-07-answers.md) — answers for Module 4, Lesson 7.
+- [module-04-passwords-and-secret-messages/lesson-08-answers.md](module-04-passwords-and-secret-messages/lesson-08-answers.md) — answers for Module 4, Lesson 8.
+- [module-04-passwords-and-secret-messages/lesson-09-answers.md](module-04-passwords-and-secret-messages/lesson-09-answers.md) — answers for Module 4, Lesson 9.
+- [module-04-passwords-and-secret-messages/lesson-10-answers.md](module-04-passwords-and-secret-messages/lesson-10-answers.md) — answers for Module 4, Lesson 10.
+- [module-04-passwords-and-secret-messages/lesson-11-answers.md](module-04-passwords-and-secret-messages/lesson-11-answers.md) — answers for the Lesson 11 review game.
+- [module-04-passwords-and-secret-messages/module-04-test.md](module-04-passwords-and-secret-messages/module-04-test.md) and [module-04-test-answers.md](module-04-passwords-and-secret-messages/module-04-test-answers.md) — the Module 4 test (60 marks) and its answers and marking.
+- [module-04-passwords-and-secret-messages/practice-answers.md](module-04-passwords-and-secret-messages/practice-answers.md) — answers for the Module 4 practice.
+- [module-04-passwords-and-secret-messages/assignment-marking.md](module-04-passwords-and-secret-messages/assignment-marking.md) — marking notes for the Module 4 assignment (sample solutions in `solutions/`).
+- [module-04-passwords-and-secret-messages/quick-build-username-maker-marking.md](module-04-passwords-and-secret-messages/quick-build-username-maker-marking.md) — marking notes and a sample solution for the Username Maker Quick Build.
+- [module-04-passwords-and-secret-messages/quick-build-file-name-cleaner-marking.md](module-04-passwords-and-secret-messages/quick-build-file-name-cleaner-marking.md) — marking notes and a sample solution for the File Name Cleaner Quick Build.
+- [module-05-on-the-network/lesson-01-answers.md](module-05-on-the-network/lesson-01-answers.md) — answers for Module 5, Lesson 1.
+- [module-05-on-the-network/lesson-02-answers.md](module-05-on-the-network/lesson-02-answers.md) — answers for Module 5, Lesson 2.
+- [module-05-on-the-network/lesson-03-answers.md](module-05-on-the-network/lesson-03-answers.md) — answers for Module 5, Lesson 3.
+- [module-05-on-the-network/lesson-04-answers.md](module-05-on-the-network/lesson-04-answers.md) — answers for Module 5, Lesson 4.
+- [module-05-on-the-network/lesson-05-answers.md](module-05-on-the-network/lesson-05-answers.md) — answers for Module 5, Lesson 5.
+- [module-05-on-the-network/lesson-06-answers.md](module-05-on-the-network/lesson-06-answers.md) — answers for Module 5, Lesson 6.
+- [module-05-on-the-network/lesson-07-answers.md](module-05-on-the-network/lesson-07-answers.md) — answers for Module 5, Lesson 7.
+- [module-05-on-the-network/lesson-08-answers.md](module-05-on-the-network/lesson-08-answers.md) — answers for Module 5, Lesson 8.
+- [module-05-on-the-network/lesson-09-answers.md](module-05-on-the-network/lesson-09-answers.md) — answers for Module 5, Lesson 9.
+- [module-05-on-the-network/lesson-10-answers.md](module-05-on-the-network/lesson-10-answers.md) — answers for the Lesson 10 review game.
+- [module-05-on-the-network/module-05-test.md](module-05-on-the-network/module-05-test.md) and [module-05-test-answers.md](module-05-on-the-network/module-05-test-answers.md) — the Module 5 test (60 marks) and its answers and marking.
+- [module-05-on-the-network/practice-answers.md](module-05-on-the-network/practice-answers.md) — answers for the Module 5 practice.
+- [module-05-on-the-network/assignment-marking.md](module-05-on-the-network/assignment-marking.md) — marking notes for the Module 5 assignment (sample solution in `solutions/`).
+- [module-05-on-the-network/quick-build-speed-log-summary-marking.md](module-05-on-the-network/quick-build-speed-log-summary-marking.md) — marking notes for the Speed Log Summary Quick Build.
+- [module-05-on-the-network/quick-build-web-address-splitter-marking.md](module-05-on-the-network/quick-build-web-address-splitter-marking.md) — marking notes for the Web Address Splitter Quick Build.
 
 Organize by module, matching the folder names in `site/modules/`.
 

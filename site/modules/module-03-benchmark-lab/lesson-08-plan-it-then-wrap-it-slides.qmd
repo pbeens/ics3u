@@ -151,7 +151,9 @@ Which function does the job? Which times it? Run here and on the classroom compu
 
 ## Make: benchmark, version 2
 
-`benchmark.py` in `ics3u/module-03/lesson-08/`:
+**In class:** complete `l08_reaction_skeleton.py` (three TODOs).
+
+**Then, finished at home:** `benchmark.py` in `ics3u/module-03/lesson-08/`:
 
 1. `count_test(n)`, `string_test(n)`, `prime_test(limit)`
 2. A timing function for each (or one `time_it`)
