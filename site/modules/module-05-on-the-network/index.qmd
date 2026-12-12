@@ -191,7 +191,7 @@ Each lesson plan's **Code for This Lesson** section has the `.py` files and note
   - [**Web Address Splitter**](quick-build-web-address-splitter.qmd) (Lesson 7): breaks a URL into its scheme, site, and path, and says whether it uses HTTPS.
 - **Warm-ups** in every lesson include a question from an earlier lesson or module.
 
-Until the Skill Builder is ready, use the [Practice](practice.qmd) page and the exit tickets for retrieval practice.
+Until a Skill Builder exists for this module, use the [Practice](practice.qmd) page and the exit tickets for retrieval practice. The [Module 7 Skill Builder](../module-07-software-project/skill-builder.qmd) is a twelve-program review of Modules 1–6 for exam preparation.
 
 ## Notes for Teachers
 
@@ -205,8 +205,8 @@ Until the Skill Builder is ready, use the [Practice](practice.qmd) page and the 
 ## How Module 5 Fits
 
 - **Before:** [Module 4](../module-04-passwords-and-secret-messages/index.qmd) taught binary, strings, and writing functions.
-- **Next:** [Module 6, Data Detective](../module-06-data-detective/index.qmd), uses lists to investigate files, folders, and real data.
-- **Then:** the [Computer Science in the World](../computer-science-in-the-world/index.qmd) lesson *Computer Science + Another Field* (about 1 hour), before Module 6.
+- **Next:** the [Computer Science in the World](../computer-science-in-the-world/index.qmd) lesson *Computer Science + Another Field* (about 1 hour), before the next module.
+- **Then:** [Module 6, Data Detective](../module-06-data-detective/index.qmd) uses lists to investigate files, folders, and real data.
 
 ## Previous and Next {.unlisted}
 

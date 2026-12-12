@@ -3,10 +3,6 @@ title: "Scope and Sequence"
 subtitle: "ICS3U — 110 hours, Python 3"
 ---
 
-::: {.callout-note}
-**Draft.** Module order, hours, and expectation coverage are proposed and open to revision.
-:::
-
 ## How This Course Is Organized
 
 This is a **spiral course**, not a sequence of topic units. Students do not spend weeks on output, then weeks on input, then weeks on decisions. From the first week, they read real programs that already use output, input, variables, decisions, loops, strings, and lists. Each module comes back to all of these ideas at a deeper level.
@@ -53,13 +49,13 @@ How deeply each programming idea is used in each module.
 | Errors, exceptions, debugging, and testing | R | W | W | W | W | W | D |
 | Files and folders: reading and writing (`os`, `shutil`, `csv`) | R | M | — | — | W | W | D |
 
-Every idea also gets deliberate practice in each module's Skill Builder (see [Practising the Basics](#practising-the-basics)).
+Every idea also gets deliberate practice: each module's Practice page, its Quick Builds, and the Module 7 Skill Builder carry the retrieval (see [Practising the Basics](#practising-the-basics)).
 
 **R** = Read: meets it in programs students read, predict, and trace. **M** = Modify: changes existing code that uses it. **W** = Write: writes new code with it. **D** = Design: chooses and combines it in their own project.
 
 ## The Toolkit Thread {#the-toolkit-thread}
 
-Students keep one folder, **My Computer Toolkit**, for the whole course. Each module's assignment adds a part, so students keep reopening and improving their own earlier code instead of starting fresh. From Module 4 on, toolkit files import functions from each other.
+Students keep one folder, **My Computer Toolkit**, for the whole course. Each module's assignment adds a part, so students keep reopening and improving their own earlier code instead of starting fresh. In Module 4 the student's menu program imports their own `password_tools.py`; the other toolkit files each stand on their own.
 
 | Module | Adds to the toolkit | Skill level |
 |---|---|---|
@@ -68,25 +64,25 @@ Students keep one folder, **My Computer Toolkit**, for the whole course. Each mo
 | 3 | `benchmark.py`: a benchmark suite as functions | Write |
 | 4 | `password_tools.py`: the first module of the student's own reusable functions | Write and reuse |
 | 5 | `network_check.py`, which writes `network_log.csv` | Combine; write files |
-| 6 | `folder_detective.py` and `backup.py`, which also analyze the Module 5 log | Extend and combine |
+| 6 | `folder_detective.py` and `backup.py` (the Module 5 log is analyzed in a Module 6 lesson) | Extend and combine |
 | 7 | The class's "Lab Health Check" assembles everyone's toolkits; individual projects may build on them | Design |
 
 ## Practising the Basics {#practising-the-basics}
 
 A spiral brings every idea back, but basics also need practice until they're automatic. Each module has:
 
-- **A Skill Builder page:** short drills on the module's basics and earlier ones (predict the output, fix the error, Parsons problems, fill in the blank, write a tiny program). Drills can be plainer than lessons; not every exercise needs to be about hardware.
+- **A Practice page:** one workbook page per module with read, spot-the-mistake, and modify tasks after each lesson. **Skill Builder pages** (short drills on the module's basics and earlier ones: predict the output, fix the error, Parsons problems, fill in the blank, write a tiny program) are planned for Modules 1–6; until they exist, Practice and the exit tickets carry retrieval. Module 7 has one exam-review [Skill Builder](modules/module-07-software-project/skill-builder.qmd) of twelve predict-then-step programs.
 - **Quick Builds:** two small graded programs before the module assignment, such as a system banner and a parts receipt in Module 1, or a file name cleaner in Module 4. Each is the Make product of a named lesson, so it costs no extra class time.
 - **A work period:** in Modules 1–6, the period before the test is a short review followed by class time for the module assignment.
 - **Spaced warm-ups:** every lesson's review includes a question from two or more lessons back, often an earlier module.
 
 ## Course Tools {#course-tools}
 
-- **Sample folder generator:** [`make_sample_folder.py`](tools/make_sample_folder.py) builds a realistic, messy folder for file lessons: text, CSV, Python, and log files, real PNG images, zip archives, sub-folders, awkward names, duplicates, and backdated files. It uses only the standard library. With a fixed seed every student gets the same folder, so answer keys have exact answers; `--seed` gives each student a different one. It deletes only inside folders it created itself, so students can rebuild after a mistake. Planned: an optional `--download` that adds real, licence-checked files hosted on this site, falling back to local generation if the network blocks it. Used in Modules 1, 5 (reading its download code), 6, and 7.
+- **Sample folder generator:** [`make_sample_folder.py`](tools/make_sample_folder.py) builds a realistic, messy folder for file lessons: text, CSV, Python, and log files, real PNG images, zip archives, sub-folders, awkward names, duplicates, and backdated files. It uses only the standard library. With a fixed seed every student gets the same folder, so answer keys have exact answers; `--seed` gives each student a different one. It deletes only inside folders it created itself, so students can rebuild after a mistake. Planned: an optional `--download` that adds real, licence-checked files hosted on this site, falling back to local generation if the network blocks it. Used in Modules 1, 6, and 7. Module 5 reads a separate download-speed program.
 
 ## Modules
 
-Each module's overview page has its planned lessons, anchor programs, and assignment. This section is the summary.
+Each module's overview page has its lessons, anchor programs, and assignment. This section is the summary.
 
 ### Module 1 — About This Computer (15 h)
 
@@ -130,7 +126,7 @@ Each module's overview page has its planned lessons, anchor programs, and assign
 
 **Purpose:** Learn how computers store text, and keep it safe.
 
-**Anchor programs:** a binary and hex converter; a Unicode inspector; a password strength checker; a crack-time estimator (using Module 3's benchmark); a Caesar cipher (short activity) that shows why simple ciphers aren't secure.
+**Anchor programs:** a binary and hex converter; a Unicode inspector; a password strength checker; a crack-time estimator (guess speed measured on a PIN, then scaled up); a Caesar cipher (short activity) that shows why simple ciphers aren't secure.
 
 - **Taught explicitly:** strings as sequences (indexing, slicing, traversal, methods); `ord()` and `chr()`; writing functions with parameters and return values; local and global scope; reusable modules; `secrets` and `hashlib`
 - **Computer science:** binary, hexadecimal, ASCII, and Unicode; how websites store passwords; cryptography as a research area; malware and a system protection plan
@@ -146,7 +142,7 @@ Each module's overview page has its planned lessons, anchor programs, and assign
 - **Taught explicitly:** lists as one-dimensional arrays (elements, indexes, bounds); `.split()` and `.append()`; count, total, highest, lowest; exceptions for network failures; testing with good, slow, and broken inputs; writing files (a CSV log with timestamps); `socket`, `ipaddress`, `urllib`, and `datetime`
 - **Computer science:** IP addresses, DNS, ports, packets, and routers; private and public networks; firewalls; running a web server; distributed computing; data flow diagrams
 
-**Quick Builds:** Speed Log Summary, Web Address Splitter. **Assignment:** Is It Me or the Wi-Fi? **Expectations:** A1.2, A1.5, A1.6, A2.3, A3.1, A3.2, A4.5, B1.1, B2.4, B3.3, D2.1
+**Quick Builds:** Speed Log Summary, Web Address Splitter. **Assignment:** Is It Me or the Wi-Fi? **Expectations:** A1.2, A1.5, A1.6, A2.3, A3.1, A3.2, A4.1, A4.4, A4.5, B1.1, B2.4, B3.3, D2.1
 
 ### Module 6 — Data Detective (15 h)
 
@@ -157,7 +153,7 @@ Each module's overview page has its planned lessons, anchor programs, and assign
 - **Taught explicitly:** lists and parallel lists; linear search; highest and lowest value; inserting into a sorted list and deleting from the middle; reading CSV files; breaking a program into functions; structure charts; describing and comparing designs; testing with a full range of cases
 - **Computer science:** organizing files and folders; backing up and archiving (the 3-2-1 rule); environmental and health effects of computer use; reducing them; e-waste, refurbishing, and community partners
 
-**Quick Builds:** Extension Report, Duplicate Finder. **Assignment:** Folder Detective. **Expectations:** A1.5, A1.6, A2.3, A3.2, A4.4, A4.5, B2.2, B2.3, B2.4, B3.1, C2.1, C2.3, D1.1, D1.2, D1.3, D1.4
+**Quick Builds:** Extension Report, Duplicate Finder. **Assignment:** Folder Detective. **Expectations:** A1.5, A1.6, A2.3, A3.1, A3.2, A4.1, A4.4, A4.5, B2.2, B2.3, B2.4, B3.1, C2.1, C2.3, D1.1, D1.2, D1.3, D1.4
 
 ### Module 7 — Software Development Project (16 h)
 
@@ -179,14 +175,14 @@ Five short lessons, each placed after a module and tied to it (careers in hardwa
 
 ## Expectation Coverage
 
-All 57 specific expectations are addressed in at least one module. The [Expectation Coverage](expectation-coverage.qmd) page shows where: one row per expectation, with a short summary, grouped by strand, and one column per module plus Computer Science in the World. In written modules each entry links to the lessons that teach it; in modules still being planned it names the planned lessons. It is built from the expectation codes on the lesson plans and module overviews, so it stays in step as lessons are written.
+All 57 specific expectations are addressed in at least one module. The [Expectation Coverage](expectation-coverage.qmd) page shows where: one row per expectation, with a short summary, grouped by strand, and one column per module plus Computer Science in the World. Each entry links to the lessons that teach it; Computer Science in the World is the one column still planned, so it names the planned lessons. It is built from the expectation codes on the lesson plans and module overviews, so it stays in step as lessons are written.
 
 ## Assessment Overview
 
 Following Ontario's *Growing Success* policy: 70% of the final grade comes from evaluations during the course and 30% from final evaluations.
 
 - **Every lesson:** an exit ticket, usually a code-reading or tracing question (assessment *for* and *as* learning, not counted toward the grade).
-- **Within each module:** short quizzes, two Quick Builds (small graded programs), and the module assignment, which adds to the student's toolkit.
+- **Within each module:** two Quick Builds (small graded programs) and the module assignment, which adds to the student's toolkit. Short quizzes are planned but not yet written.
 - **End of Modules 1–6:** a module test that always includes a code-reading and tracing section and a short basics section. Because the course spirals, every test may include earlier ideas.
 - **Computer Science in the World:** the staged research report.
 - **Final 30%:** the Module 7 software development project and a final exam that includes code reading and tracing.

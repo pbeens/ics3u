@@ -149,7 +149,7 @@ The first program asks the computer what processor it has, not "Hello, World". L
 
 ## What a lesson looks like {.tour-heading}
 
-Every lesson comes with a lesson plan, slides, and a practice page, and the step-through box runs through all three. **Click each tab below to see how it works**, using Lesson 1.
+Every lesson comes with a lesson plan and slides, and Modules 1–6 add a practice page; the step-through box runs through each of them. **Click each tab below to see how it works**, using Lesson 1.
 
 ::: {.panel-tabset .lesson-tour}
 
@@ -1478,6 +1478,6 @@ Students plan, build, test, and present a useful program for a real person: firs
 </details>
 ```
 
-See the [Scope and Sequence](scope-and-sequence.qmd) for the full plan of all seven modules.
+See the [Scope and Sequence](scope-and-sequence.qmd) for the full plan of the year, including the planned *Computer Science in the World* lessons.
 
 :::

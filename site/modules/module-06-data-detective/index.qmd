@@ -194,7 +194,7 @@ Each lesson plan's **Code for This Lesson** section has the `.py` files and note
 
 [**Folder Detective**](assignment.qmd) Students read and trace a `top_two` function (including what it does on a tie and on an empty list), then complete a skeleton, `folder_detective.py`: it scans a sample folder built from their own seed, counts the files by type, lists the biggest and oldest files with its own sorted-insert code, finds exact copies by hash, and lists the files worth archiving as a **dry run**: it only reads and prints, and never deletes or moves anything. They hand in the code, a **structure chart**, a **test plan** of at least 8 tests (including an empty folder, a missing folder, a path to a file, a tie, and another seed), and a short report of what the folder said and what they would do about it. Started after Lesson 4; finished in the Lesson 11 work period.
 
-**Adds to the toolkit:** `folder_detective.py` and `backup.py`, which import from the student's earlier toolkit files.
+**Adds to the toolkit:** `folder_detective.py` and `backup.py`, each a stand-alone program built on the Module 5 and 6 skills.
 
 ## Practising the Basics
 
@@ -204,7 +204,7 @@ Each lesson plan's **Code for This Lesson** section has the `.py` files and note
   - [**Duplicate Finder**](quick-build-duplicate-finder.qmd) (Lesson 5): lists every file that is an exact copy of another, using hashes.
 - **Warm-ups** in every lesson include a question from an earlier module.
 
-Until the Skill Builder is ready, use the [Practice](practice.qmd) page and the exit tickets for retrieval practice.
+Until a Skill Builder exists for this module, use the [Practice](practice.qmd) page and the exit tickets for retrieval practice. The [Module 7 Skill Builder](../module-07-software-project/skill-builder.qmd) is a twelve-program review of Modules 1–6 for exam preparation.
 
 ## Notes for Teachers
 
@@ -220,8 +220,8 @@ Until the Skill Builder is ready, use the [Practice](practice.qmd) page and the 
 ## How Module 6 Fits
 
 - **Before:** [Module 5](../module-05-on-the-network/index.qmd) wrote lists for the first time and handled exceptions.
-- **Next:** [Module 7, Software Development Project](../module-07-software-project/index.qmd), where students design a program of their own.
-- **Then:** the [Computer Science in the World](../computer-science-in-the-world/index.qmd) lesson *Where Next?* (about 1 hour), before Module 7.
+- **Next:** the [Computer Science in the World](../computer-science-in-the-world/index.qmd) lesson *Where Next?* (about 1 hour), before the next module.
+- **Then:** [Module 7, Software Development Project](../module-07-software-project/index.qmd), where students design a program of their own.
 
 ## Previous and Next {.unlisted}
 

@@ -182,18 +182,18 @@ Each lesson plan's **Code for This Lesson** section has the `.py` files and note
 
 ## Assignment
 
-[**Computer Report Card**](assignment.qmd). Students read and trace two short programs, write a report card that greets the user with `input()` and reports five `platform` facts in lined-up f-strings with one calculated value, run it in two places and explain the difference, and explain what happens inside the computer when it runs (drive, RAM, CPU, interpreter). They hand in one `.py` file built from a starter file, finished in the Lesson 11 work period.
+[**Computer Report Card**](assignment.qmd). Students read and trace two short programs, write a report card that greets the user with `input()` and reports five `platform` facts in lined-up f-strings with one calculated value, run it in two places and explain the difference, and explain what happens inside the computer when it runs (drive, RAM, CPU, interpreter). They hand in one `.py` file built from a starter file. Parts A1, B (first version), and C follow Lesson 2; Part D follows Lesson 8; Part A2 and the rest of Part B follow Lesson 9; everything is finished in the Lesson 11 work period.
 
 **Adds to the toolkit:** `report_card.py`, the first file in the student's **My Computer Toolkit** folder, which grows in every module ([see the toolkit thread](../../scope-and-sequence.qmd#the-toolkit-thread)).
 
-## Practising the Basics (Planned)
+## Practising the Basics
 
-- **Skill Builder:** short drills on `print()` arguments, `sep` and `end`, escape characters, quotes, variables, types, f-strings, and reading a traceback. Each drill set opens with predict-the-output and fix-the-error questions.
+- **Skill Builder (planned):** short drills on `print()` arguments, `sep` and `end`, escape characters, quotes, variables, types, f-strings, and reading a traceback. Each drill set opens with predict-the-output and fix-the-error questions.
 - **Quick Builds** (small graded programs; each is the Make product of a lesson, so it needs no extra period):
   - [**System Banner**](quick-build-system-banner.qmd) (Lesson 3): a boxed title banner for the computer, with exact spacing.
   - [**Parts Receipt**](quick-build-parts-receipt.qmd) (Lesson 5): a receipt for computer parts, with prices, HST, and a total in aligned columns.
 
-Until the Skill Builder is ready, use the [Practice](practice.qmd) page and the exit tickets for retrieval practice.
+Until a Skill Builder exists for this module, use the [Practice](practice.qmd) page and the exit tickets for retrieval practice. The [Module 7 Skill Builder](../module-07-software-project/skill-builder.qmd) is a twelve-program review of Modules 1–6 for exam preparation.
 
 ## How Module 1 Fits
 

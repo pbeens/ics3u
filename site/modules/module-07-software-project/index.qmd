@@ -221,7 +221,7 @@ Part of the final 30%. Evaluated on the specification, design documents, test pl
 - **Scope.** Most projects over-promise. The "not required" list in the specification is the tool for cutting scope; use it early and often.
 - **Time.** About 16 hours is 12 to 13 periods of 75 minutes. The 11 lessons use 11; the remaining periods are for project time, a second presentation period if the class is large, and exam review. Say which in your timetable.
 - **Pairs.** Allow pairs for larger projects, but require each student's own status reports and a note of who wrote which functions.
-- **Sample data.** Projects that read files can use the sample folder from Module 6 (`make_sample_folder.py`). It makes no `.pdf` or `.jpg` files; see the author's open task about adding them.
+- **Sample data.** Projects that read files can use the sample folder from Module 6 (`make_sample_folder.py`). It makes no `.pdf` or `.jpg` files, so a project that sorts or sizes those types needs a few test files of its own.
 - **Privacy.** Projects for family members involve family computers. Students use made-up data in anything they hand in.
 - **Answers and marking** are in the `answer-keys` folder of the course's GitHub repository, not on this site.
 
@@ -232,7 +232,7 @@ Part of the final 30%. Evaluated on the specification, design documents, test pl
 
 ## Previous and Next {.unlisted}
 
-[← Module 6](../module-06-data-detective/index.qmd) · [Scope and Sequence](../../scope-and-sequence.qmd) · [Computer Science in the World →](../computer-science-in-the-world/index.qmd)
+[← Module 6](../module-06-data-detective/index.qmd) · [Lesson 1 plan →](lesson-01-the-software-development-life-cycle.qmd) · [Scope and Sequence](../../scope-and-sequence.qmd) · [Computer Science in the World →](../computer-science-in-the-world/index.qmd)
 
 ## Feedback {.unlisted}
 

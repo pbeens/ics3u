@@ -192,7 +192,7 @@ Each lesson plan's **Code for This Lesson** section has the `.py` files and note
 
 ## Assignment
 
-[**Will It Run?**](assignment.qmd). Students pick a real game or app with published minimum requirements. They read and trace a short requirements checker, then write a program that reads what it can from the computer (operating system, processor type, cores, free storage), asks the user for what Python can't find (RAM, graphics card), and reports **pass** or **fail** for each requirement, with a summary and friendly messages for bad input. They hand in a **test plan** (normal, boundary, and invalid cases) and a one-paragraph recommendation: should this person upgrade, and what? Started in Lesson 9, finished in the Lesson 11 work period.
+[**Will It Run?**](assignment.qmd). Students pick a real game or app with published minimum requirements. They read and trace a short requirements checker, then write a program that reads what it can from the computer (operating system, processor type, cores, free storage), asks the user for what Python can't find (RAM, graphics card), and reports **pass** or **fail** for each requirement, with a summary and friendly messages for bad input. They hand in a **test plan** (normal, boundary, and invalid cases) and a one-paragraph recommendation: should this person upgrade, and what? Part A is done after Lesson 7, Part B after Lesson 9, and Part C after Lesson 8 once Part B runs; Part D follows Lesson 10, and everything is finished in the Lesson 11 work period.
 
 **Adds to the toolkit:** `drive_check.py`: storage checks with warning levels, built in Lessons 3, 6, and 8, and reused by later modules ([see the toolkit thread](../../scope-and-sequence.qmd#the-toolkit-thread)).
 
@@ -204,7 +204,7 @@ Each lesson plan's **Code for This Lesson** section has the `.py` files and note
   - [**Battery Life Estimator**](quick-build-battery-life-estimator.qmd) (Lesson 5): battery capacity and power draw in, hours of use out, with a warning for impossible values.
 - **Warm-ups** in every lesson include a question from an earlier lesson or module.
 
-Until the Skill Builder is ready, use the [Practice](practice.qmd) page and the exit tickets for retrieval practice.
+Until a Skill Builder exists for this module, use the [Practice](practice.qmd) page and the exit tickets for retrieval practice. The [Module 7 Skill Builder](../module-07-software-project/skill-builder.qmd) is a twelve-program review of Modules 1–6 for exam preparation.
 
 ## Notes for Teachers
 
@@ -217,8 +217,8 @@ Until the Skill Builder is ready, use the [Practice](practice.qmd) page and the 
 ## How Module 2 Fits
 
 - **Before:** [Module 1](../module-01-about-this-computer/index.qmd) taught `import`, `print()`, variables, and reading errors, and let students read their first `if` and `input()`.
-- **Next:** [Module 3, Benchmark Lab](../module-03-benchmark-lab/index.qmd), measures how *fast* the computer is, using loops.
-- **Then:** the [Computer Science in the World](../computer-science-in-the-world/index.qmd) lesson *Who Builds Computers?* (about 1 hour), before Module 3.
+- **Next:** the [Computer Science in the World](../computer-science-in-the-world/index.qmd) lesson *Who Builds Computers?* (about 1 hour), before the next module.
+- **Then:** [Module 3, Benchmark Lab](../module-03-benchmark-lab/index.qmd) measures how *fast* the computer is, using loops.
 
 ## Previous and Next {.unlisted}
 

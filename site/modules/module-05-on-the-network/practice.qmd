@@ -362,6 +362,8 @@ Lesson 7's programs, including the ones above.
 
 ## After Lesson 8: Be the Server
 
+This lesson's Make is the retrieval practice, so there is no Spot the mistake here.
+
 ### Read and predict
 
 Read this program **without running it**. Trace `port` in a table, then press **Step**.
@@ -398,6 +400,8 @@ Lesson 8's programs, including the ones above.
 {{< lesson-code lesson="08" hide="exit_ticket" >}}
 
 ## After Lesson 9: How the Internet Works
+
+This lesson's Make is the retrieval practice, so there is no Spot the mistake here.
 
 ### Read and predict
 

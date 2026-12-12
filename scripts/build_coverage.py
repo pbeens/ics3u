@@ -190,9 +190,9 @@ def main():
         "::: {.callout-note appearance=\"simple\"}",
         "**For teachers and administrators.** This chart shows where each of the "
         f"{len(all_codes)} specific expectations is addressed. In built modules, links name the "
-        "lessons that teach it (L1 is Lesson 1). In modules still being written, grey entries "
-        "are planned lessons from each module overview, or **planned** where the module has no lesson list yet; "
-        "both follow the [Scope and Sequence](scope-and-sequence.qmd). "
+        "lessons that teach it (L1 is Lesson 1). Modules 1–7 are written; the only planned column is "
+        "Computer Science in the World, where grey entries are planned lessons. "
+        "Both follow the [Scope and Sequence](scope-and-sequence.qmd). "
         "Assignments, Quick Builds, and tests also assess these expectations; see each module overview.",
         ":::",
         "",

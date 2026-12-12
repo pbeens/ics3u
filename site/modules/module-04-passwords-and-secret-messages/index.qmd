@@ -204,7 +204,7 @@ Each lesson plan's **Code for This Lesson** section has the `.py` files and note
   - [**File Name Cleaner**](quick-build-file-name-cleaner.qmd) (Lesson 5): turns `My Essay FINAL (2).docx` into `my-essay-final-2.docx`, as a function.
 - **Warm-ups** in every lesson include a question from an earlier lesson or module.
 
-Until the Skill Builder is ready, use the [Practice](practice.qmd) page and the exit tickets for retrieval practice.
+Until a Skill Builder exists for this module, use the [Practice](practice.qmd) page and the exit tickets for retrieval practice. The [Module 7 Skill Builder](../module-07-software-project/skill-builder.qmd) is a twelve-program review of Modules 1–6 for exam preparation.
 
 ## Notes for Teachers
 
@@ -216,8 +216,8 @@ Until the Skill Builder is ready, use the [Practice](practice.qmd) page and the 
 ## How Module 4 Fits
 
 - **Before:** [Module 3](../module-03-benchmark-lab/index.qmd) wrote loops and met functions.
-- **Next:** [Module 5, On the Network](../module-05-on-the-network/index.qmd), turns IP addresses into binary and sends messages between computers.
-- **Then:** the [Computer Science in the World](../computer-science-in-the-world/index.qmd) lesson *Security as a Career* (about 1 hour), before Module 5.
+- **Next:** the [Computer Science in the World](../computer-science-in-the-world/index.qmd) lesson *Security as a Career* (about 1 hour), before the next module.
+- **Then:** [Module 5, On the Network](../module-05-on-the-network/index.qmd) turns IP addresses into binary and sends messages between computers.
 
 ## Previous and Next {.unlisted}
 

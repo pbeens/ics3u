@@ -63,7 +63,7 @@ When you've written your answers, check them by stepping through. For questions 
 This is your module. It holds functions and constants, and it doesn't run anything by itself. The skeleton has functions marked **DONE**: don't change them. Complete every **TODO**:
 
 1. Add your name and the date to the header comment.
-2. **`score(password)`**: return a score from 0 to 6. A password in `COMMON` (ignoring capitals) scores 0. Otherwise, one point each for: 8 or more characters; 12 or more characters; a digit; a capital letter; a small letter; a symbol. Use the `has_` functions.
+2. **`score(password)`**: return a score from 0 to 6. (In Lesson 6 the checker scored out of 5; the sixth point here is the small-letter check.) A password in `COMMON` (ignoring capitals) scores 0. Otherwise, one point each for: 8 or more characters; 12 or more characters; a digit; a capital letter; a small letter; a symbol. Use the `has_` functions.
 3. **`character_pool(password)`**: return how many different characters an attacker must try in each position: add 10 if the password has a digit, 26 if it has a capital, 26 if it has a small letter, and 32 if it has a symbol.
 4. **`crack_seconds(password)`**: return the number of seconds needed to try every password of this length and character pool, at `GUESSES_PER_SECOND`.
 5. **`make_passphrase(count)`**: return `count` random words from `WORDS`, joined with hyphens, such as `maple-rocket-island-comet`. Use `secrets.choice()`.

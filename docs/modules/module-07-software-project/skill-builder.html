@@ -595,7 +595,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#values-types-and-arithmetic-with-a-computers-numbers" id="toc-values-types-and-arithmetic-with-a-computers-numbers" class="nav-link active" data-scroll-target="#values-types-and-arithmetic-with-a-computers-numbers">1. Values, types, and arithmetic with a computer’s numbers</a></li>
   <li><a href="#a-decision-with-if-and-elif-and-f-string-formatting" id="toc-a-decision-with-if-and-elif-and-f-string-formatting" class="nav-link" data-scroll-target="#a-decision-with-if-and-elif-and-f-string-formatting">2. A decision with <code>if</code> and <code>elif</code>, and f-string formatting</a></li>
   <li><a href="#a-loop-that-counts-and-one-that-runs-until-a-condition-changes" id="toc-a-loop-that-counts-and-one-that-runs-until-a-condition-changes" class="nav-link" data-scroll-target="#a-loop-that-counts-and-one-that-runs-until-a-condition-changes">3. A loop that counts, and one that runs until a condition changes</a></li>
-  <li><a href="#functions-parameters-return-and-what-a-function-with-no-return-gives-back" id="toc-functions-parameters-return-and-what-a-function-with-no-return-gives-back" class="nav-link" data-scroll-target="#functions-parameters-return-and-what-a-function-with-no-return-gives-back">4. Functions: parameters, <code>return</code>, and what a function with no <code>return</code> gives back</a></li>
+  <li><a href="#functions-parameters-return-and-an-empty-list" id="toc-functions-parameters-return-and-an-empty-list" class="nav-link" data-scroll-target="#functions-parameters-return-and-an-empty-list">4. Functions: parameters, <code>return</code>, and an empty list</a></li>
   <li><a href="#lists-finding-the-biggest-inserting-in-order-and-removing" id="toc-lists-finding-the-biggest-inserting-in-order-and-removing" class="nav-link" data-scroll-target="#lists-finding-the-biggest-inserting-in-order-and-removing">5. Lists: finding the biggest, inserting in order, and removing</a></li>
   <li><a href="#strings-indexing-slicing-and-string-methods" id="toc-strings-indexing-slicing-and-string-methods" class="nav-link" data-scroll-target="#strings-indexing-slicing-and-string-methods">6. Strings: indexing, slicing, and string methods</a></li>
   <li><a href="#binary-hexadecimal-and-unicode" id="toc-binary-hexadecimal-and-unicode" class="nav-link" data-scroll-target="#binary-hexadecimal-and-unicode">7. Binary, hexadecimal, and Unicode</a></li>
@@ -644,7 +644,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <section id="values-types-and-arithmetic-with-a-computers-numbers" class="level2">
 <h2 class="anchored" data-anchor-id="values-types-and-arithmetic-with-a-computers-numbers">1. Values, types, and arithmetic with a computer’s numbers</h2>
-<p><em>From Module 1: About This Computer.</em> What does it print? Write every line.</p>
+<p><em>From Modules 1 and 2: About This Computer and Spec Checker</em> (<code>//</code> and <code>%</code> arrive in Module 2). What does it print? Write every line.</p>
 <div class="stepper" data-file="sb_01.py"><pre class="stepper-source" hidden="">cores = 8
 ram = 16.0
 name = "lab-pc"
@@ -655,7 +655,7 @@ print(cores // 3, cores % 3)</pre></div>
 </section>
 <section id="a-decision-with-if-and-elif-and-f-string-formatting" class="level2">
 <h2 class="anchored" data-anchor-id="a-decision-with-if-and-elif-and-f-string-formatting">2. A decision with <code>if</code> and <code>elif</code>, and f-string formatting</h2>
-<p><em>From Module 1: About This Computer.</em> What does it print? Write every line.</p>
+<p><em>From Module 2: Spec Checker.</em> What does it print? Write every line.</p>
 <div class="stepper" data-file="sb_02.py"><pre class="stepper-source" hidden="">used = 450
 total = 500
 percent = used / total * 100
@@ -669,7 +669,7 @@ print(f"{percent:.1f}%")</pre></div>
 </section>
 <section id="a-loop-that-counts-and-one-that-runs-until-a-condition-changes" class="level2">
 <h2 class="anchored" data-anchor-id="a-loop-that-counts-and-one-that-runs-until-a-condition-changes">3. A loop that counts, and one that runs until a condition changes</h2>
-<p><em>From Module 2: Spec Checker.</em> What does it print? Write every line.</p>
+<p><em>From Module 3: Benchmark Lab.</em> What does it print? Write every line.</p>
 <div class="stepper" data-file="sb_03.py"><pre class="stepper-source" hidden="">count = 0
 for n in range(1, 8):
     if n % 2 == 1:
@@ -680,9 +680,9 @@ while i &gt; 3:
     i -= 4
 print(i)</pre></div>
 </section>
-<section id="functions-parameters-return-and-what-a-function-with-no-return-gives-back" class="level2">
-<h2 class="anchored" data-anchor-id="functions-parameters-return-and-what-a-function-with-no-return-gives-back">4. Functions: parameters, <code>return</code>, and what a function with no <code>return</code> gives back</h2>
-<p><em>From Module 3: Benchmark Lab.</em> What does it print? Write every line.</p>
+<section id="functions-parameters-return-and-an-empty-list" class="level2">
+<h2 class="anchored" data-anchor-id="functions-parameters-return-and-an-empty-list">4. Functions: parameters, <code>return</code>, and an empty list</h2>
+<p><em>From Modules 3 and 4: Benchmark Lab and Passwords and Secret Messages.</em> What does it print? Write every line.</p>
 <div class="stepper" data-file="sb_04.py"><pre class="stepper-source" hidden="">def report(label, value):
     return label + ": " + str(value)
 
@@ -699,7 +699,7 @@ print(report("Empty", total([])))</pre></div>
 </section>
 <section id="lists-finding-the-biggest-inserting-in-order-and-removing" class="level2">
 <h2 class="anchored" data-anchor-id="lists-finding-the-biggest-inserting-in-order-and-removing">5. Lists: finding the biggest, inserting in order, and removing</h2>
-<p><em>From Module 5: On the Network.</em> What does it print? Write every line.</p>
+<p><em>From Modules 5 and 6: On the Network and Data Detective.</em> What does it print? Write every line.</p>
 <div class="stepper" data-file="sb_05.py"><pre class="stepper-source" hidden="">sizes = [40, 90, 15, 90]
 biggest = 0
 for i in range(len(sizes)):
@@ -776,7 +776,7 @@ print(30 * kwh)</pre></div>
 </section>
 <section id="an-off-by-one-error-and-an-empty-list" class="level2">
 <h2 class="anchored" data-anchor-id="an-off-by-one-error-and-an-empty-list">12. An off-by-one error and an empty list</h2>
-<p><em>From Module 6: Data Detective.</em> What does it print? Write every line.</p>
+<p><em>From Module 6: Data Detective.</em> What does it print? Write every line. Careful: a program can stop with an error, so write what happens at that point too.</p>
 <div class="stepper" data-file="sb_12.py"><pre class="stepper-source" hidden="">def middle(values):
     return values[len(values) // 2]
 

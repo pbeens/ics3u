@@ -7,7 +7,7 @@ expectations: [B4.5, B4.6, C3.2, B1.2]
 ---
 
 ::: {.callout-important appearance="simple" icon=false}
-**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **project templates**. This module has no practice page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
 :::
 
 ::: {.callout-note appearance="simple"}

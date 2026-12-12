@@ -27,7 +27,7 @@ Students research one emerging area of computer science (for example, artificial
 
 ## How It Fits
 
-Each lesson goes in the gap after a module, and each module's overview points to it under **Then**:
+Each lesson goes in the gap after a module, and each module's overview points to it under **Next**:
 
 - After [Module 2](../module-02-spec-checker/index.qmd): *Who Builds Computers?*
 - After [Module 3](../module-03-benchmark-lab/index.qmd): *Faster Than One Computer*

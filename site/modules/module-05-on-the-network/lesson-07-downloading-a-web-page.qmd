@@ -187,7 +187,7 @@ Every program in this lesson, ready to run outside the browser. Download the `.p
 - **Mbps vs MB/s.** Internet plans use megabits per second; download managers and game launchers often use megabytes per second. Divide Mbps by 8 for MB/s. This trips up adults too, and it's a Module 2 callback.
 - **Up to.** Plans promise speeds *up to* a number. Wi-Fi, distance from the router, other users, and the server's own speed all reduce what you get. That's part of the assignment's *what I'd check next* guide.
 - **Be polite to servers.** One download per run, small pages only. Some sites refuse Python's default request; `python.org` and `example.com` accept it. School proxies may block it even when the browser works.
-- **The sample folder generator.** The overview planned to read the download code of the course's sample folder generator here. Its `--download` option isn't built yet (see the task list); until then, `l07_download_speed.py` is the program to read.
+- **The sample folder generator.** The sample folder generator has no download option, so `l07_download_speed.py` is the program to read.
 - **Extension:** students who finish early can find a page's title with `data.decode("utf-8")` and `.find("<title>")`, a Module 4 callback. (`html.parser` does it properly.)
 - **A1.2** (how data is represented) is bits and bytes in the speed calculation, and the page as bytes before it becomes text. **A3.1** is `urllib.request` and `urllib.parse`. **A4.1** is Spot the Problem: a missing factor of 8 and a slice that stops at −1, both logic errors. **A4.4** (tracing) is the predict-then-step work.
 - Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.

@@ -4,6 +4,50 @@ Program-related prompts for this project, newest first. Paraphrased, not verbati
 
 ---
 
+## User Prompt 135
+
+- **Timestamp:** 2026-12-11T22:00
+- **Goal:** Act on the three audit files overnight.
+- **Summary:** Read Grok's response to Antigravity's meta-audit, treat it and `audit_agy.md` as the working checklist, and carry out the whole audit unattended. Put any open questions in `tasks.md` for the morning and do everything else possible.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Tier 1 fixes applied to site pages, one answer key, and `build_coverage.py`; site re-rendered; Module 6 Run buttons checked in headless Chromium; author decisions listed in `tasks.md` under "Audit follow-up".
+
+---
+
+## User Prompt 134
+
+- **Timestamp:** 2026-12-11T21:30
+- **Goal:** Reply to Antigravity’s meta-audit of `audit.md`.
+- **Summary:** Read `audit_agy.md`, verify the disputed facts against the repo, and write `audit_agy_response.md`.
+- **Host:** m4-mini
+- **Agent:** Grok
+- **Technical context:** Clock recount confirms 74 of 75 lessons sum to 75 at `##` level; only Module 2 Lesson 8 is 70 minutes.
+
+---
+
+## User Prompt 133
+
+- **Timestamp:** 2026-12-11T21:07
+- **Goal:** Audit Grok's full-course audit (`audit.md`) against the actual repository and write the findings to `audit_agy.md`.
+- **Summary:** Review `audit.md`, fact-check its counts, quotes, defects, and recommendations against the repo (`site/`, `answer-keys/`, `scripts/`, `docs/`, `tasks.md`, `decisions.md`, `AGENTS.md`), identify errors and omissions, and save the meta-audit in `audit_agy.md`.
+- **Host:** m4-mini
+- **Agent:** Antigravity
+- **Technical context:** Source-level verification without modifying site content; flagged clock-sum regex error (74/75 vs 61/75, uncovering M2 L8 at 70 min), Skill Builder `sb_04.py` and answer-key mismatches, internal task-list leaks, Modules 2–6 World ordering, stale toolkit-import claims, and governance/approval gaps for Claude Code.
+
+---
+
+## User Prompt 132
+
+- **Timestamp:** 2026-12-11T21:00
+- **Goal:** Full-course audit now that Modules 1–7 are built, written so Claude Code can start fixes.
+- **Summary:** Dual-lens review of the complete site (intro pages, Modules 1–7, World as still planned). Flag pages that should look more like a professional textbook. Replace root `audit.md` with this current report.
+- **Host:** m4-mini
+- **Agent:** Grok
+- **Technical context:** Source review, not a live crawl. Earlier 10–11 December incremental audits are superseded for Claude’s fix list.
+
+---
+
 ## User Prompt 131
 
 - **Timestamp:** 2026-12-11T17:30

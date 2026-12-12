@@ -23,7 +23,7 @@ Because students read first, they can meet real, interesting programs long befor
 
 ### 3. One new idea at a time
 
-Deep doesn't mean fast. Lessons start small, often from a single line, and add one piece at a time. Module 1 uses only one library until students are comfortable with it.
+Deep doesn't mean fast. Lessons start small, often from a single line, and add one piece at a time. Module 1 Lessons 1–4 use only one library (`platform`) until students are comfortable with it; `sys` and `os` arrive in Lessons 5 and 6.
 
 ### 4. A spiral, not a list of topics
 
@@ -50,7 +50,7 @@ To see the real materials, take the [tour of Lesson 1](index.qmd#what-a-lesson-l
 
 ## Interactive by Design
 
-- **Runnable code on every page.** Students can edit and run Python right in the lesson page or on the slides, with nothing to install.
+- **Runnable code in the lessons.** Students can edit and run Python right in the lesson page or on the slides, with nothing to install. (Programs that need the real network or files run on the classroom computer.)
 - **Predict, then step.** Students type a prediction beside the code, then run the program one line at a time and watch the output and variables appear next to their prediction.
 - **Where does my code run?** The same program gives different answers on the classroom computer, in the browser, and on a cloud server. The course uses those differences to teach how computers work.
 
@@ -78,7 +78,7 @@ This approach draws on research about how novices learn to program:
 
 - Built for teachers. Lesson pages include timings, teacher prompts (what to say at key moments), and teacher notes.
 - Answer keys and marking notes are not on this site. Teachers can find them in the `answer-keys` folder of the course's GitHub repository.
-- The course is being written module by module.
+- Modules 1–7 are written. *Computer Science in the World* (five short lessons between Modules 2 and 7) is still planned.
 - Notebook versions of every example program, with Open in Callysto | Colab links, are in the [notebooks folder](https://github.com/pbeens/ics3u/tree/main/notebooks) on GitHub. Check the [Scope and Sequence](scope-and-sequence.qmd) for the full plan.
 
 ## Feedback Is Welcome

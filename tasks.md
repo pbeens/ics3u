@@ -7,7 +7,7 @@
 Detail for each item is in the module sections below. Tick items here as you finish them.
 
 **Housekeeping (before you push)**
-- [ ] Module 7 is uncommitted (new `site/` pages, `answer-keys/module-07-software-project/`, notebooks, rebuilt `docs/`). Review the diff, then ask for a commit message. Modules 1–6 work is committed except what `git status` shows.
+- [x] Module 7 and Modules 1–6 are committed (d1cff6e). The audit fixes below (2026-12-11 night) are **uncommitted** for you to review; ask for a commit message when ready.
 - [ ] A `quarto preview site` process (started by you) is still running. Stop it before committing, so it can't write temp files into `site/` or half-rebuild `docs/`.
 - [ ] After the push: test the notebook Open in Callysto | Colab links (Next item 5).
 
@@ -30,7 +30,7 @@ Detail for each item is in the module sections below. Tick items here as you fin
 **Not verified (needs a real computer or your account)**
 - [ ] Slides: all 75 decks now top-align (`center: false`) and show a "Fit to screen" button (`site/slides-fit.html`) on slides taller than the slide area. Tested on Module 6 Lesson 8 slide 6 in Chromium only; try it in your browser and on a projector. Tall slides still overlap the footer until fitted.
 - [ ] Module 5 and Module 7: the real network and speed checks (they ran only as sample output or on CPython, not in a browser).
-- [ ] Module 6: the runnable `{pyodide}` Modify cells in Chromium (no Run buttons found by my test).
+- [x] Module 6: the runnable `{pyodide}` Modify cells. Headless Chromium on `practice.html` shows 30 Run buttons, 10 editors, and no page errors, the same pattern as Module 1's practice page (28 buttons, 10 editors). I did not click Run in each cell; do one spot check in your own browser.
 - [ ] Module 6 Lesson 1 Program B: browser says `[Errno 44]` where a real computer says `[Errno 2]`; plan notes it.
 - [ ] Colab values in Lesson 1's teacher notes (Next item 4).
 
@@ -40,6 +40,38 @@ Detail for each item is in the module sections below. Tick items here as you fin
 - [ ] Tag the Module 1 assignment, Quick Builds, practice, and test with expectation codes; add the "assessed in" column.
 - [ ] Split the Practice page into one page per lesson (decide when Lesson 3's practice is added).
 - [ ] "Later" items: accessibility audit fixes, three slide step-through boxes that overflow the footer, sideways scrolling on phones.
+
+### Audit follow-up (Grok `audit.md`, Antigravity `audit_agy.md`, Grok `audit_agy_response.md`; worked overnight 2026-12-11)
+
+Run from `audit_agy.md` §5; where the files disagree, `audit_agy.md` wins (Grok agreed). All Tier 1 items are done, rendered (`quarto render site`, no preview was running), and `build_coverage.py` re-run. No `.py` example changed, so `build_notebooks.py` was not needed. **Nothing is committed.**
+
+**Done (Tier 1)**
+- [x] Module 7: all 11 lesson-plan banners no longer mention a practice page (Lessons 1–3 say the project templates start in Lesson 4).
+- [x] Skill Builder: *From Module* labels fixed on items 1–5 (and in `answer-keys/module-07-software-project/skill-builder-answers.md`); Item 4 heading no longer promises a function without `return` (kept `sb_04.py`); YAML expectations corrected (dropped C2.1; added A1.5, A1.6, A3.2, A4.4); Item 12 warns a program may stop with an error.
+- [x] Module 2 Lesson 8: Make is 15 min, so the plan sums to 75. All 75 plans now sum to 75.
+- [x] Task-list leaks removed (Module 7 overview, Module 5 Lesson 7).
+- [x] World ordering: on Modules 2–6 overviews, **Next** is now the World lesson and **Then** is the next module; the World overview says "under **Next**".
+- [x] Module 7 overview Previous/Next now has the Lesson 1 plan.
+- [x] Scope and Sequence: Draft callout removed; M5 (+A4.1, A4.4) and M6 (+A3.1, A4.1) expectation lists aligned; toolkit-import claims, Module 5 log claim, `--download` claim, Module 4 benchmark reuse (here and on Module 3's overview), "planned lessons", and the coverage paragraph corrected.
+- [x] Skill Builder / quiz wording made honest (see decision 1 below for the part that is yours): Scope and Sequence Practising the Basics and Assessment Overview, the six overview "Until the Skill Builder is ready" lines (now point to Practice and to the Module 7 Skill Builder), Module 1 `(Planned)` moved off the whole Practising the Basics heading onto the Skill Builder bullet.
+- [x] About ("being written", `platform`-only note, "Runnable code in the lessons"), Home (practice page claim, trailing "seven modules" line), Before You Begin (Module 6 read-only wording), `scripts/build_coverage.py` boilerplate, and the regenerated Expectation Coverage page.
+- [x] Staged assignment dates on the Module 1 and Module 2 overviews now match their assignment pages.
+- [x] Small traps: Module 4 assignment notes the 5→6 score change; Module 5 Practice Lessons 8 and 9 say the Make is the retrieval; Module 6 Lesson 1 USB note names the `home =` line.
+- [x] Chromium check of Module 6 Run buttons (above).
+
+**Questions for you (morning)**
+1. **Quizzes and per-module Skill Builders:** I marked them *planned* (the reversible option) on Scope and Sequence, overviews, and Module 1. About and README still say "quizzes" and "worksheets" as if they ship; `how-a-lesson-works.qmd` mentions "quiz answers". Keep promising them, or retire them in favour of Practice + Quick Builds + the Module 7 Skill Builder? I'll make the wording match your answer.
+2. **☕ Buy me a coffee:** keep in the navbar, or move to the footer/About?
+3. **Home hero "Start Lesson 1":** keep opening the lesson plan, add a Slides button, or switch to slides?
+4. **Spiral table:** change Module 1 Input and Arithmetic (and Module 3 Writing functions) from M to W? These go together, and the home mini-table (`site/index.qmd`) must match.
+5. **A4.2 tags:** retag lessons in Modules 2–6 that require names, comments, and indentation, or keep A4.2 only where conventions are explicitly taught?
+6. **`lab-power-readings.csv`** (holds screen-time minutes): rename it or generate real wattage rows? (Same as the open item above.)
+7. **Visual/textbook polish** (Grok's "Pages to spruce"): which single item first? Candidates: course map; project-templates ` ```text ` blocks (5 of 8) as real tables; Practice mini-nav; World as an eighth home panel; a chapter opener for the World page. I did none, per the one-at-a-time rule.
+8. **Computer Science in the World:** build it now? It is the biggest remaining gap (D2.2, D2.3, D3.1–D3.5; six hours). I did not start it because it is new content, not cleanup. Suggested first lesson: *Who Builds Computers?*
+9. **Module 2 assignment pacing:** its page says Part C comes "after Lesson 8, once Part B runs," but Part B is "after Lesson 9". Should Part C move to after Lesson 9, or Part B's first draft to Lesson 8? (I only synced the overview to the assignment as written.)
+10. **Module 6 `answer-keys/.../list_folder.py`** uses `part = "downloads"`, while the site programs use `folder =`. Harmless; align it?
+11. **Spelling:** `licence` (noun) vs `license` and `analyze` vs `analyse` are mixed. Canadian Oxford accepts both `-ize` forms; leave as is?
+12. **Rest of Tier 2/3:** Module 7 spare periods, final-exam outline, Word/PDF templates, and `--download` are unchanged and still yours to decide.
 
 ### Visual design pass (started 2026-12-08)
 

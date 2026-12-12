@@ -3,7 +3,7 @@ title: "Skill Builder: The Basics, Modules 1–6"
 subtitle: "Module 7 — Software Development Project · For students"
 format: live-html
 engine: markdown
-expectations: [A1.1, A1.2, A1.3, A2.1, A2.2, A3.1, A4.1, B3.1, C2.1]
+expectations: [A1.1, A1.2, A1.3, A1.5, A1.6, A2.1, A2.2, A3.1, A3.2, A4.1, A4.4, B3.1]
 ---
 
 ::: {.callout-note appearance="simple"}
@@ -12,31 +12,31 @@ expectations: [A1.1, A1.2, A1.3, A2.1, A2.2, A3.1, A4.1, B3.1, C2.1]
 
 ## 1. Values, types, and arithmetic with a computer's numbers
 
-*From Module 1: About This Computer.* What does it print? Write every line.
+*From Modules 1 and 2: About This Computer and Spec Checker* (`//` and `%` arrive in Module 2). What does it print? Write every line.
 
 {{< stepper file="examples/sb_01.py" >}}
 
 ## 2. A decision with `if` and `elif`, and f-string formatting
 
-*From Module 1: About This Computer.* What does it print? Write every line.
+*From Module 2: Spec Checker.* What does it print? Write every line.
 
 {{< stepper file="examples/sb_02.py" >}}
 
 ## 3. A loop that counts, and one that runs until a condition changes
 
-*From Module 2: Spec Checker.* What does it print? Write every line.
+*From Module 3: Benchmark Lab.* What does it print? Write every line.
 
 {{< stepper file="examples/sb_03.py" >}}
 
-## 4. Functions: parameters, `return`, and what a function with no `return` gives back
+## 4. Functions: parameters, `return`, and an empty list
 
-*From Module 3: Benchmark Lab.* What does it print? Write every line.
+*From Modules 3 and 4: Benchmark Lab and Passwords and Secret Messages.* What does it print? Write every line.
 
 {{< stepper file="examples/sb_04.py" >}}
 
 ## 5. Lists: finding the biggest, inserting in order, and removing
 
-*From Module 5: On the Network.* What does it print? Write every line.
+*From Modules 5 and 6: On the Network and Data Detective.* What does it print? Write every line.
 
 {{< stepper file="examples/sb_05.py" >}}
 
@@ -78,7 +78,7 @@ expectations: [A1.1, A1.2, A1.3, A2.1, A2.2, A3.1, A4.1, B3.1, C2.1]
 
 ## 12. An off-by-one error and an empty list
 
-*From Module 6: Data Detective.* What does it print? Write every line.
+*From Module 6: Data Detective.* What does it print? Write every line. Careful: a program can stop with an error, so write what happens at that point too.
 
 {{< stepper file="examples/sb_12.py" >}}
 

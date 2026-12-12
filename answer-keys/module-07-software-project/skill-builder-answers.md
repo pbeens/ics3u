@@ -4,11 +4,11 @@ Twelve read-and-predict programs for review. Teacher-only. Outputs were produced
 
 | # | From | Output | The point |
 |---|---|---|---|
-| 1 | Module 1 | see below | `*` and `/` on an int and a float; `//` and `%`; `type` |
-| 2 | Module 1 | see below | `if`/`elif` order; f-string format `:.1f` |
-| 3 | Module 2 | see below | a counting loop, and a `while` that changes by 4 |
-| 4 | Module 3 | see below | `return`; an empty list totals `0` |
-| 5 | Module 5 | see below | index of the first biggest (ties keep the first); `insert`; `pop` removes the last |
+| 1 | Modules 1–2 | see below | `*` and `/` on an int and a float; `//` and `%`; `type` |
+| 2 | Module 2 | see below | `if`/`elif` order; f-string format `:.1f` |
+| 3 | Module 3 | see below | a counting loop, and a `while` that changes by 4 |
+| 4 | Modules 3–4 | see below | `return`; an empty list totals `0` |
+| 5 | Modules 5–6 | see below | index of the first biggest (ties keep the first); `insert`; `pop` removes the last |
 | 6 | Module 4 | see below | indexes, slices, methods; `find` gives `-1` when missing |
 | 7 | Module 4 | see below | `bin`, `hex`, `int(text, base)`, `ord`, `chr` |
 | 8 | Module 4 | see below | a shift of 3 turns `abc` into `def` |

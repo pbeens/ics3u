@@ -72,7 +72,7 @@ A [Raspberry Pi](https://www.raspberrypi.com) is a small, inexpensive computer. 
 ::: {.callout-note title="Students' own computers"}
 We don't recommend *requiring* students to bring their own computers. Not every student has one, it raises privacy and school-policy questions, and a mistake in a student's program could affect their personal files.
 
-Where your school allows it and a student prefers to use their own computer, the course is designed to keep the risk low. File lessons use a [generated sample folder](scope-and-sequence.qmd#course-tools), not personal files, and Module 6's programs only read files, never delete them. Suggest a separate user account for course work.
+Where your school allows it and a student prefers to use their own computer, the course is designed to keep the risk low. File lessons use a [generated sample folder](scope-and-sequence.qmd#course-tools), not personal files, and Module 6's programs never delete or change the sample folder (they only read it, and the backup lesson writes new `.zip` files elsewhere). Suggest a separate user account for course work.
 :::
 
 ::: {.callout-tip title="Chromebooks"}

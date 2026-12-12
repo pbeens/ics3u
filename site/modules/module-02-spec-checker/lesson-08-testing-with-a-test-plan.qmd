@@ -131,7 +131,7 @@ else:
     print("OK")
 ```
 
-## Make: A Test Plan for Your Drive Check (10 min)
+## Make: A Test Plan for Your Drive Check (15 min)
 
 Students open their `drive_check.py` from Lesson 6 and save a copy in `ics3u/module-02/lesson-08/`. They:
 

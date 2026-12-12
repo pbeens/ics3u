@@ -756,7 +756,7 @@ print(describe_password("42"))</pre></div>
 <p>This is your module. It holds functions and constants, and it doesn’t run anything by itself. The skeleton has functions marked <strong>DONE</strong>: don’t change them. Complete every <strong>TODO</strong>:</p>
 <ol type="1">
 <li>Add your name and the date to the header comment.</li>
-<li><strong><code>score(password)</code></strong>: return a score from 0 to 6. A password in <code>COMMON</code> (ignoring capitals) scores 0. Otherwise, one point each for: 8 or more characters; 12 or more characters; a digit; a capital letter; a small letter; a symbol. Use the <code>has_</code> functions.</li>
+<li><strong><code>score(password)</code></strong>: return a score from 0 to 6. (In Lesson 6 the checker scored out of 5; the sixth point here is the small-letter check.) A password in <code>COMMON</code> (ignoring capitals) scores 0. Otherwise, one point each for: 8 or more characters; 12 or more characters; a digit; a capital letter; a small letter; a symbol. Use the <code>has_</code> functions.</li>
 <li><strong><code>character_pool(password)</code></strong>: return how many different characters an attacker must try in each position: add 10 if the password has a digit, 26 if it has a capital, 26 if it has a small letter, and 32 if it has a symbol.</li>
 <li><strong><code>crack_seconds(password)</code></strong>: return the number of seconds needed to try every password of this length and character pool, at <code>GUESSES_PER_SECOND</code>.</li>
 <li><strong><code>make_passphrase(count)</code></strong>: return <code>count</code> random words from <code>WORDS</code>, joined with hyphens, such as <code>maple-rocket-island-comet</code>. Use <code>secrets.choice()</code>.</li>
@@ -895,8 +895,8 @@ Goodbye!</code></pre>
 <h2 class="unlisted anchored" data-anchor-id="feedback">Feedback</h2>
 <div class="feedback-section">
 <p>Found a mistake, a code example that doesn't run, or an idea that would make this lesson better? Feedback from teachers and students is always appreciated.</p>
-<p><a href="https://github.com/pbeens/ics3u/issues/new?template=feedback.yml&amp;title=%5BModule%204%20Assignment%3A%20Password%20Toolkit%5D%20&amp;page=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-04-passwords-and-secret-messages%2Fassignment.html" rel="noopener" target="_blank"><strong>Report an error or suggest a change</strong></a> opens a short form on GitHub with this lesson already filled in. Please don't post answers to worksheets, quizzes, or tests: issues are public.</p>
-<p>No GitHub account? <a href="https://docs.google.com/forms/d/e/1FAIpQLScI9qD_mr02kj8sqVdfarnlmPOxlr66rbpZL0aRaIlB37XQiQ/viewform?usp=pp_url&amp;entry.1446477366=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-04-passwords-and-secret-messages%2Fassignment.html" rel="noopener" target="_blank"><strong>Send feedback privately</strong></a> with a Google Form instead. This page's address is filled in for you, and only the author sees your response.</p>
+<p><a href="https://github.com/pbeens/ics3u/issues/new?template=feedback.yml&amp;title=%5BModule%204%20Assignment%3A%20Password%20Toolkit%5D%20&amp;page=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-04-passwords-and-secret-messages%2Fassignment.html" target="_blank" rel="noopener"><strong>Report an error or suggest a change</strong></a> opens a short form on GitHub with this lesson already filled in. Please don't post answers to worksheets, quizzes, or tests: issues are public.</p>
+<p>No GitHub account? <a href="https://docs.google.com/forms/d/e/1FAIpQLScI9qD_mr02kj8sqVdfarnlmPOxlr66rbpZL0aRaIlB37XQiQ/viewform?usp=pp_url&amp;entry.1446477366=https%3A%2F%2Fpeter.beens.ca%2Fics3u%2Fmodules%2Fmodule-04-passwords-and-secret-messages%2Fassignment.html" target="_blank" rel="noopener"><strong>Send feedback privately</strong></a> with a Google Form instead. This page's address is filled in for you, and only the author sees your response.</p>
 </div>
 
 
