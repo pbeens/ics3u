@@ -59,7 +59,7 @@ website:
           - href: modules/module-06-data-detective/index.qmd
             text: "6. Data Detective"
           - href: modules/module-07-software-project/index.qmd
-            text: "7. Software Development Project (planned)"
+            text: "7. Software Development Project"
           - text: "---"
           - href: modules/computer-science-in-the-world/index.qmd
             text: "Computer Science in the World (planned)"
@@ -463,6 +463,71 @@ website:
               text: "Quick Build: Duplicate Finder"
             - href: modules/module-06-data-detective/assignment.qmd
               text: "Assignment: Folder Detective"
+    - id: module-07
+      title: "Module 7: Software Development Project"
+      style: floating
+      collapse-level: 2
+      contents:
+        - href: modules/module-07-software-project/index.qmd
+          text: "Module 7 overview"
+        - section: "For teachers"
+          contents:
+            - href: modules/module-07-software-project/lesson-01-the-software-development-life-cycle.qmd
+              text: "Lesson 1 plan"
+            - href: modules/module-07-software-project/lesson-02-planning-together.qmd
+              text: "Lesson 2 plan"
+            - href: modules/module-07-software-project/lesson-03-build-combine-test.qmd
+              text: "Lesson 3 plan"
+            - href: modules/module-07-software-project/lesson-04-find-a-real-user.qmd
+              text: "Lesson 4 plan"
+            - href: modules/module-07-software-project/lesson-05-design.qmd
+              text: "Lesson 5 plan"
+            - href: modules/module-07-software-project/lesson-06-test-plan-first.qmd
+              text: "Lesson 6 plan"
+            - href: modules/module-07-software-project/lesson-07-work-period-1.qmd
+              text: "Lesson 7 plan"
+            - href: modules/module-07-software-project/lesson-08-work-period-2.qmd
+              text: "Lesson 8 plan"
+            - href: modules/module-07-software-project/lesson-09-work-period-3.qmd
+              text: "Lesson 9 plan"
+            - href: modules/module-07-software-project/lesson-10-test-and-fix.qmd
+              text: "Lesson 10 plan"
+            - href: modules/module-07-software-project/lesson-11-present.qmd
+              text: "Lesson 11 plan"
+        - section: "For the class"
+          contents:
+            - href: modules/module-07-software-project/lesson-01-the-software-development-life-cycle-slides.qmd
+              text: "Lesson 1 slides"
+            - href: modules/module-07-software-project/lesson-02-planning-together-slides.qmd
+              text: "Lesson 2 slides"
+            - href: modules/module-07-software-project/lesson-03-build-combine-test-slides.qmd
+              text: "Lesson 3 slides"
+            - href: modules/module-07-software-project/lesson-04-find-a-real-user-slides.qmd
+              text: "Lesson 4 slides"
+            - href: modules/module-07-software-project/lesson-05-design-slides.qmd
+              text: "Lesson 5 slides"
+            - href: modules/module-07-software-project/lesson-06-test-plan-first-slides.qmd
+              text: "Lesson 6 slides"
+            - href: modules/module-07-software-project/lesson-07-work-period-1-slides.qmd
+              text: "Lesson 7 slides"
+            - href: modules/module-07-software-project/lesson-08-work-period-2-slides.qmd
+              text: "Lesson 8 slides"
+            - href: modules/module-07-software-project/lesson-09-work-period-3-slides.qmd
+              text: "Lesson 9 slides"
+            - href: modules/module-07-software-project/lesson-10-test-and-fix-slides.qmd
+              text: "Lesson 10 slides"
+            - href: modules/module-07-software-project/lesson-11-present-slides.qmd
+              text: "Lesson 11 slides"
+        - section: "For students"
+          contents:
+            - href: course-folder.qmd
+              text: "Set Up Your Course Folder"
+            - href: modules/module-07-software-project/project-templates.qmd
+              text: "Project templates"
+            - href: modules/module-07-software-project/skill-builder.qmd
+              text: "Skill Builder"
+            - href: modules/module-07-software-project/assignment.qmd
+              text: "Project: Your Own Program"
   page-footer:
     center: "ICS3U · Ontario Curriculum (2008) · [MIT License](https://github.com/pbeens/ics3u/blob/main/LICENSE)"
 

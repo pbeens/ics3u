@@ -1,0 +1,81 @@
+---
+title: "Work Period 1: Using Documentation"
+subtitle: "Module 7, Lesson 7"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    center: false
+    include-after-body: ../../slides-fit.html
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 7 plan](lesson-07-work-period-1.html) · [Module 7](index.html)"
+engine: markdown
+---
+
+## Review
+
+1. Which function in your chart will you write first?
+2. Which test will tell you it works?
+3. One Python question you haven't answered yet?
+
+::: {.notes}
+"Today the teacher is not the documentation. Where do professionals look when they don't know how something works?"
+:::
+
+## Read the docs first
+
+> **`str.rsplit(sep, maxsplit)`**: split from the **right**, at most `maxsplit` times.
+>
+> **`str.split(sep, maxsplit)`**: split from the **left**.
+>
+> **`round(number, ndigits)`**: round to `ndigits` digits after the point.
+>
+> **`str.zfill(width)`**: fill with `'0'` on the left to length `width`.
+>
+> **`str.removesuffix(suffix)`**: remove `suffix` if the string ends with it.
+
+::: {.notes}
+Documentation is the manual the author of a tool wrote: what each function takes, what it returns, an example. Read it before you guess.
+:::
+
+## Predict, using only the docs
+
+{{< stepper file="examples/l07_read_docs.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+['report.final', 'pdf'], ['report', 'final.pdf'], 2.7, 007, report.final. rsplit(".", 1) gets the extension: only the last dot matters.
+:::
+
+## Where to look
+
+1. The editor's **help**: `help(name)`
+2. **docs.python.org**: search, then read the example
+3. A tutorial, when the docs are too terse
+
+Test what you read with a **one-line program**.
+
+## Work block
+
+1. The **smallest thing that runs**
+2. Run one test from your plan; record the **actual**
+3. Then the next function
+
+Stuck? *What does the error say? Which line? What did you expect it to do?*
+
+## Status report
+
+- Milestones
+- Work done (with a test)
+- Work outstanding
+- Problems
+- Plan for next period
+
+::: {.notes}
+Show a completed example to set the standard (see the lesson plan).
+:::

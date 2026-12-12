@@ -2,6 +2,45 @@
 
 ## Current Focus
 
+### Outstanding: everything open as of 2026-12-11 (all of Modules 1–7 built; nothing committed since the Module 6 snapshot)
+
+Detail for each item is in the module sections below. Tick items here as you finish them.
+
+**Housekeeping (before you push)**
+- [ ] Module 7 is uncommitted (new `site/` pages, `answer-keys/module-07-software-project/`, notebooks, rebuilt `docs/`). Review the diff, then ask for a commit message. Modules 1–6 work is committed except what `git status` shows.
+- [ ] A `quarto preview site` process (started by you) is still running. Stop it before committing, so it can't write temp files into `site/` or half-rebuild `docs/`.
+- [ ] After the push: test the notebook Open in Callysto | Colab links (Next item 5).
+
+**Decisions only you can make**
+- [ ] Module 7: how to use the 2–3 spare periods (project time or a second presentation period).
+- [ ] Module 7: Google Docs or Word versions of the project templates (Next item 3).
+- [ ] Module 7 / course: do you want a final-exam outline (code reading and tracing)? None exists.
+- [ ] Module 6: `lab-power-readings.csv` holds screen-time minutes, not watts. Fix the generator or rename the file?
+- [ ] Next item 8: test-file pack. Recommendation: add small valid PDF and JPEG files to `make_sample_folder.py`.
+- [ ] Naming and URL question (Open Questions, parked 2026-11-21), which holds up the ACSE email.
+- [ ] Lesson plans name the `answer-keys` folder in plain text. Confirm that is wanted.
+
+**Review queue** (each module section lists its own links; look hardest at the flagged lessons)
+- [ ] Module 7: lessons 1–11, project, templates, Skill Builder, answer keys.
+- [ ] Module 6: lessons 2–11, practice, Quick Builds, assignment, test and keys.
+- [ ] Module 5, Module 4, Module 3, Module 2, and Module 1 sections below: each still has unticked author-review items.
+- [ ] Visual design pass: the "Author to check" list under it, plus the optional slide-theme tweaks.
+- [ ] Expectation summaries wording (`references/official-curriculum/ics3u-expectation-summaries.md`).
+
+**Not verified (needs a real computer or your account)**
+- [ ] Slides: all 75 decks now top-align (`center: false`) and show a "Fit to screen" button (`site/slides-fit.html`) on slides taller than the slide area. Tested on Module 6 Lesson 8 slide 6 in Chromium only; try it in your browser and on a projector. Tall slides still overlap the footer until fitted.
+- [ ] Module 5 and Module 7: the real network and speed checks (they ran only as sample output or on CPython, not in a browser).
+- [ ] Module 6: the runnable `{pyodide}` Modify cells in Chromium (no Run buttons found by my test).
+- [ ] Module 6 Lesson 1 Program B: browser says `[Errno 44]` where a real computer says `[Errno 2]`; plan notes it.
+- [ ] Colab values in Lesson 1's teacher notes (Next item 4).
+
+**Build work still on the list**
+- [ ] Next items 1, 2, 3, 6, 7, 9: sample folder `--download`; quizzes for Lessons 1–2; Word/PDF versions of written work; remove leftover "(planned)" labels; dress up pages with graphics; the other-jurisdictions page.
+- [ ] Visual design: item 6 (course map graphic), the icon-set follow-ups under #3 and #5, and the Module 1 overview's "possible next steps".
+- [ ] Tag the Module 1 assignment, Quick Builds, practice, and test with expectation codes; add the "assessed in" column.
+- [ ] Split the Practice page into one page per lesson (decide when Lesson 3's practice is added).
+- [ ] "Later" items: accessibility audit fixes, three slide step-through boxes that overflow the footer, sideways scrolling on phones.
+
 ### Visual design pass (started 2026-12-08)
 
 The site is almost all text. Make it more inviting, starting with the home page, **one item at a time**: build one, author reviews, then pick the next. Stay with Quarto and Bootstrap (no new frameworks); keep pages accessible (alt text, contrast, dark mode) and quick to load.
@@ -46,6 +85,23 @@ Home page candidates, in suggested order:
   - [ ] Not changed, possible next steps: At a Glance redesign on lesson plans; the red "For teachers" banner (still the callout's red); Before You Begin's three numbered computer options and checklist; Scope and Sequence module headings (Ready/Planned badges); planned module overviews (their planned-lesson tables feed `build_coverage.py`, so keep them as tables or update the script).
 
 After the home page: apply what works to module overviews and lesson plans (At a Glance).
+
+### Module 7: Software Development Project, all lessons (built 2026-12-11; awaiting author review)
+
+Eleven lessons (plans and slides), the project assignment, a project templates page, a Skill Builder, answer keys, and two reference solutions. There is no Practice page, no Quick Builds, and no module test: status reports and the project are the written work. The overview, navbar, sidebar, and home panel are now Ready. Every lesson clock adds to 75 minutes. Coverage: 50 of 57 taught, 57 of 57 planned.
+
+- [x] Part 1, the class project "Lab Health Check" (Lessons 1–3): the specification, a Gantt chart, a skeleton that is a contract (three parallel lists of equal length), a deliberate integration bug, and a five-scenario test plan. Reference: `answer-keys/module-07-software-project/solutions/lab_health_check.py`.
+- [x] Part 2 (Lessons 4–11): interviews and questionnaires, structure chart and interface design, test plan first, three work periods with mini-lessons (documentation, debugging, conventions) and a written status report each, test and fix, present. The running example is a dry-run Downloads Organizer.
+- [x] 38 example programs (`l01`–`l10`, the skeleton, and twelve `sb_` Skill Builder programs); 25 notebooks built. Step-throughs: 62 of 62 match CPython in Chromium. Render exit 0; link check 194 pages, 0 problems, no links to answer keys.
+- [x] `assignment.qmd` (the project, with rubric), `project-templates.qmd` (specification, design, Gantt, test plan, bug report, status report, user guide, feedback form), `skill-builder.qmd` (12 programs).
+- [ ] Author review. Links go to the published site; before you push, run `quarto preview site`.
+  - [ ] [Home page](https://peter.beens.ca/ics3u/index.html) Module 7 panel, [Module 7 overview](https://peter.beens.ca/ics3u/modules/module-07-software-project/index.html), and [Expectation Coverage](https://peter.beens.ca/ics3u/expectation-coverage.html).
+  - [ ] Lessons 1–11 plans and slides. Look hardest at: Lesson 1 (the 49-of-500 rounding example is deliberate), Lesson 2 (rating thresholds are suggestions), Lesson 3 (the integration bug and the `IndexError` line), Lesson 11 (presentation timing for your class size).
+  - [ ] The [project](https://peter.beens.ca/ics3u/modules/module-07-software-project/assignment.html), [project templates](https://peter.beens.ca/ics3u/modules/module-07-software-project/project-templates.html), and [Skill Builder](https://peter.beens.ca/ics3u/modules/module-07-software-project/skill-builder.html).
+  - [ ] Answer keys and solutions in `answer-keys/module-07-software-project/` (repository only).
+  - [ ] Decision for you: the 16 hours are 11 lessons of 75 minutes (about 14 h), leaving 2–3 periods for project time or a second presentation period. The overview says so; confirm that's how you want to use them.
+  - [ ] Decision for you: the project documents are templates on a page. Google Docs or Word versions are still on the list (Next, item 3).
+  - [ ] Decision for you: no Module 7 test and no final-exam blueprint were written. Do you want a final-exam outline (code reading and tracing)?
 
 ### Module 6: Data Detective, all lessons (built 2026-12-11; awaiting author review)
 
@@ -312,6 +368,11 @@ The seven-module plan is approved (`decisions.md`, 2026-11-21). Lesson 3 is the 
 4. Confirm the Colab values in Lesson 1's teacher notes by running the program in Colab (needs the author's account).
 5. After the next push, test the notebook Open in Callysto | Colab links.
 6. As modules are built: remove "(planned)" labels and Draft callouts; give each module a sidebar like Module 1's (done for Modules 2–5); check network lessons against school IT constraints.
+
+7. Dress up pages with graphics. Identify pages that read as plain text and would benefit from a diagram, icon, illustration, or visual callout (candidates: Module 7's life-cycle loop and Gantt chart, structure charts, the Module 6 sample-folder tree, network diagrams in Module 5). Decide per page what the graphic should *teach*, not just decorate; follow the icon and style rules in `site/README.md`; check light and dark and 390 px.
+8. Decide whether students need a downloadable test-file pack (for example a zip of PDFs, JPEGs, and other everyday files). Question to settle: `make_sample_folder.py` already generates a sample folder (valid PNGs, WAVs, CSVs, text, Python files, zips), so the Module 6 assignments don't need a download. The gap is real-world types it doesn't make (`.pdf`, `.jpg`, `.docx`, `.mp3`), which Module 7's Downloads Organizer and Photo Organizer projects care about. Options: (a) add those types to the generator (small valid PDF and JPEG written by hand; no download needed); (b) offer an optional zip, licence-checked; (c) do nothing. Recommendation: (a).
+
+9. Page for teachers in other jurisdictions: "Using this course outside Ontario". Teachers send the author a URL to their curriculum expectations (preferred) or the expectations themselves, by a link to the feedback form or a new issue template. The author maps the expectations to the course's lessons and publishes (a) a **compliance report** per jurisdiction (which expectations are met, partly met, or not met, by lesson) and (b) where gaps exist, a **supplement** that closes them (extra lessons, activities, or readings). Presentation to decide: one page per jurisdiction and course code (for example "Manitoba, course code ..."), linked from a short index page, or a pop-up or tab on each module page that shows the local codes. Open points: which expectation text can be quoted (AGENTS.md allows only short quotations; check each ministry's terms); keep jurisdiction material in `site/jurisdictions/`, outside the Ontario expectations file; extend `scripts/build_coverage.py` so it can read a second expectations file.
 
 ### Later
 

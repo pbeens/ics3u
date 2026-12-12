@@ -1,0 +1,85 @@
+---
+title: "Module 7 Project: Your Own Program"
+subtitle: "Module 7 — Software Development Project · For students"
+format: live-html
+engine: markdown
+expectations: [A4.2, A4.5, B1.2, B2.1, B2.2, B2.3, B2.4, B2.5, B4.1, B4.2, B4.3, B4.4, B4.5, B4.6, C3.2]
+---
+
+::: {.callout-note appearance="simple"}
+**For students.** This is the project for the whole of Part 2 (Lessons 4 to 11). Work on your classroom computer (Thonny, IDLE, or VS Code). Save everything in `ics3u/module-07/project/` in your [course folder](../../course-folder.qmd). The forms you fill in are on the [project templates](project-templates.qmd) page. · [Module 7 overview](index.qmd)
+:::
+
+## The Job
+
+Build a useful program for a **real person**. You will do every phase of the software development life cycle yourself: find out what the person needs, design the program, write the tests first, build it, find and fix the bugs, deliver it, and explain it.
+
+**Working alone or in pairs.** A pair builds a larger project. Each partner writes and hands in their own status reports and says in them which functions they wrote.
+
+## Choose a Project
+
+Choose one, or propose your own and ask your teacher. Every project needs a **real user** you can talk to, and a **dry-run** or **read-only** mode wherever the program could change a file.
+
+- **Downloads organizer:** sorts files into folders by type, with a dry-run mode that shows what it would do before it does anything.
+- **Laptop chooser:** asks what a buyer needs and recommends specifications, explaining each choice.
+- **Home network checker:** a friendlier version of your Module 5 tool, for a family member.
+- **Family backup tool:** backs up chosen folders on a schedule, with a log.
+- **Lab inventory:** records the computers in a room and their specifications, and flags the ones due for replacement.
+- **Typing tutor:** lessons that get harder, with a progress record.
+- **Energy tracker:** a family's devices, their power use, and what changing habits would save.
+- **Computer parts quiz:** quizzes a younger student on hardware vocabulary, with explanations.
+- **Photo organizer:** sorts photos into folders by date and reports their sizes.
+- **Toolkit 2.0:** a menu-driven version of your own toolkit, for a family member.
+- **Your own idea**, approved by your teacher.
+
+## What You Hand In
+
+Hand in these, in this order. Each one has a template on the [project templates](project-templates.qmd) page.
+
+1. **Specification** (Lesson 4): the problem, the user, what the program must and must not do, what is not required. Include your five interview questions and what you heard.
+2. **Design page** (Lesson 5): a structure chart (or flow chart), a screen sketch of every prompt and message, and one sentence for each function.
+3. **Test plan** (Lesson 6), **with results** (Lesson 10): at least eight tests, with expected results written *before* the code, and the actual result and pass or fail for each. A **bug report** for each failure.
+4. **Status reports** (Lessons 7, 8, 9, 10, and the final one in Lesson 11): milestones, work done, work outstanding, problems, plan.
+5. **The program** (Lessons 7 to 10): a single `.py` file (or a few, if your design has modules), saved with a name that says what it is, such as `downloads_organizer.py`. The program has a header comment, docstrings, named constants, and meaningful names.
+6. **User guide** (Lesson 11): one page for your real user.
+7. **Demonstration** (Lesson 11): about two minutes.
+
+When it works, copy your program into `ics3u/toolkit/` as the last file in your toolkit.
+
+## Rules for Every Project
+
+- **Read before write.** Where your program could change, move, or delete a file, it must show what it *would* do first (a **dry run**), and ask before doing anything.
+- **Never crash.** A bad folder, an empty answer, or no network shows a clear message and the program keeps going.
+- **Say where code came from.** If you use an example from the documentation or a classmate's help, say so in a comment.
+- **Use only what you can explain.** Anything in your program, you should be able to trace.
+- **Real data stays private.** Don't put anyone's personal information in your files. Use made-up examples.
+
+## When to Do Each Part
+
+| Lesson | Product |
+|---|---|
+| 4 | Specification |
+| 5 | Design page |
+| 6 | Test plan (before any code) |
+| 7 | First working piece, status report 1 |
+| 8 | More built; one bug recorded; status report 2 |
+| 9 | First complete version; tidy code; status report 3 |
+| 10 | Test results, bug reports, fixes; status report 4 |
+| 11 | Demonstration, user guide, final status report; hand in |
+
+## Success Criteria
+
+| | Level 1–2 | Level 3 | Level 4 |
+|---|---|---|---|
+| **Knowledge** (life cycle, specification, design) | A specification with the problem and a list of features; a chart with some boxes | A specification clarified with the real user (questions and answers shown), with *must*, *must not*, and *not required*; a structure chart where each box is one function with one job; a screen sketch | Also: requirements that can each be tested; a design that changed after the interview or after testing, with the reason written down |
+| **Application** (the program) | Runs, but with some features missing or a crash on bad input | Meets every "must" in the specification; never crashes on bad input; read-only or dry-run where files are involved; passes most of its own tests | Also well built: small functions, no repeated code, clear messages a first-time user can follow, and a user guide a stranger could follow |
+| **Thinking** (testing, debugging, status) | Fewer than eight tests, or expected results copied from the output; status reports that list only what was done | Eight or more tests with expected results written first, covering ordinary, edge, and bad-input cases; bug reports; status reports that name milestones, work outstanding, and problems | Failures investigated and explained; fixes re-tested with the whole plan; reports that show honest planning (a slipped milestone, a requirement cut with a reason) |
+| **Communication** (code and demonstration) | Few comments or docstrings; a demonstration that doesn't say who the program is for | Conventions followed (names, indentation, docstrings, constants); a clear two-minute demonstration with a normal run and an error message | Clear and consistent conventions; a demonstration that explains the design and test results in plain language, and gives useful feedback to classmates |
+
+## Previous and Next {.unlisted}
+
+[← Lesson 11](lesson-11-present.qmd) · [Project templates](project-templates.qmd) · [Module 7 overview](index.qmd) · [Skill Builder →](skill-builder.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

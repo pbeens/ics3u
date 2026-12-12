@@ -1,0 +1,103 @@
+---
+title: "Planning Together"
+subtitle: "Module 7, Lesson 2"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    center: false
+    include-after-body: ../../slides-fit.html
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 2 plan](lesson-02-planning-together.html) · [Module 7](index.html)"
+engine: markdown
+---
+
+## Review
+
+1. The seven phases, in order?
+2. *Product* or *milestone*?
+3. Which acceptance criterion could you test with a one-line program?
+
+::: {.notes}
+"Yesterday we found five open questions. Today we close them."
+:::
+
+## A Gantt chart
+
+| Task | B1 | B2 | B3 | B4 | B5 | B6 |
+|---|---|---|---|---|---|---|
+| Agree rating rules | ■ | | | | | |
+| Read the skeleton | ■ | ■ | | | | |
+| Plan your function | | ■ | | | | |
+| Write your function | | | ■ | ■ | | |
+| Test it alone | | | | ■ | ■ | |
+| Combine | | | | | ■ | |
+| Test the whole report | | | | | ■ | ■ |
+| ◆ Plans shown | | ◆ | | | | |
+| ◆ Combined | | | | | ◆ | |
+| ◆ Class test passed | | | | | | ◆ |
+
+::: {.notes}
+A Gantt chart is a calendar: rows are tasks, columns are time, a bar is when a task is worked on, a diamond is a milestone. "Why can't Combine start in Block 3?" It depends on the functions being written: a dependency. The critical path is the chain that decides the finish date. If one task on it slips, the project slips. Read the skeleton isn't on it.
+:::
+
+## If the network team is a block late...
+
+What moves?
+
+What can the system team do meanwhile?
+
+## The skeleton
+
+{{< stepper file="examples/l02_skeleton_run.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+rate(3, 2, 5) is WARN, rate(1, 2, 5) is OK, rate(9, 2, 5) is FAIL. Each function returns three lists of the same length. Last line: Problems: 0  Warnings: 4. The skeleton is a contract: I promise main() will call your function with no arguments and expect three lists. You promise to return them.
+:::
+
+## Rating rules
+
+| Check | Rule |
+|---|---|
+| Cores | `WARN` under 2 |
+| Speed | `WARN` ≥ 0.5 s, `FAIL` ≥ 2 s |
+| Network | `WARN` ≥ 200 ms, `FAIL` ≥ 1000 ms or failed |
+| Storage | `WARN` ≥ 80% used, `FAIL` ≥ 90% |
+
+We show the rounded value and rate the real one.
+
+## Plan your function
+
+With your team:
+
+1. Your Gantt row, Blocks 3 and 4
+2. **Pseudocode** for your function
+3. Which acceptance criterion does each step meet?
+
+```text
+storage_checks:
+    read total and used space
+    if it can't be read: return FAIL and a message
+    percent_used = used / total * 100
+    return labels, values, ratings
+```
+
+## Show the plan
+
+90 seconds per team.
+
+One question from the class.
+
+**Milestone: plans shown**
+
+## Check
+
+One sentence in your notebook:
+
+*Our team's critical path for the build period is ___.*

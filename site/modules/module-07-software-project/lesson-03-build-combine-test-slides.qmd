@@ -1,0 +1,92 @@
+---
+title: "Build, Combine, Test"
+subtitle: "Module 7, Lesson 3"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    center: false
+    include-after-body: ../../slides-fit.html
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 3 plan](lesson-03-build-combine-test.html) · [Module 7](index.html)"
+engine: markdown
+---
+
+## Review
+
+1. What does the skeleton promise `main()` will do with your function? What must you return?
+2. What is your team's critical path?
+3. `len(labels)` is 3, `len(ratings)` is 2, and the loop runs `range(len(labels))`. What happens?
+
+::: {.notes}
+"Four teams will hand me four correct functions. Will the program be correct?"
+:::
+
+## Two parts that don't fit
+
+{{< stepper file="examples/l03_combined_bug.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+4 3, then System OK, Cores OK, Storage WARN, then IndexError on line 19. Storage returned two labels but one rating. Each function looks fine alone; the contract (equal-length lists) was broken. Integration is putting parts together. Bugs like this appear only then, and they're expensive because the person who finds them wrote neither part.
+:::
+
+## The repair
+
+{{< stepper file="examples/l03_combined_fixed.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+4 4, then all four lines.
+:::
+
+## Test your function alone first
+
+{{< stepper file="examples/l03_check_each.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Four PASS lines. Paste these under your function. Add a fifth check of your own: values are all text?
+:::
+
+## Build
+
+- Replace **only** your team's function
+- Lift code from your toolkit; say which lines
+- Run the four checks before handing in
+- Stuck for 5 minutes? **Trace** or **print** the variables, and note which you used
+
+## Combine
+
+Four functions into one file.
+
+Run it. Project the report.
+
+## Test the whole
+
+| ID | Scenario | Expected |
+|---|---|---|
+| A | Normal computer | 5 rows |
+| B | Count the rows | one row per label |
+| C | Network off | `FAIL`, no crash |
+| D | Run twice | similar speed |
+| E | Check the computer | nothing changed |
+
+Write **expected** *before* you run.
+
+## Exit ticket
+
+{{< stepper file="examples/l03_exit_ticket.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+1, 1, then IndexError on line 5.
+:::

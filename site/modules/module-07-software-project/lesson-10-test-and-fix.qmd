@@ -1,0 +1,135 @@
+---
+title: "Lesson 10: Test and Fix"
+subtitle: "Module 7 — Software Development Project"
+format: live-html
+engine: markdown
+expectations: [B4.4, A4.5, B4.5, B4.6]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** B4.4, A4.5, B4.5, B4.6 · [Module 7 overview](index.qmd) · **Previous:** [Lesson 9](lesson-09-work-period-3.qmd) · **Next:** [Lesson 11](lesson-11-present.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-10-test-and-fix-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Project templates](project-templates.qmd){.btn .btn-sm .btn-soft} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** running a test plan is a job of its own. Students read a test run that shows two failures, see how a fix for one failure can break something else, then run the whole plan on their own project, record actual results, write bug reports, and fix what they can.
+- **Students will:** read a table of test results and decide which failures matter; predict whether a fix breaks another test; run their test plan and fill in actual results and pass or fail; write a bug report; fix and re-run.
+- **Students make:** a **completed test plan** (actual results, pass or fail), a **bug report** for each failure, and a second run after fixing.
+- **Prepare:**
+  - Students need their programs running (Lesson 9) and their test plans.
+  - Run `l10_fail_run.py` and `l10_fix_breaks.py` (in Code for This Lesson).
+  - Decide how a partner will run each student's tests: students swap laptops, or the tester reads the test plan aloud while the author types.
+  - Open the slides a few minutes before class so Python finishes loading.
+- **After class:** students finish fixing, and prepare a two-minute demonstration for Lesson 11.
+- **Where it fits:** the testing phase. Students wrote the plan in Lesson 6, before the code; now they find out whether the program meets it.
+
+## Learning Goals
+
+- Use a test plan to test a program, recording actual outcomes and concluding pass or fail (B4.4).
+- Choose test data that covers the full range, and check that a fix does not break a passing test (A4.5).
+- Debug failures by tracing or printing (B4.5).
+- Communicate the test results in writing (B4.6).
+
+## Success Criteria
+
+Students can say:
+
+- I can run every test in my plan and write down the actual result.
+- I can describe a bug so that someone else could repeat it.
+- After a fix, I re-run the *whole* plan, not just the test that failed.
+
+## Review (5 min)
+
+In tracing notebooks:
+
+1. Which two tests in your plan do you expect to fail? Why?
+2. What did the partner's two extra tests in Lesson 6 cover?
+3. What is a *bug report*? (Try to guess before the lesson says.)
+
+Then: "Everyone says their program works. Today we find out."
+
+## Predict, Then Step: Reading Test Results (10 min)
+
+A student ran a five-test plan on the Downloads Organizer and got this output. Read the program and answer **without running it**:
+
+1. Which tests fail? What did each one expect, and what did it get?
+2. What is wrong in the program, for each failure?
+3. How would you write a *bug report* for test `C`?
+
+{{< stepper file="examples/l10_fail_run.py" >}}
+
+Expected: `A`, `B`, `E` pass; `C notes.pdf` expected `Documents` got `Other` (no `.pdf` rule); `D photo.png` expected `Pictures` got `Other` (no `.png` rule); `2 of 5 tests failed`.
+
+::: {.callout-tip title="Teacher prompt: bug report (first use)"}
+"A **bug report** says: what you did, what you expected, what happened, and where. Someone else must be able to repeat it. 'Doesn't work' is not a bug report. 'Test C: `category_for("notes.pdf")` returned `Other`; expected `Documents`' is."
+:::
+
+## Predict, Then Step: A Fix That Breaks Something (10 min)
+
+The student "fixes" the failures. Predict **before** you step: do tests C and D pass now? Does anything else change? There are two new tests, F and G.
+
+{{< stepper file="examples/l10_fix_breaks.py" >}}
+
+Expected: tests `C` and `D` now pass, but the new test `F archive.pdf.exe` expected `Other` got `Documents` (`".pdf" in name` matches anywhere in the name). `1 of 7 tests failed`.
+
+Ask: "The fix for C worked. What was wrong with *how* it was done? And how did we find out?" (`".pdf" in name` is true for `archive.pdf.exe`, which is a program; the fix should be `endswith(".pdf")`. We only found out because the plan had an edge test for it.) Draw the rule on the board: **after every fix, re-run every test.**
+
+## Test Your Own Project (35 min)
+
+Students work in pairs (or the teacher pairs them if projects are mixed):
+
+1. **Run the plan.** The tester reads a test aloud; the author runs it. The *actual* column is filled with what really happened, not what the author hoped.
+2. **Conclude** pass or fail for each test, in the table.
+3. **Report** each failure as a bug report: what was done, expected, actual, where (which function). Use the template.
+4. **Fix** the bugs they can, one at a time. After each fix, re-run *all* the tests, and write the result.
+5. If time remains, the tester writes **one new test** that the author has never thought of.
+
+Circulate. The common finding: a test fails because the *test* was wrong. That's fine. Fix the plan and write why.
+
+## Status Report (10 min)
+
+The fourth status report, in a shortened form: how many tests passed on the first run, how many after fixing, and which bugs are still open. Open bugs are **maintenance** items: write each one in the "Known problems" list for the user.
+
+## Check (5 min)
+
+Exit ticket: predict in notebooks.
+
+{{< stepper file="examples/l10_exit_ticket.py" >}}
+
+Expected: `1`.
+
+## After the Lesson
+
+- Students finish fixing, and re-run the whole test plan one last time.
+- Students prepare a two-minute demonstration for Lesson 11: the problem, the user, one normal run, and one error message.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **The fix that breaks.** `l10_fix_breaks.py` has seven tests on purpose: F (`archive.pdf.exe`) fails because `".pdf" in name` matches anywhere. The lesson is not "don't use `in`"; it's "re-run everything after a change". Professionals call this *regression testing*; you don't have to use the word.
+- **Wrong tests.** A student who changes the expected result to match the output is *agreeing with the program*. Ask for the specification line that justifies it.
+- **Bugs left open.** It's fine to hand in a project with a known problem listed honestly. Hiding it is not.
+- **Pairs.** A tester who has never seen the code finds more bugs than the author does.
+- **Slides.** Open the slides on the projector and this plan on your own screen. Press **S** for speaker view.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 9](lesson-09-work-period-3.qmd) · [Lesson 10 slides](lesson-10-test-and-fix-slides.qmd) · [Module 7 overview](index.qmd) · [Project templates](project-templates.qmd) · [Lesson 11 →](lesson-11-present.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

@@ -92,6 +92,7 @@ Answer keys and teacher-only material. This folder is in the public GitHub repos
 - [module-06-data-detective/assignment-marking.md](module-06-data-detective/assignment-marking.md) — marking notes for Folder Detective (sample solution in `solutions/`).
 - [module-06-data-detective/quick-build-extension-report-marking.md](module-06-data-detective/quick-build-extension-report-marking.md) and [quick-build-duplicate-finder-marking.md](module-06-data-detective/quick-build-duplicate-finder-marking.md) — marking notes for the two Quick Builds.
 - [module-06-data-detective/solutions/](module-06-data-detective/solutions/) — sample solutions for the Lesson 1 Make, the two Quick Builds, the Lesson 5 backup, and the assignment.
+- [module-07-software-project/](module-07-software-project/) — Module 7: lesson answers, project marking guide, a worked Downloads Organizer exemplar, Skill Builder answers, and reference solutions for the Lab Health Check and the Downloads Organizer. There is no module test: the project is the assessment.
 
 Organize by module, matching the folder names in `site/modules/`.
 

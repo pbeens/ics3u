@@ -1,0 +1,117 @@
+---
+title: "The Software Development Life Cycle"
+subtitle: "Module 7, Lesson 1"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    center: false
+    include-after-body: ../../slides-fit.html
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 1 plan](lesson-01-the-software-development-life-cycle.html) · [Module 7](index.html)"
+engine: markdown
+---
+
+## Review
+
+In your tracing notebook:
+
+1. Three files in `toolkit/`: what does each tell you?
+2. What is a test plan? When is the expected result written?
+3. What does a function with no `return` give back?
+
+::: {.notes}
+Then: "For six modules you wrote programs somebody handed you a problem for. Now you choose the problem, find the person who has it, and prove the program works. How do professionals do that without chaos?"
+:::
+
+## The life cycle
+
+| Phase | The question |
+|---|---|
+| 1. Problem definition | What's wrong, and for whom? |
+| 2. Analysis | What must it do? |
+| 3. Design | How is it organized? |
+| 4. Writing code | How do we build it? |
+| 5. Testing | Does it do what was asked? |
+| 6. Implementation | How does the user get it? |
+| 7. Maintenance | What goes wrong later? |
+
+::: {.notes}
+A phase is a stretch of work with one question to answer. Draw it as a loop: maintenance leads back to problem definition. A mistake found late costs far more than one found early.
+:::
+
+## Products and milestones
+
+- A **product** is a thing you can hand over: a specification, a chart, a program, a test record
+- A **milestone** is a *date* a product must be done
+
+*"Specification signed off by Friday."*
+
+::: {.notes}
+If you can't point at it, it isn't a product. A product is the thing; the milestone is when. In Module 6, the teacher did phases 1 to 3 for you. Now all seven are yours.
+:::
+
+## One piece, all seven phases
+
+{{< stepper file="examples/l01_storage_check.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Free space: 12 percent, then Storage: WARN. With free_gb = 30 it is 6 percent and FAIL. With 49: 9.8 percent, which prints as 10 percent but is below 10, so FAIL. Display versus comparison is a design decision.
+:::
+
+## Its paper trail
+
+| Phase | What it left behind |
+|---|---|
+| Problem | "A technician needs a one-line answer: is a computer out of room?" |
+| Analysis | inputs: total and free GB; outputs: percent and rating |
+| Design | one function returning three parallel lists |
+| Code | the program |
+| Testing | 60 of 500 → 12 percent, WARN; edge: 49 of 500 |
+| Implementation | copied into the shared file |
+| Maintenance | "Can it check *every* drive?" |
+
+## The class specification
+
+**Lab Health Check**
+
+1. Each check: a *label*, a *value*, a *rating* (`OK`, `WARN`, `FAIL`)
+2. Four groups: system, speed, network, storage
+3. One table, then a count of `FAIL` and `WARN`
+4. Never crash: a check that can't run reports `FAIL`
+5. Change nothing on the computer
+
+## What is unclear?
+
+With a partner: **five questions** the specification does not answer.
+
+::: {.notes}
+Likely: the WARN/FAIL rule for each check; which web address; what a one-core computer should show; seconds or milliseconds; what "a few seconds" means. Asking is analysis, and it is the cheapest phase to fix a mistake in.
+:::
+
+## Make
+
+For your team's piece:
+
+1. "A ___ needs ___ so that ___."
+2. Three **acceptance criteria** a stranger could check with *yes* or *no*
+
+**Good:** "Reports `FAIL` instead of crashing when the network is off."
+
+**Not good:** "Works well."
+
+## Exit ticket
+
+{{< stepper file="examples/l01_exit_ticket.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+code, test, 4.
+:::

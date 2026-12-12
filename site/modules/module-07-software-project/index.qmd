@@ -3,66 +3,232 @@ title: "Module 7: Software Development Project"
 subtitle: "About 16 hours · For teachers"
 ---
 
-::: {.callout-note appearance="simple"}
-**Planned module.** This page shows the direction for Module 7. Lessons, slides, and practice pages are not written yet.
-:::
-
 **The big idea:** students plan, build, test, and present a useful program for a real person. The module starts with a short teacher-led class project, so everyone practises the software development life cycle together, then moves to individual or pair projects.
 
 **Why students care:** they finish the course with a tool someone actually uses: a family member, a teacher, a club, or themselves.
 
 **Expectations:** A4.2, A4.5, B1.2, B2.1, B2.2, B2.3, B2.4, B2.5, B4.1, B4.2, B4.3, B4.4, B4.5, B4.6, C3.2
 
-## Part 1: Class Project, "Lab Health Check" (about 4 hours)
+## Lessons
 
-The whole class builds one tool together from the parts of everyone's **My Computer Toolkit**. Each team owns one module: system facts (Modules 1–2), a quick benchmark (Module 3), network checks (Module 5), and storage and backups (Module 6). The teacher leads the life cycle out loud.
+::: {.lesson-list}
 
-| Lesson | Focus |
-|---|---|
-| 1. The Software Development Life Cycle | Phases, milestones, and products (B4.1); the class project's specification |
-| 2. Planning Together | A Gantt chart and milestones for the class project (B4.3); dividing the work; a shared skeleton (B2.1) |
-| 3. Build, Combine, Test | Teams write their modules; the class combines and tests them (B1.2, B2.3, B4.4) |
+::: {.lesson-row}
+[1]{.lesson-num}
 
-## Part 2: Your Own Project (about 12 hours)
+::: {.lesson-text}
+[The Software Development Life Cycle]{.lesson-title}
+[Phases, milestones, and products, shown by the paper trail of one tiny program and the class's Lab Health Check specification.]{.lesson-hook}
+:::
 
-| Lesson | Focus |
-|---|---|
-| 4. Find a Real User | Interviews and questionnaires to clarify a specification (B4.2) |
-| 5. Design | Structure chart or flow chart (B2.4); user interface: prompts and messages (B2.5); describing the design to a partner (B2.2) |
-| 6. Test Plan First | Write the test plan before the code (B4.4, A4.5) |
-| 7–9. Work periods | Using documentation independently (C3.2); debugging (B4.5); professional conventions (A4.2); a written status report each period (B4.6) |
-| 10. Test and Fix | Run the test plan; record results; fix bugs |
-| 11. Present | A short demonstration to the class and, if possible, to the real user |
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-01-the-software-development-life-cycle.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-01-the-software-development-life-cycle-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
 
-## Project Ideas
+::: {.lesson-row}
+[2]{.lesson-num}
 
-All projects are practical and grow out of the course:
+::: {.lesson-text}
+[Planning Together]{.lesson-title}
+[A Gantt chart, the shared skeleton, and rating rules: the plan for the class project.]{.lesson-hook}
+:::
 
-- **Downloads organizer:** sorts files into folders by type, with a dry-run mode that shows what it would do first.
-- **Laptop chooser:** asks what a buyer needs and recommends specifications, explaining each choice.
-- **Home network checker:** a friendlier version of the Module 5 tool, for a family member.
-- **Family backup tool:** backs up chosen folders on a schedule, with a log.
-- **Lab inventory:** records the computers in a room and their specifications, and flags the ones due for replacement.
-- **Typing tutor:** lessons that get harder, with a progress record.
-- **Energy tracker:** a family's devices, their power use, and what changing habits would save.
-- **Computer parts quiz:** quizzes a younger student on hardware vocabulary, with explanations.
-- **Photo organizer:** sorts photos into folders by date and reports their sizes (extension: dimensions and thumbnails with the Pillow library).
-- **Toolkit 2.0:** a menu-driven version of the student's own toolkit, for a family member.
-- **A student's own idea**, approved by the teacher.
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-02-planning-together.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-02-planning-together-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
 
-## Practising the Basics (Planned)
+::: {.lesson-row}
+[3]{.lesson-num}
 
-- **Skill Builder:** mixed review of every basic from Modules 1–6, organized for final exam preparation.
+::: {.lesson-text}
+[Build, Combine, Test]{.lesson-title}
+[Four teams write four functions that must fit; combine them and test the whole.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-03-build-combine-test.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-03-build-combine-test-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[4]{.lesson-num}
+
+::: {.lesson-text}
+[Find a Real User]{.lesson-title}
+[Interviews and questionnaires turn a vague wish into a specification.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-04-find-a-real-user.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-04-find-a-real-user-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Project templates](project-templates.qmd){.btn .btn-sm .btn-soft}
+:::
+:::
+
+::: {.lesson-row}
+[5]{.lesson-num}
+
+::: {.lesson-text}
+[Design]{.lesson-title}
+[A structure chart, and prompts and messages a first-time user can follow.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-05-design.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-05-design-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[6]{.lesson-num}
+
+::: {.lesson-text}
+[Test Plan First]{.lesson-title}
+[Write the expected results before the code exists.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-06-test-plan-first.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-06-test-plan-first-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[7]{.lesson-num}
+
+::: {.lesson-text}
+[Work Period 1: Using Documentation]{.lesson-title}
+[Read the docs, predict, then build the first working piece. First status report.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-07-work-period-1.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-07-work-period-1-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[8]{.lesson-num}
+
+::: {.lesson-text}
+[Work Period 2: Debugging]{.lesson-title}
+[Trace by hand and print the state; record one bug. Second status report.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-08-work-period-2.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-08-work-period-2-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[9]{.lesson-num}
+
+::: {.lesson-text}
+[Work Period 3: Professional Conventions]{.lesson-title}
+[Names, indentation, docstrings, and constants; finish the first complete version.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-09-work-period-3.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-09-work-period-3-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[10]{.lesson-num}
+
+::: {.lesson-text}
+[Test and Fix]{.lesson-title}
+[Run the test plan, write bug reports, fix, and re-run everything.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-10-test-and-fix.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-10-test-and-fix-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[11]{.lesson-num}
+
+::: {.lesson-text}
+[Present]{.lesson-title}
+[A two-minute demonstration, a user guide, and a final status report.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](lesson-11-present.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-11-present-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row .lesson-assignment}
+[<i class="bi bi-clipboard-check" aria-hidden="true"></i>]{.lesson-num}
+
+::: {.lesson-text}
+[Module project: Your Own Program]{.lesson-title}
+[Started in Lesson 4; handed in after Lesson 11.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-clipboard-check" aria-hidden="true"></i> Project](assignment.qmd){.btn .btn-sm .btn-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Project templates](project-templates.qmd){.btn .btn-sm .btn-soft}
+:::
+:::
+
+::: {.lesson-row}
+[<i class="bi bi-arrow-repeat" aria-hidden="true"></i>]{.lesson-num}
+
+::: {.lesson-text}
+[Skill Builder: The Basics, Modules 1–6]{.lesson-title}
+[Twelve read-and-predict programs to review for the final exam.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-pencil-square" aria-hidden="true"></i> Skill Builder](skill-builder.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+:::
+
+Each lesson plan's **Code for This Lesson** section has the `.py` files and notebooks. There is no Practice page in this module: the status reports and the project itself are the students' written work.
+
+## Part 1: Class Project, "Lab Health Check" (Lessons 1–3, about 4 hours)
+
+The whole class builds one tool together from the parts of everyone's **My Computer Toolkit**. Each team owns one function: **system** (Modules 1–2), **speed** (Module 3), **network** (Module 5), or **storage** (Module 6). The teacher leads the life cycle out loud: the specification (Lesson 1), the plan and the shared skeleton (Lesson 2), and the build, combine, and test (Lesson 3). The skeleton is a *contract*: every team's function returns three parallel lists (labels, values, ratings) of equal length, and `main()` prints one report. A complete reference is in `answer-keys/module-07-software-project/solutions/`.
+
+## Part 2: Your Own Project (Lessons 4–11, about 12 hours)
+
+Students repeat the cycle alone or in pairs: find a real user and write a specification (4), design (5), write the test plan *first* (6), build in three work periods, each with a mini-lesson and a written status report (7–9), test and fix (10), and present (11). The running example is the **Downloads Organizer**, a dry-run program that proposes where files would go and never moves one.
+
+## Anchor Programs
+
+- **Lab Health Check:** four teams, four functions, one report; the integration bug (unequal list lengths) is the lesson of Lesson 3.
+- **Downloads Organizer:** `category_for`, `plan_moves`, `show_plan`, and a menu; the same small program serves the structure chart, the test plan, the interface, and the bug-report examples.
+- **Questionnaire tally:** the counting pattern from Module 6, now used to summarize what users say.
+
+## Assignment
+
+[**Your Own Program**](assignment.qmd) Each student or pair builds a useful program for a real person and hands in a specification, a design page, a test plan with results and bug reports, five status reports, the program, a user guide, and a two-minute demonstration. Templates are on the [project templates](project-templates.qmd) page. Marking criteria are on the project page; the teacher marking guide is in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+**Adds to the toolkit:** the student's project, copied into `ics3u/toolkit/`.
+
+## Practising the Basics
+
+- **[Skill Builder](skill-builder.qmd):** twelve read-and-predict programs, one or two from each of Modules 1–6, for final exam preparation.
 - **Status reports** replace Quick Builds: each work period ends with a short written report (B4.6).
 
-## Assessment (Planned)
+## Assessment
 
-Part of the final 30%. Evaluated on the specification, design documents, test plan and results, status reports, the program itself (correctness, conventions, user interface), and the presentation.
+Part of the final 30%. Evaluated on the specification, design documents, test plan and results, status reports, the program itself (correctness, conventions, user interface), and the demonstration, using the rubric on the project page. A final exam with code reading and tracing follows the course.
+
+## Teacher Notes
+
+- **Real users.** The most important decision a student makes is who the program is for. Approve each project in Lesson 4, and check that it has a real user and a dry-run or read-only mode where files are involved.
+- **Scope.** Most projects over-promise. The "not required" list in the specification is the tool for cutting scope; use it early and often.
+- **Time.** About 16 hours is 12 to 13 periods of 75 minutes. The 11 lessons use 11; the remaining periods are for project time, a second presentation period if the class is large, and exam review. Say which in your timetable.
+- **Pairs.** Allow pairs for larger projects, but require each student's own status reports and a note of who wrote which functions.
+- **Sample data.** Projects that read files can use the sample folder from Module 6 (`make_sample_folder.py`). It makes no `.pdf` or `.jpg` files; see the author's open task about adding them.
+- **Privacy.** Projects for family members involve family computers. Students use made-up data in anything they hand in.
+- **Answers and marking** are in the `answer-keys` folder of the course's GitHub repository, not on this site.
 
 ## How Module 7 Fits
 
 - **Before:** [Module 6, Data Detective](../module-06-data-detective/index.qmd), and the five modules before it ([Scope and Sequence](../../scope-and-sequence.qmd)), took every programming idea through reading, modifying, and writing.
-- **Now:** students design with all of them.
+- **Now:** students design with all of them, and the project is the final 30% of the course.
 
 ## Previous and Next {.unlisted}
 

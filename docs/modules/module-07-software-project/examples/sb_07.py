@@ -1,0 +1,5 @@
+print(bin(10), hex(255))
+print(int("1010", 2))
+print(ord("A"), chr(98))
+print(0b101 + 1)
+print(255 == 0xFF)

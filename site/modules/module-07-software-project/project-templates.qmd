@@ -1,0 +1,164 @@
+---
+title: "Module 7 Project Templates"
+subtitle: "Module 7 — Software Development Project · For students"
+format: live-html
+engine: markdown
+expectations: [B4.1, B4.2, B4.3, B4.4, B4.6, B2.4]
+---
+
+::: {.callout-note appearance="simple"}
+**For students.** Copy each template into a document (or onto paper) and fill it in. Copy the text by selecting it; the tables work in any word processor. Hand them in with your [project](assignment.qmd). · [Module 7 overview](index.qmd)
+:::
+
+## 1. Specification (Lesson 4)
+
+```text
+Project name:
+Name(s):
+Real user (a person, not "people"):
+
+PROBLEM
+"___ needs ___ so that ___."
+
+QUESTIONS I ASKED, AND WHAT I HEARD
+1.
+2.
+3.
+4.
+5.
+
+THE PROGRAM MUST (3 to 6 numbered statements, each one testable)
+1.
+2.
+3.
+
+THE PROGRAM MUST NOT
+1.
+
+NOT REQUIRED (and why)
+1.
+
+QUESTIONS STILL OPEN
+1.
+```
+
+## 2. Design Page (Lesson 5)
+
+```text
+Project name:
+
+STRUCTURE CHART (draw boxes and lines; each box is one function with one job)
+
+SCREEN SKETCH
+Start screen:
+One normal result:
+One error message:
+
+FUNCTIONS (one sentence each)
+main:
+(name): takes ___ and returns ___
+(name): takes ___ and returns ___
+```
+
+## 3. Gantt Chart for Your Project (Lesson 4 or 7)
+
+Draw a row for each task and mark the blocks (a block is one lesson) when you'll work on it. Mark milestones with ◆.
+
+| Task | L7 | L8 | L9 | L10 | L11 |
+|---|---|---|---|---|---|
+| (your first function) | ■ | | | | |
+| (your second function) | | ■ | | | |
+| Tidy code | | | ■ | | |
+| Run the test plan | | | | ■ | |
+| Fix and re-test | | | | ■ | |
+| User guide | | | | | ■ |
+| **◆ First complete version** | | | ◆ | | |
+| **◆ Test plan finished** | | | | ◆ | |
+
+## 4. Test Plan (Lesson 6, with results in Lesson 10)
+
+Write the first four columns *before* you write the code.
+
+| ID | Scenario | Input | Expected | Actual | Pass or fail |
+|---|---|---|---|---|---|
+| 1 | (ordinary) | | | | |
+| 2 | (ordinary) | | | | |
+| 3 | (ordinary) | | | | |
+| 4 | (edge) | | | | |
+| 5 | (edge) | | | | |
+| 6 | (edge) | | | | |
+| 7 | (bad input) | | | | |
+| 8 | (bad input) | | | | |
+
+## 5. Bug Report (Lesson 10)
+
+```text
+Test ID:
+What I did:
+What I expected:
+What happened:
+Where (which function):
+How I found it (tracing, printing, error message, partner):
+What I changed:
+Re-ran all the tests? Result:
+```
+
+## 6. Status Report (Lessons 7 to 11)
+
+```text
+Project:                 Period:         Date:
+
+MILESTONES (met ✔, moved →, or not met ✗)
+-
+-
+
+WORK DONE THIS PERIOD (with the test that shows it)
+-
+
+WORK OUTSTANDING
+-
+
+PROBLEMS (and what I'll try)
+-
+
+PLAN FOR NEXT PERIOD
+-
+```
+
+For the **final** status report, add:
+
+```text
+WHAT I LEARNED:
+WHAT I WOULD DO DIFFERENTLY:
+KNOWN PROBLEMS (for the user's guide):
+```
+
+## 7. User Guide (Lesson 11)
+
+One page for your real user. Use plain words.
+
+```text
+WHAT THIS PROGRAM DOES (two sentences):
+HOW TO RUN IT (exact steps, as a numbered list):
+WHAT EACH CHOICE OR QUESTION MEANS:
+AN EXAMPLE (what you type, what you see):
+WHEN SOMETHING GOES WRONG (the messages you might see, and what to do):
+WHAT IT WILL NOT DO:
+KNOWN PROBLEMS:
+```
+
+## 8. Demonstration Feedback (Lesson 11)
+
+| Presenter | What the program does | One specific strength | One question |
+|---|---|---|---|
+| | | | |
+| | | | |
+| | | | |
+
+## Previous and Next {.unlisted}
+
+[← Project](assignment.qmd) · [Module 7 overview](index.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

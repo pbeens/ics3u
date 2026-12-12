@@ -1,0 +1,71 @@
+---
+title: "Work Period 3: Professional Conventions"
+subtitle: "Module 7, Lesson 9"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    center: false
+    include-after-body: ../../slides-fit.html
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 9 plan](lesson-09-work-period-3.html) · [Module 7](index.html)"
+engine: markdown
+---
+
+## Review
+
+1. The bug you recorded: expected, happened, changed?
+2. Which tests have passed? Which haven't you run?
+3. What would a stranger have to read to understand your program?
+
+::: {.notes}
+"Someone else will open your file, or you will, in six months. What will they thank you for?"
+:::
+
+## What does this do?
+
+{{< stepper file="examples/l09_messy.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+2. It counts how many values are bigger than the second argument: 9 and 12. How long did that take? What would help?
+:::
+
+## The same program, cleaned
+
+{{< stepper file="examples/l09_clean.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+2. Same output. The difference is for the reader.
+:::
+
+## Four conventions
+
+| | |
+|---|---|
+| **Names** | verbs for functions, nouns for variables |
+| **Indentation** | four spaces, always |
+| **Docstrings** | one line saying what a function does |
+| **Constants** | `LIMIT = 8`, in capitals, at the top |
+
+Comments explain **why**, not what.
+
+## Work block
+
+- Finish the first **complete version**
+- At 35 minutes, swap with a partner: **one** name, **one** missing docstring, **one** number that needs a name
+- Crashes on start? Fix that first. Stubs are fine.
+
+## Status report
+
+- Milestone: **first complete version runs?**
+- Work done, work outstanding
+- Tests not yet run
+- Problems, plan

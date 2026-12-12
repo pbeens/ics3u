@@ -1,0 +1,122 @@
+---
+title: "Lesson 9: Work Period 3: Professional Conventions"
+subtitle: "Module 7 — Software Development Project"
+format: live-html
+engine: markdown
+expectations: [A4.2, B4.6, B2.3, B4.5]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** A4.2, B4.6, B2.3, B4.5 · [Module 7 overview](index.qmd) · **Previous:** [Lesson 8](lesson-08-work-period-2.qmd) · **Next:** [Lesson 10](lesson-10-test-and-fix.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-09-work-period-3-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Project templates](project-templates.qmd){.btn .btn-sm .btn-soft} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** working code isn't finished code. A mini-lesson compares a messy program with a clean one that behaves identically, and students tidy their own project (names, indentation, comments, docstrings) while they finish building it.
+- **Students will:** name three things that make code easier to read; predict that two programs with different looks give the same output; rename, re-indent, and comment their own code; finish building every function; write a status report.
+- **Students make:** a **complete first version** of the project (every function in the structure chart runs) and a **status report**.
+- **Prepare:**
+  - Read last period's status reports. Anyone with fewer than half the functions working needs a conference at the start.
+  - Have a project to show on the projector with poor names (`x`, `f`, `a`, `b`) that students can improve live, or use the one in the lesson.
+  - Open the slides a few minutes before class so Python finishes loading.
+- **After class:** students finish the first version and run the full test plan on it before Lesson 10.
+- **Where it fits:** the last of three work periods. Everything must run by the end of this period, so Lesson 10 can be spent testing.
+
+## Learning Goals
+
+- Use professional conventions: meaningful names, consistent indentation, comments, docstrings, and named constants (A4.2).
+- Finish the first complete version of a program.
+- Report project status again, including the milestone the class is working toward (B4.6).
+
+## Success Criteria
+
+Students can say:
+
+- I can say what a program does from its names and docstrings, without reading every line.
+- My function names are verbs, my variable names say what they hold, and my numbers have names.
+- My program runs from start to finish, even if some tests fail.
+
+## Review (5 min)
+
+In tracing notebooks:
+
+1. What did you expect, what happened, and what did you change, for the bug you recorded?
+2. Which of your tests passed last period? Which have you not run?
+3. What would a stranger have to read to understand your program?
+
+Then: "Someone else will open your file, or you will, in six months. What will they thank you for?"
+
+## Mini-Lesson: Code Other People Can Read (15 min)
+
+Two programs with the same job. Read the messy one first and write in your notebook what you think it does. Don't run it.
+
+{{< stepper file="examples/l09_messy.py" >}}
+
+Expected: `2`. (It counts how many values are bigger than the second argument: 9 and 12, so `2`.) Ask: "How long did that take you? What would help?"
+
+Now the same program, written with professional conventions.
+
+{{< stepper file="examples/l09_clean.py" >}}
+
+Expected: `2`. Same output; the difference is for the *reader*.
+
+::: {.callout-tip title="Teacher prompt: conventions (first use)"}
+"A **convention** is an agreement that makes code easier for other people to read. The computer doesn't care. People do. Four to check:"
+:::
+
+| Convention | Messy | Clean |
+|---|---|---|
+| **Names** say what they hold or do | `f`, `a`, `b`, `x`, `i` | `count_over`, `values`, `limit`, `count`, `value` |
+| **Indentation** is consistent (four spaces, no tabs mixed in) | two spaces, or a mix | four spaces |
+| **Docstrings** say what a function does | none | a one-line description, in triple quotes |
+| **Constants** are named, in capitals, at the top | `8` in the middle | `LIMIT = 8` at the top |
+
+Also: **comments** explain *why*, not *what*. `# skip hidden files` is useful; `# add one to count` is noise. Function names are **verbs** (`show_plan`); variable names are **nouns** (`names`). In this course, docstrings are multi-line, in triple quotes.
+
+Ask: "Which one change in the messy program helps the reader most?" (Usually the names.)
+
+## Work Block (45 min)
+
+Students finish the first complete version, and tidy as they go. Add a **convention check** at the 35-minute mark: students swap laptops (or papers) and the partner marks, on a sticky note, **one name**, **one missing docstring**, and **one number that deserves a name** in the other person's code.
+
+Circulate with the conferencing list. For the student who is far behind, help them choose the smallest working version: which requirement can move to "not required"?
+
+## Status Report (10 min)
+
+The third status report. Add a line to the milestones: **first complete version runs** (yes or no), and if no, which function doesn't. Add to *Work outstanding* the tests in the test plan that haven't been run.
+
+## After the Lesson
+
+- Students finish the first version and, if possible, run the first few tests from their test plan.
+- A short rehearsal: students think about what they'd show a user in a two-minute demonstration.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Messy to clean.** The messy program counts values *greater than 8*; the clean one names the limit `LIMIT`. Let students find that the second argument is the limit before telling them.
+- **Don't over-teach style.** Four conventions are enough: names, indentation, docstrings, named constants. Students can add comments as they go. Don't chase tiny style points before it runs.
+- **Peer check.** Keep it to three sticky notes. The aim is a habit, not a grade.
+- **Everything runs by the end.** A program that crashes on start is the one thing that must be fixed this period. Stubs for the unfinished functions are fine, as in Lesson 3.
+- **Slides.** Open the slides on the projector and this plan on your own screen. Press **S** for speaker view.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 8](lesson-08-work-period-2.qmd) · [Lesson 9 slides](lesson-09-work-period-3-slides.qmd) · [Module 7 overview](index.qmd) · [Project templates](project-templates.qmd) · [Lesson 10 →](lesson-10-test-and-fix.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

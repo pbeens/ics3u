@@ -1,0 +1,164 @@
+---
+title: "Lesson 5: Design"
+subtitle: "Module 7 — Software Development Project"
+format: live-html
+engine: markdown
+expectations: [B2.4, B2.5, B2.2, B2.3, B2.1]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** B2.4, B2.5, B2.2, B2.3, B2.1 · [Module 7 overview](index.qmd) · **Previous:** [Lesson 4](lesson-04-find-a-real-user.qmd) · **Next:** [Lesson 6](lesson-06-test-plan-first.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-05-design-slides.qmd){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** design is deciding the structure of the program, and what the user sees, before writing code. Students read a structure chart next to the program it describes, compare a rough interface with a clear one, then draw their own structure chart and screen sketch and explain the design to a partner.
+- **Students will:** match a structure chart to its program; say what makes a prompt or message clear; draw a structure chart for their project; sketch the screens; describe the design aloud so that a partner can repeat it back.
+- **Students make:** a **design** page: a structure chart (or flow chart) and a screen sketch of every prompt and message, for their own project.
+- **Prepare:**
+  - Have paper and pencils, or a drawing tool students already use. A structure chart is a box-and-line diagram; no special software is needed.
+  - Have the Downloads Organizer structure chart ready to draw on the board (below).
+  - Open the slides a few minutes before class so Python finishes loading.
+- **After class:** students finish the design page.
+- **Where it fits:** the design phase of Part 2. Module 6 Lesson 4 introduced structure charts; here students make one for their own program, plus the user interface (B2.5).
+
+## Learning Goals
+
+- Represent a program's structure with a structure chart or flow chart (B2.4).
+- Design prompts, messages, and menus a first-time user can follow (B2.5).
+- Describe a design in words and diagrams so someone else can understand it (B2.2).
+- Plan reusable functions with one job each (B2.3).
+
+## Success Criteria
+
+Students can say:
+
+- I can draw a structure chart where every box is a function with one job.
+- I can say what each prompt tells the user, and what happens if they type something unexpected.
+- My partner can tell, from my explanation alone, what each part of my program does.
+
+## Review (5 min)
+
+In tracing notebooks:
+
+1. Which phase comes after *analysis*? What product does it leave?
+2. Write your project's "The program must…" list from yesterday, in order of importance.
+3. From Module 6: a structure chart shows what? What goes in a box? What does a line mean?
+
+Then: "You know *what* your program must do. Design answers *how it is organized*, and *what the user sees*."
+
+## Teach: Boxes and Lines (10 min)
+
+Draw the structure chart for the Downloads Organizer, from the top: `main` calls `plan_moves` and `show_plan`; `plan_moves` calls `category_for`.
+
+```text
+             main
+            /    \
+   plan_moves     show_plan
+        |
+  category_for
+```
+
+::: {.callout-tip title="Teacher prompt: structure chart and flow chart (review and extend)"}
+- "A **structure chart** shows *who calls whom*. Each box is a function; a line means 'calls'. It's the map of the program, not the order things happen."
+- "A **flow chart** shows the order and the choices inside *one* function: boxes for steps, diamonds for decisions. Use a structure chart for the big picture, a flow chart for a tricky function."
+- "A good box has **one job** you can say in one short sentence. If you need 'and', it is probably two boxes. That is **modularity**: small parts you can write, test, and reuse separately."
+:::
+
+## Predict, Then Step: A Chart and Its Program (10 min)
+
+Here is the program that chart describes. Read it **without running it**, then answer in tracing notebooks:
+
+1. Match each box on the chart to a function. Which function prints? Which return values?
+2. What does it print? Write all three lines. (Hint: look at the `lower()` call.)
+3. Which function would you change to add a new category, such as music? Which functions can stay untouched?
+
+{{< stepper file="examples/l05_structure.py" >}}
+
+Expected: `trip.JPG -> Pictures`, `essay.docx -> Documents`, `setup.exe -> Other`. `category_for` and `plan_moves` return; only `show_plan` prints. To add music, change only `category_for`: the others don't care what the categories are. That is why the box has one job.
+
+## Teach: What the User Sees (15 min)
+
+Interface design (B2.5) is the other half. Show two versions of the same program and ask "Which would Mr. Ruiz prefer?"
+
+First, the rough version. Read it and write in your notebook what you think each line means to a first-time user.
+
+{{< stepper file="examples/l05_menu_bad.py" >}}
+
+Expected: `12 files, 4 types`, then `error`. The last line prints `error` *even though nothing was wrong*: there is no `else` guard, and "error" says nothing about what happened. Ask: "What was the user supposed to do next?"
+
+Now the clear version.
+
+{{< stepper file="examples/l05_menu_good.py" >}}
+
+Expected: the menu, then `Your choice: 2` and the summary line, then `Your choice: 7` and `Please type 1, 2, or 3. You typed '7'.`
+
+Draw out a checklist (students copy it):
+
+- **Say what the program is** at the top.
+- **Say what each choice does**, including what it does *not* do ("nothing changes").
+- **Say what the user typed** back, when it's wrong.
+- **Say what to do next**, not just what went wrong.
+- **Keep messages short** and in the user's words.
+
+## Investigate (20 min)
+
+### Draw your design (10 min)
+
+Each student draws, in their notebooks or on paper:
+
+1. A **structure chart**: boxes for functions, lines for calls, one job per box, at least four boxes.
+2. A **screen sketch**: what the user sees at the start, one normal result, and one error message.
+
+### Explain it to a partner (10 min)
+
+Partners swap. The designer explains the design out loud *without pointing at code*. The partner then repeats back, in their own words, what each box does and what the user will see. Where the partner is confused, the design (or the explanation) needs work. Write down what changed.
+
+## Make: The Design Page (10 min)
+
+Each student finishes the design page: a neat structure chart, the screen sketch, and one sentence for each function ("`plan_moves` takes a list of file names and returns a list of folders").
+
+## Check (5 min)
+
+Exit ticket: predict in notebooks.
+
+{{< stepper file="examples/l05_exit_ticket.py" >}}
+
+Expected: `12`.
+
+## After the Lesson
+
+- Students finish the design page and add the structure chart to their project folder.
+- Students check the design against their specification: is there a function for each "must"?
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Boxes with one job.** The most common design fault is a `main` that does everything. Ask: "Which box would you test first? Which would you hand to a friend to write?"
+- **Interface, not appearance.** B2.5 is about *prompts, messages, screens, forms*, not colours. In a text program, the screen is the lines it prints.
+- **Explaining aloud (B2.2).** The partner should repeat back *without looking at the diagram*. If they can't, the design page doesn't yet explain the program.
+- **Flow chart or structure chart?** Both satisfy B2.4. Students with a mostly linear program can use a flow chart; most projects with several functions suit a structure chart. Don't insist on both.
+- **Bad menu program.** The last line `print("error")` is outside the `if` chain on purpose: it runs every time. Students who spot it have found a real bug in a rough interface.
+- **Slides.** Open the slides on the projector and this plan on your own screen. Press **S** for speaker view.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 4](lesson-04-find-a-real-user.qmd) · [Lesson 5 slides](lesson-05-design-slides.qmd) · [Module 7 overview](index.qmd) · [Lesson 6 →](lesson-06-test-plan-first.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

@@ -174,7 +174,7 @@ Every step-through box works the same way, on slides, lesson plans, and practice
 | Quick Builds | `.py` file | Small graded programs, two per module |
 | Module assignments: the code | Starter `.py` file | Has a space for every short answer |
 | Module assignments: longer written parts | Document (planned) | Test plans, structure charts, the Module 4 protection plan, write-ups |
-| Module 7 project documents | Document (planned) | Specification, Gantt chart, test plan, status reports |
+| Module 7 project documents | Templates to copy into a document or paper (Google Docs versions planned) | Specification, Gantt chart, test plan, status reports, user guide |
 | Research report (Computer Science in the World) | Student's choice | Website, slides, or video |
 | Practice pages | Not collected | Tracing notebook; spot-check as you circulate |
 

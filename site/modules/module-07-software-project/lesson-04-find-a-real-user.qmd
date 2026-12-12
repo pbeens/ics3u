@@ -1,0 +1,171 @@
+---
+title: "Lesson 4: Find a Real User"
+subtitle: "Module 7 — Software Development Project"
+format: live-html
+engine: markdown
+expectations: [B4.2, B4.1, B1.2]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** B4.2, B4.1, B1.2 · [Module 7 overview](index.qmd) · **Previous:** [Lesson 3](lesson-03-build-combine-test.qmd) · **Next:** [Lesson 5](lesson-05-design.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-04-find-a-real-user-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Project templates](project-templates.qmd){.btn .btn-sm .btn-soft} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** a program is only useful if it solves the real user's problem, and the user can't be guessed. Students learn to clarify a specification with interviews and questionnaires, read an interview, tally questionnaire answers with the counting code from earlier modules, and turn what they hear into a one-page specification.
+- **Students will:** tell an open question from a closed one; pull requirements out of an interview; tally questionnaire answers with lists; choose a project and a real user; write a first specification.
+- **Students make:** a one-page **specification** for their own project, from the template on the [project templates](project-templates.qmd) page, with five interview questions and the answers they got.
+- **Prepare:**
+  - Print or display the list of project ideas on the [project page](assignment.qmd). Students may also propose their own; approve each before they start the specification (a quick conversation: who is the user, and can you finish it in about six periods?).
+  - Encourage students to name their real user *today*, and to arrange a short conversation (a parent, a teacher, a sibling, a coach) before Lesson 5. A school staff member the class can visit works well.
+  - Open the slides a few minutes before class so Python finishes loading.
+- **After class:** students talk to their real user (or a stand-in) and bring the answers to Lesson 5.
+- **Where it fits:** the start of Part 2. In Part 1 the teacher supplied the specification; now students have to find one. The tally program reuses the counting from Module 6.
+
+## Learning Goals
+
+- Use dialogue and questionnaires to clarify a program specification (B4.2).
+- Separate what a user says from what the program must do.
+- Count and summarize questionnaire answers with lists.
+- Write a specification: problem, user, what the program must do, what it must not do, and what is not required.
+
+## Success Criteria
+
+Students can say:
+
+- I can write a question that gets a useful answer, and say why a yes-or-no question often doesn't.
+- I can turn what a user said into a sentence that begins 'The program must…'.
+- I know who my real user is, and I can say what they need in one sentence.
+
+## Review (5 min)
+
+In tracing notebooks:
+
+1. Which of the seven phases did the teacher do for you in Part 1?
+2. A specification told us to "never crash". Which test in Lesson 3 checked that?
+3. What does `counts[choices.index(answer)] += 1` do? (We'll use it again today.)
+
+Then: "In Part 1, the specification was handed to you. For the rest of this module nobody hands you one. How do you find out what someone needs, when they often don't know themselves?"
+
+## Teach: Ask, Don't Assume (10 min)
+
+Write on the board:
+
+| Technique | Good for | Danger |
+|---|---|---|
+| **Interview** (one person, talking) | finding out what the real problem is; follow-up questions | the user says what they think you want to hear |
+| **Questionnaire** (the same questions to many people) | counting how many people share a need | closed questions hide the reasons |
+| **Watching** (see them do it now) | tasks people can't describe | takes time |
+| **Research** (read, look at similar tools) | what exists, what's standard | copying a solution to a different problem |
+
+::: {.callout-tip title="Teacher prompt: open and closed questions (first use)"}
+- "A **closed** question has a short answer: 'Do you want it to sort photos?' People say yes."
+- "An **open** question needs a story: 'Tell me about the last time you couldn't find a file.' Now you hear the *problem*."
+- "Then ask **why** until the answer stops changing: 'Why do you keep photos in Downloads?' 'Because that's where the phone puts them.' *Now* you know what to build."
+- "Users describe **solutions** ('add a button'). Your job is to find the **problem** underneath."
+:::
+
+## Read an Interview (10 min)
+
+Display this short interview with a parent about a messy Downloads folder. Students underline every sentence that is a *need* in their notebooks.
+
+::: {.callout-note title="Interview: Mr. Ruiz, about his Downloads folder"}
+**Student:** Tell me about the last time you couldn't find a file.
+
+**Mr. Ruiz:** Tuesday. The accountant needed my receipt and I spent twenty minutes in Downloads. It's hundreds of things.
+
+**Student:** What's in there?
+
+**Mr. Ruiz:** Photos from my phone, PDFs, installers I never delete. I'm afraid to throw anything out in case it's important.
+
+**Student:** What would you want a program to do?
+
+**Mr. Ruiz:** Sort it into folders. But I don't want it to delete anything or move something I can't find again.
+
+**Student:** Why not delete?
+
+**Mr. Ruiz:** Last time I tidied I lost a tax form. And I don't read the screen carefully, so it has to be obvious what it's doing.
+:::
+
+Ask: "Which of these are *needs*? Which are *solutions*? What does the program **not** do?" Expected needs: find a file quickly; sort by type; nothing is deleted; show first what would be moved; clear messages. The solution "sort into folders" is Mr. Ruiz's idea: the underlying need is *finding things safely*. This interview shapes the running example the class uses through Lessons 5, 6, and 10: the **Downloads Organizer**.
+
+## Predict, Then Step: Tally the Answers (10 min)
+
+Mr. Ruiz also asked six neighbours: "How often can't you find a file?" Read the tally program **without running it**, then answer in tracing notebooks:
+
+1. What does it print? Write all four lines.
+2. What does `counts.index(max(counts))` find?
+3. What would it print for a seventh answer, `"always"`? Which error, and why?
+
+{{< stepper file="examples/l04_tally.py" >}}
+
+Expected: `often 3`, `sometimes 1`, `never 2`, `Most common: often`. `index(max(counts))` finds the position of the biggest count. `"always"` isn't in `choices`, so `choices.index("always")` raises `ValueError`: a *closed* question list has to be complete, or the program has to say what it does with an answer it doesn't know.
+
+## Investigate: Your Project, Your User (25 min)
+
+### Choose (5 min)
+
+Students choose a project from the list on the [project page](assignment.qmd), or propose their own. Pairs are allowed; one student per project idea in a pair. Every project must have a **real user** (a named person or group, not "people") and must be doable in about six periods.
+
+### Draft interview questions (7 min)
+
+Each student writes **five interview questions**: at least three open, and one "why". Then they trade with a partner, who marks each question *open* or *closed* and rewrites a closed one as open.
+
+### Role-play (13 min)
+
+Partners take turns as the interviewer (6 minutes) and the user (6 minutes), with a minute to swap. The interviewer writes down needs, solutions, and "must not" statements. The user answers in character as the real user (or as themselves, if they are the user).
+
+## Make: The Specification (10 min)
+
+Each student writes the first draft of the specification, using the template on the [project templates](project-templates.qmd) page:
+
+1. **Problem and user:** one sentence: "___ needs ___ so that ___."
+2. **The program must:** 3 to 6 numbered statements, each one testable.
+3. **The program must not:** at least one (such as "delete anything").
+4. **Not required:** at least one thing that is *out of scope*, and why.
+5. **Questions still open:** what the user hasn't answered yet.
+
+## Check (5 min)
+
+Exit ticket: predict in notebooks.
+
+{{< stepper file="examples/l04_exit_ticket.py" >}}
+
+Expected: `[1, 2]`.
+
+## After the Lesson
+
+- Students talk to their real user (a parent, a teacher, a coach), and write down what they heard. A text message is fine; a ten-minute conversation is better.
+- Students update their specification with anything new and bring it to Lesson 5.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Real users.** If a student can't name one, offer a stand-in: a teacher who agrees to answer five questions by email or in person, or a classmate who plays the user. A project with no user fails the "would a non-programmer use this?" test, so push for a real person.
+- **Scope.** Students tend to over-promise. The "not required" list is how a specification protects the student: ask for one item that is tempting but out of scope.
+- **Privacy.** Interviews may touch family computers. Remind students not to record names or personal files in the specification; "my mom's laptop" is enough.
+- **Tally program.** `counts[choices.index(answer)] += 1` appeared in Module 6; this is the same pattern with a different list.
+- **The Downloads Organizer** is the running example for Part 2. A reference program is in `answer-keys/module-07-software-project/solutions/downloads_organizer.py`, in the course's GitHub repository. It's a dry run: it never moves a file.
+- **Slides.** Open the slides on the projector and this plan on your own screen. Press **S** for speaker view.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 3](lesson-03-build-combine-test.qmd) · [Lesson 4 slides](lesson-04-find-a-real-user-slides.qmd) · [Module 7 overview](index.qmd) · [Project templates](project-templates.qmd) · [Lesson 5 →](lesson-05-design.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

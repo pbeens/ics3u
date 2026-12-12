@@ -1,0 +1,124 @@
+---
+title: "Lesson 8: Work Period 2: Debugging"
+subtitle: "Module 7 — Software Development Project"
+format: live-html
+engine: markdown
+expectations: [B4.5, B4.6, C3.2, B1.2]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** B4.5, B4.6, C3.2, B1.2 · [Module 7 overview](index.qmd) · **Previous:** [Lesson 7](lesson-07-work-period-1.qmd) · **Next:** [Lesson 9](lesson-09-work-period-3.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-08-work-period-2-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Project templates](project-templates.qmd){.btn .btn-sm .btn-soft} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** when a program is wrong, guessing wastes time. A mini-lesson on debugging shows two methods side by side, tracing by hand and printing the variables, and students use them on their own project before writing their second status report.
+- **Students will:** find a bug by printing the state of the variables inside a loop; find a crash by tracing by hand; say which method fits which bug; keep building and testing their project.
+- **Students make:** more of their project, a record of **one bug** (what happened, how they found it, how they fixed it), and a **status report**.
+- **Prepare:**
+  - Read last period's status reports and note who is behind. Decide who needs a short conference.
+  - Run `l08_debug_print.py`, `l08_debug_fixed.py`, and `l08_trace_by_hand.py` (in Code for This Lesson).
+  - Open the slides a few minutes before class so Python finishes loading.
+- **After class:** students keep building and testing.
+- **Where it fits:** the second of three work periods. The mini-lesson names two debugging methods in the curriculum's own words (manual code tracing, extra code to output the state of variables).
+
+## Learning Goals
+
+- Debug a program by manual code tracing and by outputting the state of variables (B4.5).
+- Choose the debugging method that fits the kind of bug.
+- Communicate project status in writing again, and note a slipped milestone honestly (B4.6).
+
+## Success Criteria
+
+Students can say:
+
+- I can find a bug by printing variables inside a loop.
+- I can find a bug by tracing with a table, without running the program.
+- I can say what the bug was, how I found it, and how I fixed it.
+
+## Review (5 min)
+
+In tracing notebooks, or on the whiteboard in pairs:
+
+1. Where in the documentation would you look for what `os.scandir()` returns?
+2. Name two things that were true of your project at the end of last period.
+3. Which test in your test plan is next?
+
+Then: "Last period you built something. Raise a hand if it didn't work the first time you ran it. That's normal. Today is about finding out *why* without guessing."
+
+## Mini-Lesson: Two Ways to Find a Bug (15 min)
+
+::: {.callout-tip title="Teacher prompt: debugging (first use of the two methods by name)"}
+- "A **bug** is a difference between what you expected and what happened. **Debugging** is finding the cause."
+- "Method 1: **trace by hand.** You are the computer. Write down each variable after each line. You find a bug *without running* the program, and you understand it."
+- "Method 2: **print the state.** Add a `print` of the variables inside the loop, run it, and compare what you see with what you expected. You find *where* the program stops matching your idea."
+- "Don't change code to see what happens. Make a **prediction** first. If you can't predict, you don't yet understand."
+:::
+
+**Method 2: print the variables.** The program should total `[30, 10, 20]` and expects 60. Read it without running, then write in your notebook the output of the first two lines inside the loop.
+
+{{< stepper file="examples/l08_debug_print.py" >}}
+
+Expected: `i = 1 total = 10`, `i = 2 total = 30`, `Total: 30`, `Expected: 60`. The printed lines show it: the loop starts at `1`, so the first value, `30`, is never added. The fix is `range(len(sizes))`.
+
+{{< stepper file="examples/l08_debug_fixed.py" >}}
+
+Expected: `i = 0 total = 30`, `i = 1 total = 40`, `i = 2 total = 60`, `Total: 60`, `Expected: 60`.
+
+**Method 1: trace by hand.** This program crashes on the second line. Trace it with a table (rows for each line, columns for each variable), then say which line fails and why.
+
+{{< stepper file="examples/l08_trace_by_hand.py" >}}
+
+Expected: `5.0`, then `ZeroDivisionError` on line 5: an empty list has length `0`. The method that found it was a trace; no print was needed.
+
+Ask: "Which method fits a *wrong answer*? Which fits a *crash*?" (Wrong answer in a loop: print inside the loop. Crash: read the error message, which names the line, then trace that line's variables.) Then: "What is a third method?" (Explain the program aloud to someone, or to a rubber duck.)
+
+## Work Block (45 min)
+
+Students continue building and testing. Add one requirement to the work: **record one bug.** In their notebooks, students write:
+
+1. What I expected, and what happened.
+2. How I found it (tracing, printing, the error message, a partner).
+3. What I changed.
+
+Circulate with the conferencing list. For a student with a bug, ask first: "What do you expect to see on line __? What does it show?" Do not fix it for them; ask them to print the variable.
+
+## Status Report (10 min)
+
+The second status report, with two additions: how the **milestones** have moved since Period 1 (were they met?), and the bug record. A milestone that slipped is not a failure; hiding it is.
+
+## After the Lesson
+
+- Students keep building. The aim for next period: every function in the structure chart runs, even if some tests fail.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **No fixing for them.** The pattern "What did you expect? What does it show? Where do they first differ?" works on every bug. It also builds the debugging habit B4.5 asks for.
+- **Printing the state.** Remind students to *remove* debug prints before handing in, or label them clearly (`print("DEBUG", total)`).
+- **Tracing.** For longer loops, a table with one row per iteration is faster than a table with one row per line.
+- **Group conferences.** If three students have the same error (such as a `TypeError` from adding a string and a number), stop the class for two minutes.
+- **A slipped milestone.** If a student has fallen behind, help them cut a requirement (move it to "not required") and update their Gantt chart. Cutting scope is a professional move.
+- **Slides.** Open the slides on the projector and this plan on your own screen. Press **S** for speaker view.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 7](lesson-07-work-period-1.qmd) · [Lesson 8 slides](lesson-08-work-period-2-slides.qmd) · [Module 7 overview](index.qmd) · [Project templates](project-templates.qmd) · [Lesson 9 →](lesson-09-work-period-3.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

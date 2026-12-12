@@ -745,6 +745,51 @@ W10=
       main.appendChild(note);
     })();
     </script>
+    <style>
+    .fit-btn{position:fixed;right:72px;bottom:12px;z-index:50;display:none;font:600 13px/1 system-ui,sans-serif;
+      padding:6px 12px;border:1.5px solid #0f766e;border-radius:6px;background:#fff;color:#0f766e;cursor:pointer}
+    .fit-btn:hover{background:#0f766e;color:#fff}
+    .fit-btn.on{display:block}
+    </style>
+    <script>
+    (function(){
+      function init(){
+        if(!window.Reveal) return setTimeout(init,200);
+        var btn=document.createElement('button');
+        btn.className='fit-btn'; btn.type='button';
+        btn.title='Shrink this slide so all of its content fits on screen';
+        document.body.appendChild(btn);
+        function cur(){return Reveal.getCurrentSlide();}
+        function need(s){
+          var z=s.style.zoom; s.style.zoom='';
+          var h=s.scrollHeight, H=Reveal.getConfig().height;
+          s.style.zoom=z;
+          return {h:h,H:H};
+        }
+        function refresh(){
+          var s=cur(); if(!s) return;
+          var n=need(s), fitted=s.dataset.fit==='1';
+          if(n.h>n.H*1.02 || fitted){
+            btn.classList.add('on');
+            btn.textContent=fitted?'Full size':'Fit to screen';
+          } else btn.classList.remove('on');
+        }
+        btn.addEventListener('click',function(){
+          var s=cur(); if(!s) return;
+          if(s.dataset.fit==='1'){ s.style.zoom=''; s.dataset.fit='0'; }
+          else { s.style.zoom=''; var n=need(s);
+            s.style.zoom=Math.min(1,(n.H*0.96)/n.h); s.dataset.fit='1'; }
+          refresh(); btn.blur();
+        });
+        Reveal.on('slidechanged',function(){setTimeout(refresh,50);});
+        Reveal.on('fragmentshown',refresh); Reveal.on('fragmenthidden',refresh);
+        document.addEventListener('click',function(){setTimeout(refresh,300);});
+        setInterval(refresh,1000);
+        refresh();
+      }
+      init();
+    })();
+    </script>
     <script type="ojs-module-contents">
     eyJjb250ZW50cyI6W119
     </script>

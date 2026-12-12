@@ -1,0 +1,59 @@
+---
+title: "Present"
+subtitle: "Module 7, Lesson 11"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    center: false
+    include-after-body: ../../slides-fit.html
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 11 plan](lesson-11-present.html) · [Module 7](index.html)"
+engine: markdown
+---
+
+## A program someone else can use
+
+What is the difference between a program that works on **your laptop** and one someone **else** can use?
+
+::: {.notes}
+A guide, clear messages, a known list of limits.
+:::
+
+## Two minutes
+
+| Time | |
+|---|---|
+| 0:00 | The **user** and the **problem** |
+| 0:20 | **Run** the main job |
+| 1:00 | One **error message** |
+| 1:20 | The **design**, in one breath |
+| 1:40 | **Testing:** how many passed; one open bug |
+| 2:00 | **Next:** the first thing you'd add |
+
+::: {.notes}
+Implementation is getting the program to the user and teaching them to use it: that's the user guide. Maintenance is everything after. When you say "the first thing I'd add", you are planning maintenance.
+:::
+
+## Feedback
+
+- One **specific strength**
+- One **question**
+
+*Not:* "It was good."
+
+*Yes:* "I liked how the menu said nothing would be changed. What happens with an empty folder?"
+
+## Hand in
+
+- [ ] Specification
+- [ ] Design page
+- [ ] Test plan **with results**
+- [ ] Program, saved in `ics3u/module-07/project/`
+- [ ] **User guide** (one page)
+- [ ] Status reports (all of them) and the **final** one
+- [ ] Copy of the program in `ics3u/toolkit/`

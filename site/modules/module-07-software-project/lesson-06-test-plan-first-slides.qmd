@@ -1,0 +1,79 @@
+---
+title: "Test Plan First"
+subtitle: "Module 7, Lesson 6"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    center: false
+    include-after-body: ../../slides-fit.html
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 6 plan](lesson-06-test-plan-first.html) · [Module 7](index.html)"
+engine: markdown
+---
+
+## Review
+
+1. *Ordinary* versus *edge*: give a folder example for each
+2. Which of your functions would you test first?
+3. What does `"A.JPG".lower()` give?
+
+::: {.notes}
+"Most programmers write the tests after the program. What's wrong with that?" They test what they built, and they see the output before they decide what was expected.
+:::
+
+## The test plan
+
+| ID | Scenario | Input | Expected | Actual | Pass? |
+|---|---|---|---|---|---|
+| 1 | ordinary picture | `holiday.jpg` | `Pictures` | | |
+| 2 | capital letters | `TRIP.JPG` | `Pictures` | | |
+| 3 | no extension | `README` | `Other` | | |
+
+The **expected** result is decided **before** you run.
+
+::: {.notes}
+A scenario says what situation, in words. The input is the exact data. Expected is what it should give. Actual is what it gave. They match: pass. They don't: fail. A fail is the test plan doing its job. A full range means ordinary, edge, and bad input.
+:::
+
+## Pass or fail?
+
+{{< stepper file="examples/l06_category_tests.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+PASS, PASS, PASS, PASS, then FAIL TRIP.JPG expected Pictures got Other. The program is wrong, not the test: phones really do name files .JPG.
+:::
+
+## The repair
+
+{{< stepper file="examples/l06_category_fixed.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Five PASS lines. One line changed: name = name.lower().
+:::
+
+## Write your plan
+
+- At least **8** tests: 3 ordinary, 3 edge, 2 bad input
+- Write **expected first**, from the specification
+- Can't decide the expected result? Your specification has a gap.
+
+Then **swap**: find **two** cases your partner missed.
+
+## Exit ticket
+
+{{< stepper file="examples/l06_exit_ticket.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+Pictures, Other, Other.
+:::

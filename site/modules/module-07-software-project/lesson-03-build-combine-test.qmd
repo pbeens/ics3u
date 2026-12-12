@@ -1,0 +1,167 @@
+---
+title: "Lesson 3: Build, Combine, Test"
+subtitle: "Module 7 — Software Development Project"
+format: live-html
+engine: markdown
+expectations: [B1.2, B2.3, B4.4, B4.5]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** B1.2, B2.3, B4.4, B4.5 · [Module 7 overview](index.qmd) · **Previous:** [Lesson 2](lesson-02-planning-together.qmd) · **Next:** [Lesson 4](lesson-04-find-a-real-user.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-03-build-combine-test-slides.qmd){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** teams write their own parts, test them alone, then the class combines them. Parts that were each correct can still fail together, so the class tests the whole and debugs the seams between parts.
+- **Students will:** write and test a function against the shared contract; predict the error when two parts don't fit; combine four functions into one program; run a class test plan and record pass or fail.
+- **Students make:** the team's finished function, a recorded test of it alone, and the class's combined Lab Health Check with a **test results table**.
+- **Prepare:**
+  - Have the class skeleton from Lesson 2 ready, and a way to collect each team's function (a shared folder, a shared document, or a USB drive).
+  - Decide who combines: the teacher at the front computer, or one student per team pasting into the skeleton. The teacher does it the first time.
+  - Prepare to switch the network off on one computer (Wi-Fi off, or an unplugged cable) for test scenario C.
+  - Open the slides a few minutes before class so Python finishes loading.
+- **After class:** students begin thinking about their own projects for Lesson 4.
+- **Where it fits:** the last lesson of Part 1. Students have now been through the cycle together; from Lesson 4 each student (or pair) repeats it alone.
+
+## Learning Goals
+
+- Write a function to a contract and test it by itself (B2.3, B4.4).
+- Combine separately written functions and find the errors that appear only when combined (B1.2).
+- Use a test plan to compare expected with actual and conclude pass or fail (B4.4).
+- Find a bug by tracing and by printing the variables (B4.5).
+
+## Success Criteria
+
+Students can say:
+
+- I can test my function by itself before I hand it over.
+- I can explain why four correct parts can still make a broken program.
+- I can fill in a test table with expected, actual, and pass or fail.
+
+## Review (5 min)
+
+In tracing notebooks:
+
+1. What does the skeleton promise `main()` will do with your function? What must you return?
+2. What is your team's critical path?
+3. What happens when `len(labels)` is 3 and `len(ratings)` is 2 and the loop runs `range(len(labels))`?
+
+Then: "Four teams will hand me four correct functions. Will the program be correct?"
+
+## Predict the Error: Two Parts That Don't Fit (10 min)
+
+Here is what two teams handed in. Read it **without running it**, then answer in tracing notebooks:
+
+1. How many labels and how many ratings are there after the loop?
+2. What does it print before it stops? What error, and on which line?
+3. Whose function is "wrong"? Is either function wrong *by itself*?
+
+{{< stepper file="examples/l03_combined_bug.py" >}}
+
+Expected: `4 3`, then `System OK`, `Cores OK`, `Storage WARN`, then `IndexError` on line 19: the storage function returned two labels but only one rating. Each function looks fine alone; the *contract* (equal-length lists) was broken.
+
+::: {.callout-tip title="Teacher prompt: integration, and testing alone (first use)"}
+- "**Integration** is putting the parts together. Bugs like this appear *only* at integration, and they are the most expensive, because the person who finds them didn't write either part."
+- "That's why every team tests its function **alone** first: three lists, equal length, allowed words only."
+- "Now the repair: here is the fixed version."
+:::
+
+{{< stepper file="examples/l03_combined_fixed.py" >}}
+
+Expected: `4 4`, then all four lines.
+
+## Teach: A Test Every Team Runs First (5 min)
+
+Show `l03_check_each.py`. Students predict the four lines (all `PASS`), then add a fifth check of their own: "ratings has the same length as labels" was one; what about "values are all text"?
+
+{{< stepper file="examples/l03_check_each.py" >}}
+
+Every team pastes these four checks under its function and runs them on its own function before handing it in.
+
+## Build (25 min)
+
+Teams write their functions from their pseudocode. Rules:
+
+- Work in the skeleton file, replacing *only* your team's function.
+- Lift working code from your toolkit file (Modules 1–2, 3, 5, or 6) and say which lines you reused.
+- Run the four checks from the lesson on your function before you hand it in.
+- If you are stuck for more than five minutes, trace by hand with a trace table, or add a `print` of the variables just before the line that fails. Write down which method you used (B4.5).
+
+Circulate. Common problems: the function returns two lists, not three; `ratings` holds numbers; the function crashes when the network is off.
+
+## Combine (10 min)
+
+Collect each team's function and paste all four into the skeleton file, replacing the stubs. Run it on the front computer. Project the report.
+
+Expected on a typical computer (values vary):
+
+```text
+Lab Health Check
+----------------------------------------
+System       Windows            OK
+Cores        8                  OK
+Speed        0.07 seconds       OK
+Network      41 ms lookup       OK
+Storage      35 percent free    OK
+----------------------------------------
+Problems: 0  Warnings: 0
+```
+
+## Test the Whole (15 min)
+
+Write this **test plan** on the board. Students copy it, write the **expected** column *before* the run, run each scenario, and write the **actual** result and **pass/fail**. Teams run scenarios A to E on their own computers; scenario C needs the network off.
+
+| ID | Scenario | Expected | Actual | Pass or fail |
+|---|---|---|---|---|
+| A | Run on a normal computer | Table of 5 rows, no `FAIL` unless the drive is nearly full | | |
+| B | Count the rows | One row per label; the three lists agree | | |
+| C | Network switched off | Network row says `lookup failed` and `FAIL`; the program does not crash | | |
+| D | Run it twice | The speed value is similar both times (within about double) | | |
+| E | Check the computer after | No files were created, changed, or deleted | | |
+
+Debrief: "Which scenarios did you write the expected result for *before* running? Which tests could you not decide the expected result for?" (D: it's a range. That's fine; say the range.)
+
+## Check (5 min)
+
+Exit ticket: predict in notebooks.
+
+{{< stepper file="examples/l03_exit_ticket.py" >}}
+
+Expected: `1`, `1`, then `IndexError` on line 5.
+
+## After the Lesson
+
+- Teams finish their recorded tests of their own function.
+- Students start thinking about their own project: who in their life has a problem a program could help with? They bring two ideas to Lesson 4.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **The bug is deliberate.** Don't skip the broken version; the whole point of integration is that correct parts can fail together. After it, ask: "What could the skeleton have done to catch this earlier?" (A check in `main` that the lists have equal length.)
+- **Expected on the bug program.** `4 3` first, because labels has four entries and ratings has three. The loop then prints three lines before the fourth index fails on line 19.
+- **Network off (scenario C).** On many school networks DNS lookups fail anyway; treat that as a free test of the `FAIL` path. On a computer with the network on, switch Wi-Fi off just for that one test.
+- **Timing.** If a team's function isn't done, combine anyway with its stub: the report still runs, and the stub's `WARN` shows exactly what unfinished work looks like. Then the team finishes and re-runs.
+- **A complete reference** is in `answer-keys/module-07-software-project/solutions/lab_health_check.py` in the course's GitHub repository, not on this site.
+- **Slides.** Open the slides on the projector and this plan on your own screen. Press **S** for speaker view.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 2](lesson-02-planning-together.qmd) · [Lesson 3 slides](lesson-03-build-combine-test-slides.qmd) · [Module 7 overview](index.qmd) · [Lesson 4 →](lesson-04-find-a-real-user.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

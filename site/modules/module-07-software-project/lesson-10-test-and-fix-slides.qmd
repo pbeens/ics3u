@@ -1,0 +1,74 @@
+---
+title: "Test and Fix"
+subtitle: "Module 7, Lesson 10"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    center: false
+    include-after-body: ../../slides-fit.html
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 10 plan](lesson-10-test-and-fix.html) · [Module 7](index.html)"
+engine: markdown
+---
+
+## Review
+
+1. Which two tests do you expect to fail?
+2. What did your partner's two extra tests cover?
+3. What is a *bug report*?
+
+::: {.notes}
+"Everyone says their program works. Today we find out."
+:::
+
+## Reading test results
+
+{{< stepper file="examples/l10_fail_run.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+A, B, E pass. C notes.pdf expected Documents got Other. D photo.png expected Pictures got Other. 2 of 5 tests failed. A bug report says what you did, what you expected, what happened, where.
+:::
+
+## A bug report
+
+- **What I did**
+- **What I expected**
+- **What happened**
+- **Where** (which function)
+
+*"Doesn't work"* is not a bug report.
+
+## A fix that breaks something
+
+{{< stepper file="examples/l10_fix_breaks.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+C and D now pass, but F archive.pdf.exe expected Other got Documents: ".pdf" in name matches anywhere. 1 of 7 failed. Rule: after every fix, re-run every test.
+:::
+
+## Test your project
+
+1. Tester reads a test; author runs it
+2. Write the **actual** result, then pass or fail
+3. A **bug report** for each failure
+4. Fix one at a time, **re-run all the tests**
+5. Tester writes **one new test**
+
+## Exit ticket
+
+{{< stepper file="examples/l10_exit_ticket.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+1.
+:::

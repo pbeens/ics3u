@@ -1,0 +1,116 @@
+---
+title: "Lesson 11: Present"
+subtitle: "Module 7 — Software Development Project"
+format: live-html
+engine: markdown
+expectations: [B2.2, B4.6, B4.1, B1.2]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** B2.2, B4.6, B4.1, B1.2 · [Module 7 overview](index.qmd) · **Previous:** [Lesson 10](lesson-10-test-and-fix.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-11-present-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Project templates](project-templates.qmd){.btn .btn-sm .btn-soft} [<i class="bi bi-hammer" aria-hidden="true"></i> Skill Builder](skill-builder.qmd){.btn .btn-sm .btn-soft} [<i class="bi bi-clipboard-check" aria-hidden="true"></i> Assignment](assignment.qmd){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** the last phase of the life cycle is delivering the program and learning what happens next. Each student or pair demonstrates the project in about two minutes, explains the design and the test results in plain language, collects feedback from the class, and writes a final status report with a maintenance list.
+- **Students will:** demonstrate a program to an audience; explain the design and the test results without jargon; give specific, kind feedback; write a final report that names what works, what doesn't, and what comes next.
+- **Students make:** a **demonstration**, a **user guide** (one page), and the **final status report**, with the project handed in.
+- **Prepare:**
+  - Decide the order of presentations and the time for each (about 2 minutes to present and 1 minute for questions; with a large class, run two groups at once in two corners).
+  - Print or share the demonstration feedback form from the [project templates](project-templates.qmd) page.
+  - Make sure each project can be run on the projector computer or the student's own laptop, and that a student with a project that needs a real user has had a chance to show it to that user, even briefly.
+  - Open the slides a few minutes before class so Python finishes loading.
+- **After class:** final marking of the project; the Skill Builder for review before the exam.
+- **Where it fits:** the end of the module and of the course's project work. The demonstration covers the *implementation* and *maintenance* phases: delivering the program to its user and planning what comes next.
+
+## Learning Goals
+
+- Describe a program's design and test results in speech (B2.2).
+- Report the final status of a project in writing, including what is outstanding (B4.6).
+- Describe how delivery and maintenance complete the life cycle (B4.1).
+- Give and use feedback from others (B1.2).
+
+## Success Criteria
+
+Students can say:
+
+- I can show my program doing its most important job in under two minutes.
+- I can say what I'd change first if my user asked for something new.
+- My feedback to a classmate names one specific strength and one specific next step.
+
+## Set Up (5 min)
+
+Make sure every project is open and ready. Students not presenting yet take their seats and take out the feedback form. Remind them of the rules: *two specific compliments and one question*; no "it was good".
+
+Then pose the question: "What is the difference between a program that works on your laptop and a program someone else can use?" (A guide, clear messages, a known list of limits.)
+
+## Teach: A Two-Minute Demonstration (10 min)
+
+Show the structure on the board, then give students a few minutes to rehearse with a partner.
+
+| Minute | What you say and do |
+|---|---|
+| **0:00** | The **user** and the **problem**, in one sentence. |
+| **0:20** | **Run** the program doing its main job. Say what you type and what happens. |
+| **1:00** | Show one **error message**: what a user sees when something goes wrong. |
+| **1:20** | The design in one breath: "It has __ functions: __ does __." |
+| **1:40** | **Testing:** "I ran __ tests; __ passed. This bug is still open: __." |
+| **2:00** | **Next:** the first thing you'd add if the user asked. |
+
+::: {.callout-tip title="Teacher prompt: delivery and maintenance"}
+- "**Implementation** is getting the program to the user and teaching them to use it. That is what your *user guide* is for."
+- "**Maintenance** is everything after: the bugs you didn't find, and the new requests. Professionals spend more time maintaining programs than writing them. When you say 'the first thing I'd add', you are planning maintenance."
+:::
+
+## Demonstrations (45 min)
+
+Run the demonstrations. Keep a visible timer. After each, the audience writes on their feedback forms, and one or two audience members give oral feedback: **one specific strength** and **one question**. If the real user can attend, they say what they'd use it for.
+
+Students not presenting fill in the form for *each* project: what the program does, one strength, one question. Collect the forms; give them to the presenters.
+
+## User Guide and Final Status Report (10 min)
+
+Students use the end of class to complete:
+
+- The **user guide**: one page for the real user. What the program does; how to run it (exact steps); what each menu choice or prompt does; one example run; what to do when something goes wrong; the known problems list.
+- The **final status report**: the same headings as before, plus *what I learned* and *what I'd do differently*.
+
+## Hand In (5 min)
+
+Students check the hand-in list on the [project page](assignment.qmd) and save everything in `ics3u/module-07/project/` in their course folder. They also copy the program into `ics3u/toolkit/` as the last toolkit file.
+
+## After the Lesson
+
+- The project is marked using the rubric on the [project page](assignment.qmd).
+- Students use the [Skill Builder](skill-builder.qmd) to review the basics from Modules 1 to 6 for the final exam.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Time.** Two minutes is short. Use a visible timer and say "stop" at three. If you have too many projects for one period, run a second period or have students demonstrate in small groups, with you circulating; the written report and the guide still carry the marks.
+- **Kind and specific.** "It was good" gives the presenter nothing. Model: "I liked how the menu told me what would not change. I wondered what happens if the folder is empty."
+- **Real users.** A student whose user could not attend can show the guide and a screenshot, or report what the user said when they tried it.
+- **Marking.** Each part of the project is marked with the rubric on the [project page](assignment.qmd); a marking guide for teachers is in the `answer-keys` folder of the course's GitHub repository, not on this site.
+- **Slides.** Open the slides on the projector and this plan on your own screen. Press **S** for speaker view.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 10](lesson-10-test-and-fix.qmd) · [Lesson 11 slides](lesson-11-present-slides.qmd) · [Module 7 overview](index.qmd) · [Project](assignment.qmd) · [Skill Builder →](skill-builder.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

@@ -4,6 +4,50 @@ Program-related prompts for this project, newest first. Paraphrased, not verbati
 
 ---
 
+## User Prompt 131
+
+- **Timestamp:** 2026-12-11T17:30
+- **Goal:** Consolidate Module 7 and make sure everything is up to date.
+- **Summary:** After Module 7 was built, bring the project's tracking and documentation into step: tasks, prompts, READMEs, answer-key index, coverage, notebooks, render, and link check.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** The request said Module 7 was done when Lessons 9–11, the project pages, keys, and wiring were still unwritten; those were finished first, then consolidated.
+
+---
+
+## User Prompt 130
+
+- **Timestamp:** 2026-12-11T17:10
+- **Goal:** Plan support for other jurisdictions.
+- **Summary:** Add a task for a page that tells teachers in other jurisdictions how to send a URL to their curriculum expectations (or the expectations themselves), so the author can produce a compliance report and a supplement that closes gaps, shown as a per-jurisdiction page or pop-up.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Recorded as `tasks.md` Next item 9; needs a rule on quoting other ministries' text and a second expectations file for `build_coverage.py`.
+
+---
+
+## User Prompt 129
+
+- **Timestamp:** 2026-12-11T17:00
+- **Goal:** Plan graphics and a downloadable test-file pack.
+- **Summary:** Add tasks to find pages that need graphics, and to decide whether students need a zip of everyday test files (PDFs, JPEGs) for programs that depend on file types.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** `make_sample_folder.py` makes PNG, WAV, CSV, text, Python, and zip files but no PDF, JPEG, or DOCX; recorded as `tasks.md` Next items 7 and 8.
+
+---
+
+## User Prompt 128
+
+- **Timestamp:** 2026-12-11T16:00
+- **Goal:** Build Module 7 (Software Development Project).
+- **Summary:** Write the whole module in the same pattern as Module 6: eleven lessons with slides (a class project, then an individual project with work periods and status reports), the project assignment and templates, a Skill Builder, answer keys, and switch the module to Ready.
+- **Host:** m4-mini
+- **Agent:** Claude Code
+- **Technical context:** Class project "Lab Health Check" with a skeleton contract; running example Downloads Organizer (dry run); run every program on Python 3.11; rebuild notebooks and coverage, render, link-check, and test step-throughs in Chromium.
+
+---
+
 ## User Prompt 127
 
 - **Timestamp:** 2026-12-11T15:00

@@ -1,0 +1,91 @@
+---
+title: "Find a Real User"
+subtitle: "Module 7, Lesson 4"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    center: false
+    include-after-body: ../../slides-fit.html
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 4 plan](lesson-04-find-a-real-user.html) · [Module 7](index.html)"
+engine: markdown
+---
+
+## Review
+
+1. Which phases did the teacher do for you in Part 1?
+2. "Never crash": which Lesson 3 test checked it?
+3. What does `counts[choices.index(answer)] += 1` do?
+
+::: {.notes}
+"In Part 1 the specification was handed to you. From now on nobody hands you one. How do you find out what someone needs, when they often don't know themselves?"
+:::
+
+## Ways to find out
+
+| Technique | Good for |
+|---|---|
+| **Interview** | the real problem |
+| **Questionnaire** | how many people share it |
+| **Watching** | tasks people can't describe |
+| **Research** | what already exists |
+
+## Open or closed?
+
+- **Closed:** "Do you want it to sort photos?" → *yes*
+- **Open:** "Tell me about the last time you couldn't find a file."
+- **Why:** ask until the answer stops changing
+
+::: {.notes}
+Users describe solutions ("add a button"). Your job is to find the problem underneath. "Why do you keep photos in Downloads?" "Because that's where the phone puts them." Now you know what to build.
+:::
+
+## An interview
+
+> **Mr. Ruiz:** Tuesday. The accountant needed my receipt and I spent twenty minutes in Downloads. It's hundreds of things. … I'm afraid to throw anything out in case it's important. … Sort it into folders. But I don't want it to delete anything or move something I can't find again. … Last time I tidied I lost a tax form. And I don't read the screen carefully, so it has to be obvious what it's doing.
+
+Underline every **need**.
+
+::: {.notes}
+Needs: find a file quickly; sort by type; nothing deleted; show what would be moved first; clear messages. "Sort into folders" is his solution. The need is finding things safely.
+:::
+
+## Tally the answers
+
+{{< stepper file="examples/l04_tally.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+often 3, sometimes 1, never 2, Most common: often. A seventh answer "always" would raise ValueError: the list of choices must be complete.
+:::
+
+## Your project, your user
+
+1. Choose a project and a **real person**
+2. Five interview questions: three open, one *why*
+3. Swap: mark each *open* or *closed*; rewrite one
+4. Role-play: 6 minutes each way
+
+## The specification
+
+1. Problem and user: "___ needs ___ so that ___."
+2. The program **must**…
+3. The program **must not**…
+4. **Not required** (and why)
+5. Questions still open
+
+## Exit ticket
+
+{{< stepper file="examples/l04_exit_ticket.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+[1, 2].
+:::

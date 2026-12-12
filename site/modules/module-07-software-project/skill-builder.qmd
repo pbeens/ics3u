@@ -1,0 +1,97 @@
+---
+title: "Skill Builder: The Basics, Modules 1–6"
+subtitle: "Module 7 — Software Development Project · For students"
+format: live-html
+engine: markdown
+expectations: [A1.1, A1.2, A1.3, A2.1, A2.2, A3.1, A4.1, B3.1, C2.1]
+---
+
+::: {.callout-note appearance="simple"}
+**For students.** Twelve short programs, one or more from each module, to review the basics before the final exam. **Read first:** write your prediction in your tracing notebook (paper) *before* you step, then step through to check. Aim for all twelve, then go back to any you got wrong and say *why*. · [Module 7 overview](index.qmd)
+:::
+
+## 1. Values, types, and arithmetic with a computer's numbers
+
+*From Module 1: About This Computer.* What does it print? Write every line.
+
+{{< stepper file="examples/sb_01.py" >}}
+
+## 2. A decision with `if` and `elif`, and f-string formatting
+
+*From Module 1: About This Computer.* What does it print? Write every line.
+
+{{< stepper file="examples/sb_02.py" >}}
+
+## 3. A loop that counts, and one that runs until a condition changes
+
+*From Module 2: Spec Checker.* What does it print? Write every line.
+
+{{< stepper file="examples/sb_03.py" >}}
+
+## 4. Functions: parameters, `return`, and what a function with no `return` gives back
+
+*From Module 3: Benchmark Lab.* What does it print? Write every line.
+
+{{< stepper file="examples/sb_04.py" >}}
+
+## 5. Lists: finding the biggest, inserting in order, and removing
+
+*From Module 5: On the Network.* What does it print? Write every line.
+
+{{< stepper file="examples/sb_05.py" >}}
+
+## 6. Strings: indexing, slicing, and string methods
+
+*From Module 4: Passwords and Secret Messages.* What does it print? Write every line.
+
+{{< stepper file="examples/sb_06.py" >}}
+
+## 7. Binary, hexadecimal, and Unicode
+
+*From Module 4: Passwords and Secret Messages.* What does it print? Write every line.
+
+{{< stepper file="examples/sb_07.py" >}}
+
+## 8. A shift cipher: characters as numbers
+
+*From Module 4: Passwords and Secret Messages.* What does it print? Write every line.
+
+{{< stepper file="examples/sb_08.py" >}}
+
+## 9. Addresses as text, split into parts
+
+*From Module 5: On the Network.* What does it print? Write every line.
+
+{{< stepper file="examples/sb_09.py" >}}
+
+## 10. Reading rows of data, leaving out bad values, and averaging
+
+*From Module 6: Data Detective.* What does it print? Write every line.
+
+{{< stepper file="examples/sb_10.py" >}}
+
+## 11. Units: watts, hours, kilowatt-hours, and cost
+
+*From Module 6: Data Detective.* What does it print? Write every line.
+
+{{< stepper file="examples/sb_11.py" >}}
+
+## 12. An off-by-one error and an empty list
+
+*From Module 6: Data Detective.* What does it print? Write every line.
+
+{{< stepper file="examples/sb_12.py" >}}
+
+## After the Twelve
+
+1. Which three were hardest? For each, write what you got wrong and the rule you'll remember.
+2. Pick one program and change it so that it prints something different. Predict, then run it in the shell of your editor.
+3. Choose a program from your own toolkit. Write three short tests for one of its functions, with expected results first.
+
+## Previous and Next {.unlisted}
+
+[← Project](assignment.qmd) · [Module 7 overview](index.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

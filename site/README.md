@@ -33,7 +33,7 @@ Quarto builds into `_site/` (ignored by Git). After each render, `_scripts/sync_
 Each lesson in `modules/module-NN-name/` has:
 
 - `lesson-NN-name.qmd` — the lesson page (`format: live-html`).
-- `lesson-NN-name-slides.qmd` — the slide deck (`format: live-revealjs`, `theme: default`, `css: ../../slides.css` for the shared teal look, `logo: ../../images/logo.svg`, `toc: false`, `history: false` so slide changes do not fill the browser history and one Back click returns to the site).
+- `lesson-NN-name-slides.qmd` — the slide deck (`format: live-revealjs`, `theme: default`, `css: ../../slides.css` for the shared teal look, `logo: ../../images/logo.svg`, `center: false` (content stays at the top), `include-after-body: ../../slides-fit.html` (the "Fit to screen" button on tall slides), `toc: false`, `history: false` so slide changes do not fill the browser history and one Back click returns to the site).
 - `examples/*.py` — every example program, run and tested before publishing. Step-through boxes and Python Tutor embeds read these files directly. File names are `lLL_name.py` (lesson number first); `scripts/build_notebooks.py` mirrors each one into `../notebooks/`.
 
 Answer keys for each lesson go in `../answer-keys/module-NN-name/`.

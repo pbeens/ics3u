@@ -1,0 +1,150 @@
+---
+title: "Lesson 6: Test Plan First"
+subtitle: "Module 7 — Software Development Project"
+format: live-html
+engine: markdown
+expectations: [B4.4, A4.5, B4.1]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** B4.4, A4.5, B4.1 · [Module 7 overview](index.qmd) · **Previous:** [Lesson 5](lesson-05-design.qmd) · **Next:** [Lesson 7](lesson-07-work-period-1.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-06-test-plan-first-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Project templates](project-templates.qmd){.btn .btn-sm .btn-soft} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** a test plan is written before the code, so the tests can't be shaped to fit the answers. Students read a self-checking test table, see an edge case expose a real bug, and write a test plan of at least eight tests for their own project, with the expected result decided first.
+- **Students will:** read a test table and say which tests pass and why; find the bug an edge case reveals; write a test plan (scenario, input, expected result) before the code exists; swap plans with a partner who looks for a missing case.
+- **Students make:** a **test plan** of at least eight tests (scenario, input, expected result), with space for actual result and pass or fail.
+- **Prepare:**
+  - Have the test-plan template from the [project templates](project-templates.qmd) page available.
+  - Run `l06_category_tests.py` and `l06_category_fixed.py` (in Code for This Lesson) so you know the output.
+  - Open the slides a few minutes before class so Python finishes loading.
+- **After class:** students finish the test plan; the work periods start next lesson.
+- **Where it fits:** the testing half of the plan, written before coding. Module 6 Lesson 10 introduced the `check()` idea; here students apply it to their own project (A4.5 asks for a *full range* of test cases).
+
+## Learning Goals
+
+- Identify test scenarios, input data, and expected outcomes for a program (B4.4).
+- Choose ordinary, edge, and bad-input cases so the tests cover a full range (A4.5).
+- Record actual outcomes and conclude pass or fail (B4.4).
+- Explain why the expected result is decided before running.
+
+## Success Criteria
+
+Students can say:
+
+- I can write a test whose expected result I decided before running.
+- I can name at least four kinds of test input.
+- I can tell, from a FAIL, whether the program or the test is wrong.
+
+## Review (5 min)
+
+In tracing notebooks:
+
+1. What is the difference between an *ordinary* test and an *edge* test? Give an example for a folder program.
+2. Look at your design page. Which function would you test first? Why?
+3. What does `"A.JPG".lower()` give?
+
+Then: "Most programmers write the tests *after* the program. What's wrong with that?" (They test what they built, and they see the output before they decide what was expected.)
+
+## Teach: The Test Plan (10 min)
+
+Draw the table, and fill the first two rows from a project the class knows (the Downloads Organizer's `category_for`).
+
+| ID | Scenario | Input | Expected | Actual | Pass or fail |
+|---|---|---|---|---|---|
+| 1 | an ordinary picture | `holiday.jpg` | `Pictures` | | |
+| 2 | a name with capital letters | `TRIP.JPG` | `Pictures` | | |
+| 3 | a file with no extension | `README` | `Other` | | |
+
+::: {.callout-tip title="Teacher prompt: scenario, input, expected, actual (first use)"}
+- "A **scenario** says *what situation* the test covers, in words. The **input** is the exact data. The **expected** result is what the program *should* give, written *before* you run it."
+- "The **actual** result is what it really gave. Then you compare: they match, it's a **pass**; they don't, it's a **fail**."
+- "A fail is not a disaster. It is the test plan doing its job. The disaster is a program nobody tested until a user did."
+- "A **full range** of tests means ordinary, edge, and bad input, not just the one that works."
+:::
+
+Ask students to name four kinds of input for a program that takes a file name: *ordinary* (a normal name), *edge* (no extension, an extension in capitals, two dots), *bad* (an empty name), and *scale* (a very long name). Which would the author of the program most likely forget? (The ones the author wouldn't type on their own keyboard.)
+
+## Predict, Then Step: A Test That Finds a Bug (15 min)
+
+Here's a test plan as a program. Read it **without running it**, then answer in tracing notebooks:
+
+1. For each of the five tests, write `PASS` or `FAIL`.
+2. For a `FAIL`, what does the FAIL line show?
+3. Which test is the *edge* test? Is the **program** wrong, or the **test**?
+
+{{< stepper file="examples/l06_category_tests.py" >}}
+
+Expected: `PASS holiday.jpg`, `PASS essay.docx`, `PASS setup.exe`, `PASS README`, `FAIL TRIP.JPG expected Pictures got Other`. The edge test is the capital letters one: the *program* is wrong (it only matches lower-case endings), not the test, because a user's phone really does name files `.JPG`.
+
+Now the repair. Predict first: which line changed, and what does it print?
+
+{{< stepper file="examples/l06_category_fixed.py" >}}
+
+Expected: five `PASS` lines. The fix is one line, `name = name.lower()`.
+
+Ask: "Would this bug have been found if the test plan were written *after* the code, by the person who wrote the code?" (Perhaps not: the author tends to test what they imagined.)
+
+## Investigate: Write Your Plan (25 min)
+
+### Write the plan (15 min)
+
+Students write a test plan of at least **eight tests** for their project on paper or in a document, with these rules:
+
+- At least **three ordinary**, **three edge**, and **two bad-input** tests.
+- Write the *expected* column **first**, from the specification, with no code open.
+- If you can't decide what the expected result should be, your specification is missing something: write down the question for your real user.
+- Leave *Actual* and *Pass or fail* blank.
+
+### Swap and attack (10 min)
+
+Partners swap plans. The reader's job is to find **two cases the plan misses**. For the Downloads Organizer: a folder that doesn't exist, a file with two dots, a name in capitals, an empty folder. The author adds those tests, with expected results, to the plan.
+
+## Make: The Final Test Plan (15 min)
+
+Each student finalizes the plan: at least eight tests, with the partner's two additions, and a note naming which functions in the design page each test covers (the structure chart is the map). The plan is part of the project and is handed in with it.
+
+## Check (5 min)
+
+Exit ticket: predict in notebooks.
+
+{{< stepper file="examples/l06_exit_ticket.py" >}}
+
+Expected: `Pictures`, `Other`, `Other`. (`.PNG` is capitals; the empty name has no ending.)
+
+## After the Lesson
+
+- Students finish and neaten the test plan.
+- Students decide on the first small piece to build in the first work period, and write it on their status report.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Expected before code.** The point is not the table; it's the habit of deciding the answer first. When a student says "I don't know what it should do", that is a *specification* gap worth finding now.
+- **Kinds of test.** A good way to see the full range (A4.5): *ordinary*, *edge*, *bad input*, and *scale*. Students rarely need a scale test unless their program handles lists of many items.
+- **The edge test.** The capital-letter bug is real: phones and cameras often name files in capitals. If a student's project has no file names, find the equivalent: a name with spaces, a number with a minus sign, an empty answer.
+- **A wrong test.** Occasionally a student writes a wrong expected result. Treat it as the Module 6 Lesson 10 lesson again: decide with arithmetic or the specification which is wrong, program or test.
+- **Slides.** Open the slides on the projector and this plan on your own screen. Press **S** for speaker view.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 5](lesson-05-design.qmd) · [Lesson 6 slides](lesson-06-test-plan-first-slides.qmd) · [Module 7 overview](index.qmd) · [Project templates](project-templates.qmd) · [Lesson 7 →](lesson-07-work-period-1.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

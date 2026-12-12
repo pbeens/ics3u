@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en-CA"><head>
+<link href="../../images/logo.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
+<link href="../../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
+<script src="../../site_libs/quarto-contrib/stepper-1.0.0/stepper.js"></script>
+<link href="../../site_libs/quarto-contrib/stepper-1.0.0/stepper.css" rel="stylesheet"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.18">
+
+  <title>ICS3U – Planning Together</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-4acba538537102877edb8514a3e71d97.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../slides.css">
+  <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <script type="module" src="../../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+  <link href="../../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+<meta property="og:title" content="Planning Together – ICS3U">
+<meta property="og:description" content="Module 7, Lesson 2">
+<meta property="og:image" content="https://peter.beens.ca/ics3u/modules/module-07-software-project/images/social-preview.png">
+<meta property="og:site_name" content="ICS3U">
+<meta name="twitter:title" content="Planning Together – ICS3U">
+<meta name="twitter:description" content="Module 7, Lesson 2">
+<meta name="twitter:image" content="https://peter.beens.ca/ics3u/modules/module-07-software-project/images/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Planning Together</h1>
+  <p class="subtitle">Module 7, Lesson 2</p>
+
+<div class="quarto-title-authors">
+</div>
+
+</section>
+<section id="review" class="slide level2">
+<h2>Review</h2>
+<ol type="1">
+<li>The seven phases, in order?</li>
+<li><em>Product</em> or <em>milestone</em>?</li>
+<li>Which acceptance criterion could you test with a one-line program?</li>
+</ol>
+<aside class="notes">
+<p>“Yesterday we found five open questions. Today we close them.”</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="a-gantt-chart" class="slide level2">
+<h2>A Gantt chart</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>B1</th>
+<th>B2</th>
+<th>B3</th>
+<th>B4</th>
+<th>B5</th>
+<th>B6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Agree rating rules</td>
+<td>■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Read the skeleton</td>
+<td>■</td>
+<td>■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Plan your function</td>
+<td></td>
+<td>■</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Write your function</td>
+<td></td>
+<td></td>
+<td>■</td>
+<td>■</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Test it alone</td>
+<td></td>
+<td></td>
+<td></td>
+<td>■</td>
+<td>■</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Combine</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>■</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Test the whole report</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>■</td>
+<td>■</td>
+</tr>
+<tr class="even">
+<td>◆ Plans shown</td>
+<td></td>
+<td>◆</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>◆ Combined</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>◆</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>◆ Class test passed</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>◆</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>A Gantt chart is a calendar: rows are tasks, columns are time, a bar is when a task is worked on, a diamond is a milestone. “Why can’t Combine start in Block 3?” It depends on the functions being written: a dependency. The critical path is the chain that decides the finish date. If one task on it slips, the project slips. Read the skeleton isn’t on it.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="if-the-network-team-is-a-block-late" class="slide level2">
+<h2>If the network team is a block late…</h2>
+<p>What moves?</p>
+<p>What can the system team do meanwhile?</p>
+</section>
+<section id="the-skeleton" class="slide level2">
+<h2>The skeleton</h2>
+<div class="stepper" data-file="l02_skeleton_run.py"><pre class="stepper-source" hidden=""># lab_health_check.py: the class project skeleton (Module 7, Part 1)
+# Team:
+# Date:
+#
+# How it works: each team writes ONE function that returns three parallel lists:
+#   labels   the name of each check, such as "Cores"
+#   values   what was found, as text, such as "8"
+#   ratings  "OK", "WARN", or "FAIL" for each check
+# The three lists must always be the same length.
+# main() calls every team's function and prints one report.
+#
+# Replace only YOUR team's function. Do not change main() or rate().
+
+import os
+import platform
+import shutil
+import socket
+import time
+
+
+def rate(value, warn, fail):
+    """
+    Return "OK", "WARN", or "FAIL" for a value where bigger is worse.
+    value &gt;= fail is "FAIL", value &gt;= warn is "WARN", otherwise "OK".
+    """
+    if value &gt;= fail:
+        return "FAIL"
+    if value &gt;= warn:
+        return "WARN"
+    return "OK"
+
+
+def system_checks():
+    """
+    TEAM SYSTEM (Modules 1 and 2): return labels, values, ratings for the
+    operating system and the number of cores.
+    """
+    return ["System"], ["not written yet"], ["WARN"]
+
+
+def speed_checks():
+    """
+    TEAM SPEED (Module 3): time a simple job and rate how long it took.
+    """
+    return ["Speed"], ["not written yet"], ["WARN"]
+
+
+def network_checks():
+    """
+    TEAM NETWORK (Module 5): look up a web address and time it.
+    Never crash if the network is down: rate it "FAIL" instead.
+    """
+    return ["Network"], ["not written yet"], ["WARN"]
+
+
+def storage_checks():
+    """
+    TEAM STORAGE (Module 6): how much of the drive is free?
+    """
+    return ["Storage"], ["not written yet"], ["WARN"]
+
+
+def main():
+    """
+    Run every team's checks and print the report.
+    """
+    labels = []
+    values = []
+    ratings = []
+    for team in [system_checks, speed_checks, network_checks, storage_checks]:
+        more_labels, more_values, more_ratings = team()
+        labels += more_labels
+        values += more_values
+        ratings += more_ratings
+
+    print("Lab Health Check")
+    print("-" * 40)
+    for i in range(len(labels)):
+        print(f"{labels[i]:&lt;12} {values[i]:&lt;18} {ratings[i]}")
+    print("-" * 40)
+    print("Problems:", ratings.count("FAIL"), " Warnings:", ratings.count("WARN"))
+
+
+main()</pre></div>
+<aside class="notes">
+<p>PREDICT FIRST: “Write your prediction in your tracing notebook. I won’t step until every pencil is down.” Then type the class’s most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.</p>
+<p>rate(3, 2, 5) is WARN, rate(1, 2, 5) is OK, rate(9, 2, 5) is FAIL. Each function returns three lists of the same length. Last line: Problems: 0 Warnings: 4. The skeleton is a contract: I promise main() will call your function with no arguments and expect three lists. You promise to return them.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="rating-rules" class="slide level2">
+<h2>Rating rules</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cores</td>
+<td><code>WARN</code> under 2</td>
+</tr>
+<tr class="even">
+<td>Speed</td>
+<td><code>WARN</code> ≥ 0.5 s, <code>FAIL</code> ≥ 2 s</td>
+</tr>
+<tr class="odd">
+<td>Network</td>
+<td><code>WARN</code> ≥ 200 ms, <code>FAIL</code> ≥ 1000 ms or failed</td>
+</tr>
+<tr class="even">
+<td>Storage</td>
+<td><code>WARN</code> ≥ 80% used, <code>FAIL</code> ≥ 90%</td>
+</tr>
+</tbody>
+</table>
+<p>We show the rounded value and rate the real one.</p>
+</section>
+<section id="plan-your-function" class="slide level2">
+<h2>Plan your function</h2>
+<p>With your team:</p>
+<ol type="1">
+<li>Your Gantt row, Blocks 3 and 4</li>
+<li><strong>Pseudocode</strong> for your function</li>
+<li>Which acceptance criterion does each step meet?</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb1-1"><a aria-label="1"></a>storage_checks:</span>
+<span id="cb1-2"><a aria-label="2"></a>    read total and used space</span>
+<span id="cb1-3"><a aria-label="3"></a>    if it can't be read: return FAIL and a message</span>
+<span id="cb1-4"><a aria-label="4"></a>    percent_used = used / total * 100</span>
+<span id="cb1-5"><a aria-label="5"></a>    return labels, values, ratings</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="show-the-plan" class="slide level2">
+<h2>Show the plan</h2>
+<p>90 seconds per team.</p>
+<p>One question from the class.</p>
+<p><strong>Milestone: plans shown</strong></p>
+</section>
+<section id="check" class="slide level2">
+<h2>Check</h2>
+<p>One sentence in your notebook:</p>
+<p>*Our team’s critical path for the build period is ___.*</p>
+
+
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W119
+</script>
+<div id="exercise-loading-indicator" class="exercise-loading-indicator d-none d-flex align-items-center gap-2">
+<div id="exercise-loading-status" class="d-flex gap-2">
+
+</div>
+<div class="spinner-grow spinner-grow-sm">
+
+</div>
+</div>
+<script type="vfs-file">
+W10=
+</script>
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="../../images/logo.svg" class="slide-logo"></p>
+<div class="footer footer-default">
+<p><a href="lesson-02-planning-together.html">← Lesson 2 plan</a> · <a href="index.html">Module 7</a></p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: false,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script>
+    /*
+      Feedback links: open the GitHub feedback form with this page's title and
+      address filled in. Rewrites Quarto's "Report an issue" link in the margin
+      and adds a line at the end of the page, which also links the Google Form
+      (for people without a GitHub account) with this page's address filled in.
+    */
+    (function () {
+      var main = document.querySelector("main#quarto-document-content");
+      if (!main) return; // slides and other formats
+      var heading = document.querySelector("h1.title");
+      var pageTitle = (heading ? heading.textContent : document.title).trim();
+      var url = "https://github.com/pbeens/ics3u/issues/new?template=feedback.yml" +
+        "&title=" + encodeURIComponent("[" + pageTitle + "] ") +
+        "&page=" + encodeURIComponent(window.location.href.split("#")[0]);
+      var label = "Report an error or suggest a change";
+      var formUrl = "https://docs.google.com/forms/d/e/1FAIpQLScI9qD_mr02kj8sqVdfarnlmPOxlr66rbpZL0aRaIlB37XQiQ/viewform?usp=pp_url&entry.1446477366=" +
+        encodeURIComponent(window.location.href.split("#")[0]);
+
+      function rewrite(a) {
+        a.href = url;
+        a.setAttribute("data-original-href", url);
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.innerHTML = '<i class="bi bi-github"></i>' + label + ' (GitHub)';
+        addPrivate(a);
+      }
+      // Beside each GitHub link, add the private Google Form option.
+      function addPrivate(a) {
+        var li = a.closest("li");
+        if (!li || (li.nextElementSibling && li.nextElementSibling.classList.contains("feedback-private"))) return;
+        var item = document.createElement("li");
+        item.className = "feedback-private";
+        item.innerHTML = '<a class="' + a.className + '" target="_blank" rel="noopener" href="' + formUrl +
+          '"><i class="bi bi-envelope"></i>Send feedback privately (no account)</a>';
+        li.parentNode.insertBefore(item, li.nextSibling);
+      }
+      function rewriteAll() {
+        document.querySelectorAll('a[href$="/issues/new"], a[href*="/issues/new?template=feedback.yml"]').forEach(rewrite);
+      }
+      // Quarto copies the margin links after this script runs, so repeat on load
+      // and catch any copy at click time.
+      rewriteAll();
+      window.addEventListener("load", rewriteAll);
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest('a[href$="/issues/new"]');
+        if (a) rewrite(a);
+      }, true);
+
+      if (document.querySelector(".feedback-section")) return; // page has its own Feedback section
+      var note = document.createElement("p");
+      note.className = "feedback-link small text-muted";
+      note.style.marginTop = "3rem";
+      note.innerHTML = 'Found a mistake or have an idea? <a target="_blank" rel="noopener" href="' +
+        url + '">' + label + '</a> on GitHub, or <a target="_blank" rel="noopener" href="' +
+        formUrl + '">send it privately</a> (no account needed). Feedback is always appreciated.';
+      main.appendChild(note);
+    })();
+    </script>
+    <style>
+    .fit-btn{position:fixed;right:72px;bottom:12px;z-index:50;display:none;font:600 13px/1 system-ui,sans-serif;
+      padding:6px 12px;border:1.5px solid #0f766e;border-radius:6px;background:#fff;color:#0f766e;cursor:pointer}
+    .fit-btn:hover{background:#0f766e;color:#fff}
+    .fit-btn.on{display:block}
+    </style>
+    <script>
+    (function(){
+      function init(){
+        if(!window.Reveal) return setTimeout(init,200);
+        var btn=document.createElement('button');
+        btn.className='fit-btn'; btn.type='button';
+        btn.title='Shrink this slide so all of its content fits on screen';
+        document.body.appendChild(btn);
+        function cur(){return Reveal.getCurrentSlide();}
+        function need(s){
+          var z=s.style.zoom; s.style.zoom='';
+          var h=s.scrollHeight, H=Reveal.getConfig().height;
+          s.style.zoom=z;
+          return {h:h,H:H};
+        }
+        function refresh(){
+          var s=cur(); if(!s) return;
+          var n=need(s), fitted=s.dataset.fit==='1';
+          if(n.h>n.H*1.02 || fitted){
+            btn.classList.add('on');
+            btn.textContent=fitted?'Full size':'Fit to screen';
+          } else btn.classList.remove('on');
+        }
+        btn.addEventListener('click',function(){
+          var s=cur(); if(!s) return;
+          if(s.dataset.fit==='1'){ s.style.zoom=''; s.dataset.fit='0'; }
+          else { s.style.zoom=''; var n=need(s);
+            s.style.zoom=Math.min(1,(n.H*0.96)/n.h); s.dataset.fit='1'; }
+          refresh(); btn.blur();
+        });
+        Reveal.on('slidechanged',function(){setTimeout(refresh,50);});
+        Reveal.on('fragmentshown',refresh); Reveal.on('fragmenthidden',refresh);
+        document.addEventListener('click',function(){setTimeout(refresh,300);});
+        setInterval(refresh,1000);
+        refresh();
+      }
+      init();
+    })();
+    </script>
+    <script type="ojs-module-contents">
+    eyJjb250ZW50cyI6W119
+    </script>
+    <script type="module">
+    if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+    window._ojs.paths.runtimeToDoc = "../../modules/module-07-software-project";
+    window._ojs.paths.runtimeToRoot = "../..";
+    window._ojs.paths.docToRoot = "../..";
+    window._ojs.selfContained = false;
+    window._ojs.runtime.interpretFromScriptTags();
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/peter\.beens\.ca\/ics3u\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+                // target, if specified
+                link.setAttribute("target", "_blank");
+                if (link.getAttribute("rel") === null) {
+                  link.setAttribute("rel", "noopener");
+                }
+                // default icon
+                link.classList.add("external");
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

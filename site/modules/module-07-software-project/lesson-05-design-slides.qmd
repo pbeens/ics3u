@@ -1,0 +1,99 @@
+---
+title: "Design"
+subtitle: "Module 7, Lesson 5"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    center: false
+    include-after-body: ../../slides-fit.html
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 5 plan](lesson-05-design.html) · [Module 7](index.html)"
+engine: markdown
+---
+
+## Review
+
+1. What follows *analysis*? What product does it leave?
+2. Your "The program must…" list, in order of importance
+3. A structure chart: what is a box? What is a line?
+
+::: {.notes}
+"You know what your program must do. Design answers how it is organized, and what the user sees."
+:::
+
+## A structure chart
+
+```text
+             main
+            /    \
+   plan_moves     show_plan
+        |
+  category_for
+```
+
+- A box is a **function** with **one job**
+- A line means **calls**
+
+::: {.notes}
+A structure chart shows who calls whom, not the order things happen. A flow chart shows the order and choices inside one function. If you need "and" to describe a box, it's probably two boxes: modularity.
+:::
+
+## The chart and its program
+
+{{< stepper file="examples/l05_structure.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+trip.JPG -> Pictures, essay.docx -> Documents, setup.exe -> Other. category_for and plan_moves return; only show_plan prints. To add music, change only category_for.
+:::
+
+## A rough interface
+
+{{< stepper file="examples/l05_menu_bad.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+12 files, 4 types, then error. The last print runs every time, outside the if chain. "error" says nothing about what happened or what to do next.
+:::
+
+## A clear interface
+
+{{< stepper file="examples/l05_menu_good.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+The menu, then "Your choice: 2" and the summary, then "Your choice: 7" and "Please type 1, 2, or 3. You typed '7'."
+:::
+
+## A clear interface says...
+
+- What the program **is**
+- What each choice **does** (and doesn't)
+- What the user **typed**, when it's wrong
+- What to do **next**
+- Short messages, in the user's words
+
+## Draw your design
+
+1. **Structure chart**: at least four boxes, one job each
+2. **Screen sketch**: start, one result, one error
+
+Then explain it to a partner **without pointing at code**. They repeat it back.
+
+## Exit ticket
+
+{{< stepper file="examples/l05_exit_ticket.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+12.
+:::

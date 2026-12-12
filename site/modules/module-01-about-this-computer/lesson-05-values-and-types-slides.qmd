@@ -7,6 +7,8 @@ format:
     css: ../../slides.css
     logo: ../../images/logo.svg
     slide-number: true
+    center: false
+    include-after-body: ../../slides-fit.html
     history: false
     code-line-numbers: true
     toc: false

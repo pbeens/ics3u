@@ -1,0 +1,148 @@
+---
+title: "Lesson 7: Work Period 1: Using Documentation"
+subtitle: "Module 7 — Software Development Project"
+format: live-html
+engine: markdown
+expectations: [C3.2, B4.6, B2.3, A4.2]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** C3.2, B4.6, B2.3, A4.2 · [Module 7 overview](index.qmd) · **Previous:** [Lesson 6](lesson-06-test-plan-first.qmd) · **Next:** [Lesson 8](lesson-08-work-period-2.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-07-work-period-1-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Project templates](project-templates.qmd){.btn .btn-sm .btn-soft} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** professionals spend much of their time reading documentation, not memory. A short mini-lesson shows how to read a function's documentation and test what it says, then students start building their project and write their first **status report**.
+- **Students will:** read the documentation of a string function and predict its output; find documentation for a function they need; build the first working piece of their project; write a status report with work done, work outstanding, and problems.
+- **Students make:** the first working piece of their project, and a **status report** (milestones, work done, work outstanding).
+- **Prepare:**
+  - Have the [project templates](project-templates.qmd) page open for the status report template.
+  - Each student should have: a specification, a design page with a structure chart, and a test plan. If anyone is missing one, they use the first ten minutes to finish it.
+  - Decide how you'll collect status reports (on paper at the end of the period, or a shared document). Keep the same method for Lessons 7 to 9.
+  - Open the slides a few minutes before class so Python finishes loading.
+- **After class:** students keep building and bring their project files to Lesson 8.
+- **Where it fits:** the first of three work periods. Each one has a short mini-lesson, a long working block, and a written status report (B4.6). The mini-lessons cover documentation (C3.2), debugging (B4.5), and professional conventions (A4.2).
+
+## Learning Goals
+
+- Use documentation to find out what a function does and test it (C3.2).
+- Build a first piece of the project from the design (B2.3).
+- Communicate the status of the project in writing: milestones met, work done, work outstanding (B4.6).
+
+## Success Criteria
+
+Students can say:
+
+- I can read a function's documentation and predict what a call returns.
+- I can show a piece of my project that runs.
+- My status report says what is done, what is left, and what is blocking me.
+
+## Review (5 min)
+
+In tracing notebooks:
+
+1. Which function in your structure chart will you write first? Why that one?
+2. Which test in your plan will tell you it works?
+3. What is one question about Python you haven't been able to answer yet?
+
+Then: "Today the teacher is not the documentation. Where do professionals look when they don't know how something works?"
+
+## Mini-Lesson: Read the Docs, Then Predict (15 min)
+
+::: {.callout-tip title="Teacher prompt: documentation (first use)"}
+"**Documentation** is the manual the author of a tool wrote: what each function takes, what it returns, and an example or two. You read it *before* you guess. A professional reads documentation daily; nobody remembers everything."
+:::
+
+Display these excerpts, adapted from the Python documentation. Students read them first.
+
+> **`str.rsplit(sep, maxsplit)`:** Return a list of the words in the string, splitting from the **right**, at most `maxsplit` times.
+>
+> **`str.split(sep, maxsplit)`:** Return a list of the words in the string, splitting from the **left**, at most `maxsplit` times.
+>
+> **`round(number, ndigits)`:** Return `number` rounded to `ndigits` digits after the decimal point.
+>
+> **`str.zfill(width)`:** Return a copy of the string left-filled with `'0'` digits to make a string of length `width`.
+>
+> **`str.removesuffix(suffix)`:** If the string ends with `suffix`, return the string without it; otherwise return it unchanged.
+
+Now predict the output **without running the code**, using only the documentation, then step.
+
+{{< stepper file="examples/l07_read_docs.py" >}}
+
+Expected: `['report.final', 'pdf']`, `['report', 'final.pdf']`, `2.7`, `007`, `report.final`. (`round(2.675, 1)` is `2.7`; the documentation for rounding a float with two decimals can surprise: round to *one* digit here.)
+
+Ask: "How did you decide between `rsplit` and `split`? Which would you use to get the *extension* of `report.final.pdf`?" (`rsplit(".", 1)`: split from the right, once, so only the last dot matters.) Students find one function their project needs in the real documentation (docs.python.org or the editor's help) and write in their notebook what it takes, what it returns, and one example.
+
+::: {.callout-tip title="Teacher prompt: where to look"}
+"Three places, in order: (1) the **editor's help** (hover over the function, or `help(name)` in the shell); (2) the **official docs** at docs.python.org: use the search box, and read the example; (3) a tutorial, when the docs are too terse. Always test what you read with a one-line program before you use it."
+:::
+
+## Work Block (45 min)
+
+Students build the first piece of the project. Suggested order:
+
+1. Make the **smallest thing that runs**: the main function and one function from the structure chart, with fake or fixed data.
+2. Run one test from the test plan on it, and record the actual result.
+3. Then add the next function.
+
+Circulate and ask each student three questions: "What does it do now? What will it do next? What would you like me to look at?" Keep a list of who you've seen. Students who are stuck get one of three prompts, in order: "What does the error say?" then "Which line does it name?" then "What did you expect that line to do?"
+
+::: {.callout-tip title="Teacher prompt: using a skeleton from the docs"}
+"If a function from the documentation does 80 percent of what you need, use it and write the other 20. Copying an *example* from the docs is fine. Copying a whole program is not. Write a comment saying where it came from."
+:::
+
+## Status Report (10 min)
+
+Each student fills in the status report from the templates page. Show a completed one to set the standard.
+
+::: {.callout-note title="Example status report"}
+**Project:** Downloads Organizer · **Period:** 1 · **Date:** Nov. 20
+
+**Milestones:** specification done ✔ · design done ✔ · first function (`category_for`) runs ✔ · test plan run: not yet
+
+**Work done this period:** `category_for` returns the right folder for `.jpg`, `.png`, `.pdf`, `.docx`; tested with tests 1, 2, 3 (all pass); found that capital letters fail (test 2) and fixed it with `lower()`.
+
+**Work outstanding:** `plan_moves` and `show_plan`; the menu; the "does nothing is moved" check.
+
+**Problems:** not sure how to get the list of files in a folder; need to look at `os.scandir` in the docs.
+
+**Plan for next period:** write `plan_moves`; run tests 4 to 6.
+:::
+
+Collect the reports. Read them before the next period.
+
+## After the Lesson
+
+- Students keep building.
+- Students who found a documentation question the docs couldn't answer write it down and bring it to Lesson 8.
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Reading the status reports.** Look for three things: a milestone that has slipped, a "problem" with no plan, and "work done" with no test. Respond in writing or at the start of the next period.
+- **`round(2.675, 1)`.** The doc excerpt rounds to one digit, which gives `2.7`. The famous surprise is `round(2.675, 2)`, which gives `2.67` because `2.675` can't be stored exactly in binary. Mention it only if a student asks.
+- **`removesuffix`** needs Python 3.9 or newer. The in-browser Python on this site has it; if a classroom install is older, use slicing.
+- **Pace.** Some students will have almost nothing by the end of Period 1. That is normal if they wrote a clear status report saying why. The Gantt chart for a student's own project is in their project plan: ask them to adjust it, and say why.
+- **Slides.** Open the slides on the projector and this plan on your own screen. Press **S** for speaker view.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 6](lesson-06-test-plan-first.qmd) · [Lesson 7 slides](lesson-07-work-period-1-slides.qmd) · [Module 7 overview](index.qmd) · [Project templates](project-templates.qmd) · [Lesson 8 →](lesson-08-work-period-2.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

@@ -1,0 +1,81 @@
+---
+title: "Work Period 2: Debugging"
+subtitle: "Module 7, Lesson 8"
+format:
+  live-revealjs:
+    theme: default
+    css: ../../slides.css
+    logo: ../../images/logo.svg
+    slide-number: true
+    center: false
+    include-after-body: ../../slides-fit.html
+    history: false
+    code-line-numbers: true
+    toc: false
+    footer: "[← Lesson 8 plan](lesson-08-work-period-2.html) · [Module 7](index.html)"
+engine: markdown
+---
+
+## Review
+
+1. Where do you look to find out what `os.scandir()` returns?
+2. Two things true of your project last period?
+3. Which test is next?
+
+::: {.notes}
+"Raise a hand if it didn't work the first time you ran it. That's normal. Today is about finding out why without guessing."
+:::
+
+## Two ways to find a bug
+
+1. **Trace by hand**: you are the computer
+2. **Print the state**: show the variables inside the loop
+
+*Predict first. If you can't predict, you don't understand it yet.*
+
+::: {.notes}
+A bug is a difference between what you expected and what happened. Don't change code to see what happens.
+:::
+
+## Print the state
+
+{{< stepper file="examples/l08_debug_print.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+i = 1 total = 10, i = 2 total = 30, Total: 30, Expected: 60. The loop starts at 1, so the 30 is never added. Fix: range(len(sizes)).
+:::
+
+## The fix
+
+{{< stepper file="examples/l08_debug_fixed.py" >}}
+
+::: {.notes}
+PREDICT FIRST: "Write your prediction in your tracing notebook. I won't step until every pencil is down." Then type the class's most common answer into the box, press Lock in prediction, and step. At the end, open the comparison and ask who predicted each ✗ line.
+
+i = 0 total = 30, i = 1 total = 40, i = 2 total = 60, Total: 60, Expected: 60.
+:::
+
+## Trace by hand
+
+{{< stepper file="examples/l08_trace_by_hand.py" >}}
+
+::: {.notes}
+PREDICT THE ERROR: "This program has a problem. In your tracing notebook, write what it prints before it stops, then the error message it will show: the error type and the line it happens on. I won't step until every pencil is down." Type the class's most common answer into the box (any output first, then the error line, such as NameError: ...), press Lock in prediction, and step. The error message counts as the last line of output. If only the wording of the message differs, the line still gets a ✗; what matters is the error type and the line number, so talk about those.
+
+5.0, then ZeroDivisionError on line 5. An empty list has length 0. Wrong answer in a loop: print inside it. Crash: read the error, then trace that line.
+:::
+
+## Work block
+
+- Keep building and testing
+- **Record one bug**: expected, happened, how found, what changed
+- Don't fix it for a friend: ask what they expected
+
+## Status report
+
+- Milestones: *met? moved?*
+- Work done, work outstanding
+- The bug you recorded
+- Problems, plan

@@ -1,0 +1,168 @@
+---
+title: "Lesson 2: Planning Together"
+subtitle: "Module 7 — Software Development Project"
+format: live-html
+engine: markdown
+expectations: [B4.3, B2.1, B1.2, B4.1]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** B4.3, B2.1, B1.2, B4.1 · [Module 7 overview](index.qmd) · **Previous:** [Lesson 1](lesson-01-the-software-development-life-cycle.qmd) · **Next:** [Lesson 3](lesson-03-build-combine-test.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-02-planning-together-slides.qmd){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** a team needs a plan before it needs code. The class turns the open questions from Lesson 1 into decisions, reads the shared skeleton that every team's function must fit into, and draws a **Gantt chart** of tasks, blocks of time, and milestones.
+- **Students will:** read a Gantt chart and say which tasks overlap and which wait; read the shared skeleton and say what a team's function must return; decide the rating rules; plan their team's function in a Gantt row and in pseudocode.
+- **Students make:** the team's **rating rules**, a **Gantt row** for their function, and **pseudocode** for it.
+- **Prepare:**
+  - Collect the rating rules from Lesson 1 and settle conflicts. The reference thresholds are in the notes below.
+  - Download the [class skeleton](examples/m07_health_check_skeleton.py){download="lab_health_check.py"} and put it where every team can open it (a shared folder, or email it). Run it once.
+  - Have the Lesson 1 questions on the board or a slide, with space for the answers.
+  - Open the slides a few minutes before class so Python finishes loading.
+- **After class:** each team has a plan for the build period.
+- **Where it fits:** the second lesson of Module 7. Module 3 and Module 5 assignments also used skeletons; here the skeleton is a *contract* between teams.
+
+## Learning Goals
+
+- Use a Gantt chart to show tasks, durations, and milestones for a teacher-led project (B4.3).
+- Design a program from a teacher-supplied skeleton (B2.1).
+- Divide work so that separate parts will fit together (B1.2).
+- Describe a function's design in pseudocode before coding it.
+
+## Success Criteria
+
+Students can say:
+
+- I can read a Gantt chart and say what must finish before a task can start.
+- I can say exactly what my team's function takes and returns.
+- I can write pseudocode for my function.
+
+## Review (5 min)
+
+In tracing notebooks:
+
+1. Name the seven phases in order.
+2. What is the difference between a *product* and a *milestone*?
+3. Look at your acceptance criteria from Lesson 1. Which one could you test with a one-line program?
+
+Then: "Yesterday we found five open questions. Today we close them."
+
+## Teach: The Gantt Chart (15 min)
+
+Draw this on the board, one row per task, one column per **block** of about 25 minutes. A filled cell means the task is being worked on.
+
+| Task | Block 1 | Block 2 | Block 3 | Block 4 | Block 5 | Block 6 |
+|---|---|---|---|---|---|---|
+| Agree rating rules | ■ | | | | | |
+| Read the skeleton | ■ | ■ | | | | |
+| Each team: plan its function | | ■ | | | | |
+| Each team: write its function | | | ■ | ■ | | |
+| Each team: test it alone | | | | ■ | ■ | |
+| Combine into one file | | | | | ■ | |
+| Test the whole report | | | | | ■ | ■ |
+| Fix and write the status note | | | | | | ■ |
+| **Milestone: plans shown** | | ◆ | | | | |
+| **Milestone: every function returns three lists** | | | | | ◆ | |
+| **Milestone: the report passes the class test** | | | | | | ◆ |
+
+::: {.callout-tip title="Teacher prompt: Gantt chart, dependency, critical path (first use)"}
+- "A **Gantt chart** is a calendar for a project. The rows are tasks, the columns are time, and a bar shows when a task is worked on. A diamond ◆ is a milestone."
+- "Look at 'Combine into one file'. Why can't it start in Block 3?" (It depends on the functions being written.) "That is a **dependency**: a task that has to wait."
+- "The **critical path** is the chain of dependent tasks that decides the finish date: plan, write, test alone, combine, test whole, fix. If *one* of those slips, the whole project slips. 'Read the skeleton' isn't on it: that can slip a little."
+:::
+
+Ask: "If the network team is a block late writing its function, what moves?" (Combining, then the whole test, then the finish: they're all on the critical path.) "What can the system team do while it waits?" (Help test; write more checks.)
+
+## Predict, Then Step: The Skeleton Contract (15 min)
+
+The skeleton is a **template**: the teacher wrote everything except the four functions. Read it **without running it**, then answer in tracing notebooks:
+
+1. What does `rate(3, 2, 5)` return? `rate(1, 2, 5)`? `rate(9, 2, 5)`?
+2. What three things does every team's function have to return, and what must be true about them?
+3. What will the report print on the last line?
+
+{{< stepper file="examples/l02_skeleton_run.py" >}}
+
+Expected: `rate(3, 2, 5)` is `WARN`; `rate(1, 2, 5)` is `OK`; `rate(9, 2, 5)` is `FAIL`. Each function returns `labels`, `values`, `ratings`: three lists of the same length. The last line is `Problems: 0  Warnings: 4`, because all four stubs rate `WARN`.
+
+::: {.callout-tip title="Teacher prompt: the contract (first use)"}
+"The skeleton is a **contract**. I promise `main()` will call your function with no arguments and expect three lists of equal length. You promise to return them. Neither of us needs to read the other's code. That is how a hundred programmers can write one program."
+:::
+
+## Investigate: Decide, Then Plan (25 min)
+
+### Close the open questions (10 min)
+
+As a class, answer the questions from Lesson 1 and write the answers on the board. Reference answers:
+
+| Check | Rating rule |
+|---|---|
+| Cores | `WARN` if fewer than 2 |
+| Speed (one million additions) | `WARN` at 0.5 seconds or more, `FAIL` at 2 seconds or more |
+| Network lookup of `python.org` | `WARN` at 200 ms or more, `FAIL` at 1000 ms or more, `FAIL` if the lookup fails |
+| Storage | `WARN` if 80 percent used or more, `FAIL` at 90 percent or more |
+
+Settle the display question from Lesson 1: "We show the rounded value and rate the real one." (Or the reverse; the point is that the class writes down one decision.) Students copy the decisions into their notebooks: these are now the **specification**.
+
+### Plan your function (15 min)
+
+In teams:
+
+1. Fill in your team's Gantt row for Blocks 3 and 4: which tasks, which student, which block.
+2. Write **pseudocode** for your function: plain-language steps in order, with the three lists named. For storage, for example:
+
+```text
+storage_checks:
+    read total and used space for the home folder
+    if it can't be read: return "FAIL" with a message
+    percent_used = used / total * 100
+    return ["Storage"], [percent free as text], [rate(percent_used, 80, 90)]
+```
+
+3. Ask: "Which of my acceptance criteria from Lesson 1 does each step meet?"
+
+## Make: Show the Plan (10 min)
+
+Each team shows its Gantt row and pseudocode in 90 seconds, and the class asks one question each. This is the first milestone, **plans shown**. Record any team that isn't ready in the class's "at risk" list.
+
+## Check (5 min)
+
+Each team states its *critical path* for the build period in one sentence and writes it in a notebook.
+
+## After the Lesson
+
+- Teams finish their pseudocode.
+- Students bring their module's toolkit file (system: Modules 1–2; speed: Module 3; network: Module 5; storage: Module 6) so they can lift code from it.
+
+## Code for This Lesson
+
+The class skeleton and the programs in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **Block, not minute.** Using 25-minute blocks keeps the chart small enough to draw. Real Gantt charts use days or weeks; say so.
+- **Dependencies, not dates.** Students tend to stack tasks left to right with no overlaps. Ask which tasks *could* happen at the same time.
+- **Teams of different sizes.** A team of one has a lighter chart but no one to test with; pair them with another team for testing in Lesson 3.
+- **Rating rules.** The reference thresholds are suggestions; any consistent set is fine. Change them to match your lab (a lab with slow lookups might use 400 ms).
+- **No answer key for the Gantt.** Check each row for a dependency in the right order and a milestone.
+- **Slides.** Open the slides on the projector and this plan on your own screen. Press **S** for speaker view.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Lesson 1](lesson-01-the-software-development-life-cycle.qmd) · [Lesson 2 slides](lesson-02-planning-together-slides.qmd) · [Module 7 overview](index.qmd) · [Lesson 3 →](lesson-03-build-combine-test.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}

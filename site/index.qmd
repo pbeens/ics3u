@@ -1292,12 +1292,185 @@ Students investigate data about their own computer use: what fills a folder, wha
 
 ```{=html}
 <details class="mod-panel">
-<summary><span class="mod-badge">Planned</span><span class="mod-title">Module 7: Software Development Project</span><span class="mod-meta">about 16 hours · overview ready</span><i class="bi bi-chevron-down mod-chev" aria-hidden="true"></i></summary>
+<summary><span class="mod-badge mod-ready">Ready</span><span class="mod-title">Module 7: Software Development Project</span><span class="mod-meta">about 16 hours · 11 lessons · project</span><i class="bi bi-chevron-down mod-chev" aria-hidden="true"></i></summary>
 ```
 
 ::: {.mod-body}
 
-Students plan, build, test, and present a useful program for a real person. Lessons are on the way. [Read the module overview →](modules/module-07-software-project/index.qmd)
+Students plan, build, test, and present a useful program for a real person: first a class project together, then their own. [Module overview →](modules/module-07-software-project/index.qmd)
+
+::: {.lesson-list}
+
+::: {.lesson-row}
+[1]{.lesson-num}
+
+::: {.lesson-text}
+[The Software Development Life Cycle]{.lesson-title}
+[Phases, milestones, and products, shown by the paper trail of one tiny program and the class's Lab Health Check specification.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-07-software-project/lesson-01-the-software-development-life-cycle.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-07-software-project/lesson-01-the-software-development-life-cycle-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[2]{.lesson-num}
+
+::: {.lesson-text}
+[Planning Together]{.lesson-title}
+[A Gantt chart, the shared skeleton, and rating rules: the plan for the class project.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-07-software-project/lesson-02-planning-together.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-07-software-project/lesson-02-planning-together-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[3]{.lesson-num}
+
+::: {.lesson-text}
+[Build, Combine, Test]{.lesson-title}
+[Four teams write four functions that must fit; combine them and test the whole.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-07-software-project/lesson-03-build-combine-test.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-07-software-project/lesson-03-build-combine-test-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[4]{.lesson-num}
+
+::: {.lesson-text}
+[Find a Real User]{.lesson-title}
+[Interviews and questionnaires turn a vague wish into a specification.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-07-software-project/lesson-04-find-a-real-user.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-07-software-project/lesson-04-find-a-real-user-slides.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Project templates](modules/module-07-software-project/project-templates.qmd){.btn .btn-sm .btn-soft}
+:::
+:::
+
+::: {.lesson-row}
+[5]{.lesson-num}
+
+::: {.lesson-text}
+[Design]{.lesson-title}
+[A structure chart, and prompts and messages a first-time user can follow.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-07-software-project/lesson-05-design.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-07-software-project/lesson-05-design-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[6]{.lesson-num}
+
+::: {.lesson-text}
+[Test Plan First]{.lesson-title}
+[Write the expected results before the code exists.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-07-software-project/lesson-06-test-plan-first.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-07-software-project/lesson-06-test-plan-first-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[7]{.lesson-num}
+
+::: {.lesson-text}
+[Work Period 1: Using Documentation]{.lesson-title}
+[Read the docs, predict, then build the first working piece. First status report.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-07-software-project/lesson-07-work-period-1.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-07-software-project/lesson-07-work-period-1-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[8]{.lesson-num}
+
+::: {.lesson-text}
+[Work Period 2: Debugging]{.lesson-title}
+[Trace by hand and print the state; record one bug. Second status report.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-07-software-project/lesson-08-work-period-2.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-07-software-project/lesson-08-work-period-2-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[9]{.lesson-num}
+
+::: {.lesson-text}
+[Work Period 3: Professional Conventions]{.lesson-title}
+[Names, indentation, docstrings, and constants; finish the first complete version.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-07-software-project/lesson-09-work-period-3.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-07-software-project/lesson-09-work-period-3-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[10]{.lesson-num}
+
+::: {.lesson-text}
+[Test and Fix]{.lesson-title}
+[Run the test plan, write bug reports, fix, and re-run everything.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-07-software-project/lesson-10-test-and-fix.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-07-software-project/lesson-10-test-and-fix-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row}
+[11]{.lesson-num}
+
+::: {.lesson-text}
+[Present]{.lesson-title}
+[A two-minute demonstration, a user guide, and a final status report.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-journal-text" aria-hidden="true"></i> Lesson plan](modules/module-07-software-project/lesson-11-present.qmd){.btn .btn-sm .btn-outline-primary} [<i class="bi bi-easel" aria-hidden="true"></i> Slides](modules/module-07-software-project/lesson-11-present-slides.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+::: {.lesson-row .lesson-assignment}
+[<i class="bi bi-clipboard-check" aria-hidden="true"></i>]{.lesson-num}
+
+::: {.lesson-text}
+[Module project: Your Own Program]{.lesson-title}
+[Started in Lesson 4; handed in after Lesson 11.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-clipboard-check" aria-hidden="true"></i> Project](modules/module-07-software-project/assignment.qmd){.btn .btn-sm .btn-primary} [<i class="bi bi-hammer" aria-hidden="true"></i> Project templates](modules/module-07-software-project/project-templates.qmd){.btn .btn-sm .btn-soft}
+:::
+:::
+
+::: {.lesson-row}
+[<i class="bi bi-arrow-repeat" aria-hidden="true"></i>]{.lesson-num}
+
+::: {.lesson-text}
+[Skill Builder: The Basics, Modules 1–6]{.lesson-title}
+[Twelve read-and-predict programs to review for the final exam.]{.lesson-hook}
+:::
+
+::: {.lesson-btns}
+[<i class="bi bi-pencil-square" aria-hidden="true"></i> Skill Builder](modules/module-07-software-project/skill-builder.qmd){.btn .btn-sm .btn-outline-primary}
+:::
+:::
+
+:::
 
 :::
 

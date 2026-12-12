@@ -19,4 +19,5 @@ audits/
 /site/site_libs/
 /site/**/*.html
 !/site/_feedback.html
+!/site/slides-fit.html
 !/site/_extensions/**

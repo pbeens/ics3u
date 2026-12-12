@@ -1,0 +1,178 @@
+---
+title: "Lesson 1: The Software Development Life Cycle"
+subtitle: "Module 7 — Software Development Project"
+format: live-html
+engine: markdown
+expectations: [B4.1, B1.2, A4.5]
+---
+
+::: {.callout-important appearance="simple" icon=false}
+**For teachers.** This is the lesson plan: use it to prepare and as your script in class. Students work from the **slides**, the **code files and notebooks**, and the **practice** page. The step-through boxes and runnable code are here so you can try every activity first. [How a lesson works →](../../how-a-lesson-works.qmd)
+:::
+
+::: {.callout-note appearance="simple"}
+**Time:** 75 minutes · **Expectations:** B4.1, B1.2, A4.5 · [Module 7 overview](index.qmd) · **Previous:** [Module 6 Lesson 11](../module-06-data-detective/lesson-11-review-and-work-period.qmd) · **Next:** [Lesson 2](lesson-02-planning-together.qmd)
+
+::: {.info-buttons}
+[<i class="bi bi-easel" aria-hidden="true"></i> Slides](lesson-01-the-software-development-life-cycle-slides.qmd){.btn .btn-sm .btn-outline-primary} [Press **S** in the slides for speaker notes.]{.btn-hint}
+:::
+:::
+
+## At a Glance
+
+- **Big idea:** every program, even a small one, goes through the same phases, and each phase leaves something behind: a specification, a chart, a program, a test record. The class meets the phases by reading the paper trail of one tiny finished piece, then reads the specification for the class project, the *Lab Health Check*.
+- **Students will:** name the seven phases, milestones and products of the software development life cycle; match each to the storage-check piece they read; read the class specification and list what is still unclear.
+- **Students make:** a one-sentence **problem definition** and three **acceptance criteria** for their team's piece of the Lab Health Check, in their tracing notebooks.
+- **Prepare:**
+  - Decide the four teams (system, speed, network, storage) before class; about the same number of students in each, and each team's students should have a working toolkit file from that module (`toolkit/` folder). A team of one or two works too.
+  - Read the class specification below, and decide whether to change the ratings thresholds for your lab.
+  - Open the slides a few minutes before class so Python finishes loading.
+- **After class:** students bring their team's toolkit file (or the best program they wrote in that module) to Lesson 2.
+- **Where it fits:** the first lesson of Module 7. Parts 1 and 2 follow the same life cycle twice: first together (Lessons 1–3), then on each student's own project (Lessons 4–11).
+
+## Learning Goals
+
+- Describe the phases, milestones, and products of the software development life cycle (B4.1).
+- Read a specification and decide what it leaves unclear.
+- Write a problem definition and acceptance criteria that can be tested later (A4.5).
+
+## Success Criteria
+
+Students can say:
+
+- I can name the phases of the life cycle in order and say what each one produces.
+- I can tell a milestone (a date) from a product (a thing).
+- I can write an acceptance criterion that a stranger could check with a yes or no.
+
+## Review (5 min)
+
+In tracing notebooks, without running anything:
+
+1. Name three files in your `toolkit/` folder and what each one tells you.
+2. Module 6 Lesson 10: what is a *test plan*, and when do you write the expected result?
+3. Module 6 Lesson 4: what does a function with no `return` give back?
+
+Then pose the problem: "For six modules you wrote programs somebody handed you a problem for. Now you choose the problem, find the person who has it, and prove the program works. How do professionals do that without chaos?"
+
+## Teach: Seven Phases, Milestones, and Products (15 min)
+
+Draw the life cycle on the board as a loop, with *maintenance* leading back to *problem definition*, and fill in this table as you go.
+
+| Phase | The question | A product it leaves behind |
+|---|---|---|
+| 1. Problem definition | What is wrong, and for whom? | a **specification** |
+| 2. Analysis | What must the program do? What are the inputs and outputs? | requirements list, **test scenarios** |
+| 3. Design | How will it be organized? | **structure chart**, flow chart, screen sketches |
+| 4. Writing code | How do we build it? | the **program** and its comments |
+| 5. Testing | Does it do what the specification says? | **test plan**, results, **bug reports** |
+| 6. Implementation | How does the user get it and learn it? | an installed program, a **user guide** |
+| 7. Maintenance | What went wrong after release? What's next? | fixes, a new version |
+
+::: {.callout-tip title="Teacher prompt: phase, milestone, product (first use)"}
+- "A **phase** is a stretch of work with one question to answer."
+- "A **product** is a thing you can hand to someone: a document, a chart, a program. If you can't point at it, it isn't a product."
+- "A **milestone** is a *date* when a product has to be done: 'specification signed off by Friday'. A product is the thing; the milestone is when."
+- "The phases make a **cycle**, not a line, because users find new problems. And a mistake found late costs far more than one found early: a wrong requirement discovered at testing means redoing the design and the code."
+:::
+
+Ask: "In Module 6, which phase did the teacher do for you?" (Problem definition, analysis, and most of the design: the assignment gave you the problem and a skeleton.) "In Module 7, which phases are now yours?" (All of them.)
+
+## Predict, Then Step: One Piece, All Seven Phases (15 min)
+
+Here is the *storage check*, the tiny program the storage team will write. Read it **without running it**, then answer in tracing notebooks:
+
+1. What does it print? Write both lines.
+2. What would it print if `free_gb` were `30`? If it were `49`?
+
+{{< stepper file="examples/l01_storage_check.py" >}}
+
+Expected: `Free space: 12 percent` and `Storage: WARN`; with `30` it is 6 percent and FAIL; with `49` it shows 10 percent but is really 9.8, so it is `FAIL` (see below).
+
+Now match each phase to the paper trail this piece would leave. Students write the matching in their notebooks, then compare.
+
+| Phase | What the storage piece left behind |
+|---|---|
+| Problem definition | "A lab technician needs a one-line answer: is a computer running out of room?" |
+| Analysis | inputs: total and free gigabytes; output: a percentage and a rating word |
+| Design | one function, `storage_checks()`, returning three parallel lists |
+| Writing code | the program above |
+| Testing | free 60 of 500 should be 12 percent and WARN; free 49 of 500 is on the edge |
+| Implementation | copied into the shared Lab Health Check file |
+| Maintenance | a technician asks: "Can it check *every* drive?" |
+
+Ask: "Which test did we only think of because we looked at the edge of the rule?" (49 of 500.) Have students check it: `49 / 500 * 100` is `9.8`, so the program prints `Free space: 10 percent` but `Storage: FAIL`: it displays the rounded number and compares the real one. This is exactly the kind of surprise a test plan catches. (Rounding for display, comparing the real number: discuss which rule the technician wants.)
+
+## Investigate: The Class Specification (25 min)
+
+### Read the specification (10 min)
+
+Put this on the board or the slides. Read it together.
+
+::: {.callout-note title="Specification: Lab Health Check"}
+**Problem.** The lab technician checks computers one at a time by hand. The technician wants one program that checks a computer in a few seconds and prints a one-page report.
+
+**The program must:**
+
+1. Report, for each check, a *label*, a *value*, and a *rating* of `OK`, `WARN`, or `FAIL`.
+2. Run four groups of checks: **system** (operating system, cores), **speed** (how long a fixed job takes), **network** (can it look up a web address, and how fast), and **storage** (how much of the drive is free).
+3. Print one table, then one summary line: how many `FAIL` and how many `WARN` ratings.
+4. Never crash. A check that cannot run reports `FAIL` and says why.
+5. Change nothing on the computer.
+
+**Not required:** a graphical interface, saving results, checking more than one computer at once.
+:::
+
+### What is still unclear? (8 min)
+
+Pairs list **five questions** the specification does not answer. Collect them. Likely ones: "What's the rule for WARN versus FAIL for each check?" "Which web address do we look up?" "What if the computer has only one core?" "Does the report show times in seconds or milliseconds?" "What counts as 'a few seconds'?"
+
+::: {.callout-tip title="Teacher prompt: why unclear questions matter"}
+"If we start writing code with these questions open, four teams will each guess differently, and the report will not fit together. Asking is *analysis*, and it's the cheapest phase to fix a mistake in. Tomorrow we decide the answers and write them down."
+:::
+
+### Teams and ratings (7 min)
+
+Announce the four teams. Each team picks the **rating rules** for its checks and writes them as one line each, in a notebook, for example: "Free space under 10 percent is FAIL, under 20 percent is WARN, otherwise OK." The teacher collects these at the start of Lesson 2.
+
+## Make: Problem Definition and Acceptance Criteria (10 min)
+
+Each student writes, for their team's piece:
+
+1. One sentence: "A ___ needs ___ so that ___."
+2. Three **acceptance criteria**: statements a stranger could check with *yes* or *no*. Good: "Reports `FAIL` instead of crashing when the network is off." Not good: "Works well."
+
+## Check (5 min)
+
+Exit ticket: students predict the output of the program below in their notebooks.
+
+{{< stepper file="examples/l01_exit_ticket.py" >}}
+
+Expected: `code`, `test`, `4`.
+
+## After the Lesson
+
+- Students finish their problem definition and acceptance criteria if they didn't in class.
+- Students bring their team's toolkit file from the matching module to Lesson 2: system (Modules 1–2), speed (Module 3), network (Module 5), storage (Module 6).
+
+## Code for This Lesson
+
+Every program in this lesson, ready to run outside the browser. Download the `.py` file to open it in Thonny, IDLE, or VS Code, or open the notebook version in Callysto or Colab.
+
+{{< lesson-code >}}
+
+## Teacher Notes
+
+- **The 49-of-500 surprise.** The program compares the *unrounded* percentage (9.8) with 10, so it prints "Free space: 10 percent" and then `FAIL`. That inconsistency is a real design decision the class should make in Lesson 2: show what you compare, or compare what you show. Don't resolve it for them.
+- **Teams.** If your class is small, drop the network team and say the report has three groups; the skeleton still works (delete one entry from the list in `main`). If your lab's network blocks lookups, the network team practises the `FAIL` path, which is a good test case.
+- **Products versus milestones.** Students often list *activities* ("we will test") instead of *products* ("a test plan with results"). Push: "Show me the thing."
+- **No answer key.** There is no test for this lesson; the problem definition and criteria are checked in Lesson 3.
+- **Slides.** Open the slides on the projector and this plan on your own screen. Press **S** for speaker view.
+- Answers are in the `answer-keys` folder of the course's GitHub repository, not on this site.
+
+## Previous and Next {.unlisted}
+
+[← Module 6 Lesson 11](../module-06-data-detective/lesson-11-review-and-work-period.qmd) · [Lesson 1 slides](lesson-01-the-software-development-life-cycle-slides.qmd) · [Module 7 overview](index.qmd) · [Lesson 2 →](lesson-02-planning-together.qmd)
+
+## Feedback {.unlisted}
+
+{{< feedback >}}
